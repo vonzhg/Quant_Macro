@@ -1,0 +1,1709 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin /Users/zfeng/Library/CloudStorage/Dropbox/Teaching/AI_ML/Slides/Lecture_notes_2025/1-2_intro/
+\textclass beamer
+\begin_preamble
+\usetheme{Madrid}
+
+
+\title{Word Embeddings \& Word2Vec}
+\subtitle{From Intuition to Mathematics}
+\author{Your Name}
+\institute{Your Institution}
+\date{\today}
+
+
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding default
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Frame
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+titlepage
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 2: Overview
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Overview
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Goal
+\series default
+: Represent words as dense vectors that capture semantic meaning 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Core Idea
+\series default
+: 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+You shall know a word by the company it keeps
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ (Distributional Hypothesis) 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Key Innovation
+\series default
+: Word2Vec's efficient training via negative sampling 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Applications
+\series default
+: Machine translation, search engines, chatbots 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 3: Intuition
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Intuition Behind Word Embeddings
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Columns
+
+\end_layout
+
+\begin_deeper
+\begin_layout Column
+0.6
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+textwidth
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Words as points in space: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Similar words cluster together 
+\end_layout
+
+\begin_layout Itemize
+Relationships become vector arithmetic 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Example analogy: 
+\begin_inset Formula \begin{align*}
+            \text{king} - \text{man} + \text{woman} \approx \text{queen}
+        \end{align*}
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Column
+0.4
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+textwidth
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Columns
+
+\begin_inset Graphics 
+	filename word_vectors.png
+	width 100text%
+
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 4: Skip-Gram Model (Revised)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Skip-Gram Model Mathematics
+\end_layout
+
+\end_inset
+
+
+\series bold
+Objective
+\series default
+: Maximize probability of context words given target
+\end_layout
+
+\begin_layout Frame
+For target word 
+\begin_inset Formula $t$
+\end_inset
+
+ and context 
+\begin_inset Formula $c$
+\end_inset
+
+: 
+\begin_inset Formula \begin{align*}
+    P(c|t) &= \frac{\exp(\mathbf{v}_c^\top \mathbf{u}_t)}{\sum_{w\in V} \exp(\mathbf{v}_w^\top \mathbf{u}_t)}
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $\mathbf{u}_t$
+\end_inset
+
+: Target word's embedding vector 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $\mathbf{v}_c$
+\end_inset
+
+: Context word's embedding vector 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $V$
+\end_inset
+
+: Vocabulary (all words) 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Purpose
+\series default
+: Measures how likely context 
+\begin_inset Formula $c$
+\end_inset
+
+ appears near target 
+\begin_inset Formula $t$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Example
+\series default
+: For sentence 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+The quick brown fox jumps
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+":
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Target: 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+brown
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, Context: [
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+quick
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+fox
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+jumps
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+] 
+\end_layout
+
+\begin_layout Itemize
+Maximize 
+\begin_inset Formula $P(\text{quick}|\text{brown})$
+\end_inset
+
+, 
+\begin_inset Formula $P(\text{fox}|\text{brown})$
+\end_inset
+
+, etc. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 5: Negative Sampling
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Negative Sampling: Making it Practical
+\end_layout
+
+\end_inset
+
+
+\series bold
+Problem
+\series default
+: Full softmax is computationally expensive
+\end_layout
+
+\begin_layout Frame
+
+\series bold
+Solution
+\series default
+: Approximate with binary classification: 
+\begin_inset Formula \begin{align*}
+    J(\theta) = \log\sigma(\mathbf{v}_c^\top \mathbf{u}_t) + \sum_{k=1}^K \mathbb{E}_{n_k\sim P(w)}[\log\sigma(-\mathbf{v}_{n_k}^\top \mathbf{u}_t)]
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $\sigma$
+\end_inset
+
+: Sigmoid function 
+\begin_inset Formula $(1/(1+e^{-x}))$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+First term: Maximize real context similarity 
+\end_layout
+
+\begin_layout Itemize
+Second term: Minimize similarity to 
+\begin_inset Formula $K$
+\end_inset
+
+ negative samples 
+\end_layout
+
+\begin_layout Itemize
+Typical 
+\begin_inset Formula $K$
+\end_inset
+
+: 5-25 negative samples 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Example
+\series default
+: For target 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+brown
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+":
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Positive: 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+quick
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+fox
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+jumps
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Negative: 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+pizza
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+car
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+, 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+government
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 6: Training Process
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Training Process
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Initialize all vectors randomly 
+\end_layout
+
+\begin_layout Enumerate
+Slide window over corpus: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Window size = 5: 2 words left + 2 right + target 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+For each (target, context) pair: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Update 
+\begin_inset Formula $\mathbf{u}_t$
+\end_inset
+
+, 
+\begin_inset Formula $\mathbf{v}_c$
+\end_inset
+
+, and 
+\begin_inset Formula $\mathbf{v}_{n_k}$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Repeat for multiple epochs 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Update Rule
+\series default
+ (for single pair): 
+\begin_inset Formula \begin{align*}
+    \mathbf{u}_t &:= \mathbf{u}_t + \alpha(\sigma(-\mathbf{v}_c^\top \mathbf{u}_t)\mathbf{v}_c) \\
+    \mathbf{v}_c &:= \mathbf{v}_c + \alpha(\sigma(-\mathbf{v}_c^\top \mathbf{u}_t)\mathbf{u}_t)
+\end{align*}
+\end_inset
+
+
+\begin_inset Formula $\alpha$
+\end_inset
+
+ = learning rate 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 7: Key Properties
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Learned Properties
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Semantic Relationships
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+puppy
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+cat
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+kitten
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Syntactic Patterns
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+quick
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+quickly
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+slow
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+slowly
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Cross-Lingual Patterns
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) in English 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+perro
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) in Spanish 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Emergent Property
+\series default
+: Vector directions encode relationships: 
+\end_layout
+
+\begin_layout Frame
+\align center
+
+\begin_inset Tabular 
+<lyxtabular version="3" rows="4" columns="2">
+<features tabularvalignment="middle" tabularwidth="0pt">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+
+\series bold
+Relationship
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+
+\series bold
+Example
+\series default
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Gender 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+king - man + woman = queen 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Plurality 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+apple - apples + oranges = orange 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Tense 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" bottomline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+walk - walked + ran = run 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 8: Limitations
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Limitations & Considerations
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Static Representations
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Cannot handle polysemy (
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+bank
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ as river vs financial) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Bias Amplification
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+doctor
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+nurse
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+man
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+woman
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Rare Words
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Poor representations for low-frequency words 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Context Insensitivity
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Same vector used for all contexts of a word 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+% Slide 9: Applications
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Practical Applications
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Semantic Search
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Find 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+canine
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ documents when searching for 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Recommendation Systems
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+Users who liked Hamlet might enjoy Macbeth
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Text Classification
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Average word vectors as document representations 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Machine Translation
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Cross-lingual vector space alignment 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_deeper
+\begin_layout Block
+
+\begin_inset Argument 2
+status collapsed
+
+
+\begin_layout Standard
+Modern Evolution
+\end_layout
+
+\end_inset
+
+Transformer models (BERT, GPT) build on these ideas with dynamic contextual embeddings 
+\end_layout
+
+\end_deeper
+\end_body
+\end_document

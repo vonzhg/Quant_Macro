@@ -1,0 +1,278 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[twoside,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[latin1]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+\newtheorem{proposition}{Proposition}
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+\usepackage{babel}
+\makeatother
+
+\begin{document}
+\title{Quant Macro w/ Machine Learning\\
+7: Asset Pricing \& Empirical Evidence}
+\author{Zhigang Feng}
+\institute{University of Nebraska\\
+Zhongnan University of Economics and Law}
+\date{\today}
+
+\makebeamertitle
+
+\begin{frame} \frametitle{Asset Pricing: The Foundation}
+\begin{itemize}
+\item \textbf{Irving Fisher (1906): The Nature of Capital and Income}
+\begin{itemize}
+\item Price of stock is the sum of expected discounted dividends multiplied by a "measure of caution".
+\item Fisher suggested a factor of roughly 0.9 for this caution.
+\end{itemize}
+\item \textbf{Basic Setup}
+\begin{itemize}
+\item Suppose each period there are two possible realizations of the world: \textbf{Boom} or \textbf{Recession}.
+\item Probabilities are equal (0.5). Interest rate $r = 10\%$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{An Illustrative Example}
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline 
+ & Boom & Recession & Expected Cash Flow \\
+\hline 
+Asset S & 16 & 6 & 11 \\
+Asset B & 11 & 11 & 11 \\
+\hline 
+\end{tabular}
+\par\end{center}
+
+\begin{itemize}
+\item \textbf{Naïve Pricing (Expected Present Value):}
+\begin{itemize}
+\item Both assets have the same expected cash flow (11).
+\item $p_{s} = 0.5 \cdot \frac{16}{1.1} + 0.5 \cdot \frac{6}{1.1} = 10$
+\item $p_{b} = 0.5 \cdot \frac{11}{1.1} + 0.5 \cdot \frac{11}{1.1} = 10$
+\end{itemize}
+\item \textbf{The Problem:} Everyone agrees Asset S is "riskier". If prices are equal, no one buys S.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Stochastic Discounting}
+\begin{itemize}
+\item To achieve "fairness", we need to penalize payoffs in bad states (Recession) less than good states? No, we value payoffs in bad states \textbf{more}.
+\item \textbf{Stochastic Discount Factor (SDF):}
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{cccl}
+ & Boom & Recession &  \\
+\hline 
+Discount ($m$) & \textbf{0.8} & \textbf{1.0} & Lower price $\rightarrow$ Higher Return \\
+\hline 
+$p_s$ & $0.5(16)(0.8) + 0.5(6)(1)$ & $= 9.4$ & Return = $11/9.4 = 1.17$ \\
+$p_b$ & $0.5(11)(0.8) + 0.5(11)(1)$ & $= 10$ & Return = $11/10 = 1.10$ \\
+\hline 
+\end{tabular}
+\par\end{center}
+
+\begin{itemize}
+\item Asset S now yields a higher expected return (17\%) vs Risk-free B (10\%) to compensate for risk.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Consumption-CAPM (C-CAPM)}
+
+\begin{itemize}
+\item \textbf{Household Problem:}
+\[
+\max \sum \beta^t u(c_t) \quad \text{s.t.} \quad p_t c_t + \dots = y_t + \dots
+\]
+\item \textbf{First Order Condition:}
+\[
+p_t = E_t \left[ \frac{\beta u'(c_{t+1})}{u'(c_t)} \cdot x_{t+1} \right]
+\]
+\item \textbf{The Pricing Kernel (SDF):}
+\[
+m_{t+1} = \frac{\beta u'(c_{t+1})}{u'(c_t)}
+\]
+\item Assets that pay off when consumption is low (marginal utility $u'$ is high) are valuable "insurance" assets and command high prices (low returns).
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{The Equity Premium Puzzle}
+
+\begin{itemize}
+\item \textbf{The Puzzle (Mehra \& Prescott, 1985):}
+\begin{itemize}
+\item Historically, the real return on stocks (S\&P 500) is $\approx 7\%$.
+\item The real return on T-bills (Risk-free) is $\approx 1\%$.
+\item The \textbf{Equity Premium} is $\approx 6\%$.
+\end{itemize}
+\item Can standard C-CAPM explain this?
+\[
+E[R_{e, t+1}] - R_{f, t+1} \approx -\text{Cov}(m_{t+1}, R_{e, t+1})
+\]
+\item With CRRA utility $u(c) = \frac{c^{1-\gamma}}{1-\gamma}$, $m_{t+1} \approx 1 - \gamma \Delta c_{t+1}$.
+\[
+E[R_e] - R_f \approx \gamma \cdot \text{Cov}(\Delta c, R_e)
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Numerical Example: The Puzzle}
+
+\begin{itemize}
+\item \textbf{Real World Data (Approximate):}
+\begin{itemize}
+\item Standard deviation of consumption growth: $\sigma_c \approx 0.03$ (3\%)
+\item Standard deviation of stock returns: $\sigma_e \approx 0.16$ (16\%)
+\item Correlation $(\Delta c, R_e) \approx 0.2$
+\end{itemize}
+\item \textbf{Implied Covariance:}
+\[
+\text{Cov} = 0.2 \times 0.03 \times 0.16 \approx 0.001
+\]
+\item \textbf{Solving for Risk Aversion ($\gamma$):}
+\[
+0.06 = \gamma \times 0.001 \implies \gamma = 60
+\]
+\item \textbf{Conclusion:} We need a risk aversion parameter of 60 to match the data! 
+\item Most economists believe $\gamma$ should be between 1 and 5. This is the \textit{puzzle}.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Empirical Asset Pricing}
+
+\begin{itemize}
+\item Since standard C-CAPM fails, researchers look for empirical factors that proxy for the SDF.
+\item \textbf{CAPM (Sharpe-Lintner):}
+\[
+R_{it} - R_{ft} = \alpha_i + \beta_i (R_{Mt} - R_{ft}) + \epsilon_{it}
+\]
+\item \textbf{Fama-French 3-Factor Model:}
+\[
+R_{it} - R_{ft} = \alpha_i + \beta_M MKT_t + \beta_S SMB_t + \beta_h HML_t + \epsilon_{it}
+\]
+\begin{itemize}
+\item \textbf{MKT:} Market Excess Return.
+\item \textbf{SMB (Small Minus Big):} Size premium. Small firms tend to outperform.
+\item \textbf{HML (High Minus Low):} Value premium. High B/M firms (Value) outperform Low B/M (Growth).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Recursive Equilibrium (Lucas Tree)}
+\begin{itemize}
+\item We return to the theoretical framework. In a recursive equilibrium, prices and decisions are functions of the state variables.
+\item \textbf{State:} Financial wealth $\theta$ and exogenous state $s$.
+\item \textbf{Bellman Equation:}
+\[
+v(\theta, s)=\max _{c, \theta'(s')}\left\{u(c)+\beta \sum_{s'} v(\theta'(s'), s') \pi(s' | s)\right\}
+\]
+\item \textbf{Constraint:}
+\[
+c+\sum_{s'} \theta'(s') Q(s', s) \leq y(s)+\theta
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Computational Algorithm for Asset Pricing}
+
+\textit{\textcolor{blue}{Initialize: Guess price function $P^0(s)$ or Value function $V^0(s)$}}
+
+\textit{\textcolor{black}{do \{ }}
+
+\textit{\textcolor{red}{\ \ \ for each state $s$ in grid:}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ 1. Solve household optimization given $P^k(s)$}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ $c^*(s) = \text{argmax } u(c) + \dots$}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ 2. Update Pricing Kernel:}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ $m(s, s') = \beta \frac{u'(c^*(s'))}{u'(c^*(s))}$}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ 3. Update Asset Price (e.g., Stock):}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ $P^{k+1}(s) = \sum_{s'} \pi(s'|s) m(s,s') [d(s') + P^k(s')]$}}
+
+\textit{\textcolor{black}{\} while ($||P^{k+1} - P^k|| > \epsilon$);}}
+
+\end{frame}
+
+\begin{frame} \frametitle{Term Structure of Interest Rates}
+
+\begin{itemize}
+\item The pricing kernel also determines the term structure (Yield Curve).
+\item \textbf{Zero-coupon bond price ($j$-period):}
+\[
+p_{t}^{b j} = E_{t}\left[\frac{\beta^{j} u'\left(c_{t+j}\right)}{u'\left(c_{t}\right)}\right]
+\]
+\item \textbf{Yield to Maturity:}
+\[
+\ln y_{j t} = -\ln \beta + \frac{1}{j} \left[\ln u'\left(c_{t}\right) - \ln E_{t} u'\left(c_{t+j}\right)\right]
+\]
+\item If consumption is expected to grow ($c_{t+j} > c_t$), marginal utility falls. The yield curve slopes upward.
+\item \textbf{Inverted Yield Curve:} Often predicts recession (market expects $c_{t+j}$ to fall).
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Summary & Next Steps}
+\begin{itemize}
+\item \textbf{Theoretical Core:} Asset prices are determined by the covariance between payoffs and the Stochastic Discount Factor (MRS).
+\item \textbf{The Gap:} Standard theory (C-CAPM) struggles to match the high Equity Premium and low Risk-free rate without extreme assumptions.
+\item \textbf{Solutions:}
+\begin{itemize}
+\item \textbf{Theoretical:} Habit formation, Long-run risk, Rare disasters.
+\item \textbf{Empirical:} Factor models (Fama-French) for practical portfolio management.
+\end{itemize}
+\item \textbf{HPC Connection:} Solving models with these complex features (heterogeneous agents, rare disasters) requires the parallel computing techniques from the previous lecture.
+\end{itemize}
+\end{frame}
+
+\end{document}

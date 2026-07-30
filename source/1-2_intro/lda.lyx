@@ -1,0 +1,1382 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin /Users/zfeng/Library/CloudStorage/Dropbox/Teaching/AI_ML/Slides/Lecture_notes_2025/1-2_intro/
+\textclass beamer
+\begin_preamble
+```latex
+\usepackage{graphicx}
+
+
+
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding default
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry false
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Overview
+\end_layout
+
+\end_inset
+
+
+\series bold
+LDA (Latent Dirichlet Allocation)
+\series default
+ is a generative probabilistic model used for 
+\series bold
+topic modeling
+\series default
+. It assumes that documents are mixtures of topics, and topics are mixtures of words.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Let: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $D$
+\end_inset
+
+ be a corpus of documents: 
+\begin_inset Formula $D = \{d_1, d_2, \dots, d_N\}$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $V$
+\end_inset
+
+ be a vocabulary of words: 
+\begin_inset Formula $V = \{w_1, w_2, \dots, w_M\}$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $K$
+\end_inset
+
+ be the number of topics: 
+\begin_inset Formula $K = \{t_1, t_2, \dots, t_K\}$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+LDA aims to discover: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The 
+\series bold
+topic distribution
+\series default
+ for each document: 
+\begin_inset Formula $\theta_d \sim \mathrm{Dirichlet}(\alpha)$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+word distribution
+\series default
+ for each topic: 
+\begin_inset Formula $\phi_t \sim \mathrm{Dirichlet}(\beta)$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Generative Process
+\end_layout
+
+\end_inset
+
+
+\series bold
+Generative Process:
+\series default
+ Describes how LDA assumes documents are produced. It is a probabilistic “recipe” for generating documents from latent topics and words.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\series bold
+For each topic 
+\begin_inset Formula $k$
+\end_inset
+
+:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+topic-word distribution
+\series default
+: 
+\begin_inset Formula $\phi_k \sim \mathrm{Dirichlet}(\beta)$
+\end_inset
+
+. 
+\begin_inset Newline newline
+\end_inset
+
+ (This determines the probability of each word in the vocabulary appearing in topic 
+\begin_inset Formula $k$
+\end_inset
+
+.) 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+For each document 
+\begin_inset Formula $d$
+\end_inset
+
+:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+document-topic distribution
+\series default
+: 
+\begin_inset Formula $\theta_d \sim \mathrm{Dirichlet}(\alpha)$
+\end_inset
+
+. 
+\begin_inset Newline newline
+\end_inset
+
+ (This determines the probability of each topic appearing in document 
+\begin_inset Formula $d$
+\end_inset
+
+.) 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+For each word 
+\begin_inset Formula $w$
+\end_inset
+
+ in document 
+\begin_inset Formula $d$
+\end_inset
+
+:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+topic assignment
+\series default
+: 
+\begin_inset Formula $z_{d,w} \sim \mathrm{Multinomial}(\theta_d)$
+\end_inset
+
+. 
+\begin_inset Newline newline
+\end_inset
+
+ (This assigns a topic to the word 
+\begin_inset Formula $w$
+\end_inset
+
+ in document 
+\begin_inset Formula $d$
+\end_inset
+
+.) 
+\end_layout
+
+\begin_layout Itemize
+Draw the 
+\series bold
+word
+\series default
+: 
+\begin_inset Formula $w \sim \mathrm{Multinomial}(\phi_{z_{d,w}})$
+\end_inset
+
+. 
+\begin_inset Newline newline
+\end_inset
+
+ (This generates the word 
+\begin_inset Formula $w$
+\end_inset
+
+ based on the topic-word distribution for the assigned topic 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.) 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Bayesian Aspect:
+\series default
+ This process is 
+\emph on
+Bayesian
+\emph default
+ because it uses priors (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) to generate latent variables (
+\begin_inset Formula $\theta_d$
+\end_inset
+
+, 
+\begin_inset Formula $\phi_k$
+\end_inset
+
+, and 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+) that produce the observed data (words in documents). 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Dirichlet Distribution
+\end_layout
+
+\end_inset
+
+
+\series bold
+Dirichlet Distribution:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+It is a family of continuous multivariate probability distributions parameterized by a vector 
+\begin_inset Formula $\alpha$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+Used as a prior for: 
+\begin_inset Formula \[
+    \theta_d \sim \mathrm{Dirichlet}(\alpha) \quad (\text{document-topic distributions}), 
+    \]
+\end_inset
+
+
+\begin_inset Formula \[
+    \phi_t \sim \mathrm{Dirichlet}(\beta) \quad (\text{topic-word distributions}).
+    \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Properties
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $\theta_d$
+\end_inset
+
+ and 
+\begin_inset Formula $\phi_t$
+\end_inset
+
+ are probability vectors (they sum to 1). 
+\end_layout
+
+\begin_layout Itemize
+The Dirichlet prior encourages 
+\emph on
+sparse
+\emph default
+ distributions, meaning documents are likely to focus on a few topics, and topics are likely to focus on a few words. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Inference
+\end_layout
+
+\end_inset
+
+
+\series bold
+Given a corpus
+\series default
+ 
+\begin_inset Formula $D$
+\end_inset
+
+, LDA infers: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The 
+\series bold
+posterior distribution
+\series default
+ of topics for each document: 
+\begin_inset Formula $P(\theta_d \mid D, \alpha, \beta)$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+posterior distribution
+\series default
+ of words for each topic: 
+\begin_inset Formula $P(\phi_t \mid D, \alpha, \beta)$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Inference Methods
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Gibbs Sampling
+\series default
+: A Markov Chain Monte Carlo (MCMC) method to approximate the posterior by iteratively sampling topic assignments 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Variational Inference
+\series default
+: An optimization-based method to approximate the posterior using a simpler distribution. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Inference (Detailed)
+\end_layout
+
+\end_inset
+
+
+\series bold
+Inference
+\series default
+ is the reverse of the generative process. 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Observed Data
+\series default
+: A corpus of documents 
+\begin_inset Formula $D$
+\end_inset
+
+ with words 
+\begin_inset Formula $w$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Goal of Inference
+\series default
+: Estimate 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The 
+\emph on
+document-topic distributions
+\emph default
+ 
+\begin_inset Formula $\theta_d$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+topic-word distributions
+\emph default
+ 
+\begin_inset Formula $\phi_k$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+topic assignments
+\emph default
+ 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Bayesian Connection
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The generative process assumes priors (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) and generates data. 
+\end_layout
+
+\begin_layout Itemize
+Inference uses the observed data to compute the 
+\emph on
+posterior distributions
+\emph default
+ of the latent variables, effectively “reversing” the generative process. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Gibbs Sampling
+\end_layout
+
+\end_inset
+
+
+\series bold
+Gibbs Sampling
+\series default
+ is an inference algorithm that iteratively updates topic assignments 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\series bold
+Initialize
+\series default
+: Randomly assign topics 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+ to each word in each document. 
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Iterate
+\series default
+: For each word 
+\begin_inset Formula $w$
+\end_inset
+
+ in each document 
+\begin_inset Formula $d$
+\end_inset
+
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Compute the probability of assigning each topic 
+\begin_inset Formula $k$
+\end_inset
+
+: 
+\begin_inset Formula \[
+          P(z_{d,w} = k \mid z_{-d,w}, w, \alpha, \beta)
+          \;\propto\;
+          \frac{n_{d,k} + \alpha}{n_d + K \alpha}
+          \;\cdot\;
+          \frac{n_{k,w} + \beta}{n_k + V \beta}.
+        \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Sample a new topic 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+ from this distribution. 
+\end_layout
+
+\begin_layout Itemize
+Update counts 
+\begin_inset Formula $n_{d,k}$
+\end_inset
+
+, 
+\begin_inset Formula $n_{k,w}$
+\end_inset
+
+, and 
+\begin_inset Formula $n_k$
+\end_inset
+
+ accordingly. 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Convergence
+\series default
+: After many iterations, the topic assignments stabilize. We estimate: 
+\begin_inset Formula \[
+      \theta_{d,k} = \frac{n_{d,k} + \alpha}{n_d + K\alpha}
+      \quad(\text{document-topic distribution}),
+    \]
+\end_inset
+
+
+\begin_inset Formula \[
+      \phi_{k,w} = \frac{n_{k,w} + \beta}{n_k + V\beta}
+      \quad(\text{topic-word distribution}).
+    \]
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Bayesian Flavor
+\end_layout
+
+\end_inset
+
+
+\series bold
+Bayesian Nature of LDA
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+LDA is inherently 
+\emph on
+Bayesian
+\emph default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Uses 
+\series bold
+priors
+\series default
+ (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) to encode assumptions about distributions. 
+\end_layout
+
+\begin_layout Itemize
+Computes 
+\series bold
+posteriors
+\series default
+ (
+\begin_inset Formula $\theta_d$
+\end_inset
+
+, 
+\begin_inset Formula $\phi_k$
+\end_inset
+
+, 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+) given observed data. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The 
+\emph on
+generative process
+\emph default
+ describes how data is produced from priors. 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+inference
+\emph default
+ step reverses this to uncover hidden structures. 
+\end_layout
+
+\begin_layout Itemize
+This approach: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Allows incorporating prior knowledge (e.g., sparsity). 
+\end_layout
+
+\begin_layout Itemize
+Handles uncertainty in the estimation of latent variables. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Output
+\end_layout
+
+\end_inset
+
+
+\series bold
+After Inference, LDA Produces
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Document-Topic Matrix
+\series default
+: Each row 
+\begin_inset Formula $\theta_d$
+\end_inset
+
+ is the topic distribution for document 
+\begin_inset Formula $d$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Topic-Word Matrix
+\series default
+: Each row 
+\begin_inset Formula $\phi_t$
+\end_inset
+
+ is the word distribution for topic 
+\begin_inset Formula $t$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\series bold
+Applications
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\emph on
+Document Clustering
+\emph default
+: Group documents by their dominant topics. 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Topic Visualization
+\emph default
+: Identify and interpret key topics in a corpus. 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Feature Reduction
+\emph default
+: Represent documents in a lower-dimensional topic space. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Example
+\end_layout
+
+\end_inset
+
+
+\series bold
+Example Setup
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose we have: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A corpus of 1000 documents (
+\begin_inset Formula $N = 1000$
+\end_inset
+
+). 
+\end_layout
+
+\begin_layout Itemize
+A vocabulary of 10,000 words (
+\begin_inset Formula $M = 10{,}000$
+\end_inset
+
+). 
+\end_layout
+
+\begin_layout Itemize
+10 topics (
+\begin_inset Formula $K = 10$
+\end_inset
+
+). 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+LDA might discover: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Topic 1: 
+\begin_inset Formula $\phi_1 = \{\text{computer: 0.1}, \text{algorithm: 0.08}, \text{data: 0.07}, \dots\}$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+Topic 2: 
+\begin_inset Formula $\phi_2 = \{\text{health: 0.12}, \text{patient: 0.09}, \text{medical: 0.08}, \dots\}$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A document 
+\begin_inset Formula $d$
+\end_inset
+
+ might have: 
+\begin_inset Formula \[
+      \theta_d = \{\text{Topic 1: 0.6}, \text{Topic 2: 0.3}, \dots\},
+    \]
+\end_inset
+
+indicating it is mostly about computers/algorithms with some health-related content. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+LDA–Summary
+\end_layout
+
+\end_inset
+
+
+\series bold
+LDA
+\series default
+ is a probabilistic model for discovering latent topics in a corpus. 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Assumptions
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Documents are mixtures of topics. 
+\end_layout
+
+\begin_layout Itemize
+Topics are mixtures of words. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Key Components
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\emph on
+Dirichlet priors
+\emph default
+ for document-topic and topic-word distributions. 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Inference
+\emph default
+ via Gibbs sampling or variational methods. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Output
+\series default
+: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Document-topic and topic-word matrices for analysis and visualization. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

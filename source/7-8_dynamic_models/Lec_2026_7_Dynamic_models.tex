@@ -1,0 +1,977 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+
+\makeatother
+
+\begin{document}
+\title{Quantitative Macroeconomics w/ AI and ML\\ Lec. 7: Numerical Solution Methods for Dynamic Models}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+\makebeamertitle
+
+
+\section{Foundations of Dynamic Optimization}
+
+\begin{frame}{Dynamic Optimization in Macroeconomics}
+\begin{itemize}
+\item Core problems: optimal growth, consumption-saving, asset pricing, labor supply, investment, etc.
+\item Common structure: an agent chooses actions $\{a_t\}_{t=0}^{T}$ to maximize
+\[
+\max \mathbb{E}\left\{ \sum_{t=0}^{T}\beta^{t}u(s_{t},a_{t}) \mid s_0 \right\}
+\]
+subject to constraints linking states and actions over time.
+\item With uncertainty, future states $s_1, s_2, \ldots$ are unknown at time 0.
+\item So we cannot choose a sequence of numbers; we must choose \textbf{contingent plans} $\alpha_t: S \to A$ specifying what action to take in each possible state.
+\item The \textbf{sequential problem}: optimize over function sequences $\{\alpha_t\}$, not number sequences.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Infinite Horizons?}
+\begin{itemize}
+\item Finite horizon $T < \infty$: solution depends on $t$ (non-stationary).
+\item Infinite horizon $T = \infty$: 
+\begin{itemize}
+\item Stationarity: optimal policy $\alpha(s)$ does not depend on calendar time.
+\item Avoids arbitrary terminal conditions (e.g., ``consume everything at $T$'').
+\item Natural for macroeconomic questions: long-run growth, business cycles, asset pricing.
+\end{itemize}
+\item Practical: even for ``finite-lived'' agents, overlapping generations or dynastic models effectively create infinite horizons.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Markov Structure?}
+\begin{itemize}
+\item General problem: action may depend on entire history $a_t = \alpha_t(s_t, s_{t-1}, a_{t-1}, \ldots)$.
+\item \textbf{Markov property}: the state $s_t$ is a \emph{sufficient statistic} for the future.
+\[
+p(s_{t+1} | s_t, a_t, s_{t-1}, a_{t-1}, \ldots) = p(s_{t+1} | s_t, a_t)
+\]
+\item Combined with additive separability of preferences: optimal policy is Markovian, $a_t = \alpha(s_t)$.
+\item This reduces the problem from searching over history-dependent strategies to searching over functions of the current state alone.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Markov Decision Process (MDP)}
+\begin{itemize}
+\item An MDP is defined by:
+\begin{itemize}
+\item State space $S$, action space $A$, feasibility correspondence $A(s) \subseteq A$
+\item Transition probability $p(s'|s,a)$
+\item Per-period payoff $u(s,a)$, discount factor $\beta \in (0,1)$
+\end{itemize}
+\item The sequential problem:
+\[
+V(s_0) = \max_{\{\alpha_t\}} \mathbb{E}\left\{ \sum_{t=0}^{\infty}\beta^{t}u(s_{t},\alpha_t(s_t)) \mid s_0 \right\}
+\]
+\item Difficult: optimization over function sequences, nested expectations.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{From Sequential to Recursive: The Key Insight}
+\begin{itemize}
+\item \textbf{Dynamic Programming} transforms the sequential problem into a recursive one.
+\item The value function $V(s)$ summarizes the continuation value from state $s$.
+\item \textbf{Bellman equation}:
+\[
+V(s) = \max_{a \in A(s)} \left[ u(s,a) + \beta \int V(s') p(ds'|s,a) \right]
+\]
+\item Maps a multi-period stochastic problem into a sequence of static optimization problems.
+\item The optimal policy $\alpha(s)$ achieves the maximum for each $s$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Principle of Optimality}
+\begin{itemize}
+\item \textbf{Bellman's Principle of Optimality}: An optimal policy has the property that, regardless of initial state and initial decision, the remaining decisions must constitute an optimal policy with regard to the state resulting from the first decision.
+\item This guarantees \textbf{equivalence}: the solution to the recursive Bellman equation yields the same optimum as the sequential problem.
+\item Key requirements: time-separable preferences, Markov transitions, stationarity.
+\item When these hold, we can solve the ``easy'' recursive problem instead of the ``hard'' sequential one.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Existence and Uniqueness: Contraction Mapping}
+\begin{itemize}
+\item Define the \textbf{Bellman operator} $B$ on the space of bounded continuous functions:
+\[
+(BV)(s) = \max_{a \in A(s)} \left[ u(s,a) + \beta \int V(s') p(ds'|s,a) \right]
+\]
+\item \textbf{Blackwell's sufficient conditions}: $B$ is a contraction if it satisfies:
+\begin{itemize}
+\item Monotonicity: $V \leq W \Rightarrow BV \leq BW$
+\item Discounting: $B(V + c) \leq BV + \beta c$ for $c \geq 0$
+\end{itemize}
+\item \textbf{Contraction Mapping Theorem}: $B$ has a unique fixed point $V^*$, and $B^n V \to V^*$ for any initial $V$.
+\item This guarantees existence, uniqueness, and provides a computational algorithm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Theorem of the Maximum}
+\begin{itemize}
+\item Contraction mapping gives existence/uniqueness. But is the solution ``nice''?
+\item \textbf{Theorem of the Maximum} (Berge): If $u(s,a)$ is continuous and $A(s)$ is a continuous correspondence, then:
+\begin{itemize}
+\item The value function $V^*(s) = \max_{a \in A(s)} f(s,a)$ is continuous in $s$.
+\item The policy correspondence $\alpha^*(s) = \arg\max_{a \in A(s)} f(s,a)$ is upper hemicontinuous.
+\end{itemize}
+\item Applied to DP: ensures $V$ is continuous and measurable selections of $\alpha(s)$ exist.
+\item Essential for justifying numerical approximation methods.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Properties of the Value Function}
+\begin{itemize}
+\item Under standard conditions (concave $u$, convex $A(s)$, appropriate $p$):
+\begin{itemize}
+\item $V$ is \textbf{continuous} (Theorem of the Maximum)
+\item $V$ is \textbf{strictly concave} (concavity preserved under $B$)
+\item $V$ is \textbf{differentiable} (under stronger conditions; Benveniste-Scheinkman)
+\end{itemize}
+\item Policy function $\alpha(s)$:
+\begin{itemize}
+\item Continuous (when $V$ is strictly concave)
+\item Often monotone in state variables
+\end{itemize}
+\item These properties guide the choice of numerical methods: smooth functions are easier to approximate.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Roadmap: From Theory to Computation}
+\begin{itemize}
+\item We have established:
+\begin{itemize}
+\item Equivalence between sequential and recursive formulations (Principle of Optimality)
+\item Existence and uniqueness of solutions (Contraction Mapping Theorem)
+\item Regularity of solutions (Theorem of the Maximum, concavity preservation)
+\end{itemize}
+\item Now: \textbf{How do we compute $V$ and $\alpha$ numerically?}
+\item Key challenge: $V$ is a function, but computers work with finite objects.
+\item Trade-off: approximation accuracy $\varepsilon$ vs. computational cost.
+\item Curse of dimensionality: cost grows exponentially in state dimension $d$.
+\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A Numerical Dynamic Programming Algorithm}
+
+\begin{frame}{Numerical DP Algorithm}
+\begin{itemize}
+\item We have reviewed some theoretical background on dynamic programming.
+\item Now, we will discuss its numerical implementation. 
+\item Perhaps the most important solution algorithm to learn: 
+\begin{itemize}
+\item Wide applicability. 
+\item Many known results. 
+\item Template for other algorithms. 
+\end{itemize}
+\item Importance of keeping the "curse of dimensionality" under control.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Value Function Iteration: Overview}
+\begin{itemize}
+\item Well-known, basic algorithm of dynamic programming.
+\item We have tight convergence properties and bounds on errors. 
+\item Well suited for parallelization. 
+\item It will always (perhaps quite slowly) work. 
+\item Key implementation questions:
+\begin{itemize}
+\item How do we represent the value function numerically?
+\item How do we construct the grid?
+\item How do we interpolate between grid points?
+\item How do we solve the maximization problem?
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{VFI: Algorithm Structure}
+\begin{itemize}
+\item We begin with the Bellman operator:
+\[
+B(V)(s)=\max_{a \in A(s)} \left[ u(s,a)+\beta\int V(s')p(ds'|s,a) \right]
+\]
+\item Specify $V^{(0)}$ and apply Bellman operator:
+\[
+V^{(1)}(s)=\max_{a \in A(s)} \left[ u(s,a)+\beta\int V^{(0)}(s')p(ds'|s,a) \right]
+\]
+\item Iterate until convergence:
+\begin{align*}
+V^{(n+1)}(s) & = B(V^{(n)})(s) \\
+\| V^{(n+1)}-V^{(n)}\| & < \text{tol}
+\end{align*}
+\item Convergence guaranteed by contraction mapping theorem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{VFI: From Continuous to Discrete}
+\begin{itemize}
+\item Exact problem: 
+\[
+V(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]
+\]
+\item Approximated problem:
+\[
+\hat{V}(s_i)=\max_{a\in\hat{A}(s_i)}\left[u(s_i,a)+\beta\sum_{j=1}^{N}\hat{V}(s_j)\pi_{ij}(a)\right]
+\]
+\item Three sources of approximation error:
+\begin{itemize}
+\item State space discretization: $s \rightarrow \{s_1, \ldots, s_N\}$
+\item Transition probability approximation: $p(ds'|s,a) \rightarrow \pi_{ij}(a)$
+\item Choice set restriction: $A(s) \rightarrow \hat{A}(s)$
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{VFI: Implementation Steps}
+\begin{enumerate}
+\item \textbf{Setup:} Select accuracy level $\text{tol}$, initial guess $V_0^{h}\in\mathcal{W}^{h}$.
+\item \textbf{Iteration:} At each grid point $s_i$, compute
+\[
+V_{n+1}^{h}(s_i)=\max_{a \in \hat{A}(s_i)} \left[ u(s_i,a)+\beta \sum_{j=1}^{N} V_{n}^h(s_j) \pi_{ij}(a) \right]
+\]
+\item \textbf{Interpolation:} For off-grid evaluations of $a$, interpolate $V_n^h$.
+\item \textbf{Convergence check:} If $\|V_{n+1}^h-V_{n}^h\| \leq \text{tol}$, stop; else return to step 2.
+\item \textbf{Policy extraction:} Recover optimal policy from final value function.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Function Space Approximation}
+\begin{itemize}
+\item Basic idea: restrict to finite-dimensional function space that can be represented computationally.
+\item Define grid as finite collection of simplices $\{S^{j}\}$ such that:
+\begin{itemize}
+\item $\cup S^{j}=S$ (covers state space)
+\item $int(S^{i})\cap int(S^{j})=\emptyset$ for $i\neq j$ (non-overlapping interiors)
+\end{itemize}
+\item Mesh size: $h=\max_{j}\text{diam}(S^{j})$
+\item Function space:
+\[
+\mathcal{W}^{h}=\{V^{h}:S\rightarrow \mathbb{R} \mid V^{h} \text{ bounded, continuous, } DV^{h} \text{ constant in } int(S^{j})\}
+\]
+\item Piecewise linear functions defined by values at vertices.
+\end{itemize}
+\end{frame}
+
+\section{Grid Construction}
+
+\begin{frame}{Grid Construction: Why It Matters}
+\begin{itemize}
+\item Grid quality directly affects:
+\begin{itemize}
+\item Approximation accuracy
+\item Computational cost
+\item Convergence speed
+\end{itemize}
+\item Key trade-off: more points $\Rightarrow$ higher accuracy but greater cost.
+\item Smart grid design: place points where they matter most.
+\item Curse of dimensionality: $N$ points per dimension $\Rightarrow$ $N^d$ total points.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Uniform Grids}
+\begin{itemize}
+\item Simplest approach: equally spaced points.
+\item For interval $[a,b]$ with $N$ points:
+\[
+s_i = a + (i-1) \frac{b-a}{N-1}, \quad i = 1, \ldots, N
+\]
+\item Advantages:
+\begin{itemize}
+\item Simple to implement
+\item Predictable structure
+\end{itemize}
+\item Disadvantages:
+\begin{itemize}
+\item Inefficient: same density everywhere
+\item Poor for problems with high curvature in specific regions
+\item Wastes points in flat regions of value function
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Logarithmic Grids}
+\begin{itemize}
+\item Concentrate points in regions of high curvature (typically near lower bound).
+\item For interval $[a,b]$ with $N$ points:
+\[
+s_i = a + (b-a) \frac{\exp(\lambda \frac{i-1}{N-1}) - 1}{\exp(\lambda) - 1}, \quad i = 1, \ldots, N
+\]
+\item Parameter $\lambda > 0$ controls curvature ($\lambda = 0$ gives uniform).
+\item Well-suited for capital grids in growth models:
+\begin{itemize}
+\item Value function has high curvature near borrowing constraint
+\item Flatter at high capital levels
+\end{itemize}
+\item Common choice: $\lambda \in [2, 5]$ depending on model.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chebyshev Nodes}
+\begin{itemize}
+\item Optimal for polynomial interpolation.
+\item For interval $[-1,1]$ with $N$ points:
+\[
+x_i = \cos\left( \frac{2i-1}{2N} \pi \right), \quad i = 1, \ldots, N
+\]
+\item Transform to $[a,b]$: $s_i = \frac{a+b}{2} + \frac{b-a}{2} x_i$
+\item Key property: minimizes maximum interpolation error (minimax).
+\item Avoids Runge phenomenon (oscillations at boundaries).
+\item Particularly useful when combined with Chebyshev polynomial approximation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Grid Construction: Comparison}
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+& Uniform & Logarithmic & Chebyshev \\
+\hline
+Implementation & Simple & Moderate & Moderate \\
+Point distribution & Even & Clustered at lower bound & Clustered at boundaries \\
+Best for & Linear problems & Growth models & Polynomial approx. \\
+Boundary behavior & Poor & Good at lower & Good at both \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5cm}
+\textbf{Practical advice:}
+\begin{itemize}
+\item Start with logarithmic grid for consumption-saving problems.
+\item Use Chebyshev when employing spectral methods.
+\item Always test sensitivity to grid density.
+\end{itemize}
+\end{frame}
+
+\section{Interpolation Schemes}
+
+\begin{frame}{Interpolation: Recap}
+\begin{itemize}
+\item Covered in detail in ``Numerical Methods for Macroeconomists.''
+\item Why interpolation matters for VFI:
+\begin{itemize}
+\item Choice variable $a$ may not lie on grid
+\item Need to evaluate $V(s')$ for off-grid states
+\item Interpolation error propagates through iterations
+\end{itemize}
+\item Key considerations:
+\begin{itemize}
+\item Accuracy vs. computational cost
+\item Preservation of economic properties (monotonicity, concavity)
+\item Smoothness of resulting policy function
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Piecewise Linear Interpolation}
+\begin{itemize}
+\item Given grid $\{s_1, \ldots, s_N\}$ and values $\{V_1, \ldots, V_N\}$:
+\[
+\hat{V}(s) = V_i + \frac{V_{i+1} - V_i}{s_{i+1} - s_i}(s - s_i), \quad s \in [s_i, s_{i+1}]
+\]
+\item Advantages:
+\begin{itemize}
+\item Simple and fast
+\item Preserves monotonicity automatically
+\item Error bound: $O(h^2)$ where $h$ is mesh size
+\end{itemize}
+\item Disadvantages:
+\begin{itemize}
+\item Not differentiable at grid points (kinks)
+\item Can cause issues for optimization routines
+\item Lower accuracy than higher-order methods
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Cubic Spline Interpolation}
+\begin{itemize}
+\item Piecewise cubic polynomials with continuous first and second derivatives.
+\item Achieves $C^2$ smoothness across entire domain.
+\item Advantages:
+\begin{itemize}
+\item Higher accuracy: $O(h^4)$ error
+\item Smooth derivatives aid optimization
+\item Natural for economic problems (smooth preferences)
+\end{itemize}
+\item Disadvantages:
+\begin{itemize}
+\item May introduce spurious oscillations
+\item Does not preserve monotonicity or concavity automatically
+\item Higher computational cost
+\end{itemize}
+\item Boundary conditions: natural spline ($V'' = 0$ at endpoints) most common.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Shape-Preserving Interpolation}
+\begin{itemize}
+\item Maintains monotonicity and/or concavity of underlying function.
+\item Important for economic applications:
+\begin{itemize}
+\item Value functions are typically concave
+\item Policy functions are typically monotone
+\item Violations can cause numerical instability
+\end{itemize}
+\item Methods:
+\begin{itemize}
+\item Monotone cubic Hermite (Fritsch-Carlson)
+\item Schumaker quadratic spline (preserves both)
+\item PCHIP (Piecewise Cubic Hermite Interpolating Polynomial)
+\end{itemize}
+\item Trade-off: preserving shape may reduce approximation accuracy.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Interpolation: Comparison}
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+& Linear & Cubic Spline & Shape-Preserving \\
+\hline
+Accuracy & $O(h^2)$ & $O(h^4)$ & $O(h^2)$ to $O(h^3)$ \\
+Smoothness & $C^0$ & $C^2$ & $C^1$ \\
+Monotonicity & Yes & No & Yes \\
+Concavity & No & No & Possible \\
+Speed & Fast & Moderate & Moderate \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.5cm}
+\textbf{Recommendation:}
+\begin{itemize}
+\item Start with linear for robustness and debugging.
+\item Switch to cubic spline for final results if no shape violations.
+\item Use shape-preserving if concavity/monotonicity violations occur.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Summary: VFI Implementation Checklist}
+\begin{enumerate}
+\item \textbf{Grid construction:}
+\begin{itemize}
+\item Choose grid type (uniform, logarithmic, Chebyshev)
+\item Select number of points (start coarse, refine)
+\item Discretize exogenous shocks (Tauchen/Rouwenhorst)
+\end{itemize}
+\item \textbf{Interpolation:}
+\begin{itemize}
+\item Start with linear for debugging
+\item Upgrade to cubic spline or shape-preserving
+\end{itemize}
+\item \textbf{Optimization:}
+\begin{itemize}
+\item Golden section search (univariate)
+\item Exploit concavity when applicable
+\end{itemize}
+\item \textbf{Convergence:}
+\begin{itemize}
+\item Monitor sup norm of value function changes
+\item Check policy function stability
+\item Verify error bounds with grid refinement
+\end{itemize}
+\end{enumerate}
+\end{frame}
+
+
+
+
+
+
+\section{Solution Methods Based on the Euler Equations}
+
+\begin{frame}{From VFI to Euler Equation Methods}
+\begin{itemize}
+\item VFI iterates on the value function $V(s)$.
+\item Alternative: iterate directly on the policy function $g(s)$.
+\item Advantages of policy-based methods:
+\begin{itemize}
+\item Policy function often simpler (lower curvature) than value function.
+\item Avoid maximization step at each iteration.
+\item Can be faster for certain problem classes.
+\end{itemize}
+\item Key tool: Euler equations from first-order conditions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Deriving Euler Equations: Setup}
+\begin{itemize}
+\item Consider the one-sector growth model:
+\[
+\max_{\{c_t, k_{t+1}\}} \sum_{t=0}^{\infty} \beta^t u(c_t)
+\]
+\[
+\text{s.t. } c_t + k_{t+1} = Ak_t^\alpha + (1-\delta)k_t
+\]
+\item Lagrangian approach:
+\[
+\mathcal{L} = \sum_{t=0}^{\infty} \beta^t \left[ u(c_t) + \lambda_t \left( Ak_t^\alpha + (1-\delta)k_t - c_t - k_{t+1} \right) \right]
+\]
+\item First-order conditions yield the Euler equation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Deriving Euler Equations: FOCs}
+\begin{itemize}
+\item FOC with respect to $c_t$:
+\[
+\frac{\partial \mathcal{L}}{\partial c_t} = \beta^t u'(c_t) - \beta^t \lambda_t = 0 \quad \Rightarrow \quad u'(c_t) = \lambda_t
+\]
+\item FOC with respect to $k_{t+1}$:
+\[
+\frac{\partial \mathcal{L}}{\partial k_{t+1}} = -\beta^t \lambda_t + \beta^{t+1} \lambda_{t+1} \left( \alpha A k_{t+1}^{\alpha-1} + 1 - \delta \right) = 0
+\]
+\item Combining:
+\[
+u'(c_t) = \beta u'(c_{t+1}) \left( \alpha A k_{t+1}^{\alpha-1} + 1 - \delta \right)
+\]
+\item This is the \textbf{intertemporal Euler equation}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equation: Interpretation}
+\begin{itemize}
+\item With $u(c) = \log(c)$, the Euler equation becomes:
+\[
+\frac{1}{c_t} = \beta \frac{\alpha A k_{t+1}^{\alpha-1} + 1 - \delta}{c_{t+1}}
+\]
+\item Using the budget constraint $c_t = Ak_t^\alpha + (1-\delta)k_t - k_{t+1}$:
+\[
+\frac{1}{Ak_{t}^{\alpha}+(1-\delta)k_{t}-k_{t+1}}=\beta\frac{\alpha Ak_{t+1}^{\alpha-1}+1-\delta}{Ak_{t+1}^{\alpha}+(1-\delta)k_{t+1}-k_{t+2}}
+\]
+\item Interpretation: marginal cost of saving today equals discounted marginal benefit tomorrow.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Policy Function Representation}
+\begin{itemize}
+\item By the principle of optimality, there exists a unique $g(k)$ such that:
+\[
+k_{t+1} = g(k_t)
+\]
+\item The sequence $\{k_t\}$ generated recursively from $k_0$ solves the planner's problem.
+\item Substituting into the Euler equation:
+\[
+\frac{1}{Ak^{\alpha}+(1-\delta)k-g(k)}=\beta\frac{\alpha A g(k)^{\alpha-1}+1-\delta}{A g(k)^{\alpha}+(1-\delta)g(k)-g(g(k))}
+\]
+\item This is a \textbf{functional equation} in $g(\cdot)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Time Iteration: Basic Idea}
+\begin{itemize}
+\item Define the Euler equation operator. Given policy $g_n$, find $g_{n+1}$ such that:
+\[
+u'(c(k; g_{n+1})) = \beta u'(c(g_{n+1}(k); g_n)) \cdot R(g_{n+1}(k))
+\]
+where $R(k') = \alpha A (k')^{\alpha-1} + 1 - \delta$ is the gross return.
+\item Interpretation:
+\begin{itemize}
+\item $g_n$: ``old'' policy function (tomorrow's behavior)
+\item $g_{n+1}$: ``new'' policy function (today's optimal response)
+\end{itemize}
+\item Iterate until $\|g_{n+1} - g_n\| < \text{tol}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Time Iteration: Algorithm}
+\begin{enumerate}
+\item \textbf{Initialize:} Choose grid $\{k_1, \ldots, k_N\}$, initial guess $g_0(k)$.
+\item \textbf{At each grid point $k_i$:} Solve for $k'$ satisfying
+\[
+u'\left( Ak_i^\alpha + (1-\delta)k_i - k' \right) = \beta u'\left( Ak'^{\alpha} + (1-\delta)k' - g_n(k') \right) R(k')
+\]
+\item \textbf{Update:} Set $g_{n+1}(k_i) = k'$ for all $i$.
+\item \textbf{Interpolate:} Construct $g_{n+1}(\cdot)$ over full domain.
+\item \textbf{Check convergence:} If $\|g_{n+1} - g_n\|_\infty < \text{tol}$, stop; else return to step 2.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Time Iteration: Implementation Details}
+\begin{itemize}
+\item At each grid point, solve a \textbf{nonlinear equation} in $k'$:
+\[
+F(k') = u'(c) - \beta u'(c') R(k') = 0
+\]
+\item Root-finding methods:
+\begin{itemize}
+\item Bisection: robust but slow
+\item Newton-Raphson: fast but requires derivative
+\item Brent's method: good compromise
+\end{itemize}
+\item Key difference from VFI: root-finding replaces maximization.
+\item Computational cost per iteration often lower than VFI.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Time Iteration with Stochastic Shocks}
+\begin{itemize}
+\item With productivity shock $z$, Euler equation becomes:
+\[
+u'(c(k,z)) = \beta \mathbb{E}\left[ u'(c(k', z')) R(k', z') \mid z \right]
+\]
+\item Time iteration: given $g_n(k,z)$, solve for $g_{n+1}(k,z)$:
+\[
+u'(c) = \beta \sum_{z'} \pi(z'|z) u'(c(g_{n+1}(k,z), z'; g_n)) R(g_{n+1}(k,z), z')
+\]
+\item At each $(k_i, z_j)$: solve one nonlinear equation.
+\item Expectation computed using discretized transition matrix $\pi(z'|z)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Convergence: The Key Question}
+\begin{itemize}
+\item Does time iteration converge to a fixed point?
+\item VFI: convergence guaranteed by contraction mapping theorem.
+\item Time iteration: Bellman operator structure not directly available.
+\item Two approaches to establish convergence:
+\begin{itemize}
+\item Show contraction property (Coleman 1990)
+\item Use monotonicity properties (Greenwood-Huffman 1995)
+\end{itemize}
+\item Greenwood-Huffman approach particularly useful for models with externalities where contraction is hard to verify.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Motivation}
+\begin{itemize}
+\item Consider economies with externalities:
+\[
+y_t = F(k_t, K_t, z_t)
+\]
+\item Individual capital $k_t$ vs. aggregate capital $K_t$ (taken as given).
+\item Individual Euler equation:
+\[
+u'(c_t) = \beta E_t \left[ u'(c_{t+1}) F_1(k_{t+1}, K_{t+1}, z_{t+1}) \right]
+\]
+\item In equilibrium: $k_t = K_t$.
+\item Challenge: prove existence of recursive equilibrium functions $g, G$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: The Operator}
+\begin{itemize}
+\item Define operator $T$ on policy functions.
+\item Let $H^0 = 0$. Define $H^{j+1}(K,z) = x$ that solves:
+\[
+u'(F(K,K,z) - x) = \beta E \left[ u'(F(x,x,z') - H^j(x,z')) F_1(x,x,z') \right]
+\]
+\item This generates a sequence of functions $\{H^j\}$.
+\item Key question: Does this sequence converge to a limit $H^*$?
+\item If yes, $H^*$ characterizes the recursive equilibrium.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Unique Solution for $x$}
+\begin{itemize}
+\item At each iteration, need unique solution $x$ to:
+\[
+u'(F(K,K,z) - x) = \beta E \left[ u'(F(x,x,z') - H^j(x,z')) F_1(x,x,z') \right]
+\]
+\item Left-hand side: \textbf{increasing} in $x$ (since $u'' < 0$).
+\item Right-hand side: \textbf{decreasing} in $x$ under appropriate conditions.
+\begin{itemize}
+\item Requires restrictions on cross-derivatives of $F$.
+\item Slope: $u''(F_1 + F_2 - \frac{\partial H}{\partial x})F_1 + u'(F_{11} + F_{12})$
+\end{itemize}
+\item Increasing meets decreasing $\Rightarrow$ unique intersection.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Monotonicity Approach}
+\begin{itemize}
+\item Key insight: avoid contraction mapping, use \textbf{monotonicity}.
+\item Two ways to find fixed points of operators:
+\begin{itemize}
+\item Contraction properties (standard DP approach)
+\item Monotonicity properties (Greenwood-Huffman approach)
+\end{itemize}
+\item If for each $(K,z)$ the sequence $\{H^j(K,z)\}_j$ is:
+\begin{itemize}
+\item Increasing (or decreasing)
+\item Bounded
+\end{itemize}
+\item Then a limit exists by monotone convergence.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Monotonicity of Operator}
+\begin{itemize}
+\item Recall: $H^{j+1} = TH^j$ solves:
+\[
+u'(F(K,K,z) - x) = \beta E \left[ u'(F(x,x,z') - H^j(x,z')) F_1(x,x,z') \right]
+\]
+\item LHS increasing in $x$, RHS decreasing in $x$.
+\item Claim: If $H^j > G^j$ pointwise, then $TH^j > TG^j$.
+\item Proof intuition:
+\begin{itemize}
+\item Higher $H^j$ $\Rightarrow$ lower RHS for given $x$
+\item To restore equality, need higher $x$
+\item Hence $TH^j > TG^j$
+\end{itemize}
+\item Operator $T$ is \textbf{monotone}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Convergence Result}
+\begin{itemize}
+\item Starting from $H^0 = 0$:
+\begin{itemize}
+\item Sequence $\{H^j(K,z)\}_j$ is increasing
+\item Bounded above (by resource constraints)
+\end{itemize}
+\item By monotone convergence: $H^j \to H^*$.
+\item Additional conditions ensure bounds on derivatives $\{\frac{\partial H^j}{\partial K}\}_j$.
+\item Sequence is equicontinuous $\Rightarrow$ limit $H^*$ is continuous.
+\item $H^*$ satisfies the equilibrium Euler equation by construction.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Greenwood-Huffman: Equilibrium Characterization}
+\begin{itemize}
+\item The limit function $H^*$ solves:
+\[
+u'(c(K,K,x,z)) = \beta E \left[ u'(c(x,x,H^*(x,z'),z')) F_1(x,x,z') \right]
+\]
+\item Given this aggregate law of motion, individual problem has unique solution $k' = q(k,K,z)$.
+\item When $k = K$: individual policy $q = H^*$ solves individual Euler equation.
+\item Therefore $H^*$ characterizes the recursive competitive equilibrium.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Implications for Time Iteration}
+\begin{itemize}
+\item Greenwood-Huffman provides theoretical foundation for Euler-based iteration.
+\item Convergence via monotonicity:
+\begin{itemize}
+\item Does not require contraction property
+\item Works for models with externalities
+\item Requires monotone operator and bounded sequences
+\end{itemize}
+\item Practical implications:
+\begin{itemize}
+\item Start from $g_0 = 0$ (or steady state)
+\item Monitor monotonicity of sequence
+\item Convergence guaranteed under G-H conditions
+\end{itemize}
+\item For standard growth models without externalities: Coleman (1990) contraction results also apply.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Convergence Properties: Summary}
+\begin{itemize}
+\item \textbf{Contraction approach} (Coleman 1990):
+\begin{itemize}
+\item Applies to standard neoclassical models
+\item Geometric convergence rate
+\item Requires verifying contraction conditions
+\end{itemize}
+\item \textbf{Monotonicity approach} (Greenwood-Huffman 1995):
+\begin{itemize}
+\item Applies to models with externalities
+\item Convergence via bounded monotone sequences
+\item Requires monotone operator and appropriate bounds
+\end{itemize}
+\item Both approaches: time iteration converges to correct equilibrium under appropriate conditions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equation Residuals}
+\begin{itemize}
+\item Suppose we have an approximate policy $\tilde{g}(k)$ satisfying:
+\[
+\frac{1}{Ak^{\alpha}+(1-\delta)k-\tilde{g}(k)}\approx\beta\frac{\alpha A(\tilde{g}(k))^{\alpha-1}+1-\delta}{A(\tilde{g}(k))^{\alpha}+(1-\delta)\tilde{g}(k)-\tilde{g}(\tilde{g}(k))}
+\]
+\item Define the \textbf{Euler equation residual}:
+\[
+\mathcal{E}(k) = 1 - \frac{\beta u'(c') R(k')}{u'(c)}
+\]
+\item Question: Does small $\mathcal{E}(k)$ imply good approximation?
+\item Answer: Yes, under regularity conditions (Santos, Econometrica 2000).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equation Errors: Formal Definition}
+\begin{itemize}
+\item For general problems, define residual using envelope conditions:
+\[
+\mathcal{R}(k) = v_2(k, \hat{g}(k)) + \beta v_1(\hat{g}(k), \hat{g}(\hat{g}(k)))
+\]
+where $v_1, v_2$ are partial derivatives of the return function.
+\item Goal: find policy $\hat{g}$ achieving:
+\[
+\max_{k} |\mathcal{R}(k)| \leq \epsilon
+\]
+\item To make computable: parameterize policy function by finite vector $\zeta \in \mathbb{R}^n$.
+\item Choose $\zeta$ to minimize residuals (projection methods, Topic 9).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Unit-Free Euler Equation Errors}
+\begin{itemize}
+\item Raw residuals depend on units; hard to interpret.
+\item \textbf{Unit-free error} (Judd 1992):
+\[
+\text{EE}(k) = \left| 1 - \frac{c^*}{c} \right|
+\]
+where $c^*$ solves Euler equation exactly given $\hat{g}$, and $c = c(k; \hat{g})$.
+\item Interpretation: fraction of consumption household would change if re-optimizing.
+\item Typical targets:
+\begin{itemize}
+\item $\max |\text{EE}(k)| < 10^{-3}$: acceptable
+\item $\max |\text{EE}(k)| < 10^{-5}$: good
+\item $\max |\text{EE}(k)| < 10^{-7}$: excellent
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison: VFI vs. Time Iteration}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+& VFI & Time Iteration \\
+\hline
+Iterates on & Value function & Policy function \\
+Per-iteration step & Maximization & Root-finding \\
+Convergence proof & Contraction & Contraction or Monotonicity \\
+Convergence speed & Slower & Often faster \\
+Accuracy control & Grid density & Euler residuals \\
+Externalities & Complex & Natural (G-H) \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{When to Use Each Method}
+\begin{itemize}
+\item \textbf{Use VFI when:}
+\begin{itemize}
+\item Robustness is priority (always converges to optimum)
+\item Problem has non-differentiabilities
+\item Occasionally binding constraints present
+\item Need value function for welfare analysis
+\end{itemize}
+\item \textbf{Use Time Iteration when:}
+\begin{itemize}
+\item Speed is priority
+\item Problem is smooth and well-behaved
+\item Only policy function needed for simulation
+\item Models with externalities (G-H framework)
+\end{itemize}
+\item Best practice: implement both, cross-validate results.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary: Euler Equation Methods}
+\begin{itemize}
+\item Euler equations derived from FOCs characterize optimal policy.
+\item Time iteration: fixed-point iteration on policy function space.
+\item Convergence foundations:
+\begin{itemize}
+\item Coleman (1990): contraction for standard models
+\item Greenwood-Huffman (1995): monotonicity for models with externalities
+\end{itemize}
+\item Euler equation residuals:
+\begin{itemize}
+\item Measure approximation quality
+\item Unit-free errors interpretable as consumption equivalents
+\item Small residuals $\Rightarrow$ small policy errors (Santos 2000)
+\end{itemize}
+\item Next: Endogenous Grid Method (EGM) avoids root-finding entirely.
+\end{itemize}
+\end{frame}
+
+
+
+\end{document}

@@ -1,0 +1,3145 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Quant Macro w/ Machine Learning
+\begin_inset Newline newline
+\end_inset
+
+11:
+ Machine Learning for Dynamic Equilibrium Models
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+University of Nebraska
+\begin_inset Newline newline
+\end_inset
+
+Zhongnan University of Economics and Law
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Modern macroeconomic theory rests on the idea of Rational Expectation:
+\end_layout
+
+\begin_layout Itemize
+Representative agents:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Characterized by:
+ 
+\begin_inset Formula $V(k,K)$
+\end_inset
+
+,
+ 
+\begin_inset Formula $g(k,K)$
+\end_inset
+
+,
+ 
+\begin_inset Formula $K_{+}=G(K)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $k=K$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Fixed point,
+ contraction mapping,
+ monotonic operators
+\end_layout
+
+\begin_layout Itemize
+Projection,
+ perturbation,
+ etc.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Heterogenous agents:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+No aggregate uncertainty and existence of stationary distribution.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+a fixed point for prices:
+ 
+\begin_inset Formula $V\left(k,\epsilon;r(\Gamma)\right)$
+\end_inset
+
+,
+ 
+\begin_inset Formula $g\left(k,\epsilon;r(\Gamma)\right)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\Gamma_{+}=\Gamma=\Gamma^{*}$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+with aggregate uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+distribution enters the state space:
+ 
+\begin_inset Formula $V\left(k,\epsilon,Z;r(\Gamma)\right)$
+\end_inset
+
+,
+ 
+\begin_inset Formula $g\left(k,\epsilon,Z;r(\Gamma)\right)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\Gamma_{+}=\mathcal{H}(\Gamma,Z)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+the evolution of distribution 
+\begin_inset Formula $\mathcal{H}$
+\end_inset
+
+ summarizes each individual's 
+\begin_inset Formula $i$
+\end_inset
+
+ behavior 
+\begin_inset Formula $g^{i}$
+\end_inset
+
+,
+ 
+\end_layout
+
+\begin_layout Itemize
+while individual's behavior rests on:
+ their expectations on other's actions 
+\begin_inset Formula $g^{-i}$
+\end_inset
+
+,
+ and hence the distribution and its evolution.
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1:
+ dimension of state space
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $k\rightarrow\left\{ k,a,h,...\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is an infinite dimensional object
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2:
+ unfolding of uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\mathbb{E}$
+\end_inset
+
+ over future contigencies.
+\end_layout
+
+\begin_layout Itemize
+the space for 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is unknown
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1:
+ dimension of state space
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+sparse grids (Smolyak’s algorithm),
+ local approximation,
+ etc.
+\end_layout
+
+\begin_layout Itemize
+construct grids to generate informations and to solve parameters 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+neural network,
+ grid free
+\end_layout
+
+\begin_layout Itemize
+recover the equilibrium functions via Monte Carlo sampling
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename smoyak_1.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2:
+ unfolding of uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+discretization and reduction of shock process
+\end_layout
+
+\begin_layout Itemize
+impose Markovian
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+re-produce the ergodic state via direct simulation Monte Carlo
+\end_layout
+
+\begin_layout Itemize
+recover the equilibrium functions based on the ergodic state
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename history.bmp
+	lyxscale 50
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The equilibrium conditions for the canonical optimal growth model can be characterized by the generalized Euler equation.
+\begin_inset Formula 
+\begin{equation}
+u'(c)=\beta\left[u'(c')\left(1-\delta_{k}+f'(k')\right)\right],\label{eq:euler_eq}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+In order to recast it as a machine learning problem,
+ we will define a slightly modified one as follows:
+\size scriptsize
+
+\begin_inset Formula 
+\begin{equation}
+\min_{g^{k}}\mathcal{L}\left(g^{k}\right)\equiv\frac{1}{N}\sum_{i=0}^{N}\left\{ \left[u'(c_{i})-\beta u'(c_{i}')\left(1-\delta_{k}+f'(k_{i}')\right)\right]-0\right\} ^{2},\label{eq:euler_nn}
+\end{equation}
+
+\end_inset
+
+
+\size default
+where 
+\begin_inset Formula $i$
+\end_inset
+
+ indexes different initial condition 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ coming from the stationary distribution,
+ 
+\begin_inset Formula $\mathcal{L}\left(g^{k}\right)$
+\end_inset
+
+ is the loss function and 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ is the unknown (to-be-determined) equilibrium policy function.
+ This boils down to find 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ such that 
+\begin_inset Formula 
+\begin{equation}
+\frac{d\mathcal{L}\left(g^{k}\right)}{dg^{k}}=0,\label{eq:euler_nn_foc}
+\end{equation}
+
+\end_inset
+
+where the derivative is with respect to functional equation and hence it is Frechet derivative.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The function 
+\begin_inset Formula $g^{k}(\cdot)$
+\end_inset
+
+ will be approximated by 
+\begin_inset Formula $2N$
+\end_inset
+
+ layer neural network
+\begin_inset Formula 
+\begin{equation}
+k\rightarrow\varGamma_{\gamma}(k)=\sigma_{N}\left(\mathbf{W}_{N}\cdot\left[...\sigma_{2}\left(\mathbf{W}_{2}\cdot\sigma_{1}\left(\mathbf{W}_{1}\cdot k+b_{1}\right)+b_{2}\right)...+b_{N}\right]\right),\label{eq:euler_nn_func-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathbf{W}_{n}$
+\end_inset
+
+ are weight matrixes and 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+ are bias vectors.
+ They are used to do linear adjustments.
+ While 
+\begin_inset Formula $\sigma_{n}$
+\end_inset
+
+ are nonlinear activation functions.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+Next,
+ we will use 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ and find the optimal 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to minimize the loss function via gradient descent.
+ 
+\begin_inset Formula 
+\begin{equation}
+\min_{\varGamma_{\gamma}}\mathcal{L}\left(\varGamma_{\gamma}\right).\label{eq:euler_nn_loss-1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Universal Approximation Theorem:
+ Whenever the activation function is bounded and non-constant,
+ a standard multilayer feedforward network can approximate any (Borel) measurable function arbitrarily well,
+ given that sufficiently many hidden units are considered.
+\end_layout
+
+\begin_layout Itemize
+It implies that we can find 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ by finding the optimal 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ minimizing the loss function,
+ and the corresponding 
+\begin_inset Formula $\varGamma_{\gamma}^{*}$
+\end_inset
+
+ will uniformly approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We find 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ via an iterative procedure.
+ Given 
+\begin_inset Formula $\gamma^{(j)}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\gamma^{(j+1)}$
+\end_inset
+
+ will be updated as follows:
+\begin_inset Formula 
+\begin{equation}
+\gamma^{(j+1)}=\gamma^{(j)}-\alpha^{learning}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma},\label{eq:euler_nn_update-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\alpha^{learning}$
+\end_inset
+
+ is the learning rate.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\begin_layout Itemize
+Stochastic batch gradient descent (BGD) method is a popular approach to reduce the cost of computing 
+\begin_inset Formula $\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}\approx\frac{1}{n}\sum_{i=1}^{n}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)}{d\gamma}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $n=1$
+\end_inset
+
+:
+ stochastic gradient (SGD) method which approximates the expectation function with the value of such a function in one randomly chosen data point;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $n=N$
+\end_inset
+
+:
+ the conventional gradient descent (GD) method in which all data points are used for constructing the gradient.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\begin_layout Itemize
+Root Mean Square Propagation,
+ RMSProp:
+ the learning rates of all parameters are adjusted individually by making a step that is inversely proportional to the square root of the exponentially moving average of the previous squared values 
+\begin_inset Formula $g_{k}\odot g_{k}$
+\end_inset
+
+ of the gradient 
+\begin_inset Formula $g_{k}$
+\end_inset
+
+.
+\begin_inset Formula 
+\begin{align*}
+g_{k} & \leftarrow\frac{1}{n}\sum_{i=1}^{n}\nabla\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)\\
+r_{k+1} & \leftarrow\rho r_{k}+(1-\rho)g_{k}\odot g_{k}\\
+\triangle\theta_{k+1} & =-\frac{\lambda}{\sqrt{\delta+r_{k+1}}}\odot g_{k}\\
+\theta_{k+1} & \leftarrow\theta_{k}+\triangle\theta_{k+1}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\begin_layout Itemize
+In a momentum algorithm,
+ there are two additional parameters,
+ a velocity vector 
+\begin_inset Formula $v$
+\end_inset
+
+ and a hyperparameter 
+\begin_inset Formula $\alpha\in[0,1)$
+\end_inset
+
+;
+ the latter determines how quickly the effect of the previous gradients 
+\begin_inset Formula $g_{k}$
+\end_inset
+
+ decreases.
+\end_layout
+
+\begin_layout Itemize
+Adaptive Moments (ADAM) calculates an exponential moving average of the gradient and the squared gradient,
+ and use two parameters 
+\begin_inset Formula $\rho_{1}$
+\end_inset
+
+ and 
+\begin_inset Formula $\rho_{2}$
+\end_inset
+
+ to control the decay rates of these moving averages.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent:
+ algorithm
+\end_layout
+
+\begin_layout Itemize
+Make an initial guess on the parameters vector
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $n=1,2,...$
+\end_inset
+
+,
+ do the following:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+draw a random realization for 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+compute a stochastic vector of gradients 
+\begin_inset Formula $g(b_{n};\gamma_{n})$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+choose a learning rate 
+\begin_inset Formula $\lambda_{n}>0$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+compute the new parameters vector as 
+\begin_inset Formula $\theta_{n+1}\leftarrow\theta_{n}-\lambda_{n}g(b_{n};\gamma_{n})$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+End iterations when convergence is achieved.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent:
+ convergence
+\end_layout
+
+\begin_layout Itemize
+Assumption 1:
+ the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ is continuously differentiable;
+ the gradient of 
+\begin_inset Formula $F$
+\end_inset
+
+ is Lipschitz continuous with a constant 
+\begin_inset Formula $L>0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Assumption 2:
+ the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ and the algorithm satisfies the following three properties:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The sequence 
+\begin_inset Formula $\theta_{n}$
+\end_inset
+
+ is in an open set where the objective function is bounded from below by a scalar 
+\begin_inset Formula $F_{inf}$
+\end_inset
+
+ for all 
+\begin_inset Formula $n$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $\mu_{G}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mu$
+\end_inset
+
+ such that 
+\begin_inset Formula $\mu_{G}\geq\mu>0$
+\end_inset
+
+ and for all 
+\begin_inset Formula $n$
+\end_inset
+
+,
+ we have
+\begin_inset Formula 
+\begin{align*}
+\nabla F(\theta_{n})\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right] & \geq\mu||\nabla F(\theta_{n})||^{2}\\
+||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]|| & \leq\mu_{G}||\nabla F(\theta_{n})||
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $H\geq0$
+\end_inset
+
+ and 
+\begin_inset Formula $H_{V}\geq0$
+\end_inset
+
+ such that for all 
+\begin_inset Formula $n$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula 
+\[
+\mathbb{E}_{b_{n}}\left[||g(b_{n};\theta_{n})||^{2}\right]-||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]||^{2}\leq H+H_{v}||\nabla F(\theta_{n})||^{2}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent:
+ convergence
+\end_layout
+
+\begin_layout Itemize
+Theorem (Nonconvex objective and a diminishing learning rate):
+ Suppose Assumptions 1 and 2 hold.
+ Assume that a sequence 
+\begin_inset Formula $\left\{ \lambda_{n}\right\} $
+\end_inset
+
+ satisfies 
+\begin_inset Formula 
+\[
+\triangle_{n}\equiv\sum_{n=1}^{N}\lambda_{n}=\infty,\sum_{n=1}^{N}\lambda_{n}^{2}<\infty
+\]
+
+\end_inset
+
+then the expected sum of squares of the gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+,
+ weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+,
+ satisfies
+\begin_inset Formula 
+\[
+\mathbb{E}\left[\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\right]<\infty
+\]
+
+\end_inset
+
+and the expected average squared gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+,
+ weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+,
+ satisfies
+\begin_inset Formula 
+\[
+\mathbb{E}\left[\frac{1}{\triangle_{n}}\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\underrightarrow{N\rightarrow\infty}0\right].
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Bottou,
+ L.,
+ Curtis,
+ F.,
+ Nocedal,
+ J.,
+ 2018.
+ Optimization methods for large-scale machine learning.
+ Manuscript.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename optgrowth_sto.jpg
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Quasi-hyperbolic discounting
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename hyper_mpe_sto_closedform.jpg
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation:
+ Pseudo Code
+\end_layout
+
+\begin_layout Enumerate
+define parameters;
+\end_layout
+
+\begin_layout Enumerate
+define Neural Network;
+\end_layout
+
+\begin_layout Enumerate
+simulate the economy and generate the stationary distribution (ergodic set);
+\end_layout
+
+\begin_layout Enumerate
+define the objective functions:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Euler equation,
+ market clearing;
+\end_layout
+
+\begin_layout Itemize
+consistency between perceived and the actual equilibrium functions.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+training the NN by minimizing the loss function.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+generate data based on the ergodic set from step 3:
+ initial condition and equilibrium functions;
+\end_layout
+
+\begin_layout Itemize
+feed with minibatchs (within one Epoch) via Dataloader,
+ and train the system to update the NN;
+\end_layout
+
+\begin_layout Itemize
+repeat the process for many Episodes;
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation:
+ Neural Network
+\end_layout
+
+\begin_layout Standard
+# construction of neural network 
+\end_layout
+
+\begin_layout Standard
+n1,
+ n2 = 50,
+ 50
+\end_layout
+
+\begin_layout Standard
+decision_rule = nn.Sequential(nn.Linear(1,
+ n1),
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.ReLU(),
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Linear(n1,
+ n2),
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.ReLU(),
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Linear(n2,
+ 1),
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Sigmoid()) 
+\end_layout
+
+\begin_layout Standard
+decision_rule = decision_rule.to(device) 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation:
+ Dataloader
+\end_layout
+
+\begin_layout Standard
+# define dataloader:
+\end_layout
+
+\begin_layout Standard
+class Set_data(Dataset):
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __init__(self,
+ Dataset):
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+self.data = Dataset 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __len__(self) -> int:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+return len(self.data[:,
+ 0]) # find the size of row
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __getitem__(self,
+ idx:
+ int):
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+return self.data[idx,
+ :] # draw samples by row
+\begin_inset VSpace bigskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+# load dataset:
+ 
+\end_layout
+
+\begin_layout Standard
+ds = Set_data(x_sim_data) 
+\end_layout
+
+\begin_layout Standard
+dl = torch.utils.data.DataLoader(ds,
+ batch_size=x_batch_size,
+ shuffle=True)
+\end_layout
+
+\begin_layout Standard
+for batch_idx,
+ sample in enumerate(dl):
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_data_minibatch = sample
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation:
+ Training of the NN
+\end_layout
+
+\begin_layout Standard
+losses_p_func = [ ] 
+\end_layout
+
+\begin_layout Standard
+optimizer_foc = torch.optim.Adam(decision_rule.parameters(),
+ lr=v_lr)
+\end_layout
+
+\begin_layout Standard
+x_loss_p,
+ x_p1_nn = obj_p_func(decision_rule,
+ x_x0_p,
+ x_p1_fit)
+\end_layout
+
+\begin_layout Standard
+optimizer_foc.zero_grad()
+\end_layout
+
+\begin_layout Standard
+x_loss_p.backward(retain_graph=True) 
+\end_layout
+
+\begin_layout Standard
+optimizer_foc.step() 
+\end_layout
+
+\begin_layout Standard
+x_decision_p.state_dict()
+\end_layout
+
+\begin_layout Standard
+losses_p_func.append(x_loss_p.detach().cpu().numpy())
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation:
+ loss function
+\end_layout
+
+\begin_layout Standard
+def obj_p_func(x_decision_p,
+ x_x0_p,
+ x_p1_fit):
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_x0_p = torch.tensor(np.array(x_x0_p),
+ device=device) 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_p1_fit = torch.tensor(np.array(x_p1_fit),
+ device=device)
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_p1_nn = torch.sigmoid(x_decision_p(x_x0_p)) * (p_max - p_min) + p_min
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+loss_function = torch.nn.MSELoss(reduction='mean') 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+loss_p_func = loss_function(x_p1_nn,
+ x_p1_fit) 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+return loss_p_func,
+ x_p1_nn.detach().cpu().numpy()
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+We will approximate the value and policy functions using neural networks as described above:
+ 
+\begin_inset Formula $g(k)=\varGamma_{\gamma_{g}}(k)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $V(k)=\varGamma_{\gamma_{v}}(k)$
+\end_inset
+
+,
+ with 
+\begin_inset Formula $\gamma_{g}$
+\end_inset
+
+ and 
+\begin_inset Formula $\gamma_{v}$
+\end_inset
+
+ characterize the functions.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\begin{array}{ccc}
+ & V(k_{i})=\varGamma_{\gamma_{v}}(k)= & u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\\
+ &  & +\delta u\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i}),\varGamma_{\gamma_{g}}^{(n-1)}\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\right)\\
+ &  & +...+\delta^{T}u\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\right)\right)\right),\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)\\
+ &  & +\delta^{T+1}\varGamma_{\gamma_{v}}\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)
+\end{array}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+Given the policy function 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(n-1)}(k)$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $n-1$
+\end_inset
+
+ denotes the iteration,
+ updating the value function can be formulated as a supervised learning problem.
+ 
+\begin_inset Formula 
+\begin{equation}
+\min_{\varGamma_{\gamma_{v}}^{(n)}}\frac{\sum_{i=1}^{N_{v}}\left[\varGamma_{\gamma_{v}}(k_{i})-\hat{V}(k_{i})\right]^{2}}{N_{v}},\label{eq:value_nn_loss}
+\end{equation}
+
+\end_inset
+
+where we randomly sample 
+\begin_inset Formula $N_{v}$
+\end_inset
+
+ initial 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ that covers the entire domain for 
+\begin_inset Formula $k$
+\end_inset
+
+.
+ 
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\hat{V}(k_{i})$
+\end_inset
+
+ denotes the value of simulating the economy 
+\begin_inset Formula $T_{simu}$
+\end_inset
+
+ periods using 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(n-1)}$
+\end_inset
+
+ forward,
+ which is an approximation to the infinite sum problem.
+\begin_inset Formula 
+\begin{align}
+\hat{V}(k_{i}) & =u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right).\label{eq:value_simu}\\
+ & +\delta u\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i}),\varGamma_{\gamma_{g}}^{(n-1)}\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\right)+...\\
+ & +\delta^{T_{simu}}u\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\right)\right)\right),\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)
+\end{align}
+
+\end_inset
+
+Noting that 
+\begin_inset Formula $u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)=\log\left(k_{i}^{\alpha}-\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)$
+\end_inset
+
+,
+ in the case of 
+\begin_inset Formula $\log$
+\end_inset
+
+ preference.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+Given the value function 
+\begin_inset Formula $\varGamma_{\gamma_{v}}^{(n)}(k)$
+\end_inset
+
+,
+ updating the policy function can be formulated as follows.
+\begin_inset Formula 
+\begin{equation}
+\max_{\varGamma_{\gamma_{g}}^{(n)}}\frac{\sum_{i=1}^{N_{g}}\left[u\left(k_{i},\varGamma_{\gamma_{g}}^{(n)}(k_{i})\right)+...+\delta^{T}\varGamma_{\gamma_{v}}^{(n)}\left(\varGamma_{\gamma_{g}}^{(n)}(k_{i}^{T})\right)\right]}{N_{g}}.\label{eq:policy_nn_loss}
+\end{equation}
+
+\end_inset
+
+Similarly,
+ we randomly sample 
+\begin_inset Formula $N_{g}$
+\end_inset
+
+ initial 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ that covers the entire stationary distribution for 
+\begin_inset Formula $k$
+\end_inset
+
+.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The algorithm will start with an initial and random neural network 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(0)}(k)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+We repeats the above steps until 
+\begin_inset Formula $\Gamma_{\gamma_{g}}^{(n)},\Gamma_{\gamma_{v}}^{(n)}$
+\end_inset
+
+and 
+\begin_inset Formula $\Gamma_{\gamma_{g}}^{(n+1)}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\Gamma_{\gamma_{v}}^{(n+1)}$
+\end_inset
+
+ are sufficiently close to each other.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+There is a continuum of households,
+ and each one is endowed with one unit of time.
+ 
+\end_layout
+
+\begin_layout Itemize
+Households can provide 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ units of labor.
+ 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ can take value 0 (unemployed) or 1 (employed).
+\end_layout
+
+\begin_layout Itemize
+There is also a stochastic shock to the aggregate productivity of the only firm,
+ 
+\begin_inset Formula $z_{t}.$
+\end_inset
+
+ This shock can take two values 
+\begin_inset Formula $z_{g},z_{b}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Individual and aggregate shocks are correlated.
+ Shocks are Markov processes.
+ Individual shocks are such that the fraction of unemployed is 
+\begin_inset Formula $u_{g}$
+\end_inset
+
+ when aggregate productivity is good,
+ and 
+\begin_inset Formula $u_{b}$
+\end_inset
+
+ when it is bad.
+ 
+\end_layout
+
+\begin_layout Itemize
+There is only one asset.
+ Capital,
+ and each agent is constrained to hold a positive amount at any given state.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+Households collect income from working and from renting their capital to the firm.
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ be the current measure of consumers over holdings of capital and employment.
+\end_layout
+
+\begin_layout Itemize
+The firm employs an aggregate measure of time 
+\begin_inset Formula $\bar{l}$
+\end_inset
+
+ and capital 
+\begin_inset Formula $\bar{k.}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+The production function is Cobb-Douglas and thus 
+\begin_inset Formula $w=(1-\alpha)\bar{k}^{\alpha}\bar{l}^{-\alpha};r=\alpha\bar{k}^{\alpha-1}\bar{l}^{1-\alpha}$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Production economy with a continuum of households:
+ each HH 
+\begin_inset Formula $i$
+\end_inset
+
+ solves 
+\begin_inset Formula 
+\[
+\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}u\left(c_{i,t}\right)
+\]
+
+\end_inset
+
+subject to budget constraint 
+\begin_inset Formula 
+\[
+a_{i,t+1}=w_{t}\bar{\ell}y_{i,t}+R_{t}a_{i,t}-c_{i,t}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+\color red
+Idiosyncratic shocks
+\color inherit
+ on employment status 
+\begin_inset Formula $y_{i,t}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Representative firm produces 
+\begin_inset Formula $Y_{t}=Z_{t}F(K_{t},\bar{L})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+\color red
+Aggregate shock
+\color inherit
+ 
+\begin_inset Formula $Z_{t}\sim$
+\end_inset
+
+ two-state Markov,
+ and enters HH's problem through competitive factor prices:
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\size small
+\begin_inset Formula 
+\[
+R_{t}=Z_{t}\partial_{K}F(K_{t},\bar{L})-\delta,\;w_{t}=Z_{t}\partial_{L}F(K_{t},\bar{L})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\color red
+Curse of dimensionality
+\color inherit
+ shows up in recursive form of HH 
+\begin_inset Formula $i$
+\end_inset
+
+'s problem:
+ 
+\begin_inset Formula 
+\begin{equation}
+V(a_{i},y_{i},Z,\Gamma)=\max_{c_{i},a'_{i}}\left\{ u(c_{i})+\beta\mathbb{E}V\left(a'_{i},y'_{i},Z',\Gamma'|y_{i},Z\right)\right\} \label{bellman1}
+\end{equation}
+
+\end_inset
+
+subject to budget and borrowing constraints.
+ :
+ distribution of all HHs' states.
+\begin_inset Newline newline
+\end_inset
+
+ 
+\begin_inset VSpace bigskip
+\end_inset
+
+Krusell-Smith method (KS,
+ 1998;
+ Maliar et al.,
+ 2010):
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Approximate state vector:
+ 
+\begin_inset Formula $\hat{s}_{i}=(a_{i},y_{i},Z,m_{1})$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $m_{1}$
+\end_inset
+
+ is first moment of individual asset distribution.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Log linear law of motion for 
+\begin_inset Formula $m_{1}$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\log(m_{1,t+1})=A(Z)+B(Z)\log(m_{1t}).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size small
+Very costly in complex HA models with multiple assets or multiple shocks.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model:
+ DeepHAM
+\end_layout
+
+\begin_layout Itemize
+Based on Jiequn Han,
+ YuchengYang and Weinan E (2022),
+ 
+\begin_inset Quotes eld
+\end_inset
+
+
+\series bold
+\shape italic
+DeepHAM:
+ A global solution method for heterogeneous agent models with aggregate shocks
+\series default
+\shape default
+
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+In 
+\begin_inset Formula $N$
+\end_inset
+
+-agent Krusell-Smith problem (
+\begin_inset Formula $N$
+\end_inset
+
+ finite but large),
+ define cumulative utility for HH 
+\begin_inset Formula $i$
+\end_inset
+
+ up to 
+\begin_inset Formula $t$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\tilde{U}_{i,t}=\sum_{\tau=0}^{t}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Solve Markov Nash equilibrium:
+ optimal policy 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+ solve HH 
+\begin_inset Formula $i$
+\end_inset
+
+'s problem:
+ 
+\begin_inset Formula 
+\[
+V(s_{i,0})=\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\tilde{U}_{i,\infty}=\max_{\{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}\}_{t=0}^{T}}\mathbb{E}_{0}\left(\tilde{U}_{i,T}+\beta^{T}V(s_{i,T})\right)
+\]
+
+\end_inset
+
+subject to the constraint that all other HHs also follow 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $s_{i}=(a_{i},y_{i},Z,\Gamma)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is distribution of all HHs' states.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Value function 
+\begin_inset Formula $V(s)$
+\end_inset
+
+ and policy function 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+ are parameterized by deep neural networks.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Outline of Algorithm
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\size small
+Initialization:
+ initial policy 
+\begin_inset Formula $\mathcal{C}^{(0)}$
+\end_inset
+
+,
+ initial value and policy neural networks with parameters 
+\begin_inset Formula $\Theta^{V}$
+\end_inset
+
+ and 
+\begin_inset Formula $\Theta^{C}$
+\end_inset
+
+.
+ In the 
+\begin_inset Formula $k$
+\end_inset
+
+-th iteration:
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Prepare the stationary distribution 
+\begin_inset Formula $\mu(\mathcal{C}^{(k-1)})$
+\end_inset
+
+ according to the policy 
+\begin_inset Formula $\mathcal{C}^{(k-1)}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Given policy 
+\begin_inset Formula $\Theta^{C}$
+\end_inset
+
+,
+ update the value function by solving 
+\begin_inset Formula 
+\[
+\min_{\Theta^{V}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[V_{\text{NN}}(s_{i};\Theta^{V})-\widehat{V}_{i}\right]^{2},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\widehat{V}_{i}=\sum_{\tau=0}^{T_{v}}\beta^{\tau}u(c_{\tau}^{i})$
+\end_inset
+
+ is truncated lifetime utility with large 
+\begin_inset Formula $T_{v}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Given value 
+\begin_inset Formula $\Theta^{V}$
+\end_inset
+
+,
+ optimize the policy function by solving 
+\begin_inset Formula 
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[\sum_{t=0}^{T}\beta^{t}u(c_{i,t})+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right],
+\]
+
+\end_inset
+
+following the spirit of fictitious play.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Value Function Learning
+\end_layout
+
+\begin_layout Standard
+In iteration 
+\begin_inset Formula $k$
+\end_inset
+
+,
+ given policy function 
+\begin_inset Formula $\mathcal{C}^{(k-1)}(s)$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_layout Enumerate
+Simulate the economy many times for 
+\begin_inset Formula $T_{v}$
+\end_inset
+
+ periods (
+\begin_inset Formula $T_{v}\gg T$
+\end_inset
+
+),
+ sample states 
+\begin_inset Formula $s$
+\end_inset
+
+ from simulations.
+ Then the value of each state 
+\begin_inset Formula $s$
+\end_inset
+
+ can be approximately calculated as cumulative utility in the following 
+\begin_inset Formula $T$
+\end_inset
+
+ periods:
+ 
+\begin_inset Formula 
+\[
+\tilde{V}^{(k)}(s)\approx\mathbb{E}\tilde{U}_{T}=\mathbb{E}\sum_{\tau=0}^{T}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Learn 
+\color red
+value function
+\color inherit
+ 
+\begin_inset Formula $V^{(k)}(s)$
+\end_inset
+
+ parameterized by deep neural networks with 
+\color red
+regression
+\color inherit
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Policy Function Iteration
+\end_layout
+
+\begin_layout Standard
+I
+\size small
+n iteration 
+\begin_inset Formula $k$
+\end_inset
+
+,
+ given value function 
+\begin_inset Formula $V^{(k)}(s)$
+\end_inset
+
+,
+ optimize 
+\color red
+policy function
+\color inherit
+ 
+\begin_inset Formula $\mathcal{C}^{(k)}(s)$
+\end_inset
+
+ in a 
+\color red
+fictitious play
+\color inherit
+.
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Fictitious play:
+ separate 
+\begin_inset Formula $N$
+\end_inset
+
+-agent problem into 
+\begin_inset Formula $N$
+\end_inset
+
+ individual problems where other agents strategies are fixed and follow the policy in the past 
+\begin_inset Quotes eld
+\end_inset
+
+play
+\begin_inset Quotes erd
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Solve the following problem iteratively:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\size small
+At round 
+\begin_inset Formula $\ell+1$
+\end_inset
+
+,
+ everybody's policy 
+\begin_inset Formula $\mathcal{C}^{(k,\ell)}(s)$
+\end_inset
+
+ is known.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+For agent 
+\begin_inset Formula $i=1$
+\end_inset
+
+,
+ solve for her optimal policy 
+\begin_inset Formula $\mathcal{C}^{(k,\ell+1)}(s)$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Formula 
+\[
+\max_{\mathcal{C}^{(k,\ell+1)}(s)}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\tilde{U}{}_{i,T}+\beta^{T}V^{(k)}(s_{i,T})\right)
+\]
+
+\end_inset
+
+subject to others all following 
+\begin_inset Formula $\mathcal{C}^{(k,\ell)}(s)$
+\end_inset
+
+ in the first 
+\begin_inset Formula $T$
+\end_inset
+
+ periods (
+\begin_inset Formula $T$
+\end_inset
+
+ large).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\size small
+Optimization is solved on Monte Carlo simulation with 
+\begin_inset Formula $N$
+\end_inset
+
+ agents on a large number of sample paths in a 
+\color red
+computational graph
+\color inherit
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Computational Graph Formulation for DeepHAM
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Formula 
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\widetilde{U}_{i,T}+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right)
+\]
+
+\end_inset
+
+
+\begin_inset VSpace -0.3cm
+\end_inset
+
+ 
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\size small
+\begin_inset Graphics
+	filename PKU DeepHAM slides/figure/KSwithDL_architecture_price_new.pdf
+	width 88text%
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% 
+\backslash
+caption{Computational Graph Formulation:
+ Krusell and Smith}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+Budget constraint 
+\begin_inset Formula $a_{i,t+1}=\textcolor{blue}{R_{t}}a_{i,t}+\textcolor{blue}{w_{t}}\bar{\ell}y_{i,t}-c_{i,t}$
+\end_inset
+
+.
+ 
+\begin_inset Formula $s_{t}=(a_{i,t},y_{i,t},Z_{t},\mathbf{\Gamma}_{t})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DL-Based Model Reduction and Generalized Moments
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+General form of value & policy functions are like (ignore 
+\begin_inset Formula $y$
+\end_inset
+
+):
+ 
+\begin_inset Formula 
+\[
+V(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z),\quad c(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+For permutational invariance,
+ specify its approximated form with 
+\color red
+symmetry preserving generalized moments
+\color inherit
+ 
+\begin_inset Formula $\frac{1}{N}\sum_{i}Q_{j}(a_{i})$
+\end_inset
+
+,
+ with basis function 
+\begin_inset Formula $Q_{1}(\cdot),...,Q_{J}(\cdot)$
+\end_inset
+
+ parameterized by (sub) neural networks:
+ 
+\begin_inset Formula 
+\begin{align*}
+V(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)\\
+c(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Special case:
+ 
+\begin_inset Formula $Q(a)=a$
+\end_inset
+
+ yields the first moment.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+The algorithm optimally solve 
+\color red
+generalized moments
+\color inherit
+ that matters most for policy and value functions.
+ (
+\begin_inset Quotes eld
+\end_inset
+
+numerically determined sufficient statistics
+\begin_inset Quotes erd
+\end_inset
+
+) 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Generalized moments provide 
+\color red
+interpretabilitiy
+\color inherit
+ on how heterogeneity matters in model.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Interpretation of Generalized Moments
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\size small
+\begin_inset Graphics
+	filename PKU DeepHAM slides/figure/KS_0fm1gm_v1_valuegmbasis_sub.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Maliar et al.
+ (2021)
+\end_layout
+
+\begin_layout Standard
+
+\size scriptsize
+\begin_inset Formula 
+\[
+\begin{aligned}\Xi(\theta)\equiv & E_{\left(Y_{t},w_{t}z_{t},\Sigma_{1},\Sigma_{2},\epsilon_{1},\epsilon_{2}\right)}\left\{ \left[V\left(s_{t}^{i};\theta\right)-u\left(c_{t}^{i}\right)-\left.\beta V\left(s_{t+1}^{i};\theta\right)\right|_{\Sigma=\Sigma_{1},\epsilon=\epsilon_{1}}\right]\right.\\
+ & \times\left[V\left(s_{t}^{i};\theta\right)-u\left(c_{t}^{i}\right)-\left.\beta V\left(s_{t+1}^{i};\theta\right)\right|_{\Sigma=\Sigma_{2},\epsilon=\epsilon_{2}}\right]+v\left[\Psi^{FB}\left(1-\frac{c_{t}^{i}}{w_{t}^{i}},1-h_{t}^{i}\right)\right]^{2}\\
+ & \left.+v_{h}\left[\frac{\left.\beta\frac{\partial}{\partial w_{t+1}^{i}}V\left(s_{t+1}^{i};\theta\right)\right|_{\Sigma=\Sigma_{1},\epsilon=\epsilon_{1}}}{u^{\prime}\left(c_{t}^{i}\right)}-h_{t}^{i}\right]\left[\frac{\left.\beta\frac{\partial}{\partial w_{t+1}^{i}}V\left(s_{t+1}^{i};\theta\right)\right|_{\Sigma=\Sigma_{2},\epsilon=\epsilon_{2}}}{u^{\prime}\left(c_{t}^{i}\right)}-h_{t}^{i}\right]\right\} 
+\end{aligned}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Combine the minimization of Bellman equation residuals with maximization of the right side of the Bellman equation into a single optimization step.
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Integration of two uncorrelated shocks in a way that facilitates a construction of expectation functions.
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+The partial derivative of value function is directly obtained from the value function.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Supervised,
+ unsupervised and reinforcement learning
+\end_layout
+
+\begin_layout Itemize
+All solution methods in economics use regression or interpolation techniques for approximating policy and value functions off the grid —
+ such techniques can be classified as supervised learning.
+ 
+\end_layout
+
+\begin_layout Itemize
+Unsupervised learning literature focuses on how to effectively represent information that is available in a given set of features.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Renner and Scheidegger (2018) and Scheidegger and Bilionis (2019) use Gaussian-process machine learning to determine ergodic sets of economic models.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Reinforcement learning (RL) is a field that focuses on solving dynamic problems with a delayed,
+ often discounted,
+ reward.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+example:
+ Alphazero,
+ gets a positive reward when a game is won,
+ and zero otherwise
+\end_layout
+
+\begin_layout Itemize
+RL explores the state space.
+\end_layout
+
+\begin_layout Itemize
+RL is able to learn online and the trade-off during the learning,
+ exploration or exploitation phases.
+\end_layout
+
+\begin_layout Itemize
+RL approaches allow for model-free learning.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%
+\backslash
+section{Comparing DeepHAM and Baseline Methods:
+ Accuracy Measures}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

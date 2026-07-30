@@ -1,0 +1,1883 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{float}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% A simple dot to overcome graphicx limitations
+\newcommand{\lyxdot}{.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    frame=single,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=2
+}
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing, calc}
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+
+\makeatother
+
+\begin{document}
+\title{Quantitative Macroeconomics w/ AI and ML\\ Lec. 4: Numerical Methods for Macroeconomists}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+\makebeamertitle
+ 
+% Slide 1: Single-Precision Format (Structure)
+\begin{frame}{Floating-Point Format Structure}
+\begin{itemize}
+    \item A 32-bit single-precision number consists of:
+    \begin{enumerate}
+        \item \textbf{Sign ($S$):} 1 bit (0 for $+$, 1 for $-$).
+        \item \textbf{Exponent ($E$):} 8 bits (Bias $= 127$).
+        \item \textbf{Mantissa ($M$):} 23 bits (Fractional part).
+    \end{enumerate}
+    
+    
+
+    \item \textbf{Normalized Value Formula ($1 \le E \le 254$):}
+    \[
+    Value = (-1)^{S} \times (1 + M) \times 2^{(E-127)}
+    \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Maximum Representable Value}
+\begin{itemize}
+    \item \textbf{Conditions for Max Value:}
+    \begin{itemize}
+        \item $E = 254$ (Max normalized exponent).
+        \item $M =$ All 1s (Implicit 1 + 23 fractional bits).
+    \end{itemize}
+    
+    \vspace{1em} % Adds a little breathing room
+    
+    \item \textbf{Calculation:}
+    \[
+        Val_{max} = \underbrace{(2 - 2^{-23})}_{\substack{\text{Binary } 1.11...1 \\ \approx 2}} \times 2^{(254-127)}
+    \]
+    \[
+        Val_{max} \approx 2 \times 2^{127} = 2^{128} \approx 3.4028 \times 10^{38}
+    \]
+    
+    \item \textbf{Note:} $(2 - 2^{-23})$ represents the implicit 1 plus the sum of all 23 fractional bits.
+\end{itemize}
+\end{frame}
+
+% Slide 3: Worked Example
+\begin{frame}{Example: Converting Bits to Value}
+\begin{block}{Binary Pattern}
+    \texttt{0 10000001 10100000000000000000000}
+\end{block}
+
+\begin{enumerate}
+    \item \textbf{Sign ($S$):} $0 \rightarrow$ Positive.
+    \item \textbf{Exponent ($E$):} \texttt{10000001}$_2 = 129$.
+    \begin{itemize}
+        \item True Exponent $= 129 - 127 = \mathbf{2}$.
+    \end{itemize}
+    \item \textbf{Mantissa ($M$):} \texttt{101...} corresponds to $1 \cdot 2^{-1} + 0 \cdot 2^{-2} + 1 \cdot 2^{-3}$.
+    \begin{itemize}
+        \item Fraction $= 0.5 + 0.125 = \mathbf{0.625}$.
+        \item Significand $= 1 + 0.625 = \mathbf{1.625}$.
+    \end{itemize}
+    \item \textbf{Result:}
+    \[
+        Value = +1.625 \times 2^2 = 1.625 \times 4 = \mathbf{6.5}
+    \]
+\end{enumerate}
+\end{frame}
+
+% Slide 4: Machine Epsilon (Precision)
+\begin{frame}{Machine Epsilon (Precision)}
+\begin{itemize}
+    \item \textbf{Concept:} The "step size" between representable numbers is determined by the last bit, but scaled by the exponent.
+    
+    \item \textbf{Visualizing the Step (at 1.0):}
+    \begin{itemize}
+        \item \textbf{Value 1.0:} \\
+        \texttt{0 \textbf{01111111} 00000000000000000000000} \\
+        $\hookrightarrow (-1)^0 \times \underbrace{1.0}_{\text{Implicit } 1} \times 2^{(127-127)} = 1 \times 1.0 \times 2^0 = \mathbf{1.0}$
+        
+        \vspace{0.5em}
+        
+        \item \textbf{Next Value (Smallest Step Up):} \\
+        \texttt{0 \textbf{01111111} 0000000000000000000000\textcolor{red}{1}} \\
+        $\hookrightarrow (-1)^0 \times (1 + \underbrace{2^{-23}}_{\text{Last bit}}) \times 2^{(127-127)} = \mathbf{1.0 + 2^{-23}}$
+    \end{itemize}
+    
+    \vspace{0.5em}
+    
+    \item \textbf{Machine Epsilon ($\epsilon_{mach}$):} This gap is the base precision.
+    \[
+        \epsilon_{mach} = 2^{-23} \approx 1.19 \times 10^{-7}
+    \]
+    
+    \item \textbf{Scaling:} At larger magnitudes, this gap is multiplied by $2^E$.
+    \\ \textit{Example:} If $2^E = 2^{20}$, the gap becomes $2^{-23} \times 2^{20} = 2^{-3} = 0.125$.
+\end{itemize}
+\end{frame}
+
+
+
+% Slide 5: Visualizing the Distribution
+\begin{frame}{Visualizing Floating-Point Spacing}
+\begin{itemize}
+    \item Floating-point numbers are \textbf{dense} near zero and \textbf{sparse} further out.
+    \item As the Exponent ($E$) increases, the distance between ticks doubles.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=1.2, >=Stealth]
+    % Draw the main axis line
+    \draw[->, thick] (0,0) -- (8.5,0) node[right] {Value};
+
+    % REGION 1: Exponent 0 (Range 1 to 2) - Gap size 0.25
+    \foreach \x in {1, 1.25, 1.5, 1.75}
+        \draw[thick, blue] (\x, 0.1) -- (\x, -0.1);
+    
+    % REGION 2: Exponent 1 (Range 2 to 4) - Gap size 0.5 (Gap doubles!)
+    \foreach \x in {2, 2.5, 3, 3.5}
+        \draw[thick, red] (\x, 0.1) -- (\x, -0.1);
+
+    % REGION 3: Exponent 2 (Range 4 to 8) - Gap size 1.0 (Gap doubles again!)
+    \foreach \x in {4, 5, 6, 7, 8}
+        \draw[thick, teal] (\x, 0.1) -- (\x, -0.1);
+
+    % Major Labels (Powers of 2)
+    \node[below] at (1, -0.2) {$2^0$};
+    \node[below] at (2, -0.2) {$2^1$};
+    \node[below] at (4, -0.2) {$2^2$};
+    \node[below] at (8, -0.2) {$2^3$};
+
+    % Annotations for gap sizes
+    \draw[<->, thin, gray] (1, 0.4) -- (1.25, 0.4) node[midway, above, font=\tiny] {$\epsilon$};
+    \draw[<->, thin, gray] (2, 0.4) -- (2.5, 0.4) node[midway, above, font=\tiny] {$2\epsilon$};
+    \draw[<->, thin, gray] (4, 0.4) -- (5.0, 0.4) node[midway, above, font=\tiny] {$4\epsilon$};
+
+    % Text labels
+    \node[blue, font=\footnotesize, align=center] at (1.5, -0.8) {Dense};
+    \node[red, font=\footnotesize, align=center] at (3, -0.8) {Sparse};
+    \node[teal, font=\footnotesize, align=center] at (6, -0.8) {Sparser};
+
+\end{tikzpicture}
+\caption{The "Gap" doubles at each power of 2}
+\end{figure}
+
+\begin{alertblock}{The "Floating" Point}
+    The binary point "floats" to maintain relative precision, but the \textbf{absolute error} grows with magnitude.
+\end{alertblock}
+\end{frame}
+
+% Slide 6: Denormals & Summary
+\begin{frame}{Denormals and Absolute Minimum}
+\begin{itemize}
+    \item \textbf{The Gap at Zero:} Normalized numbers stop at $2^{-126}$.
+    \item \textbf{Denormals ($E=0$):} Use fixed exponent $-126$ to fill the gap down to zero.
+    \[
+        \text{Smallest Positive} = 2^{-149} \approx 1.4 \times 10^{-45}
+    \]
+\end{itemize}
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{l c c}
+\toprule
+\textbf{Boundary} & \textbf{Value} & \textbf{Concept} \\
+\midrule
+Max Value & $\approx 3.4 \times 10^{38}$ & Range Limit \\
+Machine Epsilon & $\approx 1.2 \times 10^{-7}$ & Precision Limit (at 1.0) \\
+Min Normalized & $\approx 1.2 \times 10^{-38}$ & Full Precision Floor \\
+True Minimum & $\approx 1.4 \times 10^{-45}$ & Absolute Floor (Denormal) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{frame}
+
+
+% Slide 7: Macro Implications
+\begin{frame}{Implications for Quantitative Macroeconomics}
+\begin{itemize}
+    \item \textbf{The Scale Problem:} Macro models often combine variables of vastly different magnitudes.
+    \begin{itemize}
+        \item \textit{Large:} Aggregate Capital ($K$), GDP ($Y$) $\sim 10^{12}$ to $10^{14}$.
+        \item \textit{Small:} Interest rates ($r$), depreciation ($\delta$), or individual shocks $\sim 10^{-2}$ to $10^{-4}$.
+    \end{itemize}
+
+    \item \textbf{The "Big + Small" Trap (Absorption):} 
+    \item Because the "gap" grows with the number, adding a small value to a large aggregate may result in \textbf{zero change}.
+    
+    \item \textbf{Example (Single Precision):}
+    \begin{itemize}
+        \item U.S. GDP $\approx \$28$ Trillion ($\approx 2.8 \times 10^{13}$).
+        \item At this magnitude, the "gap" (precision) is:
+        \[
+        \text{Gap} \approx 2.8 \times 10^{13} \times 10^{-7} \approx \mathbf{2,800,000}
+        \]
+        \item \textit{Consequence:} You cannot add a \$100,000 transaction to the U.S. GDP. The computer effectively calculates:
+        \[
+        28,000,000,000,000 + 100,000 = 28,000,000,000,000
+        \]
+    \end{itemize}
+\end{itemize}
+
+\begin{alertblock}{Recommendation for Macro Modeling}
+    While ML often defaults to \textbf{Float32} (or Float16) for speed, macro-accounting identities usually require \textbf{Double Precision (Float64)} to prevent "vanishing" shocks.
+\end{alertblock}
+\end{frame}
+
+
+%
+
+\section{Good Programming}
+
+\begin{frame}[fragile]{Good Programming: Style \& Readability}
+    \begin{itemize}
+        \item \textbf{Meaningful Naming:} Use descriptive variable names.
+        \begin{itemize}
+            \item \textit{Bad:} \texttt{int n = 30;}
+            \item \textit{Good:} \texttt{int numStudents = 30;}
+        \end{itemize}
+        
+        \vspace{0.5em}
+        
+        \item \textbf{Consistent Formatting:} Use indentation and spacing to show logical structure.
+        \begin{lstlisting}
+if (age >= 18) {
+    System.out.println("Eligible to vote.");
+} else {
+    System.out.println("Not eligible.");
+}
+        \end{lstlisting}
+
+        \item \textbf{Documentation:} Comment complex logic or headers.
+        \begin{lstlisting}
+// Returns the average of an array of numbers
+double calculateAverage(double[] numbers) { ... }
+        \end{lstlisting}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Good Programming: Development Workflow}
+    
+    \begin{itemize}
+        \item \textbf{Start Simple (Incrementalism):} 
+        Do not code the whole system at once. Start with the simplest case.
+        \begin{itemize}
+            \item \textit{Example:} Implement \texttt{Bubble Sort} to verify logic before optimizing with \texttt{QuickSort}.
+        \end{itemize}
+        
+        \item \textbf{Test Frequently:} 
+        Run your code after every new function or feature. This isolates errors immediately.
+        
+        \item \textbf{Progress Monitoring:} 
+        For long-running loops, print status updates.
+        \begin{lstlisting}
+for (int i = 0; i < data.length; i++) {
+    // Process data...
+    if (i % 1000 == 0) {
+        System.out.println("Processed " + i + " items...");
+    }
+}
+        \end{lstlisting}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}[fragile]{Good Programming: Numerical Verification}
+    \begin{itemize}
+        \item \textbf{Theoretical Consistency Checks:} 
+        Verify results against known theoretical relationships.
+        \begin{itemize}
+            \item \textit{Example:} If finding roots of a quadratic, plug them back into $ax^2+bx+c$ to see if the result is $\approx 0$.
+        \end{itemize}
+
+        \item \textbf{Convergence Testing:} 
+        
+        As accuracy requirements increase (e.g., more integration intervals), the solution should stabilize.
+        
+        \item \textbf{Sensitivity Analysis:} 
+        Make small changes to parameters (mass, velocity, initial guess). Large jumps in the output may indicate instability.
+        \begin{itemize}
+            \item \textit{Tip:} Try different initial guesses for iterative solvers (like Newton's Method).
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Good Programming: Leveraging AI }
+    \begin{itemize}
+        \item \textbf{Decomposition is Key:} 
+        reak complex problems into manageable tasks.
+        \begin{itemize}
+            \item \textit{Step 1:} Define Input/Output.
+            \item \textit{Step 2:} Outline the algorithm.
+            \item \textit{Step 3:} Request implementation of specific functions.
+        \end{itemize}
+        
+        \vspace{1em}
+        
+        \item \textbf{Iterative Refinement:} 
+        Prioritize a "working" solution first, then prompt for optimization.
+        \begin{itemize}
+            \item \textit{Prompt 1:} "Write a code that sorts this list."
+            \item \textit{Prompt 2:} "Now refactor it to handle null values safely."
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+
+%
+\section{Numerical Techniques}
+\begin{frame}
+
+\frametitle{Optimization}
+\begin{itemize}
+\item Derivatives based 
+\item Do not use derivatives 
+\item Mixed methods 
+\item Simulation methods 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Newton Method}
+\begin{itemize}
+\item Most common optimization method in economics (either basic implementation
+or, more likely, with modifications). 
+\item Works with univariate and multivariate optimization problems, but
+requires twice-differentiability of function. 
+\item Named after Isaac Newton and Joseph Raphson. 
+\item Intimately related with the Newton method designed to solve for root
+to equation $f(x)=0$. 
+\item Optimizes $f(x)$ by using successive quadratic approximations to
+it. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Newton Method}
+\begin{itemize}
+\item Given an initial guess $x_{0}$, compute the second-order Taylor approximation
+of $f(x)$ around $x_{0}$: 
+\[
+\tilde{f}(x)=f(x_{0})+f'(x_{0})(x-x_{0})+\frac{1}{2}f''(x_{0})(x-x_{0})^{2}
+\]
+\item The minimization of this approximation with respect to $x$ has first-order
+conditions
+
+\begin{align}
+f'(x_{0})+\frac{1}{2}f''(x_{0})\cdot2(x-x_{0})=0
+\end{align}
+which gives: $x^{*}=x_{0}-\frac{f'(x_{0})}{f''(x_{0})}$. 
+\item This suggests the iteration 
+\[
+x_{n+1}=x_{n}-\frac{f'(x_{n})}{f''(x_{n})}
+\]
+which converges quadratically. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Newton Method}
+\begin{itemize}
+\item $\frac{f'(x_{n})}{f''(x_{n})}$ is a measure of how far away the current
+guess $x_{n}$ is from the point where the derivative is zero. 
+\item If $f'(x_{n})$ is large (either positive or negative), it suggests
+we are far from the extremum (maximum or minimum). 
+\item If $f''(x_{n})$ is large, it suggests the derivative is changing
+rapidly, so our guess might not be far off. 
+\item We subtract this ratio from the current guess $x_{n}$ because we
+want to move in the direction that brings the derivative closer to
+zero. 
+\item If $f''(x_{n})$ is positive, we are likely near a minimum, so we
+want to move in the direction that decreases the derivative. If $f''(x_{n})$
+is negative, we are likely near a maximum, so we want to move in the
+direction that increases the derivative. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Newton Method}
+
+\begin{figure}[H]
+\centering{}\includegraphics[width=10cm]{newton} \caption{Newton's Iteration}
+\end{figure}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Newton Method}
+
+\begin{figure}[H]
+\centering{}\includegraphics{quadratic_convergence}\caption{Newton's Iteration}
+\end{figure}
+\end{frame}
+%
+% Slide 1: The Theoretical Transition
+\begin{frame}{Newton's Method: The Multivariate Generalization}
+\begin{itemize}
+    \item \textbf{1-Dimensional Case ($x \in \mathbb{R}$):}
+    \[
+        x_{n+1} = x_n - \frac{f'(x_n)}{f''(x_n)}
+    \]
+    \item \textbf{N-Dimensional Case ($x \in \mathbb{R}^N$):}
+    \begin{itemize}
+        \item The derivative $f'(x)$ becomes the \textbf{Gradient} $\nabla f(x)$ (Vector).
+        \item The curvature $f''(x)$ becomes the \textbf{Hessian} $H(x)$ (Matrix).
+        \item Division becomes \textbf{Matrix Inversion}.
+    \end{itemize}
+    \[
+        x_{n+1} = x_{n} - \underbrace{H(x_n)^{-1}}_{\text{Inverse Hessian}} \times \underbrace{\nabla f(x_n)}_{\text{Gradient}}
+    \]
+\end{itemize}
+\end{frame}
+
+% Slide 2: Computational Complexity (The "Cost" Example)
+\begin{frame}{Why Multivariate is Hard: The "Curse" of Dimensionality}
+\begin{itemize}
+    \item \textbf{The Bottleneck:} Storing and inverting the Hessian.
+    \item Let's compare a scalar case to a medium-sized macro model ($N=1000$ variables):
+\end{itemize}
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{l | c | c}
+\toprule
+\textbf{Operation} & \textbf{1D ($N=1$)} & \textbf{Multivariate ($N=1,000$)} \\
+\midrule
+\textbf{Storage} & 1 number & $1,000^2 = \mathbf{1,000,000}$ entries \\
+\textbf{Compute Step} & 1 Division & Invert $1000 \times 1000$ Matrix \\
+\textbf{Complexity} & $O(1)$ & $O(N^3) \approx \mathbf{1,000,000,000}$ ops \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{alertblock}{Intuition}
+    In 1D, checking the curvature is free. In high dimensions, simply \textit{constructing} the map of curvature (the Hessian) can take longer than the entire optimization process.
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}{Case Study: The Jump from 1 to 2 Variables}
+\begin{columns}[t]
+
+% Column 1: The Simple 1D Case
+\begin{column}{0.45\textwidth}
+    \textbf{1 Variable} $f(x)$
+    \begin{itemize}
+        \item \textbf{Curvature:} A single number (Scalar).
+        \[
+            H = f''(x)
+        \]
+        \item \textbf{Update Cost:} 
+        Simple division.
+        \[
+            \Delta x = -\frac{f'(x)}{f''(x)}
+        \]
+        \item \textbf{Condition:}
+        Check if $f''(x) > 0$.
+    \end{itemize}
+\end{column}
+
+% Column 2: The 2D Case
+\begin{column}{0.55\textwidth}
+    \textbf{2 Variables} $f(x, y)$
+    \begin{itemize}
+        \item \textbf{Curvature:} A $2\times2$ Matrix.
+        \[
+        H = \begin{bmatrix} 
+        \frac{\partial^2 f}{\partial x^2} & \alert{\frac{\partial^2 f}{\partial x \partial y}} \\ 
+        \alert{\frac{\partial^2 f}{\partial y \partial x}} & \frac{\partial^2 f}{\partial y^2} 
+        \end{bmatrix}
+        \]
+        \item \textbf{Update Cost:} 
+        Matrix Inversion.
+        \[
+            \Delta \mathbf{x} = -H^{-1} \nabla f
+        \]
+        \item \textbf{Condition:}
+        Check Eigenvalues (Positive Definite).
+    \end{itemize}
+\end{column}
+
+\end{columns}
+
+\vspace{0.5cm}
+
+\begin{alertblock}{The Source of Complexity: Cross-Terms}
+    The terms $\frac{\partial^2 f}{\partial x \partial y}$ represent \textbf{interactions}.
+    \begin{itemize}
+        \item In 1D, the slope changes only because you move.
+        \item In 2D, moving in $x$ changes the slope in $y$. The variables are \textbf{coupled}, so you cannot optimize them separately.
+    \end{itemize}
+\end{alertblock}
+\end{frame}
+
+
+% Slide 3: Geometric Complexity (Saddle Points)
+\begin{frame}{Geometric Complexity: The Saddle Point Problem}
+\begin{itemize}
+    \item \textbf{1D Intuition:} If the slope is zero ($\nabla f = 0$), you are usually at a minimum or maximum.
+    \item \textbf{ND Reality:} In high dimensions, you are most likely at a \textbf{Saddle Point}.
+    \begin{itemize}
+        \item \textit{Example:} In a 100-dimensional landscape, to be a minimum, the curvature must be positive in \textbf{all 100 directions} simultaneously.
+        \item If just one direction curves down while 99 curve up, Newton's Method may get stuck or diverge.
+    \end{itemize}
+    
+    \item \textbf{Ill-Conditioning:}
+    \begin{itemize}
+        \item If the "bowl" is very steep in one direction and very flat in another (like a taco shell), inverting the Hessian becomes numerically unstable ($H^{-1}$ explodes).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+% Slide 1: The Landscape of Improvements
+\begin{frame}{Beyond Standard Newton: The Strategy}
+\begin{itemize}
+    \item \textbf{The Bottleneck:} Computing and inverting the Hessian $H$ ($O(N^3)$) is too slow for large $N$.
+    \item \textbf{Three Major Strategies to fix this:}
+    
+    \begin{enumerate}
+        \item \textbf{Quasi-Newton (e.g., BFGS):} 
+        \begin{itemize}
+            \item \textit{Idea:} Don't compute $H$. Estimate it using the change in gradients over time.
+            \item \textit{Cost:} $O(N^2)$ (Matrix-vector multiplication).
+        \end{itemize}
+        
+        \item \textbf{Conjugate Gradient:}
+        \begin{itemize}
+            \item \textit{Idea:} Use only gradient information but choose "smart" search directions that preserve previous progress.
+            \item \textit{Cost:} $O(N)$ (Linear).
+        \end{itemize}
+        
+        \item \textbf{Stochastic Methods (e.g., SGD):}
+        \begin{itemize}
+            \item \textit{Idea:} Don't use all data. Estimate gradients using small "mini-batches."
+            \item \textit{Cost:} Independent of data size $M$.
+        \end{itemize}
+    \end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+
+% Slide 1: Quasi-Newton Logic (Refined)
+\begin{frame}{Quasi-Newton: The Intuition}
+\begin{itemize}
+    \item \textbf{The Cost Savings:} 
+    \begin{itemize}
+        \item \textit{Newton:} Calculates the true Hessian $H$ from scratch every step ($O(N^3)$ cost).
+        \item \textit{Quasi-Newton:} Updates an \textit{estimate} of $H$ using information we already have ($O(N^2)$ cost).
+    \end{itemize}
+    
+    \item \textbf{The Logic (Secant Condition):}
+    We treat the Gradient $\nabla f(x)$ as a function. Its "slope" is the Hessian $H$.
+    \[
+        \underbrace{\nabla f(x_{n+1}) - \nabla f(x_n)}_{\text{Change in Gradient } (y_n)} \approx \underbrace{H}_{\text{Slope}} \cdot \underbrace{(x_{n+1} - x_n)}_{\text{Change in Position } (s_n)}
+    \]
+    \item Instead of computing derivatives, we force our approximation matrix $B$ to satisfy $B s_n = y_n$.
+\end{itemize}
+\end{frame}
+
+% Slide 2: BFGS and Sherman-Morrison
+\begin{frame}{BFGS and the Sherman-Morrison Trick}
+\begin{itemize}
+    \item \textbf{Definitions:}
+    \begin{itemize}
+        \item $s_n = x_{n+1} - x_n$ (Step taken).
+        \item $y_n = \nabla f(x_{n+1}) - \nabla f(x_n)$ (Gradient change).
+    \end{itemize}
+
+    \item \textbf{The Challenge:} Even if we approximate $H$, we still need to invert it to find the step direction: $\Delta x = -H^{-1} \nabla f$.
+    
+    \item \textbf{The Solution (Sherman-Morrison Formula):}
+    \begin{itemize}
+        \item An algebraic identity that allows us to update the \textbf{Inverse Matrix} ($H^{-1}$) directly.
+        \item \textit{Intuition:} "If we change the matrix by a small rank-2 amount, we can update the inverse by a small additive amount."
+    \end{itemize}
+    \item \textbf{Result:} Converts matrix inversion (Costly) into matrix multiplication (Cheap).
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Slide 1: The Baseline
+\begin{frame}{Baseline: Standard Newton's Method (The Expensive Way)}
+\begin{itemize}
+    \item \textbf{Scenario:} Minimize $f(x, y) = 0.5x^2 + y^2$ starting at $(x_0, y_0) = (2, 2)$.
+    
+    \textit{Notation:} Let $\boldsymbol{\theta} = [x, y]^\top$ denote the parameter vector.
+    \item \textbf{Step 1: Compute Exact Derivatives}
+    \begin{itemize}
+        \item Gradient: $\nabla f = [x, 2y]^\top$.
+        \item Hessian: We must calculate second derivatives for every element.
+        \[
+        H = \begin{bmatrix} \frac{\partial^2 f}{\partial x^2} & \frac{\partial^2 f}{\partial x \partial y} \\ \frac{\partial^2 f}{\partial y \partial x} & \frac{\partial^2 f}{\partial y^2} \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}
+        \]
+    \end{itemize}
+    \item \textbf{Step 2: Invert and Update}
+    \[
+    \boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - H^{-1}\nabla f
+    \]
+    \item \textbf{Critique:} Here $H$ is constant. But for complex functions, re-calculating and inverting this matrix at every step is the bottleneck ($O(N^3)$).
+\end{itemize}
+\end{frame}
+
+
+% Slide 2: BFGS Setup
+\begin{frame}{BFGS Example Step 1: The First Step}
+\begin{itemize}
+    \item \textbf{Start:} $\boldsymbol{\theta}_0 = [2, 2]^\top$. Function $f(x,y) = 0.5x^2 + y^2$.
+    \item \textbf{Gradient:} $g_0 = \nabla f(\boldsymbol{\theta}_0) = [2, 4]^\top$.
+    \item \textbf{Direction:} We compute the search direction using
+    \[
+    d_0 = -B_0^{-1} g_0 = -I \cdot [2, 4]^\top = [-2, -4]^\top
+    \]
+    (With initial guess $B_0 = I$, this reduces to steepest descent.)
+    
+    \item \textbf{Line Search for $\alpha_0$:} Find $\alpha$ that minimizes $f(\boldsymbol{\theta}_0 + \alpha d_0)$.
+    \[
+    \boldsymbol{\theta}_{1} = \boldsymbol{\theta}_0 + \alpha_0 d_0 = \begin{bmatrix} 2 \\ 2 \end{bmatrix} + 0.5 \begin{bmatrix} -2 \\ -4 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+    \]
+    \item \textbf{Result:} We arrive at $\boldsymbol{\theta}_1 = [1, 0]^\top$ with gradient $g_1 = [1, 0]^\top$.
+\end{itemize}
+
+\begin{alertblock}{Will $\alpha$ appear in future steps?}
+Yes! At every iteration $k$, we compute $d_k = -B_k^{-1} g_k$ and perform a line search to find $\alpha_k$. The step size $\alpha_k$ changes at each iteration.
+\end{alertblock}
+\end{frame}
+
+% Slide 3: Interlude - Line Search Logic
+\begin{frame}{Interlude: What is a Line Search?}
+\begin{itemize}
+    \item The algorithm gives a \textbf{direction} $d$, but not \textbf{how far} to go.
+    \item \textbf{Why minimize $f(\boldsymbol{\theta} + \alpha d)$?}
+    \begin{itemize}
+        \item $d$ points ``downhill'' (descent direction), so moving along it reduces $f$
+        \item Too small $\alpha$: wastes iterations, slow progress
+        \item Too large $\alpha$: overshoots the minimum, may increase $f$
+        \item \textbf{Optimal $\alpha$}: maximizes progress per iteration
+    \end{itemize}
+\end{itemize}
+
+\begin{alertblock}{The 1D Subproblem}
+    Define $\phi(\alpha) = f(\boldsymbol{\theta}_k + \alpha \cdot d_k)$. This converts optimization over $\mathbb{R}^N$ into a 1D problem: find $\alpha^* = \arg\min_{\alpha \geq 0} \phi(\alpha)$.
+\end{alertblock}
+
+\begin{itemize}
+    \item \textbf{In practice:} Use Wolfe conditions or backtracking (don't need exact minimum).
+    \item \textbf{In our example:} We chose $\alpha_0 = 0.5$ for clean arithmetic.
+\end{itemize}
+\end{frame}
+
+% Slide 4: Gathering Data
+\begin{frame}{BFGS Example Step 2: The Correction Vectors}
+We need to update our approximation $B$ to reflect the curvature we just observed.
+\begin{enumerate}
+    \item \textbf{Change in Position ($s_0$):}
+    \[ s_0 = \boldsymbol{\theta}_1 - \boldsymbol{\theta}_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} - \begin{bmatrix} 2 \\ 2 \end{bmatrix} = \begin{bmatrix} -1 \\ -2 \end{bmatrix} \]
+    
+    \item \textbf{Change in Gradient ($y_0$):}
+    \[ y_0 = g_1 - g_0 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} - \begin{bmatrix} 2 \\ 4 \end{bmatrix} = \begin{bmatrix} -1 \\ -4 \end{bmatrix} \]
+\end{enumerate}
+
+\begin{alertblock}{The Insight}
+    The gradient changed by $-4$ in the $y$-component but only $-1$ in the $x$-component. This tells the algorithm: \textbf{curvature is steeper in the $y$-direction} (which matches $H_{22} = 2 > H_{11} = 1$).
+\end{alertblock}
+\end{frame}
+
+% Slide 5: The Secant Condition
+\begin{frame}{BFGS Example Step 3a: The Secant Condition}
+\textbf{The Core Requirement:} We want our new approximation $B_1$ to satisfy:
+\[
+\boxed{B_1 \, s_0 = y_0}
+\]
+
+\textbf{Why this condition?}
+\begin{itemize}
+    \item For the true Hessian $H$, the mean value theorem implies:
+    \[
+    \nabla f(x_1) - \nabla f(x_0) \approx H \cdot (x_1 - x_0)
+    \]
+    \item In our notation: $y_0 \approx H \cdot s_0$.
+    \item We want $B_1$ to mimic this behavior: $B_1 s_0 = y_0$.
+\end{itemize}
+
+\begin{alertblock}{Verification with True Hessian}
+\[
+H \cdot s_0 = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix} \begin{bmatrix} -1 \\ -2 \end{bmatrix} = \begin{bmatrix} -1 \\ -4 \end{bmatrix} = y_0 \quad \checkmark
+\]
+\end{alertblock}
+The secant condition ensures $B_1$ captures the correct curvature information along direction $s_0$.
+\end{frame}
+
+% Slide 6: The Update Formula
+\begin{frame}{BFGS Example Step 3b: The Update Formula}
+\textbf{The BFGS Update:} Among all matrices satisfying $B_1 s_0 = y_0$, BFGS finds the one ``closest'' to $B_0$ while remaining symmetric positive definite:
+\[
+B_{1} = B_0 + \frac{y_0 y_0^\top}{y_0^\top s_0} - \frac{B_0 s_0 s_0^\top B_0}{s_0^\top B_0 s_0}
+\]
+
+\textbf{Intuition for each term:}
+\begin{itemize}
+    \item $B_0$: Start from our previous approximation.
+    \item $\displaystyle +\frac{y_0 y_0^\top}{y_0^\top s_0}$: \textbf{Add curvature} in the direction we observed steep gradient change.
+    \item $\displaystyle -\frac{B_0 s_0 s_0^\top B_0}{s_0^\top B_0 s_0}$: \textbf{Remove old curvature} estimate in direction $s_0$ (replace with new info).
+\end{itemize}
+
+\begin{alertblock}{Key Property}
+This is a \textbf{rank-2 update}: we only modify $B$ along two directions, keeping computational cost at $O(N^2)$ instead of $O(N^3)$.
+\end{alertblock}
+\end{frame}
+
+% Slide 7: Computing B1
+\begin{frame}{BFGS Example Step 3c: Computing $B_1$}
+\textbf{Scalar computations:}
+\[
+y_0^\top s_0 = (-1)(-1) + (-4)(-2) = 9, \qquad
+s_0^\top B_0 s_0 = (-1)^2 + (-2)^2 = 5
+\]
+
+\textbf{Matrix computations:}
+\[
+\frac{y_0 y_0^\top}{y_0^\top s_0} = \frac{1}{9} \begin{bmatrix} 1 & 4 \\ 4 & 16 \end{bmatrix}, \quad
+\frac{B_0 s_0 s_0^\top B_0}{s_0^\top B_0 s_0} = \frac{1}{5} \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}
+\]
+
+\textbf{Result:}
+\[
+B_1 = I + \frac{1}{9}\begin{bmatrix} 1 & 4 \\ 4 & 16 \end{bmatrix} - \frac{1}{5}\begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} = \begin{bmatrix} 0.91 & 0.04 \\ 0.04 & 1.98 \end{bmatrix}
+\]
+
+\begin{alertblock}{Comparison with True Hessian}
+\vspace{-0.2cm}
+\[
+B_1 = \begin{bmatrix} 0.91 & 0.04 \\ 0.04 & 1.98 \end{bmatrix} \approx H = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}
+\]
+\vspace{-0.2cm}
+After one step, $B_1 \approx H$: diagonals $\approx 1, 2$; off-diagonals small. More iterations: $B_k \to H$.
+\end{alertblock}
+\end{frame}
+
+% Slide 8: Verify Secant Condition
+\begin{frame}{BFGS Example Step 3d: Verifying the Secant Condition}
+Let's verify that our computed $B_1$ satisfies $B_1 s_0 = y_0$:
+
+\[
+B_1 s_0 = \begin{bmatrix} 0.91 & 0.04 \\ 0.04 & 1.98 \end{bmatrix} \begin{bmatrix} -1 \\ -2 \end{bmatrix}
+= \begin{bmatrix} -0.91 - 0.08 \\ -0.04 - 3.96 \end{bmatrix} = \begin{bmatrix} -0.99 \\ -4.0 \end{bmatrix} \approx y_0 \;\checkmark
+\]
+
+\begin{alertblock}{Summary}
+After just \textbf{one step}, BFGS has learned:
+\begin{itemize}
+    \item The curvature in the $y$-direction is approximately $2\times$ that of the $x$-direction.
+    \item This matches the true Hessian $H = \text{diag}(1, 2)$.
+\end{itemize}
+For quadratic functions, BFGS converges to the exact Hessian in at most $N$ steps!
+\end{alertblock}
+\end{frame}
+
+% Slide 9: Taxonomy
+\begin{frame}{Relationship: Quasi-Newton vs.\ BFGS}
+\begin{itemize}
+    \item \textbf{BFGS as a special case of Quasi-Newton}
+    \begin{itemize}
+        \item \textbf{Quasi-Newton} is the \textit{family} of methods that use gradient updates to approximate the Hessian via the secant condition $B_{k+1} s_k = y_k$.
+        \item \textbf{BFGS} (Broyden--Fletcher--Goldfarb--Shanno) is the most popular \textit{specific algorithm} in this family.
+        \item Other members include \textbf{SR1} (Symmetric Rank 1) and \textbf{DFP} (Davidon--Fletcher--Powell).
+    \end{itemize}
+    
+    \item \textbf{Why BFGS wins:} It is more numerically stable than DFP and maintains positive-definiteness (ensures we always move downhill).
+\end{itemize}
+\end{frame}
+
+% Slide 10: Conjugate Gradient Concept
+\begin{frame}{Alternative: Conjugate Gradient (CG) -- The Concept}
+\begin{itemize}
+    \item \textbf{Problem with Steepest Descent:} It zig-zags! Progress in one direction gets partially ``undone'' by the next step.
+    \item \textbf{CG Insight:} Choose directions that \textbf{don't interfere} with each other.
+    \item \textbf{Definition:} Two directions $d_i$ and $d_j$ are \textbf{$H$-conjugate} if:
+    \[
+    d_i^\top H \, d_j = 0 \quad \text{for } i \neq j
+    \]
+    \item \textbf{What this means:} Once we minimize along $d_0$, moving along $d_1$ won't change the objective in the $d_0$ direction---no backtracking!
+\end{itemize}
+
+\begin{alertblock}{Key Advantages}
+\begin{itemize}
+    \item Memory: $O(N)$ --- only store a few vectors, no matrix
+    \item Convergence: Exactly $N$ steps for $N$-dimensional quadratics
+    \item Use case: Massive systems where even $O(N^2)$ storage is too much
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+% Slide 11: CG Example Setup
+\begin{frame}{CG Example Step 1: Setup and First Direction}
+\textbf{Same problem:} Minimize $f(x,y) = 0.5x^2 + y^2$, starting at $\boldsymbol{\theta}_0 = [2, 2]^\top$.
+
+\smallskip
+\textbf{Step 1: Initialize with steepest descent direction}
+\begin{itemize}
+    \item Gradient: $g_0 = \nabla f(\boldsymbol{\theta}_0) = [2, 4]^\top$
+    \item First search direction: $d_0 = -g_0 = [-2, -4]^\top$
+\end{itemize}
+
+\textbf{Step 2: Line search along $d_0$} (same principle as before!)
+
+We want $\alpha^* = \arg\min_\alpha f(\boldsymbol{\theta}_0 + \alpha d_0)$. For quadratics, setting $\frac{d}{d\alpha}f = 0$ gives:
+\[
+\alpha_0 = \frac{g_0^\top g_0}{d_0^\top H d_0} = \frac{20}{36} = \frac{5}{9}
+\]
+
+\textbf{Update:} $\boldsymbol{\theta}_1 = \boldsymbol{\theta}_0 + \alpha_0 d_0 = [8/9, -2/9]^\top$
+
+\begin{alertblock}{Connection to General Line Search}
+This is exactly ``minimize $f(\boldsymbol{\theta} + \alpha d)$'' from before! For quadratics, we get a closed form. For general $f$, use Wolfe conditions or backtracking.
+\end{alertblock}
+\end{frame}
+
+% Slide 12: CG Example Conjugate Direction
+\begin{frame}{CG Example Step 2: The Complete CG Iteration}
+\textbf{At iteration $k$, the CG algorithm has three steps:}
+
+\begin{alertblock}{Step A: Compute Direction}
+\[
+d_{k} = -g_{k} + \beta_{k-1} d_{k-1}, \quad \text{where } \beta_{k-1} = \frac{g_k^\top g_k}{g_{k-1}^\top g_{k-1}}
+\]
+\end{alertblock}
+
+\begin{alertblock}{Step B: Compute Step Size (Line Search)}
+\[
+\alpha_k = \frac{g_k^\top g_k}{d_k^\top H d_k} \quad \text{(for quadratics; otherwise use Wolfe conditions)}
+\]
+\end{alertblock}
+
+\begin{alertblock}{Step C: Update Position}
+\[
+\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k + \alpha_k d_k
+\]
+\end{alertblock}
+
+\textbf{Then:} Compute new gradient $g_{k+1} = \nabla f(\boldsymbol{\theta}_{k+1})$ and repeat.
+\end{frame}
+
+% Slide 12b: CG Example Numerical
+\begin{frame}{CG Example Step 2: Numerical Calculation}
+\textbf{Continuing our example:} $\boldsymbol{\theta}_1 = [8/9, -2/9]^\top$, $g_1 = [8/9, -4/9]^\top$
+
+\textbf{Step A: Direction}
+\[
+\beta_0 = \frac{g_1^\top g_1}{g_0^\top g_0} = \frac{80/81}{20} = \frac{4}{81}
+\]
+\[
+d_1 = -g_1 + \beta_0 d_0 = -\begin{bmatrix} 8/9 \\ -4/9 \end{bmatrix} + \frac{4}{81}\begin{bmatrix} -2 \\ -4 \end{bmatrix} = \begin{bmatrix} -80/81 \\ 40/81 \end{bmatrix}
+\]
+
+\textbf{Step B: Step size}
+\[
+\alpha_1 = \frac{g_1^\top g_1}{d_1^\top H d_1} = \frac{80/81}{d_1^\top H d_1} = \ldots = \frac{9}{10}
+\]
+
+\textbf{Step C: Update}
+\[
+\boldsymbol{\theta}_2 = \boldsymbol{\theta}_1 + \alpha_1 d_1 = \begin{bmatrix} 8/9 \\ -2/9 \end{bmatrix} + \frac{9}{10}\begin{bmatrix} -80/81 \\ 40/81 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} = \boldsymbol{\theta}^* \; \checkmark
+\]
+\end{frame}
+
+% Slide 12c: CG Connection to Newton
+\begin{frame}{CG: Connection to Newton's Method}
+\textbf{Recall Newton:} $\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - H^{-1} \nabla f$
+
+\textbf{The key insight:} CG \textbf{implicitly} computes $H^{-1} g$ without ever forming $H^{-1}$!
+
+\begin{alertblock}{How CG Approximates Newton}
+\begin{itemize}
+    \item Newton: One step with exact $H^{-1}$ 
+    \item CG: $N$ steps that \textbf{together} achieve the same effect
+    \item After $N$ conjugate directions, CG has effectively applied $H^{-1}$
+\end{itemize}
+\end{alertblock}
+
+\textbf{Why this works:}
+\begin{itemize}
+    \item Conjugate directions $\{d_0, d_1, \ldots, d_{N-1}\}$ form a basis for $\mathbb{R}^N$
+    \item Each direction is ``$H$-orthogonal'' to all previous ones
+    \item Minimizing along all $N$ directions $=$ solving $H^{-1} g$ in that basis
+\end{itemize}
+
+\textbf{Trade-off:} $N$ cheap iterations vs.\ 1 expensive $O(N^3)$ inversion
+\end{frame}
+
+% Slide 13: CG Convergence
+\begin{frame}{CG Example Step 3: Convergence}
+\textbf{For our 2D quadratic:} CG converges in exactly 2 steps (at most $N$ steps for $N$-dimensional quadratics).
+
+After line search along $d_1$: \quad $\boldsymbol{\theta}_2 = \boldsymbol{\theta}^* = [0, 0]^\top$
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Steepest Descent:}
+\begin{itemize}
+    \item Zig-zags toward minimum
+    \item Many iterations needed
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Conjugate Gradient:}
+\begin{itemize}
+    \item Orthogonal progress (w.r.t.\ $H$)
+    \item At most $N$ steps for quadratics
+\end{itemize}
+\end{columns}
+
+\vspace{0.2cm}
+\begin{alertblock}{Memory Comparison}
+\small
+\begin{tabular}{lcc}
+Method & Memory & Per-iteration cost \\
+\hline
+Newton & $O(N^2)$ & $O(N^3)$ \\
+BFGS & $O(N^2)$ & $O(N^2)$ \\
+CG & $O(N)$ & $O(N)$ \\
+\end{tabular}
+\end{alertblock}
+\end{frame}
+
+% Slide 14: The Shift to Stochastic - Motivation
+\begin{frame}{SGD: A Different Problem Setting}
+\begin{itemize}
+    \item \textbf{The Pivot:} BFGS and CG assume we can compute $\nabla f(x)$ exactly. But what if the objective is a \textbf{sum over data}?
+    
+    \item \textbf{Machine Learning Setting:} Minimize empirical risk:
+    \[
+    L(\theta) = \frac{1}{M} \sum_{i=1}^{M} \ell(\theta; z_i)
+    \]
+    where $\{z_1, \ldots, z_M\}$ is the training dataset.
+    
+    \item \textbf{Example:} Least squares regression with $M$ data points:
+    \[
+    L(\theta) = \frac{1}{M} \sum_{i=1}^{M} (y_i - \theta^\top x_i)^2
+    \]
+    
+    \item \textbf{Problem:} When $M = 10^6$ or $10^9$, computing the full gradient
+    \[
+    \nabla L(\theta) = \frac{1}{M} \sum_{i=1}^{M} \nabla \ell(\theta; z_i)
+    \]
+    at every iteration is prohibitively expensive!
+\end{itemize}
+\end{frame}
+
+% Slide 15: SGD Algorithm
+\begin{frame}{Stochastic Gradient Descent: The Algorithm}
+\textbf{Key Idea:} Replace the exact gradient with a \textbf{noisy but cheap} estimate.
+
+\begin{alertblock}{SGD Update Rule}
+At iteration $k$:
+\begin{enumerate}
+    \item Sample a mini-batch $\mathcal{B}_k \subset \{1, \ldots, M\}$ of size $|\mathcal{B}|$
+    \item Compute stochastic gradient: $\displaystyle g_k = \frac{1}{|\mathcal{B}_k|} \sum_{i \in \mathcal{B}_k} \nabla \ell(\theta_k; z_i)$
+    \item Update: $\theta_{k+1} = \theta_k - \alpha_k \, g_k$
+\end{enumerate}
+\end{alertblock}
+
+\textbf{Cost comparison per iteration:}
+\begin{itemize}
+    \item Full gradient: $O(M \cdot N)$ --- process all $M$ samples
+    \item SGD: $O(|\mathcal{B}| \cdot N)$ --- process only $|\mathcal{B}| \ll M$ samples
+\end{itemize}
+
+\textbf{Trade-off:} Noisy gradient $\Rightarrow$ more iterations, but each is $M/|\mathcal{B}|$ times faster!
+\end{frame}
+
+% Slide 16: SGD Example
+\begin{frame}{SGD Example: Connecting to Our Function}
+\textbf{Reinterpret our function as an empirical risk:}
+
+Suppose we have 2 data points contributing to:
+\[
+f(\theta_1, \theta_2) = \underbrace{0.5\theta_1^2}_{\ell_1(\theta)} + \underbrace{\theta_2^2}_{\ell_2(\theta)}
+\]
+
+\textbf{Full gradient (batch):}
+\[
+\nabla f = \frac{1}{2}(\nabla \ell_1 + \nabla \ell_2) = \frac{1}{2}\left( [\theta_1, 0]^\top + [0, 2\theta_2]^\top \right) = \begin{bmatrix} 0.5\theta_1 \\ \theta_2 \end{bmatrix}
+\]
+
+\textbf{SGD iteration (sample one term randomly):}
+\begin{itemize}
+    \item If we sample $\ell_1$: $g = [\theta_1, 0]^\top$ (only updates $\theta_1$)
+    \item If we sample $\ell_2$: $g = [0, 2\theta_2]^\top$ (only updates $\theta_2$)
+\end{itemize}
+
+At $\theta = [2, 2]^\top$ with $\alpha = 0.5$:
+\begin{itemize}
+    \item Sample $\ell_1$: $\theta_{\text{new}} = [2, 2]^\top - 0.5[2, 0]^\top = [1, 2]^\top$
+    \item Sample $\ell_2$: $\theta_{\text{new}} = [2, 2]^\top - 0.5[0, 4]^\top = [2, 0]^\top$
+\end{itemize}
+\end{frame}
+
+% Slide 17: SGD Trajectory
+\begin{frame}{SGD Example: The Noisy Path}
+\textbf{Starting at $\theta_0 = [2, 2]^\top$, possible SGD trajectory:}
+
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+Step & Sampled & Gradient estimate & New $\theta$ \\
+\hline
+0 & $\ell_2$ & $[0, 4]^\top$ & $[2, 0]^\top$ \\
+1 & $\ell_1$ & $[2, 0]^\top$ & $[1, 0]^\top$ \\
+2 & $\ell_1$ & $[1, 0]^\top$ & $[0.5, 0]^\top$ \\
+3 & $\ell_2$ & $[0, 0]^\top$ & $[0.5, 0]^\top$ \\
+4 & $\ell_1$ & $[0.5, 0]^\top$ & $[0.25, 0]^\top$ \\
+\hline
+\end{tabular}
+\end{center}
+(Using $\alpha = 0.5$ throughout)
+
+\begin{alertblock}{Observations}
+\begin{itemize}
+    \item Path is \textbf{stochastic}---different runs give different trajectories
+    \item Progress is \textbf{uneven}---some steps help one coordinate only
+    \item Overall trend: converging toward $[0, 0]^\top$
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+% Slide 18: Why SGD Converges
+\begin{frame}{Why Does SGD Converge Despite the Noise?}
+
+\begin{itemize}
+    \item \textbf{1. Unbiased Estimator:} 
+    The expected value of the stochastic gradient equals the true gradient:
+    \[
+    \mathbb{E}[g_{\mathcal{B}}] = \nabla L(\theta)
+    \]
+    Over many iterations, errors cancel out (Law of Large Numbers).
+    
+    \item \textbf{2. Data Redundancy:} 
+    In large datasets, many data points are similar. The gradient from a random 100 samples approximates the gradient from $10^6$ samples well.
+    
+    \item \textbf{3. Implicit Regularization:} 
+    The noise helps escape sharp local minima and saddle points---finding flatter, more generalizable solutions.
+    
+    \item \textbf{4. Learning Rate Schedule:}
+    Decreasing $\alpha_k \to 0$ (but $\sum \alpha_k = \infty$) ensures:
+    \begin{itemize}
+        \item Early: large steps for fast progress
+        \item Late: small steps for precise convergence
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Slide 19: The High-Dimensional Alpha Problem
+\begin{frame}{Why High Dimensions Require Small $\alpha$}
+\begin{itemize}
+    \item \textbf{The Math:} Suppose every parameter has a small gradient component of magnitude $1$.
+    \begin{itemize}
+        \item \textbf{1 Dimension ($N=1$):} 
+        \[ \|\nabla L\| = \sqrt{1^2} = 1 \]
+        \item \textbf{Deep Learning ($N=10^6$):}
+        \[ \|\nabla L\| = \sqrt{\sum_{i=1}^{10^6} 1^2} = \sqrt{10^6} = 1000 \]
+    \end{itemize}
+    \item \textbf{The Step Size Explosion:}
+    \[ \|\text{Step}\| = \alpha \times \|\nabla L\| \]
+    \item If $\|\nabla L\| = 1000$, keeping $\alpha$ constant would result in a huge step that overshoots the minimum.
+    \item \textbf{Conclusion:} To keep the physical step size safe, $\alpha$ must scale as $O(1/\sqrt{N})$ or be carefully tuned to counterbalance the high-dimensional gradient magnitude.
+\end{itemize}
+\end{frame}
+
+% Slide 20: Method Comparison Summary
+\begin{frame}{Summary: Choosing the Right Method}
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+\textbf{Method} & \textbf{Memory} & \textbf{Per-step} & \textbf{Best for} \\
+\hline
+Newton & $O(N^2)$ & $O(N^3)$ & Small $N$, need precision \\
+BFGS & $O(N^2)$ & $O(N^2)$ & Medium $N$ ($< 10^4$) \\
+L-BFGS & $O(mN)$ & $O(N)$ & Large $N$, limited memory \\
+CG & $O(N)$ & $O(N)$ & Huge $N$, sparse systems \\
+SGD & $O(N)$ & $O(|\mathcal{B}|N)$ & Huge $M$ (data), ML \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{alertblock}{Key Insight}
+\begin{itemize}
+    \item \textbf{Classical optimization} (Newton, BFGS, CG): exact gradients, deterministic paths
+    \item \textbf{Stochastic optimization} (SGD): noisy gradients, random paths, but scales to massive data
+\end{itemize}
+The choice depends on your problem's structure: dimension $N$, data size $M$, and required precision.
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% SECTION: GOLDEN SECTION SEARCH
+% ============================================================
+
+% Slide: Golden Section Search Overview
+\begin{frame}{Golden Section Search: The 1D Line Search}
+\textbf{Problem:} Find minimum of unimodal $f(x)$ on interval $[a, b]$.
+
+\textbf{Strategy:} Iteratively narrow the interval by evaluating $f$ at two interior points.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Draw the interval
+    \draw[thick] (0,0) -- (8,0);
+    \draw[thick] (0,-0.15) -- (0,0.15) node[above] {$a$};
+    \draw[thick] (8,-0.15) -- (8,0.15) node[above] {$b$};
+    \draw[thick] (3,-0.15) -- (3,0.15) node[above] {$x_1$};
+    \draw[thick] (5,-0.15) -- (5,0.15) node[above] {$x_2$};
+    
+    % Draw brackets
+    \draw[<->] (0,-0.5) -- (3,-0.5) node[midway, below] {$\tau(b-a)$};
+    \draw[<->] (5,-0.5) -- (8,-0.5) node[midway, below] {$\tau(b-a)$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Decision rule:}
+\begin{itemize}
+    \item If $f(x_1) < f(x_2)$: minimum is in $[a, x_2]$ $\Rightarrow$ discard $[x_2, b]$
+    \item If $f(x_1) > f(x_2)$: minimum is in $[x_1, b]$ $\Rightarrow$ discard $[a, x_1]$
+\end{itemize}
+\end{frame}
+
+% Slide: The Efficiency Hack
+\begin{frame}{The Efficiency Hack: Recycling Points}
+\textbf{Key insight:} Choose $x_1, x_2$ so that after discarding, one point can be \textbf{reused}!
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Iteration 1
+    \node[left] at (-0.5, 2) {\textbf{Iter 1:}};
+    \draw[thick] (0,2) -- (8,2);
+    \draw[thick] (0,1.85) -- (0,2.15) node[above] {$a$};
+    \draw[thick] (8,1.85) -- (8,2.15) node[above] {$b$};
+    \filldraw[blue] (3.06,2) circle (3pt) node[above, blue] {$x_1$};
+    \filldraw[red] (4.94,2) circle (3pt) node[above, red] {$x_2$};
+    
+    % Iteration 2 (case: discard right)
+    \node[left] at (-0.5, 0) {\textbf{Iter 2:}};
+    \draw[thick] (0,0) -- (4.94,0);
+    \draw[thick] (0,-0.15) -- (0,0.15) node[above] {$a$};
+    \draw[thick] (4.94,-0.15) -- (4.94,0.15) node[above] {$x_2 \to b'$};
+    \filldraw[red] (3.06,0) circle (3pt) node[above, red] {$x_1 \to x_2'$};
+    \filldraw[blue] (1.88,0) circle (3pt) node[above, blue] {$x_1'$ \small{(new)}};
+    
+    % Arrow showing reuse
+    \draw[->, thick, dashed, red] (3.06, 1.7) -- (3.06, 0.3);
+    \node[right, red] at (3.2, 1) {\small reused!};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Benefit:} Only \textbf{1 new evaluation} per iteration (not 2)!
+
+\textbf{Question:} What ratio $\tau$ allows this recycling?
+\end{frame}
+
+% Slide: Why the Golden Ratio
+\begin{frame}{Why the ``Golden'' Ratio?}
+\textbf{Requirement:} After shrinking, the \textbf{old interior point} must be at the \textbf{correct position} in the new interval.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    % Original interval
+    \draw[thick] (0,1.5) -- (8,1.5);
+    \node[above] at (0,1.5) {$0$};
+    \node[above] at (8,1.5) {$1$};
+    \draw[thick, blue] (3.06,1.3) -- (3.06,1.7);
+    \node[below, blue] at (3.06,1.3) {$\tau$};
+    \draw[thick, red] (4.94,1.3) -- (4.94,1.7);
+    \node[below, red] at (4.94,1.3) {$1-\tau$};
+    
+    % Shrunken interval
+    \draw[thick] (0,0) -- (4.94,0);
+    \node[above] at (0,0) {$0$};
+    \node[above] at (4.94,0) {$1-\tau$};
+    \draw[thick, red] (3.06,-.2) -- (3.06,.2);
+    \node[below, red] at (3.06,-.2) {$\tau$};
+    
+    % Show the requirement
+    \draw[<->, thick] (8.5, 1.5) -- (8.5, 0) node[midway, right] {shrink};
+\end{tikzpicture}
+\end{center}
+
+\textbf{The constraint:} Old $x_1$ at position $\tau$ must equal new $x_2$ at position $(1-\tau)$ of shrunken interval:
+\[
+\tau = (1-\tau) \cdot (1-\tau) \quad \Rightarrow \quad \tau = (1-\tau)^2
+\]
+\[
+\tau^2 - 3\tau + 1 = 0 \quad \Rightarrow \quad \boxed{\tau = \frac{3 - \sqrt{5}}{2} \approx 0.382}
+\]
+
+The ratio $\phi = 1 - \tau = \frac{\sqrt{5}-1}{2} \approx 0.618$ is the \textbf{Golden Ratio}!
+\end{frame}
+
+% Slide: Golden Ratio Visualization
+\begin{frame}{Golden Ratio: The Self-Similar Property}
+\textbf{The magic:} The golden ratio is the \textit{only} number with this self-similarity.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+    % Level 0
+    \draw[thick, fill=blue!20] (0,4) rectangle (10,4.8);
+    \node at (5,4.4) {Full interval: 1};
+    \draw[thick, red] (6.18,4) -- (6.18,4.8);
+    \node[above] at (3.09,4.8) {$\phi \approx 0.618$};
+    \node[above] at (8.09,4.8) {$1-\phi$};
+    
+    % Level 1
+    \draw[thick, fill=green!20] (0,2.5) rectangle (6.18,3.3);
+    \node at (3.09,2.9) {Shrunken: $\phi$};
+    \draw[thick, red] (3.82,2.5) -- (3.82,3.3);
+    \node[above] at (1.91,3.3) {\small $\phi^2$};
+    \node[above] at (5,3.3) {\small $\phi(1-\phi)$};
+    
+    % Level 2
+    \draw[thick, fill=yellow!20] (0,1) rectangle (3.82,1.8);
+    \node at (1.91,1.4) {\small Shrunken: $\phi^2$};
+    \draw[thick, red] (2.36,1) -- (2.36,1.8);
+    
+    % Arrows
+    \draw[->, thick] (5, 3.9) -- (3.09, 3.4);
+    \draw[->, thick] (3.09, 2.4) -- (1.91, 1.9);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Each iteration:}
+\begin{itemize}
+    \item Interval shrinks by factor $\phi \approx 0.618$
+    \item One point is reused $\Rightarrow$ only 1 new $f$ evaluation
+    \item After $n$ iterations: interval size $= \phi^n$ (exponential convergence)
+\end{itemize}
+\end{frame}
+
+% ============================================================
+% SECTION: MCMC AND SIMULATED ANNEALING
+% ============================================================
+
+% Slide: RWMH Overview
+\begin{frame}{Random Walk Metropolis-Hastings (RWMH)}
+\textbf{Goal:} Sample from a probability distribution $\pi(\theta)$ (e.g., posterior in Bayesian inference).
+
+\textbf{Algorithm:}
+\begin{enumerate}
+    \item \textbf{Propose:} $\theta^* = \theta_{n-1} + \lambda \epsilon$, where $\epsilon \sim N(0, I)$
+    \item \textbf{Accept/Reject:} Compute acceptance probability
+    \[
+    \alpha = \min\left\{1, \frac{\pi(\theta^*)}{\pi(\theta_{n-1})}\right\}
+    \]
+    \item \textbf{Update:}
+    \[
+    \theta_n = \begin{cases} \theta^* & \text{with probability } \alpha \\ \theta_{n-1} & \text{with probability } 1-\alpha \end{cases}
+    \]
+\end{enumerate}
+
+\begin{alertblock}{Key Property}
+Always accept ``uphill'' moves (higher $\pi$). Sometimes accept ``downhill'' moves---this allows escaping local modes!
+\end{alertblock}
+\end{frame}
+
+% Slide: Simulated Annealing
+\begin{frame}{Simulated Annealing: MCMC for Optimization}
+\textbf{Goal:} Find $\theta^* = \arg\min f(\theta)$ (optimization, not sampling).
+
+\textbf{Key modification:} Add a \textbf{temperature} $T$ that decreases over time.
+
+\textbf{Acceptance probability:}
+\[
+\alpha = \min\left\{1, \exp\left(-\frac{f(\theta^*) - f(\theta_{n-1})}{T_n}\right)\right\}
+\]
+
+\textbf{Temperature schedule:} $T_n \to 0$ as $n \to \infty$
+\begin{itemize}
+    \item \textbf{High $T$ (early):} Accept most moves $\Rightarrow$ explore widely
+    \item \textbf{Low $T$ (late):} Only accept improvements $\Rightarrow$ exploit local minimum
+\end{itemize}
+
+\begin{alertblock}{Physical Analogy}
+Named after annealing in metallurgy: heat metal (high $T$, atoms move freely), then cool slowly (atoms settle into low-energy crystal structure).
+\end{alertblock}
+\end{frame}
+
+% Slide: RWMH vs Simulated Annealing
+\begin{frame}{RWMH vs.\ Simulated Annealing: Key Differences}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+& \textbf{RWMH} & \textbf{Simulated Annealing} \\
+\hline
+\textbf{Goal} & Sample from $\pi(\theta)$ & Find $\arg\min f(\theta)$ \\
+\textbf{Temperature} & Fixed ($T = 1$) & Decreasing $T_n \to 0$ \\
+\textbf{Output} & Chain of samples & Single best point \\
+\textbf{Acceptance} & $\min\{1, \pi^*/\pi\}$ & $\min\{1, e^{-\Delta f / T}\}$ \\
+\textbf{Convergence} & To stationary dist.\ $\pi$ & To global minimum \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{alertblock}{The Connection}
+\begin{itemize}
+    \item Both use \textbf{random proposals} + \textbf{probabilistic acceptance}
+    \item SA is MCMC with $\pi(\theta) \propto e^{-f(\theta)/T}$ and shrinking $T$
+    \item As $T \to 0$: $\pi$ concentrates on $\arg\min f$ (Gibbs distribution)
+    \item RWMH at fixed $T=1$: samples from $\pi \propto e^{-f}$ indefinitely
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+% Slide: When to Use What
+\begin{frame}{MCMC vs.\ Simulated Annealing: When to Use?}
+\textbf{Use RWMH (MCMC) when:}
+\begin{itemize}
+    \item You need the \textbf{full posterior distribution} (uncertainty quantification)
+    \item Bayesian inference: parameter estimation with credible intervals
+    \item You want to \textbf{average over} multiple modes, not find just one
+\end{itemize}
+
+\textbf{Use Simulated Annealing when:}
+\begin{itemize}
+    \item You only need the \textbf{single best solution}
+    \item Combinatorial optimization (TSP, scheduling)
+    \item Landscape has many local minima (SA can escape them early on)
+\end{itemize}
+
+\begin{alertblock}{Modern Alternatives}
+\begin{itemize}
+    \item For sampling: Hamiltonian Monte Carlo (HMC), NUTS
+    \item For optimization: Genetic algorithms, particle swarm, Bayesian optimization
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+
+
+
+
+% ============================================================
+% SECTION 1: NUMERICAL DIFFERENTIATION
+% ============================================================
+
+\begin{frame}{Numerical Differentiation: Why?}
+\textbf{The Problem:} We often need derivatives but:
+\begin{itemize}
+    \item Analytical derivatives may be unavailable or too complex
+    \item Functions may be defined only through simulation or data
+    \item Automatic differentiation may not be available
+\end{itemize}
+
+\textbf{The Solution:} Approximate $f'(x)$ using function evaluations only.
+
+\begin{alertblock}{Key Trade-off}
+Smaller step size $h$ $\Rightarrow$ better approximation of the limit, but larger floating-point errors (subtracting nearly equal numbers).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Numerical Differentiation: Two Approaches}
+Starting from the definition:
+\[
+f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}
+\]
+
+\textbf{Method 1: Forward Difference} (one-sided)
+\[
+f'(x_0) \approx \frac{f(x_0 + h) - f(x_0)}{h}
+\]
+
+\textbf{Method 2: Central Difference} (two-sided)
+\[
+f'(x_0) \approx \frac{f(x_0 + h) - f(x_0 - h)}{2h}
+\]
+
+\begin{alertblock}{Which is Better?}
+Central difference has \textbf{smaller error} --- the error terms cancel! Let's see why...
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Numerical Differentiation: Error Analysis}
+\textbf{Taylor expansion of $f(x_0 + h)$:}
+\[
+f(x_0 + h) = f(x_0) + f'(x_0)h + \frac{1}{2}f''(x_0)h^2 + \frac{1}{6}f'''(x_0)h^3 + R_3(x_0+h)
+\]
+
+\textbf{Forward Difference Error:}
+\[
+\frac{f(x_0+h) - f(x_0)}{h} = f'(x_0) + \underbrace{\frac{1}{2}f''(x_0)h}_{O(h)} + \frac{1}{6}f'''(x_0)h^2 + \cdots
+\]
+
+\textbf{Central Difference Error:} (expand both $f(x_0+h)$ and $f(x_0-h)$)
+\[
+\frac{f(x_0+h) - f(x_0-h)}{2h} = f'(x_0) + \underbrace{\frac{1}{6}f'''(x_0)h^2}_{O(h^2)} + \cdots
+\]
+
+\begin{alertblock}{Conclusion}
+Central difference: $O(h^2)$ error. Forward difference: $O(h)$ error.\\
+Central difference is \textbf{second-order accurate}!
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Numerical Differentiation: Derivation Details}
+\textbf{Full Taylor expansions:}
+{\small
+\begin{align*}
+f(x_0 + h) &= f(x_0) + f'(x_0)h + \frac{1}{2}f''(x_0)h^2 + \frac{1}{6}f'''(x_0)h^3 + R_3(x_0+h) \\[0.3em]
+f(x_0 - h) &= f(x_0) - f'(x_0)h + \frac{1}{2}f''(x_0)h^2 - \frac{1}{6}f'''(x_0)h^3 + R_3(x_0-h)
+\end{align*}
+}
+
+\textbf{Subtracting and dividing by $2h$:}
+{\small
+\[
+\frac{f(x_0+h) - f(x_0-h)}{2h} = f'(x_0) + \frac{1}{6}f'''(x_0)h^2 + \frac{R_3(x_0+h) - R_3(x_0-h)}{2h}
+\]
+}
+
+\begin{alertblock}{Why the Cancellation?}
+The even-order terms ($f''$, $f''''$, ...) have the same sign in both expansions $\Rightarrow$ they cancel when we subtract!
+\end{alertblock}
+\end{frame}
+
+% ============================================================
+% SECTION 2: INTERPOLATION METHODS
+% ============================================================
+
+\begin{frame}{Interpolation: Why?}
+\textbf{The Problem:} We know function values at discrete points $\{(x_i, y_i)\}_{i=1}^N$, but need values at arbitrary points.
+
+\textbf{Applications in Economics:}
+\begin{itemize}
+    \item Value function iteration: evaluate $V(k')$ for any $k'$
+    \item Policy functions: evaluate $c(k, z)$ off the grid
+    \item Simulation: interpolate between grid points
+\end{itemize}
+
+\textbf{Methods we'll cover:}
+\begin{enumerate}
+    \item Bilinear interpolation (2D rectangular grids)
+    \item Triangular interpolation (2D unstructured grids)
+    \item Cubic spline interpolation (1D, smooth)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Bilinear Interpolation: Setup}
+\begin{figure}[H]
+\centering
+\includegraphics[width=10cm]{800px-BilinearInterpolation.svg}
+\caption{Bilinear Interpolation on a Rectangular Grid}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Bilinear Interpolation: Algorithm}
+\textbf{Goal:} Find $f(\hat{x}, \hat{y})$ given values at four corners.
+
+\textbf{Step 1: Define corner values}
+\begin{align*}
+f_a &= f(x_1, y_1), \quad f_b = f(x_1, y_2) \\
+f_c &= f(x_2, y_2), \quad f_d = f(x_2, y_1)
+\end{align*}
+
+\textbf{Step 2: Interpolate along $y$ (vertical edges)}
+\begin{align*}
+f_t &= f_a + (f_b - f_a) \cdot \frac{\hat{y} - y_1}{y_2 - y_1} \quad \text{(left edge)} \\
+f_u &= f_d + (f_c - f_d) \cdot \frac{\hat{y} - y_1}{y_2 - y_1} \quad \text{(right edge)}
+\end{align*}
+
+\textbf{Step 3: Interpolate along $x$ (between edges)}
+\[
+f(\hat{x}, \hat{y}) = f_t + (f_u - f_t) \cdot \frac{\hat{x} - x_1}{x_2 - x_1}
+\]
+\end{frame}
+
+\begin{frame}{Triangular Interpolation: Setup}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm,height=8cm]{triangular}
+\caption{Triangular Interpolation (Barycentric Coordinates)}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Triangular Interpolation: Algorithm}
+\textbf{Goal:} Find $f(x, y)$ inside triangle with vertices $(x_1,y_1), (x_2,y_2), (x_3,y_3)$.
+
+\textbf{Idea:} Express $(x, y)$ as weighted average of vertices (barycentric coordinates).
+
+\textbf{Step 1: Compute weights}
+{\small
+\begin{align*}
+w_1 &= \frac{(y_2 - y_3)(x - x_3) + (x_3 - x_2)(y - y_3)}{(y_2 - y_3)(x_1 - x_3) + (x_3 - x_2)(y_1 - y_3)} \\[0.3em]
+w_2 &= \frac{(y_3 - y_1)(x - x_3) + (x_1 - x_3)(y - y_3)}{(y_2 - y_3)(x_1 - x_3) + (x_3 - x_2)(y_1 - y_3)} \\[0.3em]
+w_3 &= 1 - w_1 - w_2
+\end{align*}
+}
+
+\textbf{Step 2: Interpolate}
+\[
+f(x, y) = w_1 \cdot f(x_1, y_1) + w_2 \cdot f(x_2, y_2) + w_3 \cdot f(x_3, y_3)
+\]
+\end{frame}
+
+\begin{frame}{Triangular Interpolation: Properties}
+\begin{itemize}
+    \item \textbf{Weights sum to 1:} $w_1 + w_2 + w_3 = 1$ (by construction)
+    
+    \item \textbf{At vertices:} If $(x,y) = (x_i, y_i)$, then $w_i = 1$ and $w_j = 0$ for $j \neq i$
+    
+    \item \textbf{Inside triangle:} All weights $\in (0, 1)$
+    
+    \item \textbf{Outside triangle:} Some weight $< 0$ (can use for extrapolation, but risky)
+\end{itemize}
+
+\begin{alertblock}{When to Use?}
+\begin{itemize}
+    \item Unstructured grids (adaptive mesh refinement)
+    \item Irregular domains where rectangular grids don't fit
+    \item Delaunay triangulation of scattered data
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Cubic Spline Interpolation: Motivation}
+\textbf{Problem with linear interpolation:}
+\begin{itemize}
+    \item Derivatives are discontinuous at grid points
+    \item This causes problems in optimization (non-smooth objectives)
+\end{itemize}
+
+\textbf{Solution: Cubic Splines}
+\begin{itemize}
+    \item Use piecewise cubic polynomials
+    \item Enforce smoothness: continuous $f$, $f'$, and $f''$ at all knots
+    \item The term ``spline'' comes from flexible drafting strips used to draw smooth curves
+\end{itemize}
+
+\begin{alertblock}{Key Property}
+Cubic splines are the \textbf{smoothest} interpolant that passes through the data points (minimizes $\int [f''(x)]^2 dx$).
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Cubic Spline Interpolation: Visualization}
+\begin{figure}[H]
+\centering
+\includegraphics[width=12cm,height=8cm]{cubicInterp1}
+\caption{Cubic Spline: Smooth Curve Through Data Points}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Cubic Spline: Mathematical Setup}
+\textbf{Given:} Data points $\{(x_i, y_i)\}_{i=1}^N$
+
+\textbf{Goal:} Find piecewise cubic $f(x)$ such that:
+\[
+f_{[x_i, x_{i+1}]}(x) = a_i + b_i x + c_i x^2 + d_i x^3, \quad i = 1, \ldots, N-1
+\]
+
+\textbf{Unknowns:} $\{a_i, b_i, c_i, d_i\}_{i=1}^{N-1}$ --- that's $4(N-1)$ parameters!
+
+\textbf{Constraints we need:}
+\begin{enumerate}
+    \item Interpolation: $f(x_i) = y_i$ for all $i$ \hfill [$2(N-1)$ equations]
+    \item Continuity of $f'$ at interior knots \hfill [$N-2$ equations]
+    \item Continuity of $f''$ at interior knots \hfill [$N-2$ equations]
+\end{enumerate}
+
+\textbf{Count:} $2(N-1) + (N-2) + (N-2) = 4N - 6$ equations.
+
+We have $4(N-1) = 4N - 4$ unknowns $\Rightarrow$ need 2 more conditions!
+\end{frame}
+
+\begin{frame}{Cubic Spline: Boundary Conditions}
+\textbf{The system:}
+\[
+\left\{
+\begin{aligned}
+& f_{[x_{i-1},x_i]}(x_i) = y_i, \quad f_{[x_i,x_{i+1}]}(x_i) = y_i \\
+& f'_{[x_{i-1},x_i]}(x_i) = f'_{[x_i,x_{i+1}]}(x_i), \quad i = 2, \ldots, N-1 \\
+& f''_{[x_{i-1},x_i]}(x_i) = f''_{[x_i,x_{i+1}]}(x_i), \quad i = 2, \ldots, N-1
+\end{aligned}
+\right.
+\]
+
+\textbf{Common boundary conditions (pick one):}
+
+\begin{itemize}
+    \item \textbf{Natural spline:} $f''(x_1) = f''(x_N) = 0$
+    
+    \item \textbf{Clamped spline:} Specify $f'(x_1)$ and $f'(x_N)$
+    
+    \item \textbf{Hermite spline:} Use finite difference at boundaries:
+    \[
+    f'(x_1) = \frac{f(x_2) - f(x_1)}{x_2 - x_1}, \quad f'(x_N) = \frac{f(x_N) - f(x_{N-1})}{x_N - x_{N-1}}
+    \]
+\end{itemize}
+
+Now we have $4(N-1)$ equations for $4(N-1)$ unknowns $\checkmark$
+\end{frame}
+
+% ============================================================
+% SECTION 3: AR(1) DISCRETIZATION
+% ============================================================
+
+\begin{frame}{AR(1) Discretization: Why?}
+\textbf{The Problem:} Many economic models have continuous shocks:
+\[
+z_{t+1} = \rho z_t + \varepsilon_{t+1}, \quad \varepsilon \sim N(0, \sigma_\varepsilon^2)
+\]
+
+\textbf{But:} Value function iteration requires a \textbf{finite state space}.
+
+\textbf{Solution:} Approximate the continuous AR(1) with a discrete Markov chain:
+\begin{itemize}
+    \item Grid of states: $\{z_1, z_2, \ldots, z_n\}$
+    \item Transition matrix: $\Pi = [P_{ij}]$ where $P_{ij} = \Pr(z_{t+1} = z_j \mid z_t = z_i)$
+\end{itemize}
+
+\textbf{Key methods:}
+\begin{itemize}
+    \item Tauchen (1986) --- what we'll cover
+    \item Rouwenhorst (1995) --- better for high persistence
+\end{itemize}
+\end{frame}
+
+\begin{frame}{AR(1) Process: Properties}
+\textbf{The process:}
+\[
+y_t = \mu(1-\rho) + \rho \cdot y_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim N(0, \sigma_\varepsilon^2)
+\]
+
+\textbf{Stationary distribution:} (when $|\rho| < 1$)
+\[
+y_t \sim N\left(\mu, \frac{\sigma_\varepsilon^2}{1-\rho^2}\right)
+\]
+
+\textbf{What we need to approximate:}
+\begin{enumerate}
+    \item Grid points $\{z_i\}_{i=1}^n$ covering the stationary distribution
+    \item Transition probabilities $P_{ij}$ matching the AR(1) dynamics
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Tauchen Method: Visual Intuition}
+\begin{figure}[H]
+\centering
+\includegraphics[width=10cm]{ar1}
+\caption{State Transition: From $z_i$ to intervals around each $z_j$}
+\end{figure}
+\end{frame}
+
+\begin{frame}{Tauchen Method: Computing Transition Probabilities}
+\textbf{Key insight:} Given $z_t = z_i$, where does $z_{t+1}$ land?
+\[
+z_{t+1} = \rho z_i + \varepsilon_{t+1}, \quad \varepsilon_{t+1} \sim N(0, \sigma_\varepsilon^2)
+\]
+
+\textbf{So:} $z_{t+1} \mid z_t = z_i \sim N(\rho z_i, \sigma_\varepsilon^2)$
+
+\textbf{Probability of transitioning to state $j$:}
+\[
+P_{ij} = \Pr\left(z_{t+1} \in I_j \mid z_t = z_i\right)
+\]
+where $I_j = (m_{j-1}, m_j]$ is the interval around $z_j$.
+
+\textbf{Using the normal CDF $\Phi$:}
+\[
+P_{ij} = \Phi\left(\frac{m_j - \rho z_i}{\sigma_\varepsilon}\right) - \Phi\left(\frac{m_{j-1} - \rho z_i}{\sigma_\varepsilon}\right)
+\]
+\end{frame}
+
+\begin{frame}{Tauchen Method: Full Algorithm}
+\textbf{Inputs:} $\rho$, $\sigma_\varepsilon$, $\mu$, number of states $n$, coverage $\lambda$
+
+\textbf{Step 1: Compute stationary distribution parameters}
+\[
+\mu_y = \mu, \quad \sigma_y = \frac{\sigma_\varepsilon}{\sqrt{1-\rho^2}}
+\]
+
+\textbf{Step 2: Set grid endpoints}
+\[
+\underline{y} = \mu_y - \lambda \sigma_y, \quad \bar{y} = \mu_y + \lambda \sigma_y
+\]
+(Typical choice: $\lambda = 3$ covers 99.7\% of stationary distribution)
+
+\textbf{Step 3: Create equally-spaced grid}
+\[
+z_i = \underline{y} + \frac{\bar{y} - \underline{y}}{n-1}(i-1), \quad i = 1, \ldots, n
+\]
+\end{frame}
+
+\begin{frame}{Tauchen Method: Full Algorithm (cont.)}
+\textbf{Step 4: Construct interval midpoints}
+\[
+m_i = \frac{z_i + z_{i+1}}{2}, \quad i = 1, \ldots, n-1
+\]
+
+\textbf{Step 5: Define intervals}
+\[
+I_1 = (-\infty, m_1], \quad I_j = (m_{j-1}, m_j], \quad I_n = (m_{n-1}, \infty)
+\]
+
+\textbf{Step 6: Compute transition probabilities}
+\[
+P_{ij} = \Phi\left(\frac{m_j - \mu(1-\rho) - \rho z_i}{\sigma_\varepsilon}\right) - \Phi\left(\frac{m_{j-1} - \mu(1-\rho) - \rho z_i}{\sigma_\varepsilon}\right)
+\]
+
+\textbf{Boundary cases:}
+\begin{align*}
+P_{i1} &= \Phi\left(\frac{m_1 - \mu(1-\rho) - \rho z_i}{\sigma_\varepsilon}\right) \\
+P_{in} &= 1 - \Phi\left(\frac{m_{n-1} - \mu(1-\rho) - \rho z_i}{\sigma_\varepsilon}\right)
+\end{align*}
+\end{frame}
+
+\begin{frame}{Tauchen Method: Implementation Notes}
+\textbf{Output:}
+\begin{itemize}
+    \item Grid: $Z = \{z_1, z_2, \ldots, z_n\}$
+    \item Transition matrix: $\Pi = [P_{ij}]_{n \times n}$
+\end{itemize}
+
+\textbf{Properties to verify:}
+\begin{itemize}
+    \item Each row sums to 1: $\sum_j P_{ij} = 1$
+    \item All probabilities non-negative: $P_{ij} \geq 0$
+    \item Stationary distribution matches AR(1)
+\end{itemize}
+
+\begin{alertblock}{Practical Tips}
+\begin{itemize}
+    \item Use $n = 5$ to $11$ states (diminishing returns beyond)
+    \item Use $\lambda = 3$ for most cases
+    \item For high persistence ($\rho > 0.95$), consider Rouwenhorst method
+\end{itemize}
+\end{alertblock}
+\end{frame}
+%
+
+
+\end{document}

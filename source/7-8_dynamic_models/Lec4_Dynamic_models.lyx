@@ -1,0 +1,7230 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 10
+\spacing single
+\use_hyperref true
+\pdf_bookmarks false
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref section
+\pdf_pdfusetitle false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Workshop on AI,
+ Machine Learning for Economists
+\begin_inset Newline newline
+\end_inset
+
+4:
+ Solving Dynamic Equilibrium Models
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The basic framework
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Almost any DP can be formulated as Markov decision process (MDP).
+ But many economic problems cannot recast as a DP due to frictions,
+ externalities,
+ strategic behaviors etc.
+ 
+\end_layout
+
+\begin_layout Itemize
+An agent,
+ given state 
+\begin_inset Formula $s_{t}\in S$
+\end_inset
+
+ takes an optimal action 
+\begin_inset Formula $a_{t}\in A(s)$
+\end_inset
+
+ that determines current utility 
+\begin_inset Formula $u(s_{t},a_{t})$
+\end_inset
+
+ and affects the distribution of next period’s state 
+\begin_inset Formula $s_{t+1}$
+\end_inset
+
+ via a Markov chain 
+\begin_inset Formula $p(s_{t+1}|s_{t},a_{t})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The problem is to choose 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $a_{t}=\alpha_{t}(s_{t})$
+\end_inset
+
+,
+ that solves 
+\begin_inset Formula 
+\[
+V(s)=\max_{\alpha}\mathbb{E}_{\alpha}\left\{ \sum_{t=0}^{T}\beta^{t}u(s_{t},a_{t})|s_{0}=s\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The difficulty is that we are not looking for a set of numbers 
+\begin_inset Formula $a={a_{1},...,a_{T}}$
+\end_inset
+
+ but for a set of functions 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The DP problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+DP simplifies the MDP problem,
+ allowing us to find 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ using a recursive procedure.
+ 
+\end_layout
+
+\begin_layout Itemize
+Basically,
+ it uses 
+\begin_inset Formula $V$
+\end_inset
+
+ as a shadow price to map a stochastic/multiperiod problem into a deterministic/static optimization problem.
+ 
+\end_layout
+
+\begin_layout Itemize
+We are going to focus on infinite horizon problems,
+ where V is the unique solution for the Bellman equation 
+\begin_inset Formula $V=B(V)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Where 
+\begin_inset Formula $B$
+\end_inset
+
+ is called the Bellman operator,
+ that is defined as:
+\begin_inset Formula 
+\[
+B(V)(s)=\max_{a}\left[u(s,a)+\beta\int V(s')p(s'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\alpha(s)$
+\end_inset
+
+ is equal to the solution to the Bellman equation for each 
+\begin_inset Formula $s$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman operator and the Bellman equation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We will review the mathematical foundations for the Bellman equation.
+ 
+\end_layout
+
+\begin_layout Itemize
+It has a very nice property:
+ 
+\begin_inset Formula $B$
+\end_inset
+
+ is a contraction mapping.
+ 
+\end_layout
+
+\begin_layout Itemize
+This will allow us to use some numerical procedures to find the solution to the Bellman equation recursively.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Computation:
+ speed vs.
+ accuracy
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The approximating error 
+\begin_inset Formula $ε$
+\end_inset
+
+ introduces a trade-off:
+ better accuracy (lower 
+\begin_inset Formula $ε$
+\end_inset
+
+) versus shorter time to find the solution (higher 
+\begin_inset Formula $ε$
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Itemize
+The time needed to find the solution also depends on the dimension of the problem:
+ 
+\begin_inset Formula $d$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We want the fastest method given a pair 
+\begin_inset Formula $(ε,d)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Why do we want the fastest method?
+ 
+\end_layout
+
+\begin_layout Itemize
+Normally,
+ this algorithms are nested into a bigger optimization algorithm.
+\end_layout
+
+\begin_layout Itemize
+Hence,
+ we will have to solve the Bellman equation for various values of the “structural” parameters defining 
+\begin_inset Formula $β$
+\end_inset
+
+,
+ 
+\begin_inset Formula $u$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $p$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+MDP definitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A MDP is defined by the following objects:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A state space 
+\begin_inset Formula $S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+An action space 
+\begin_inset Formula $A$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A family of constraints 
+\begin_inset Formula $A(s)$
+\end_inset
+
+ for 
+\begin_inset Formula $s∈S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A transition probability 
+\begin_inset Formula $p(ds′|s,a)=Pr(s_{t+1}=ds′|s_{t}=s,a_{t}=a)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A single period utility 
+\begin_inset Formula $u(s,a$
+\end_inset
+
+).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The agent problem is to choose 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ such that:
+\begin_inset Formula 
+\[
+\max_{\alpha}\int_{s_{0}}...\int_{s_{T}}[u(s_{t},\alpha_{t}(s_{t}))]p(ds_{t}|s_{t-1},\alpha(s_{t-1}))p_{0}(ds_{0})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $p_{0}(ds_{0})$
+\end_inset
+
+ is the probability distribution over the initial state.
+ 
+\end_layout
+
+\begin_layout Itemize
+This problem is very complicated:
+ search over a set of functions 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ and make a 
+\begin_inset Formula $T+1$
+\end_inset
+
+-dimension integral.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the finite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula $T<∞$
+\end_inset
+
+ (the problem has a finite horizon),
+ DP is equivalent to backward induction.
+ In the terminal period 
+\begin_inset Formula $α_{T}$
+\end_inset
+
+ is:
+\begin_inset Formula 
+\[
+\alpha_{T}(s_{T})=\arg\max_{\alpha_{T}\in A(s_{T})}u(s_{T},a_{T})
+\]
+
+\end_inset
+
+and 
+\begin_inset Formula $V_{T}(s_{T})=u(s_{T},\alpha_{T}(s_{T}))$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+For periods 
+\begin_inset Formula $t=1,...,T−1$
+\end_inset
+
+,
+ we can find 
+\begin_inset Formula $V_{t}$
+\end_inset
+
+ and 
+\begin_inset Formula $\alpha_{t}$
+\end_inset
+
+ by recursion:
+\begin_inset Formula 
+\begin{align*}
+\alpha_{t}(s_{t}) & =\arg\max_{a_{t}\in A(s_{t})}\left[u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},a_{t})\right]\\
+V_{t}(s_{t}) & =u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},\alpha_{t}(s_{t}))
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+It could be the case that 
+\begin_inset Formula $a_{t}=\alpha_{t}(s_{t},a_{t−1},s_{t−1},...)$
+\end_inset
+
+ depend on the whole history,
+ but it can be shown that separability and the Markovian property of 
+\begin_inset Formula $p$
+\end_inset
+
+ imply that 
+\begin_inset Formula $a_{t}=α_{t}(s_{t})$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula $T=∞$
+\end_inset
+
+,
+ we do not have a finite state.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand,
+ the separability and the Markovian property of 
+\begin_inset Formula $p$
+\end_inset
+
+ imply that 
+\begin_inset Formula $a_{t}=\alpha(s_{t})$
+\end_inset
+
+,
+ that is,
+ the problem has a stationary Markovian structure.
+ 
+\end_layout
+
+\begin_layout Itemize
+The optimal policy only depend on 
+\begin_inset Formula $s$
+\end_inset
+
+,
+ it does not depend on 
+\begin_inset Formula $t$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Thus,
+ the optimal stationary markovian rule is characterized by:
+\begin_inset Formula 
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This equation is known as the Bellman equation.
+ 
+\end_layout
+
+\begin_layout Itemize
+It is a functional equation (mapping from functions to functions).
+ 
+\end_layout
+
+\begin_layout Itemize
+The function 
+\begin_inset Formula $V$
+\end_inset
+
+ is the fixed point to this functional equation.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+To determine existence and uniqueness,
+ we need to impose:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+\begin_inset Formula $S$
+\end_inset
+
+ and 
+\begin_inset Formula $A$
+\end_inset
+
+ are compact metric spaces.
+ 
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Formula $u(s,a)$
+\end_inset
+
+ is jointly continuous and bounded.
+ 
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Formula $s\rightarrow A(s)$
+\end_inset
+
+ is a continuous correspondence.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\mathbb{B}(S)$
+\end_inset
+
+ the Banach space of bounded,
+ measurable real-valued functions on 
+\begin_inset Formula $S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\parallel f\parallel=\sup_{s\in S}|f(s)|$
+\end_inset
+
+ for 
+\begin_inset Formula $f\in\mathbb{B}(S)$
+\end_inset
+
+ be the sup norm.
+ 
+\end_layout
+
+\begin_layout Itemize
+The Bellman operator is:
+\begin_inset Formula 
+\[
+BV(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int W(s')p(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The Bellman equation is then a fixed point to the operator:
+ 
+\begin_inset Formula $V=B(V)$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Blackwell (1965) and Denardo (1967) show that the Bellman operator is a contraction mapping:
+ for 
+\begin_inset Formula $W,V$
+\end_inset
+
+ in 
+\begin_inset Formula $\mathbb{B}(S)$
+\end_inset
+
+,
+\begin_inset Formula 
+\[
+\parallel B(V)-B(W)\parallel\leq\beta\parallel V-W\parallel
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Contraction mapping theorem:
+ if 
+\begin_inset Formula $B$
+\end_inset
+
+ is a contractor operator mapping on a Banach Space 
+\begin_inset Formula $\mathbb{B}$
+\end_inset
+
+,
+ then 
+\begin_inset Formula $B$
+\end_inset
+
+ has an unique fixed point.
+ 
+\end_layout
+
+\begin_layout Itemize
+Blackwell’s theorem:
+ the Stationary Markovian 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ defined by:
+\begin_inset Formula 
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+
+\end_inset
+
+solves the associated MDP problem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+A trivial example
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Consider 
+\begin_inset Formula $u(s,a)=1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Given that 
+\begin_inset Formula $u$
+\end_inset
+
+ is constant,
+ let us assume that 
+\begin_inset Formula $V$
+\end_inset
+
+ is also constant.
+ 
+\end_layout
+
+\begin_layout Itemize
+If we substitute this result into the Bellman equation,
+ we get:
+\begin_inset Formula 
+\[
+V=\max_{a\in A(s)}\left[1+\beta\int Vp(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+And the unique solution is 
+\begin_inset Formula $V=\frac{1}{1-\beta}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Clearly,
+ the MDP problem implies that 
+\begin_inset Formula $V=1+\beta+\beta^{2}+...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+So,
+ they are equivalent.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+A Numerical Dynamic Programming Algorithm
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical DP Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We have reviewed some theoretical background on dynamic programming.
+\end_layout
+
+\begin_layout Itemize
+Now,
+ we will discuss its numerical implementation.
+ 
+\end_layout
+
+\begin_layout Itemize
+Perhaps the most important solution algorithm to learn:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Wide applicability.
+ 
+\end_layout
+
+\begin_layout Itemize
+Many known results.
+ 
+\end_layout
+
+\begin_layout Itemize
+Template for other algorithms.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Importance of keeping the “curse of dimensionality” under control.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Value function iteration
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Well-known,
+ basic algorithm of dynamic programming.
+\end_layout
+
+\begin_layout Itemize
+We have tight convergence properties and bounds on errors.
+ 
+\end_layout
+
+\begin_layout Itemize
+Well suited for parallelization.
+ 
+\end_layout
+
+\begin_layout Itemize
+It will always (perhaps quite slowly) work.
+ 
+\end_layout
+
+\begin_layout Itemize
+How do we implement the operator?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Value function iteration
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We begin with the Bellman operator:
+\begin_inset Formula 
+\[
+B(V)(s)=u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Specify 
+\begin_inset Formula $V^{(0)}$
+\end_inset
+
+ and apply Bellman operator:
+\begin_inset Formula 
+\[
+V^{(1)}(s)=u(s,\alpha(s))+\beta\int V^{(0)}(s')p(ds'|s,\alpha(s))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Iterate until convergence:
+\begin_inset Formula 
+\begin{align*}
+V^{(T)}(s) & =u(s,\alpha(s))+\beta\int V^{(T-1)}(s')p(ds'|s,\alpha(s))\\
+\parallel V^{(T)}-V^{(T-1)}\parallel & <tolw
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Basic idea is restrict the set of functions to a finite-dimensional domain,
+ which can be captured by a finite number of instructions.
+\end_layout
+
+\begin_layout Itemize
+These functions will be defined over a compact domain 
+\begin_inset Formula $S$
+\end_inset
+
+ via piecewise affine interpolation.
+ Different interpolation schemes can be used.
+\end_layout
+
+\begin_layout Itemize
+Our grid is a finite collection of simplices (in 
+\begin_inset Formula $R^{l}$
+\end_inset
+
+ is the convex combination of 
+\begin_inset Formula $l+1$
+\end_inset
+
+ points,
+ so in 
+\begin_inset Formula $R$
+\end_inset
+
+ it is an interval) 
+\begin_inset Formula $\{S^{j}\}$
+\end_inset
+
+ such that 
+\begin_inset Formula $\cup S^{j}=S,\:and\mbox{ \ensuremath{int(S^{i})\cap int(S^{j})=\textrm{Ø for all \ensuremath{i\neq j.}}}}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Also,
+ we define a generic vertex by (
+\begin_inset Formula $k^{j})$
+\end_inset
+
+ and the mesh size as 
+\begin_inset Formula $h=max_{j}diam(S^{j}).$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The space of functions we will employ,
+ is
+\begin_inset Formula 
+\[
+{\normalcolor \mathcal{W}^{h}=\{V^{h}:S\rightarrow R\,\mbox{| \ensuremath{V^{h}} is bdd, continuous, and }}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\ensuremath{DV^{h}}\mbox{ is constant in }\ensuremath{int(S^{j})\}.}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+For a given grid 
+\begin_inset Formula $\{S^{j}\}$
+\end_inset
+
+ with mesh size 
+\begin_inset Formula $h$
+\end_inset
+
+ the following is the value function iteration algorithm
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Initial step:
+ select an accuracy level 
+\begin_inset Formula $TOLW$
+\end_inset
+
+ and an initial guess 
+\begin_inset Formula $W_{0}^{h}\in\mathcal{W}^{h}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Value function operator 
+\begin_inset Formula $T^{h}W_{n}^{h}$
+\end_inset
+
+ can be defined at vertex point 
+\begin_inset Formula $k^{j}$
+\end_inset
+
+ by
+\begin_inset Formula 
+\[
+W_{n+1}^{h}(k^{j})=\max_{k'}v(k^{j},k')+\beta W_{n}(k')
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+s.t.\mbox{ \ensuremath{(k^{j},k')} feasible, and \ensuremath{k^{j},k'\in S.}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+End of iteration:
+ If 
+\begin_inset Formula $||W_{n+1}-W_{n}||\leq TOLW$
+\end_inset
+
+ stop;
+ else,
+ increment 
+\begin_inset Formula $n$
+\end_inset
+
+ by 1 and return to step 2
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Exact problem:
+ 
+\begin_inset Formula 
+\[
+V(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Approximated problem:
+\begin_inset Formula 
+\[
+\hat{V}(s)=\max_{a\in\hat{A}(s)}\left[u(s,a)+\beta\sum_{i=1}^{N}\hat{V}(s_{i}')p(ds_{i}'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Discretization
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Huge literature on numerical analysis on how to efficiently generate grids.
+ 
+\end_layout
+
+\begin_layout Itemize
+Two main issues:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+How to select points 
+\begin_inset Formula $s_{i}$
+\end_inset
+
+ .
+\end_layout
+
+\begin_layout Itemize
+How to approximate 
+\begin_inset Formula $p$
+\end_inset
+
+ by 
+\begin_inset Formula $\Pi_{N}$
+\end_inset
+
+ .
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+See previous slides on:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Interpolation;
+\end_layout
+
+\begin_layout Itemize
+Approximation of AR(1);
+\end_layout
+
+\begin_layout Itemize
+Numerical optimization
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Assumptions and implications
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The state space is compact,
+ and the feasible set for 
+\begin_inset Formula $\left(k,k'\right)$
+\end_inset
+
+ is convex.
+\end_layout
+
+\begin_layout Itemize
+The 
+\begin_inset Quotes eld
+\end_inset
+
+indirect utility
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\begin_inset Formula $v$
+\end_inset
+
+ is continuous,
+ and 
+\begin_inset Formula $C^{2}$
+\end_inset
+
+ with bounded derivatives.
+ Moreover,
+ it satisfies a strong form of concavity:
+ There exists a constant 
+\begin_inset Formula $\eta>0$
+\end_inset
+
+ such that 
+\begin_inset Formula $v(k,k')+\frac{1}{2}\eta||k'||^{2}$
+\end_inset
+
+ is concave on 
+\begin_inset Formula $k,k'$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Optimal paths are interior
+\end_layout
+
+\begin_layout Itemize
+Theorem 3.1 and Corollary 3.2:
+ These assumptions imply the true value function is 
+\begin_inset Formula $C^{2},$
+\end_inset
+
+ and the policy function 
+\begin_inset Formula $C^{1}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Properties of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Lemma 4.1.
+ Under our assumptions,
+ the numerical algorithm has a unique limit 
+\begin_inset Formula $W^{h}\in\mathcal{W}^{h}.$
+\end_inset
+
+ Further,
+ this limit can be approached to arbitrary precision in a finite number of iterations (that is,
+ for any 
+\begin_inset Formula $\epsilon>0$
+\end_inset
+
+ there is 
+\begin_inset Formula $N<\infty:$
+\end_inset
+
+ 
+\begin_inset Formula $sup_{k}|W_{\tilde{n}}^{h}-W^{h}|<\epsilon$
+\end_inset
+
+ for all 
+\begin_inset Formula $\tilde{n}>N).$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Theorem 4.3.
+ Let 
+\begin_inset Formula $W,g$
+\end_inset
+
+ be the true value and policy functions (i.e.,
+ the limit of the value function iteration operator without discretizing,
+ and the corresponding policy) and 
+\begin_inset Formula $W^{h},g^{h}$
+\end_inset
+
+ be the limit of the numerical algorithm above.
+ Then,
+ under our assumptions 
+\begin_inset Formula 
+\[
+||W-W^{h}||\leq\frac{M}{1-\beta}h^{2}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+||g(k^{j})-g^{h}(k^{j})||\leq\left(\frac{M}{1-\beta}\right)^{1/2}h\mbox{ for all \ensuremath{k^{j}.}}
+\]
+
+\end_inset
+
+Where 
+\begin_inset Formula $M$
+\end_inset
+
+ is a constant that depends on model primitives.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Intuition behind these results
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Key for Theorem 4.3:
+ If 
+\begin_inset Formula $T,T^{h}$
+\end_inset
+
+ denote the value function iteration,
+ and its discretized counterpart above,
+ then
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $||W-W^{h}||=||TW-T^{h}W^{h}||\leq||TW-T^{h}W||+||T^{h}W-T^{h}W^{h}||$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\leq||TW-T^{h}W||+\beta||W-W^{h}||
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Hence 
+\begin_inset Formula $||W-W^{h}||\leq\frac{||TW-T^{h}W||}{1-\beta}\leq\frac{\gamma h^{2}}{2(1-\beta)}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ is a bound on the second derivative of the true value function.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Modifications to speed up the algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Value function iteration is reliable,
+ but it is very slow.
+ A lot of iterations are needed,
+ in general,
+ to achieve 
+\begin_inset Formula $||W_{n+1}^{h}-W_{n}^{h}||$
+\end_inset
+
+ low enough.
+\end_layout
+
+\begin_layout Itemize
+The number of iterations required is a function of how far the initial condition 
+\begin_inset Formula $W_{0}^{h}$
+\end_inset
+
+ is from the actual fixed point of the operator.
+ Since the true solution is 
+\begin_inset Quotes eld
+\end_inset
+
+close
+\begin_inset Quotes erd
+\end_inset
+
+ to the fixed point of the operator for any small 
+\begin_inset Formula $h$
+\end_inset
+
+,
+ the closer the initial guess is to the true solution,
+ the closer we will converge.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Modifications to speed up the algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Multigrid methods:
+ solve the model under a relatively coarse grid with mesh size 
+\begin_inset Formula $h_{0},$
+\end_inset
+
+ which results in a fixed point 
+\begin_inset Formula $W^{h_{0}}.$
+\end_inset
+
+ This function can then be used as initial condition for the value function iteration with a finer mesh size 
+\begin_inset Formula $h_{1}<h_{0}.$
+\end_inset
+
+
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Explore certain properties of value and policy functions:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+monotonicity;
+\end_layout
+
+\begin_layout Itemize
+concavity;
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Endogenous grids.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Reinforcement learning.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Howard's Improvement
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In standard value iteration,
+ each step involves updating the value function for all states in the state space.
+ In contrast,
+ Howard's improvement involves alternating between two steps:
+ policy evaluation and policy improvement.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In the policy evaluation step,
+ the value of the current policy is calculated for each state.
+ The value function is updated for each state according to the current policy.
+ Once the policy evaluation step is complete,
+ and the value function has been updated,
+ the policy improvement step begins.
+ 
+\end_layout
+
+\begin_layout Itemize
+In the policy improvement step,
+ the policy is updated by choosing the action that maximizes the expected value for each state,
+ given the current value function.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Howard's Improvement
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The significant advantage of Howard's policy iteration is that the policy often converges to the optimal policy in fewer steps than it takes for the value function to converge in value iteration.
+ Hence,
+ it can be much more efficient,
+ especially in problems with a large state space.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Standard Value Iteration updates the value function in each iteration without waiting for it to converge.
+ It only updates the policy once the value function has converged.
+\end_layout
+
+\begin_layout Itemize
+Foundational algorithms in reinforcement learning,
+ an area of machine learning that focuses on how an agent should act in an environment to maximize some notion of cumulative reward.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Subsection
+DNN Based Value Function Iteration
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+DNN to Approximate Value Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+We will approximate the value and policy functions using neural networks as described above:
+ 
+\begin_inset Formula $g(k)=\varGamma_{\gamma_{g}}(k)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $V(k)=\varGamma_{\gamma_{v}}(k)$
+\end_inset
+
+,
+ with 
+\begin_inset Formula $\gamma_{g}$
+\end_inset
+
+ and 
+\begin_inset Formula $\gamma_{v}$
+\end_inset
+
+ characterize the functions.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\begin{array}{ccc}
+ & V(k_{i})=\varGamma_{\gamma_{v}}(k)= & u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\\
+ &  & +\delta u\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i}),\varGamma_{\gamma_{g}}^{(n-1)}\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\right)\\
+ &  & +...+\delta^{T}u\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\right)\right)\right),\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)\\
+ &  & +\delta^{T+1}\varGamma_{\gamma_{v}}\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)
+\end{array}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+Given the policy function 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(n-1)}(k)$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $n-1$
+\end_inset
+
+ denotes the iteration,
+ updating the value function can be formulated as a supervised learning problem.
+ 
+\begin_inset Formula 
+\begin{equation}
+\min_{\varGamma_{\gamma_{v}}^{(n)}}\frac{\sum_{i=1}^{N_{v}}\left[\varGamma_{\gamma_{v}}(k_{i})-\hat{V}(k_{i})\right]^{2}}{N_{v}},\label{eq:value_nn_loss}
+\end{equation}
+
+\end_inset
+
+where we randomly sample 
+\begin_inset Formula $N_{v}$
+\end_inset
+
+ initial 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ that covers the entire domain for 
+\begin_inset Formula $k$
+\end_inset
+
+.
+ 
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\hat{V}(k_{i})$
+\end_inset
+
+ denotes the value of simulating the economy 
+\begin_inset Formula $T_{simu}$
+\end_inset
+
+ periods using 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(n-1)}$
+\end_inset
+
+ forward,
+ which is an approximation to the infinite sum problem.
+\begin_inset Formula 
+\begin{align}
+\hat{V}(k_{i}) & =u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right).\label{eq:value_simu}\\
+ & +\delta u\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i}),\varGamma_{\gamma_{g}}^{(n-1)}\left(\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)\right)+...\\
+ & +\delta^{T_{simu}}u\left(\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\right)\right)\right),\varGamma_{\gamma_{g}}^{(n-1)}\left(\left(\left(\left(\right)\right)\right)\right)\right)
+\end{align}
+
+\end_inset
+
+Noting that 
+\begin_inset Formula $u\left(k_{i},\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)=\log\left(k_{i}^{\alpha}-\varGamma_{\gamma_{g}}^{(n-1)}(k_{i})\right)$
+\end_inset
+
+,
+ in the case of 
+\begin_inset Formula $\log$
+\end_inset
+
+ preference.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Value Function
+\end_layout
+
+\begin_layout Itemize
+Given the value function 
+\begin_inset Formula $\varGamma_{\gamma_{v}}^{(n)}(k)$
+\end_inset
+
+,
+ updating the policy function can be formulated as follows.
+\begin_inset Formula 
+\begin{equation}
+\max_{\varGamma_{\gamma_{g}}^{(n)}}\frac{\sum_{i=1}^{N_{g}}\left[u\left(k_{i},\varGamma_{\gamma_{g}}^{(n)}(k_{i})\right)+...+\delta^{T}\varGamma_{\gamma_{v}}^{(n)}\left(\varGamma_{\gamma_{g}}^{(n)}(k_{i}^{T})\right)\right]}{N_{g}}.\label{eq:policy_nn_loss}
+\end{equation}
+
+\end_inset
+
+Similarly,
+ we randomly sample 
+\begin_inset Formula $N_{g}$
+\end_inset
+
+ initial 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ that covers the entire stationary distribution for 
+\begin_inset Formula $k$
+\end_inset
+
+.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The algorithm will start with an initial and random neural network 
+\begin_inset Formula $\varGamma_{\gamma_{g}}^{(0)}(k)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+We repeats the above steps until 
+\begin_inset Formula $\Gamma_{\gamma_{g}}^{(n)},\Gamma_{\gamma_{v}}^{(n)}$
+\end_inset
+
+and 
+\begin_inset Formula $\Gamma_{\gamma_{g}}^{(n+1)}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\Gamma_{\gamma_{v}}^{(n+1)}$
+\end_inset
+
+ are sufficiently close to each other.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Solution methods based on the Euler equations
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equations
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The Euler equation of the one sector growth model is
+\begin_inset Formula 
+\[
+\frac{1}{Ak_{t}^{\alpha}+(1-\delta)k_{t}-k_{t+1}}=\beta\frac{\alpha Ak_{t+1}^{\alpha-1}+1-\delta}{Ak_{t+1}^{\alpha}+(1-\delta)k_{t+1}-k_{t+2}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Further,
+ because of the principle of optimality we know there is a unique 
+\begin_inset Formula $g(k)$
+\end_inset
+
+ such that the sequence 
+\begin_inset Formula $\{k_{t}\},$
+\end_inset
+
+ recursively generated by 
+\begin_inset Formula $k_{t+1}=g(k_{t})$
+\end_inset
+
+,
+ given 
+\begin_inset Formula $k_{0},$
+\end_inset
+
+ solves the planner problem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equation residuals
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose we have an arbitrary 
+\begin_inset Formula $\tilde{g}(k)$
+\end_inset
+
+ that satisfies,
+ at all 
+\begin_inset Formula $k,$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{1}{Ak^{\alpha}+(1-\delta)k-\tilde{g}(k)}\approx\beta\frac{\alpha A(\tilde{g}(k))^{\alpha-1}+1-\delta}{A(\tilde{g}(k))^{\alpha}+(1-\delta)\tilde{g}(k)-\tilde{g}(\tilde{g}(k))}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Can we say that 
+\begin_inset Formula $\tilde{g}(k)$
+\end_inset
+
+ is a good approximation to the true solution of the model?
+ See Santos ECTA 2000.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+hat the sequence 
+\begin_inset Formula $\{k_{t}\},$
+\end_inset
+
+ recursively generated by 
+\begin_inset Formula $k_{t+1}=g(k_{t})$
+\end_inset
+
+,
+ given 
+\begin_inset Formula $k_{0},$
+\end_inset
+
+ solves the planner problem.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equation residuals
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Since small Euler equation residuals imply small approximation error the aim is to find a policy function 
+\begin_inset Formula $\hat{g}$
+\end_inset
+
+ that achieves
+\begin_inset Formula 
+\[
+\max_{k}|v_{2}(k,\hat{g}(k))+\beta v_{1}(\hat{g}(k),\hat{g}(\hat{g}(k))|\leq\epsilon
+\]
+
+\end_inset
+
+for our given choice of 
+\begin_inset Formula $\epsilon.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+To make this computable,
+ we have to work with policy functions that can be characterized by a finite vector of parameters,
+ 
+\begin_inset Formula $\zeta\in R^{n}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Perturbation and Projection
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Perturbation methods,
+ pioneered by Judd and Guu (1997),
+ take a Taylor approximation around a point where the system can be solved with arbitrary precision.
+ This point typically corresponds to the deterministic steady state of the model.
+ 
+\end_layout
+
+\begin_layout Itemize
+Projection methods,
+ developed by Judd (1992),
+ aim instead at global approximations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+We want to solve a functional equations of the form:
+ 
+\begin_inset Formula $H(d)=0$
+\end_inset
+
+ for an unknown decision rule 
+\begin_inset Formula $d$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Perturbation solves the problem by specifying:
+\begin_inset Formula 
+\[
+d^{n}(x,\theta)=\sum_{i=0}^{n}\theta_{0}(x-x_{0})^{i}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+We use implicit-function theorems to find coefficients 
+\begin_inset Formula $θ_{i}$
+\end_inset
+
+ ’s.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The implicit function theorem is a foundational result in mathematical analysis and calculus.
+ It essentially tells us that if a relation implicitly defines one variable as a function of the other variables,
+ then under certain conditions,
+ we can treat that variable as an explicit function of the other variables.
+\end_layout
+
+\begin_layout Itemize
+Suppose we have a function 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+,
+ which defines 
+\begin_inset Formula $d$
+\end_inset
+
+ implicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+.
+ The implicit function theorem states that if 
+\begin_inset Formula $H$
+\end_inset
+
+ is continuously differentiable and the derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to 
+\begin_inset Formula $d$
+\end_inset
+
+ is nonzero at a particular point (say,
+ 
+\begin_inset Formula $d_{0},x_{0},\theta_{0}$
+\end_inset
+
+),
+ then in some neighborhood of 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+,
+ there exists a function 
+\begin_inset Formula $d=f(x,\theta)$
+\end_inset
+
+ that satisfies 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+.
+ In other words,
+ we can express 
+\begin_inset Formula $d$
+\end_inset
+
+ explicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+ near the point 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Furthermore,
+ the function 
+\begin_inset Formula $H(d(x,\theta))$
+\end_inset
+
+ = 0 is equal to zero for all values of 
+\begin_inset Formula $x,\theta$
+\end_inset
+
+,
+ then it is a constant function (equal to zero).
+ The derivative of a constant function is zero,
+ since the rate of change is zero:
+ 
+\begin_inset Formula $H_{x}=H_{\theta}=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Inherently local approximation.
+ Often good global properties.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+When there is inequality constraints associated with Kuhn-Tuker conditions,
+ we can do the following transformation.
+\end_layout
+
+\begin_layout Itemize
+Consider the complementarity condition:
+ 
+\begin_inset Formula 
+\begin{equation}
+a\geq0,\quad h\geq0,\quad\text{and}\quad ah=0,
+\end{equation}
+
+\end_inset
+
+ where 
+\begin_inset Formula $a$
+\end_inset
+
+ and 
+\begin_inset Formula $h$
+\end_inset
+
+ are non-negative variables,
+ and at least one of them must be zero.
+ 
+\end_layout
+
+\begin_layout Itemize
+The Fischer-Burmeister function for this condition is given by:
+\begin_inset Formula 
+\begin{equation}
+\Psi^{FB}(a,h)=a+h-\sqrt{a^{2}+h^{2}}=0.
+\end{equation}
+
+\end_inset
+
+ This function behaves differently in various regions of the
+\begin_inset Formula $(a,h)$
+\end_inset
+
+ space:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+When 
+\begin_inset Formula $a>0$
+\end_inset
+
+ and 
+\begin_inset Formula $h=0$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula $\Psi^{FB}(a,0)=a-a=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+When 
+\begin_inset Formula $a=0$
+\end_inset
+
+ and 
+\begin_inset Formula $h>0$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula $\Psi^{FB}(0,h)=h-h=0$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+When 
+\begin_inset Formula $a=0$
+\end_inset
+
+ and 
+\begin_inset Formula $h=0$
+\end_inset
+
+,
+ we have 
+\begin_inset Formula $\Psi^{FB}(0,0)=0-0=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+In all these cases,
+ the Fischer-Burmeister function satisfies the complementarity condition.
+ However,
+ for 
+\begin_inset Formula $a>0$
+\end_inset
+
+ and 
+\begin_inset Formula $h>0$
+\end_inset
+
+,
+ the function yields a non-zero value,
+ 
+\begin_inset Formula $\Psi^{FB}(a,h)<0$
+\end_inset
+
+,
+ due to the Cauchy-Schwarz inequality.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stochastic neoclassical growth model
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\max\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}\left\{ \log c_{t}\right\} \\
+c_{t}+k_{t+1}=e^{z_{t}}k_{t}^{\alpha},\forall t>0\\
+z_{t}=\rho z_{t-1}+\sigma\epsilon_{t},\epsilon_{t}\sim N(0,1)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Equilibrium conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\alpha e^{z_{t+1}}k_{t+1}^{\alpha-1}\right\} \\
+c_{t}+k_{t+1} & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Solution and steady state
+\end_layout
+
+\begin_layout Itemize
+Exact solution (found by “guess and verify”):
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =(1-\alpha\beta)e^{z_{t}}k_{t}^{\alpha}\\
+k_{t+1} & =\alpha\beta e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Steady state is also easy to find:
+\begin_inset Formula 
+\begin{align*}
+k & =(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+c & =(\alpha\beta)^{\frac{\alpha}{1-\alpha}}-(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+z & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The goal
+\end_layout
+
+\begin_layout Itemize
+We are searching for decision rules:
+\begin_inset Formula 
+\[
+d=\begin{cases}
+c_{t}=c(k_{t},z_{t})\\
+k_{t+1}=k(k_{t},z_{t})
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Then we have:
+ 
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This is a system of functional equations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A perturbation solution
+\end_layout
+
+\begin_layout Itemize
+Rewrite the problem in terms of perturbation parameter 
+\begin_inset Formula $λ$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Different possibilities for 
+\begin_inset Formula $λ$
+\end_inset
+
+.
+ let try 
+\begin_inset Formula 
+\[
+z_{t}=\rho z_{t-1}+\lambda\sigma\epsilon_{t}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+when 
+\begin_inset Formula $\lambda=1$
+\end_inset
+
+,
+ the original model.
+\end_layout
+
+\begin_layout Itemize
+when 
+\begin_inset Formula $\lambda=0$
+\end_inset
+
+,
+ deterministic case.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Now we are searching for the decision rules:
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =c(k_{t},z_{t};\lambda)\\
+k_{t+1} & =k(k_{t},z_{t};\lambda)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Itemize
+We will build a local approximation around 
+\begin_inset Formula $(k,0;0)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Given equilibrium conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+
+\end_inset
+
+We will take derivatives with respect to 
+\begin_inset Formula $k_{t},z_{t}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $λ$
+\end_inset
+
+ and evaluate them around 
+\begin_inset Formula $(k,0;0)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Apply Taylor’s theorem and a version of the implicit-function theorem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =c\left(k_{t},z_{t};1\right)|_{k,0,0}=c\left(k,0;0\right)\\
+ & +c_{k}\left(k,0;0\right)\left(k_{t}-k\right)+c_{z}\left(k,0;0\right)z_{t}+c_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}c_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}c_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}c_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}c_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}c_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}c_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}c_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}c_{\lambda z}\left(k,0;0\right)\lambda z_{t}+\frac{1}{2}c_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula 
+\begin{align*}
+k_{t+1} & =k\left(k_{t},z_{t};1\right)|_{k,0,0}=k\left(k,0;0\right)\\
+ & +k_{k}\left(k,0;0\right)\left(k_{t}-k\right)+k_{z}\left(k,0;0\right)z_{t}+k_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}k_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}k_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}k_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}k_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}k_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}k_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}k_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}k_{\lambda z}\left(k,0;0\right)z_{t}+\frac{1}{2}k_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A perturbation solution
+\end_layout
+
+\begin_layout Itemize
+From now on,
+ to save on notation,
+ we will write
+\begin_inset Formula 
+\[
+F(k_{t},z_{t};\lambda)=\mathbb{E}_{t}\left[\begin{array}{c}
+\frac{1}{c(k_{t},z_{t};\lambda)}-\beta\frac{\alpha e^{\rho z_{t}+\lambda\sigma\epsilon_{t+1}}k(k_{t},z_{t};\lambda)^{\alpha-1}}{c(k(k_{t},z_{t};\lambda),\rho z_{t}+\lambda\sigma\epsilon_{t+1};\lambda)}\\
+c(k_{t},z_{t};\lambda)+k(k_{t},z_{t})-e^{z_{t}}k_{t}^{\alpha}
+\end{array}\right]=\left[\begin{array}{c}
+0\\
+0
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Note that:
+\begin_inset Formula 
+\begin{align*}
+F(k_{t},z_{t};\lambda) & =H(c_{t},c_{t+1},k_{t},k_{t+1},z_{t};\lambda)\\
+ & =H\left(c_{t}(k_{t},z_{t};\lambda),c_{t+1}(k(k_{t},z_{t};\lambda),z_{t+1};\lambda),k_{t},k(k_{t},z_{t};\lambda),z_{t};\lambda\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Denote 
+\begin_inset Formula $H_{i}$
+\end_inset
+
+ as the partial derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to the 
+\begin_inset Formula $i$
+\end_inset
+
+ component and drop the evaluation at the steady state of the functions when we do not need it.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+First-order approximation
+\end_layout
+
+\begin_layout Itemize
+We take derivatives of 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ around 
+\begin_inset Formula $k$
+\end_inset
+
+,
+ 
+\begin_inset Formula $0$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Because 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ must be equal to zero for any possible values of 
+\begin_inset Formula $k_{t}$
+\end_inset
+
+ ,
+ 
+\begin_inset Formula $z_{t}$
+\end_inset
+
+ ,
+ and 
+\begin_inset Formula $λ$
+\end_inset
+
+,
+ the derivatives of any order of 
+\begin_inset Formula $F$
+\end_inset
+
+ must also be zero.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose we have a function 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+,
+ which defines 
+\begin_inset Formula $d$
+\end_inset
+
+ implicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+.
+ The implicit function theorem states that if 
+\begin_inset Formula $H$
+\end_inset
+
+ is continuously differentiable and the derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to 
+\begin_inset Formula $d$
+\end_inset
+
+ is nonzero at a particular point (say,
+ 
+\begin_inset Formula $d_{0},x_{0},\theta_{0}$
+\end_inset
+
+),
+ then in some neighborhood of 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+,
+ there exists a function 
+\begin_inset Formula $d=f(x,\theta)$
+\end_inset
+
+ that satisfies 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+.
+ In other words,
+ we can express 
+\begin_inset Formula $d$
+\end_inset
+
+ explicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+ near the point 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Furthermore,
+ the function 
+\begin_inset Formula $H(d(x,\theta))$
+\end_inset
+
+ = 0 is equal to zero for all values of 
+\begin_inset Formula $x,\theta$
+\end_inset
+
+,
+ then it is a constant function (equal to zero).
+ The derivative of a constant function is zero,
+ since the rate of change is zero:
+ 
+\begin_inset Formula $H_{x}=H_{\theta}=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Hence:
+\begin_inset Formula 
+\begin{align*}
+F_{k}(k,0;0) & =H_{1}c_{k}+H_{2}c_{k}k_{k}+H_{3}+H_{4}k_{k}=0\\
+F_{z}(k,0;0) & =H_{1}c_{z}+H_{2}\left(c_{k}k_{z}+c_{z}\rho\right)+H_{4}k_{z}+H_{5}=0\\
+F_{\lambda}(k,0;0) & =H_{1}c_{\lambda}+H_{2}\left(c_{k}k_{\lambda}+c_{\lambda}\right)+H_{4}k_{\lambda}+H_{6}=0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+First-order approximation
+\end_layout
+
+\begin_layout Itemize
+We need to find six unknowns:
+ 
+\begin_inset Formula 
+\[
+c_{k},c_{z},c_{\lambda},k_{k},k_{z},k_{\lambda}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Note that 
+\begin_inset Formula 
+\[
+F_{\lambda}(k,0;0)=H_{1}c_{\lambda}+H_{2}\left(c_{k}k_{\lambda}+c_{\lambda}\right)+H_{4}k_{\lambda}+H_{6}=0
+\]
+
+\end_inset
+
+is a linear and homogeneous system in 
+\begin_inset Formula $c_{λ}$
+\end_inset
+
+ and 
+\begin_inset Formula $k_{λ}$
+\end_inset
+
+.
+ Hence 
+\begin_inset Formula 
+\[
+c_{\lambda}=k_{\lambda}=0
+\]
+
+\end_inset
+
+and we have four unknowns and four equations.
+\end_layout
+
+\begin_layout Itemize
+This means that the system is certainty equivalent:
+ no precautionary behavior.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Second-order approximation
+\end_layout
+
+\begin_layout Itemize
+We take second-order derivatives of 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ around 
+\begin_inset Formula $\left(k,0,0\right)$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+F_{kk}(k,0;0) & =0\\
+F_{kz}(k,0;0) & =0\\
+F_{k\lambda}(k,0;0) & =0\\
+F_{zz}(k,0;0) & =0\\
+F_{z\lambda}(k,0;0) & =0\\
+F_{\lambda\lambda}(k,0;0) & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We substitute the coefficients that we already know.
+ A linear system of 12 equations on 12 unknowns.
+\end_layout
+
+\begin_layout Itemize
+We have the term 
+\begin_inset Formula $\frac{1}{2}c_{\lambda\lambda}(k,0,0)$
+\end_inset
+
+,
+ which captures precautionary behavior.
+\end_layout
+
+\begin_layout Itemize
+We can continue the iteration for as long as we want.
+ And the procedure is recursive!
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection Method
+\end_layout
+
+\begin_layout Itemize
+The idea behind the projection method is to approximate the solution to the dynamic problem by projecting it onto a space spanned by a set of basis functions.
+ This is done by minimizing the residual of the dynamic equations over the space spanned by these basis functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The key feature of the projection method is that it doesn't rely on any assumptions about the proximity to a particular point (like a steady state).
+ This method provides a global solution that is valid across the entire state space.
+ However,
+ these methods are usually computationally intensive,
+ especially for high-dimensional problems due to the "curse of dimensionality".
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Perturbation
+\end_layout
+
+\begin_layout Itemize
+The projection method provides a global solution that is valid across the entire state space,
+ whereas the perturbation method provides a local solution that is valid near the point of expansion.
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method doesn't rely on any assumptions about the proximity to a particular point,
+ whereas the perturbation method involves expanding the system around a particular point (usually the steady state).
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method tends to be more computationally intensive and is subject to the "curse of dimensionality".
+ In contrast,
+ perturbation methods are typically faster and less computationally demanding.
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method often requires more sophisticated numerical techniques,
+ whereas the perturbation method can often be carried out with more standard analytical tools (e.g.,
+ linearization).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+From the household problem+firms’s problem+aggregate conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\left(1+\alpha k_{t+1}^{\alpha-1}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}-\delta\right)\right\} \\
+\psi\frac{c_{t}}{1-l_{t}} & =(1-\alpha)k_{t+1}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{-\alpha}\frac{1}{l_{t}}\\
+c_{t}+k_{t+1} & =k_{t}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}+(1-\delta)k_{t}\\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Remember that we want to solve a functional equations of the form:
+ 
+\begin_inset Formula 
+\[
+H(d)=0
+\]
+
+\end_inset
+
+ for an unknown decision rule 
+\begin_inset Formula $d$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Projection methods solve the problem by specifying:
+\begin_inset Formula 
+\[
+d^{n}(x;\theta)=\sum_{i=0}^{n}\theta_{i}\psi_{i}(x)
+\]
+
+\end_inset
+
+We pick a basis 
+\begin_inset Formula $\left\{ \psi_{i}(x)\right\} _{i=0}^{\infty}$
+\end_inset
+
+ and “project” 
+\begin_inset Formula $H(·)$
+\end_inset
+
+ against that basis to find the 
+\begin_inset Formula $θ_{i}$
+\end_inset
+
+’s.
+\end_layout
+
+\begin_layout Itemize
+We work with linear combinations of basis functions because theory of nonlinear approximations is not as developed as the linear case.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Algorithm
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $n+1$
+\end_inset
+
+ known linearly independent functions 
+\begin_inset Formula $\psi_{i}:\Psi\rightarrow\mathbb{R}^{m}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $n<\infty$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\psi_{0}(\cdot)$
+\end_inset
+
+,...,
+ 
+\begin_inset Formula $\psi_{n}(\cdot)$
+\end_inset
+
+ are the basis functions .
+\end_layout
+
+\begin_layout Itemize
+Define a vector of coefficients 
+\begin_inset Formula $\theta=[\theta_{0},\theta_{1},...,\theta_{n}]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Define a combiniation of the basis functions and the 
+\begin_inset Formula $\theta$
+\end_inset
+
+'s
+\begin_inset Formula 
+\[
+d^{n}(\cdot;\theta)=\sum_{i=0}^{n}\theta_{i}\psi_{i}(\cdot)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plug 
+\begin_inset Formula $d^{n}(\cdot;\theta)$
+\end_inset
+
+ into 
+\begin_inset Formula $H()$
+\end_inset
+
+ to find the residual equation:
+\begin_inset Formula 
+\[
+R(\cdot;\theta)=H\left(d^{n}(\cdot;\theta)\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Find 
+\begin_inset Formula $\hat{\theta}$
+\end_inset
+
+ that minimize the residual equation under some metrics:
+\begin_inset Formula 
+\[
+\hat{\theta}=\arg\max_{\theta}\rho\left[R(\cdot;\theta)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename projection_1.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Two issues
+\end_layout
+
+\begin_layout Itemize
+We need to decide:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Which basis we use?
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Pick a global basis ⇒ spectral methods.
+ 
+\end_layout
+
+\begin_layout Itemize
+Pick a local basis ⇒ finite elements methods.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+How do we “project”?
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Different choices in 1 and 2 will result in slightly different projection methods.
+ 
+\end_layout
+
+\begin_layout Itemize
+We can mix projection and perturbation methods in mixed approaches.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Spectral methods
+\end_layout
+
+\begin_layout Itemize
+Main reference:
+ Judd (1992).
+ 
+\end_layout
+
+\begin_layout Itemize
+Spectral techniques use basis functions that are nonzero and smooth almost everywhere in 
+\begin_inset Formula $\Psi$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Advantages:
+ simplicity.
+ 
+\end_layout
+
+\begin_layout Itemize
+Disadvantages:
+ difficult to capture local behavior
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Gibbs phenomenon:
+ the oscillatory behavior of the Fourier series of a piecewise continuously differentiable periodic function around a jump discontinuity.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Let us start first with unidimensional problems (trick with discretization).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon:
+ Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave.gif
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon:
+ Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave2.png
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon:
+ Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave3.png
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon:
+ Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave4.png
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Polynomials
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $1,x,x^{2},x^{3},...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Simple and intuitive.
+ 
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ is the space of bounded measurable functions on a compact set,
+ the Stone-Weierstrass theorem assures completeness in the 
+\begin_inset Formula $L^{1}$
+\end_inset
+
+ norm.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+every continuous function defined on a closed interval 
+\begin_inset Formula $[a,b]$
+\end_inset
+
+ can be uniformly approximated as closely as desired by a polynomial function.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Problems:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+(Nearly) multicollinearity.
+ Compare the graph of x10 with x11.
+ The LS problem of fitting a polynomial of degree 6 to a function (the Hilbert Matrix) is a popular test of numerical accuracy since it maximizes rounding errors!
+ 
+\end_layout
+
+\begin_layout Itemize
+Monomials vary considerably in size,
+ leading to scaling problems and accumulation of numerical errors.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+We want an orthogonal basis.
+ Why?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal basis
+\end_layout
+
+\begin_layout Itemize
+In a function space,
+ two functions are considered orthogonal if their inner product equals zero.
+\end_layout
+
+\begin_layout Itemize
+An orthogonal basis for a projection method in linear algebra and related fields such as signal processing and data analysis is desirable for several reasons:
+\end_layout
+
+\begin_layout Itemize
+Simplicity:
+ Orthogonal vectors simplify the mathematics greatly.
+ In an orthogonal basis,
+ the coordinates of a vector are simply the projections of that vector onto the basis vectors.
+ There is no need to solve a system of equations to find these coordinates.
+\end_layout
+
+\begin_layout Itemize
+Independence:
+ Orthogonal vectors are linearly independent.
+ This means that no vector in the set can be represented as a combination of the others.
+ It ensures that each dimension in the space defined by the basis vectors captures a unique aspect of the data.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal basis
+\end_layout
+
+\begin_layout Itemize
+Numerical Stability:
+ Calculations involving orthogonal vectors tend to be more numerically stable.
+ That is,
+ they are less likely to produce large errors in the face of small changes in input.
+\end_layout
+
+\begin_layout Itemize
+Normalization:
+ If the orthogonal basis is also normalized (i.e.,
+ each basis vector has length 1),
+ then the basis is orthonormal.
+ In this case,
+ the dot product of a vector with a basis vector not only gives the coordinate of the vector in that direction,
+ but also measures the length of the projection.
+\end_layout
+
+\begin_layout Itemize
+Interpretability:
+ In some applications,
+ orthogonal bases can be more interpretable.
+ For example,
+ in principal component analysis (PCA),
+ an orthogonal basis is used to transform the data to a new coordinate system.
+ The new basis vectors,
+ or principal components,
+ represent directions in feature space along which the original data varies the most,
+ with each component being orthogonal (uncorrelated) to the others.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Polynomials
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename polynominal.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Trigonometric series
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{1}{\sqrt{2\pi}},\frac{\cos x}{\sqrt{2\pi}},\frac{\sin x}{\sqrt{2\pi}},...\frac{\cos kx}{\sqrt{2\pi}},\frac{\sin kx}{\sqrt{2\pi}},...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Periodic functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+However economic problems are generally not periodic.
+ 
+\end_layout
+
+\begin_layout Itemize
+Periodic approximations to nonperiodic functions suffer from the Gibbs phenomenon.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the rate of convergence to the true solution as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+ is only 
+\begin_inset Formula $O(n)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal polynomials
+\end_layout
+
+\begin_layout Itemize
+Flexible class of orthogonal polynomials of Jacobi (or hypergeometric) type.
+\end_layout
+
+\begin_layout Itemize
+The Jacobi polynomial of degree 
+\begin_inset Formula $n$
+\end_inset
+
+,
+ 
+\begin_inset Formula $P_{n}^{α,β}(x)$
+\end_inset
+
+ for 
+\begin_inset Formula $α,β>−1$
+\end_inset
+
+,
+ is defined by the orthogonality condition:
+\begin_inset Formula 
+\[
+\int_{-1}^{1}(1-x)^{\alpha}(1+x)^{\beta}P_{n}^{\alpha+\beta}(x)P_{m}^{\alpha+\beta}(x)dx=0,\text{ for}m\neq n.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The two most important cases of Jacobi polynomials:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Chebyshev:
+ 
+\begin_inset Formula $α=β=−\frac{1}{2}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Legendre:
+ 
+\begin_inset Formula $α=β=0$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+One of the most common tools of applied mathematics:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Chebyshev and Fourier Spectral Methods,
+ John P.
+ Boyd (2001).
+\end_layout
+
+\begin_layout Itemize
+A Practical Guide to Pseudospectral Methods,
+ Bengt Fornberg (1998).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Advantages of Chebyshev Polynomials:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Numerous simple close-form expressions are available.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are more robust than their alternatives for interpolation.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are bounded between 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are smooth functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The move between the coefficients of a Chebyshev expansion of a function and the values of the function at the Chebyshev nodes quickly performed by the cosine transform.
+ 
+\end_layout
+
+\begin_layout Itemize
+Several theorems bound the errors for Chebyshev polynomials interpolations.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+Recursive definition:
+\begin_inset Formula 
+\begin{align*}
+T_{0}(x) & =1\\
+T_{1}(x) & =x\\
+...\\
+T_{n+1}(x) & =2xT_{n}(x)-T_{n-1}(x)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The first few polynomials are then 
+\begin_inset Formula $1,x,2x^{2}−1,4x^{3}−3x,8x^{4}−8x^{2}+1$
+\end_inset
+
+,
+ etc...
+\end_layout
+
+\begin_layout Itemize
+The 
+\begin_inset Formula $n$
+\end_inset
+
+ zeros of the polynominal 
+\begin_inset Formula $T_{n}(x_{k})=0$
+\end_inset
+
+ are given by 
+\begin_inset Formula 
+\[
+x_{k}=\cos\frac{2k-1}{2n}\pi,k=1,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Notice that this zeros are clustered quadratically towards ±1.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename cheby_1.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+T_{n}(x) & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{|x|\leq}1}\\
+\frac{\left(x-\sqrt{x^{2}-1}\right)^{n}+\left(x+\sqrt{x^{2}-1}\right)^{n}}{2} & \text{for \ensuremath{|x|}}\geq1
+\end{cases}\\
+ & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{-1}}\leq x\leq1\\
+\cosh\left(n\text{arcosh}x\right) & \text{for \ensuremath{1\leq}}x\\
+(-1)^{n}\cosh\left(n\text{arcosh}(-x)\right) & \text{for }x\leq-1
+\end{cases}
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+T_{n}(x)=n\sum_{k=0}^{n}(-2)^{k}\frac{(n+k-1)!}{(n-k)!(2k)!}(1-x)^{k},\text{for }n>0
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+The domain of the Chebyshev polynomials is 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ Since our state space is,
+ in general,
+ different,
+ we use a linear translation from 
+\begin_inset Formula $[a,b]$
+\end_inset
+
+ into 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+2\frac{x-a}{b-a}-1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chebyshev polynomials are orthogonal with respect to the weight function:
+ 
+\begin_inset Formula 
+\[
+\frac{1}{\sqrt{1-x^{2}}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chebyshev Interpolation Theorem:
+ If an approximating function is exact at the roots of the nth order Chebyshev polynomial then,
+ as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+,
+ the approximation error becomes arbitrarily small.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Multidimensional problems
+\end_layout
+
+\begin_layout Itemize
+Chebyshev polynomials are defined on 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+However,
+ most problems in economics are multidimensional.
+ 
+\end_layout
+
+\begin_layout Itemize
+How do we generalize the basis?
+ 
+\end_layout
+
+\begin_layout Itemize
+Curse of dimensionality.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Tensors
+\end_layout
+
+\begin_layout Itemize
+Assume we want to approximate 
+\begin_inset Formula $F:[−1,1]^{d}\rightarrow\mathbb{R}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $T_{j}$
+\end_inset
+
+ denote the Chebyshev polynomial of degree 
+\begin_inset Formula $j=0,1,..,κ$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+We can approximate 
+\begin_inset Formula $F$
+\end_inset
+
+ with tensor product of Chebyshev polynomials of degree 
+\begin_inset Formula $κ$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+\hat{F}(x)=\sum_{n_{1}=0}^{k}...\sum_{n_{d}=0}^{k}\theta_{n_{1},...,n_{d}}T_{n_{1}}(x_{1})...T_{n_{d}}(x_{d})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+If the one-dimensional basis is orthogonal in a norm,
+ the tensor basis is orthogonal in the product norm.
+\end_layout
+
+\begin_layout Itemize
+Curse of dimensionality:
+ Number of elements increases exponentially.
+ We end up having terms 
+\begin_inset Formula $x_{1}^{κ}x_{2}^{κ}···x_{d}^{κ}$
+\end_inset
+
+,
+ total number of 
+\begin_inset Formula $(κ+1)^{d}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Complete homogeneous symmetric polynomials
+\end_layout
+
+\begin_layout Itemize
+Solution:
+ eliminate some elements of the tensor in such a way that there is no much numerical degradation.
+\end_layout
+
+\begin_layout Itemize
+Judd and Gaspar (1997):
+ Use complete homogeneous symmetric polynomials
+\begin_inset Formula 
+\[
+P_{k}^{d}\equiv\left\{ x_{1}^{i_{1}}...x_{d}^{i_{d}}\text{ with \ensuremath{\sum_{j=1}^{d}i_{j}\leq k}, \ensuremath{0\leq i_{1},...,i_{d}}}\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Advantage:
+ much smaller number of terms,
+ no terms of order 
+\begin_inset Formula $dk$
+\end_inset
+
+ to evaluate.
+ 
+\end_layout
+
+\begin_layout Itemize
+Disadvantage:
+ still too many elements.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Smolyak's algorithm is a method used for the approximation of multivariate functions.
+ It is an adaptive sparse grid interpolation method.
+ The main goal of the algorithm is to approximate a function of multiple variables with a manageable amount of computational resources.
+\end_layout
+
+\begin_layout Itemize
+The standard method of approximating a function of d variables would be to create a grid with 
+\begin_inset Formula $N$
+\end_inset
+
+ points in each dimension,
+ resulting in 
+\begin_inset Formula $N^{d}$
+\end_inset
+
+ total points.
+ As the dimensionality (
+\begin_inset Formula $d$
+\end_inset
+
+) increases,
+ the number of grid points increases exponentially,
+ leading to a "curse of dimensionality".
+\end_layout
+
+\begin_layout Itemize
+Smolyak's algorithm alleviates this problem by creating a sparse grid,
+ which reduces the number of points required for the approximation.
+ The idea is to select a subset of the full grid that balances accuracy and computational tractability.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Here are the main steps of the Smolyak algorithm:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Choose univariate basis functions and associated quadrature nodes and weights.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Define the level of approximation.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Compute the so-called Smolyak grid,
+ which is a subset of the full tensor product grid.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Compute the function values at the points of the Smolyak grid.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Based on these function values,
+ compute the coefficients for the basis functions using the Smolyak formula.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+The final approximating function is then a linear combination of the basis functions,
+ where the coefficients are determined by the Smolyak algorithm.
+ By intelligently choosing which points to include in the approximation,
+ the Smolyak algorithm can significantly reduce the computational burden of high-dimensional problems,
+ while still maintaining a reasonable level of accuracy.
+\end_layout
+
+\begin_layout Itemize
+The choice of the level of approximation,
+ the basis functions,
+ and their associated quadrature nodes and weights can significantly affect the accuracy and efficiency of the Smolyak algorithm.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Malin,
+ B.,
+ Krueger,
+ D.,
+ Kubler,
+ F.,
+ 2011.
+ 
+\begin_inset Quotes eld
+\end_inset
+
+Solving the multi-country real business cycle model using a Smolyak-collocation method.
+\begin_inset Quotes erd
+\end_inset
+
+ J.
+ Econ.
+ Dyn.
+ Control 35,
+ 229–239.
+ 
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $m_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $m_{i}=2^{i-1}+1$
+\end_inset
+
+,
+ 
+\begin_inset Formula $i=2,...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $G^{i}=\left\{ x_{1}^{i},...,x_{m_{i}}^{i}\right\} \subset[-1,1]$
+\end_inset
+
+ as the set of the extrema of the Chebyshev polynomials
+\begin_inset Formula 
+\[
+x_{j}^{i}=-\cos\left(\frac{\pi(j-1)}{m_{i}-1}\right),\text{ \ensuremath{j=1,...,m_{i}}}
+\]
+
+\end_inset
+
+with 
+\begin_inset Formula $G^{1}=\{0\}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $G^{i}\subset G^{i+1}$
+\end_inset
+
+,
+\begin_inset Formula $\forall i=1,2,...$
+\end_inset
+
+.
+ Note the extrema is defined as 
+\begin_inset Formula $\frac{dT_{n}(x)}{dx}=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Example:
+\begin_inset Formula 
+\begin{align*}
+i & =1,m_{1}=1,G^{1}=\{0\}\\
+i & =2,m_{2}=3,G^{2}=\{-1,0,1\}\\
+i & =3,m_{3}=5,G^{3}=\{-1,-\cos\left(\frac{\pi}{4}\right),0,-\cos\left(\frac{3\pi}{4}\right),1\}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $q>d$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $d$
+\end_inset
+
+ is the dimention of the problem.
+ Define a sparse grid 
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\underset{q-d+1\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $|i|=i_{1}+...+i_{d}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The number 
+\begin_inset Formula $q$
+\end_inset
+
+ defines the size of the grid and thus the precision of the approximation.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Example:
+ 
+\begin_inset Formula $d=3$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\mu=2$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $q=d+\mu$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\varPhi(5,2)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+G^{1}\times G^{1}\times G^{1},G^{1}\times G^{2}\times G^{1},G^{1}\times G^{1}\times G^{2}\\
+G^{1}\times G^{3}\times G^{1},G^{1}\times G^{1}\times G^{3},G^{1}\times G^{2}\times G^{2}\\
+G^{2}\times G^{1}\times G^{1},G^{2}\times G^{2}\times G^{1},G^{2}\times G^{1}\times G^{2}\\
+G^{3}\times G^{1}\times G^{1}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $q>d$
+\end_inset
+
+,
+ we can approximate the smooth functions 
+\begin_inset Formula $f\in C^{k}([0,1]^{d})$
+\end_inset
+
+ as follows
+\begin_inset Formula 
+\[
+\hat{f}(q,d)(x)=\sum_{d\leq|i|\leq q}(-1)^{q-|i|}\left(\begin{array}{c}
+d-1\\
+q-|i|
+\end{array}\right)\left(U^{i_{1}}\bigotimes...\bigotimes U^{i_{d}}\right)(x)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $U^{i}=\sum_{j=1}^{m_{i}}\theta_{j}^{i}T_{j}(x^{i})$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename smoyak_2.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\mu=0$
+\end_inset
+
+,
+ then 
+\begin_inset Formula $2\leq i_{1}+i_{2}\leq2$
+\end_inset
+
+.
+ The only cell that satisfies this restriction is 
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+,
+ so that the Smolyak grid has just one grid point.
+\begin_inset Formula 
+\[
+\varPhi(2,2)=\left\{ (0,0)\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\mu=1$
+\end_inset
+
+,
+ then 
+\begin_inset Formula $2\leq i_{1}+i_{2}\leq3$
+\end_inset
+
+.
+ There are three cell that satisfies this restriction:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=2$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=2$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+so that the Smolyak grid has five grid points.
+\begin_inset Formula 
+\[
+\varPhi(3,2)=\left\{ (0,0),(-1,0),(1,0),(0,-1),(0,1)\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename smoyak_1.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Size of the grid for 
+\begin_inset Formula $q=d+2$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $d$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $2^{q-d}+1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+points in 
+\begin_inset Formula $\varPhi(q,d)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\left(2^{q-d}+1\right)^{d}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+13
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+25
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+41
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+625
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+61
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3125
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+313
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+244,140,625
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+To compute 
+\begin_inset Formula $\hat{f}(q,d)(x)$
+\end_inset
+
+ one only needs to know function values at the "sparse grid"
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For the tensor product norm
+\begin_inset Formula 
+\[
+||h||_{k}=\max\left\{ ||D^{\alpha}h||_{L_{\infty}}:\alpha\in\mathbb{N}_{0}^{d},\alpha_{i}\leq k\right\} 
+\]
+
+\end_inset
+
+the numerical error of 
+\begin_inset Formula $\hat{f}(q,d)(x)$
+\end_inset
+
+ is bounded by
+\begin_inset Formula 
+\[
+C_{d}n^{-k}\left(\log n\right)^{(d-1)(k+1)}||f||_{k}
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $n$
+\end_inset
+
+ is the number of points in 
+\begin_inset Formula $\varPhi(q,d)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements Method
+\end_layout
+
+\begin_layout Itemize
+FEM is particularly useful when the model involves state variables that follow complex geometries or boundaries.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Discretization:
+ In FEM,
+ the domain of the problem (in this context,
+ the state space of the economic model) is discretized into a set of smaller sub-domains,
+ usually called elements.
+ These elements are often (but not always) shaped as simple geometric figures like triangles or rectangles for 2D problems,
+ and tetrahedrons or cubes for 3D problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Selection of Basis Functions:
+ For each of these elements,
+ a set of basis functions is chosen.
+ These basis functions are typically piecewise polynomials that take the value of one at a specific node (a corner or an edge of an element) and zero at all other nodes.
+ Collectively,
+ these basis functions form a partition of unity over each element.
+ 
+\end_layout
+
+\begin_layout Itemize
+Formulation of the System of Equations:
+ Using these basis functions,
+ the original PDE is reformulated as a system of algebraic equations.
+ This is often done by replacing the derivatives in the PDE with their finite difference approximations,
+ and then integrating the resulting equation over each element.
+ The use of integration by parts can significantly simplify this process.
+ 
+\end_layout
+
+\begin_layout Itemize
+Solution of the System of Equations:
+ The system of algebraic equations is then solved to obtain the values of the unknown function at the nodes.
+ This yields a piecewise polynomial approximation to the solution of the original PDE.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements vs Smolyak
+\end_layout
+
+\begin_layout Itemize
+Basis functions and Interpolation:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+FEM uses piecewise polynomial basis functions defined over local sub-domains (elements).
+ This means that the approximation of the solution is given by different functions (polynomials) over different regions of the domain.
+ 
+\end_layout
+
+\begin_layout Itemize
+In contrast,
+ Smolyak's algorithm generally uses global basis functions that span the entire domain,
+ such as Chebyshev polynomials or splines.
+ This means the approximation is given by a single function over the whole domain.
+ Moreover,
+ Smolyak's algorithm uses sparse grid interpolation,
+ which can provide an efficient and accurate approximation with fewer grid points than traditional methods.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Discretization and Grid:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In FEM,
+ the domain is divided into a mesh of small elements,
+ and the solution is approximated separately on each element.
+ The elements can be of different shapes and sizes,
+ which provides a lot of flexibility when dealing with complex geometries or irregular boundaries.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand,
+ Smolyak's algorithm builds a multi-dimensional grid using a tensor product of one-dimensional grids,
+ and applies sparse grid interpolation to reduce the number of grid points.
+ This makes Smolyak's algorithm more efficient for high-dimensional problems,
+ but it may not handle irregular boundaries as well as FEM.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements vs Smolyak
+\end_layout
+
+\begin_layout Itemize
+Computation and Accuracy:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Both FEM and Smolyak's algorithm can deliver accurate results,
+ but their computational efficiency can depend on the nature of the problem.
+ 
+\end_layout
+
+\begin_layout Itemize
+FEM can be very efficient for problems with complex geometries or irregular boundaries,
+ and it is widely used in fields like engineering for this reason.
+ However,
+ it can become computationally intensive for high-dimensional problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand,
+ Smolyak's algorithm is specifically designed to deal with the "curse of dimensionality",
+ and can provide a highly efficient and accurate solution for high-dimensional problems.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Itemize
+Choose a basis for the policy functions in each element.
+ 
+\end_layout
+
+\begin_layout Itemize
+Since the elements are small,
+ a linear basis is often good enough:
+\begin_inset Formula 
+\[
+g_{i}(k)=\begin{cases}
+\frac{x-x_{i-1}}{x_{i}-x_{i-1}} & \text{if \ensuremath{x\in[x_{i-1},x_{i}]}}\\
+\frac{x_{i-1}-x}{x_{i}-x_{i-1}} & if\ensuremath{x\in[x_{i},x_{i+1}]}\\
+0 & elsewhere
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plug the policy function in the Equilibrium Conditions and find the unknown coefficients.
+ 
+\end_layout
+
+\begin_layout Itemize
+Paste it together to ensure continuity.
+ 
+\end_layout
+
+\begin_layout Itemize
+Advantages:
+ we will need to invert an sparse matrix.
+ 
+\end_layout
+
+\begin_layout Itemize
+When should be choose this strategy?
+ speed of computation versus accuracy.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename Triangular_function.png
+	lyxscale 20
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename Triangular_function2.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Three different refinements
+\end_layout
+
+\begin_layout Itemize
+h-refinement:
+ subdivide each element into smaller elements to improve resolution uniformly over the domain.
+\end_layout
+
+\begin_layout Itemize
+r-refinement:
+ subdivide each element only in those regions where there are high nonlinearities.
+ 
+\end_layout
+
+\begin_layout Itemize
+p-refinement:
+ increase the order of the approximation in each element.
+ If the order of the expansion is high enough,
+ we will generate in that way an hybrid of finite and spectral methods knows as spectral elements.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Objective function
+\end_layout
+
+\begin_layout Itemize
+Two issues:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Which basis we use?
+ 
+\end_layout
+
+\begin_layout Enumerate
+How do we “project”?
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The most common answer to the second question is given by a weighted residual.
+\end_layout
+
+\begin_layout Itemize
+That is why often projection methods are also called weighted residual methods.
+\end_layout
+
+\begin_layout Itemize
+This set of techniques propose to get the residual close to 
+\begin_inset Formula $0$
+\end_inset
+
+ in the weighted integral sense.
+ 
+\end_layout
+
+\begin_layout Itemize
+Given some weight functions 
+\begin_inset Formula $f_{i}:\Omega\rightarrow\mathbb{R}^{m}$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\rho\left(R(\cdot|\theta),0\right)=\begin{cases}
+0 & \text{ if \ensuremath{\int_{\Omega}f_{i}(x)}R(\cdot|\theta)dx}=0,i=0,...,n\\
+1 & \text{ otherwise}
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Then the problem is to choose the 
+\begin_inset Formula $\theta$
+\end_inset
+
+ that solve the system of equations
+\begin_inset Formula 
+\[
+\int_{\Omega}f_{i}(x)R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Objective function
+\end_layout
+
+\begin_layout Itemize
+With the approximation of 
+\begin_inset Formula $d$
+\end_inset
+
+,
+ that solves 
+\begin_inset Formula $H(d)=0$
+\end_inset
+
+,
+ by some functions 
+\begin_inset Formula $g_{i}$
+\end_inset
+
+ and the definition of some weight functions 
+\begin_inset Formula $f_{i}$
+\end_inset
+
+,
+ we have transform a rather intractable functional equation problem into the standard nonlinear equations system!
+ 
+\end_layout
+
+\begin_layout Itemize
+The solution of this system can be found using standard methods,
+ as a Newton for relatively small problems or a conjugate gradient for bigger ones.
+ 
+\end_layout
+
+\begin_layout Itemize
+Issue:
+ we have different choices for a weight function.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function
+\end_layout
+
+\begin_layout Itemize
+The intuition behind including a weight function in the projection method is to address the issues that may arise due to the irregular behavior of the function you are approximating over the domain of interest.
+ 
+\end_layout
+
+\begin_layout Itemize
+For instance,
+ the function could be changing rapidly in one part of the domain and slowly in other parts.
+ 
+\end_layout
+
+\begin_layout Itemize
+By including a weight function,
+ you can give more emphasis to the parts of the domain where the function is changing rapidly (or has higher variation).
+ This makes the approximation more accurate in these regions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The weight function helps to handle heteroskedasticity in the function that you are approximating.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function
+\end_layout
+
+\begin_layout Itemize
+Basis Function as the Weight:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+When you use the basis function as the weight,
+ the idea is to make the weight variable depending on the point of the function you are approximating.
+ 
+\end_layout
+
+\begin_layout Itemize
+The benefit of using the basis functions themselves as the weights is that these basis functions are likely to capture the variations in the function over the domain,
+ especially if the basis functions are chosen wisely based on the characteristics of the function being approximated.
+\end_layout
+
+\begin_layout Itemize
+Choosing the basis functions as weights ensures that the regions where the function changes rapidly get more weight and hence the approximation error in these regions is minimized.
+ This choice can be particularly useful when the function has some local features that are best captured by the basis functions.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function I:
+ Least Squares
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $f_{i}(x)=\frac{\partial R(x|\theta)}{\partial\theta_{i}}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+This choice is motivated by the solution of the variational problem:
+\begin_inset Formula 
+\[
+\min_{\theta}\int_{\Omega}R^{2}(\cdot|\theta)dx
+\]
+
+\end_inset
+
+with first-order condition:
+\begin_inset Formula 
+\[
+\int_{\Omega}\frac{\partial R(x|\theta)}{\partial\theta_{i}}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Variational problem is mathematically equivalent to a standard regression problem in econometrics.
+\end_layout
+
+\begin_layout Itemize
+Least Squares always generates symmetric matrices,
+ which are convenient theoretically (they simplify the proofs) and computationally (there are algorithms that exploit their structure to increase speed and decrease memory requirements).
+ 
+\end_layout
+
+\begin_layout Itemize
+However,
+ least squares may lead to ill-conditioning and systems of equations complicated to solve numerically.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function II:
+ Subdomain
+\end_layout
+
+\begin_layout Itemize
+We divide the domain 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ in n subdomains 
+\begin_inset Formula $\Omega_{i}$
+\end_inset
+
+ and define the 
+\begin_inset Formula $n$
+\end_inset
+
+ step functions:
+\begin_inset Formula 
+\[
+f_{i}(x)\begin{cases}
+1 & \text{ if \ensuremath{x\in\Omega_{i}}}\\
+0 & \text{ otherwise}
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This choice is then equivalent to solve the system:
+\begin_inset Formula 
+\[
+\int_{\Omega_{i}}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function III:
+ Moments
+\end_layout
+
+\begin_layout Itemize
+Take 
+\begin_inset Formula $\left\{ 0,x,x^{2},...,x^{n-1}\right\} $
+\end_inset
+
+ and compute the first 
+\begin_inset Formula $n$
+\end_inset
+
+ periods of the residual function:
+\begin_inset Formula 
+\[
+\int_{\Omega_{i}}x^{i}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This approach,
+ widely used in engineering works well for a low 
+\begin_inset Formula $n$
+\end_inset
+
+ (2 or 3).
+ 
+\end_layout
+
+\begin_layout Itemize
+However,
+ for higher orders,
+ its numerical performance is very low:
+ high orders of 
+\begin_inset Formula $x$
+\end_inset
+
+ are highly collinear and arise serious rounding error problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Hence,
+ moments are to be avoided as weight functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function IV:
+ Collocation or pseudospectral
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $f_{i}(x)=\delta(x-x_{i})$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\delta$
+\end_inset
+
+ is the dirac delta function and 
+\begin_inset Formula $x_{i}$
+\end_inset
+
+ are the collocation points.
+\end_layout
+
+\begin_layout Itemize
+This method implies that the residual function is zero at the 
+\begin_inset Formula $n$
+\end_inset
+
+ collocation points.
+ 
+\end_layout
+
+\begin_layout Itemize
+Simple to compute since the integral only needs to be evaluated in one point.
+ Specially attractive when dealing with strong nonlinearities.
+ 
+\end_layout
+
+\begin_layout Itemize
+A systematic way to pick collocation points is to use a density function:
+\begin_inset Formula 
+\[
+\mu_{\gamma}(x)=\frac{\Gamma(\frac{3}{2}-\gamma)\gamma}{(1-x^{2})^{\gamma}\sqrt{\pi}\Gamma(1-\gamma)}
+\]
+
+\end_inset
+
+and find the collocation points 
+\begin_inset Formula $x_{j}$
+\end_inset
+
+ as the solution to 
+\begin_inset Formula 
+\[
+\int_{-1}^{x_{j}}\mu_{\gamma}(x)dx=\frac{j}{n}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+,
+ the density function implies equi-spaced points.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function V:
+ Orthogonal collocation
+\end_layout
+
+\begin_layout Itemize
+Variation of the collocation method:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Basis functions are a set of orthogonal polynomials.
+ 
+\end_layout
+
+\begin_layout Itemize
+Collocation points given by the roots of the 
+\begin_inset Formula $n-th$
+\end_inset
+
+ polynomial.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Surprisingly good performance of orthogonal collocation methods.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function VI:
+ Galerkin or Rayleigh-Ritz
+\end_layout
+
+\begin_layout Itemize
+Define the weight function such that the residual is orthogonal to each of the basis functions.
+\begin_inset Formula 
+\[
+\int_{\Omega}\phi_{i}(x)H\left(\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)\right)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Galerkin is a highly accurate and robust but difficult to code.
+ 
+\end_layout
+
+\begin_layout Itemize
+If the basis functions are complete over 
+\shape italic
+the space of bounded measurable functions on a compact set
+\shape default
+,
+ then the Galerkin solution will converge pointwise to the true solution as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+\lim_{n\rightarrow\infty}\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)=d(x)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Experience suggests that a Galerkin approximation of order 
+\begin_inset Formula $n$
+\end_inset
+
+ is as accurate as a Pseudospectral 
+\begin_inset Formula $n+1$
+\end_inset
+
+ or 
+\begin_inset Formula $n+2$
+\end_inset
+
+ expansion.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Standard
+The relationship between Projection Methods such as the Finite Element Method (FEM) and Neural Networks lies primarily in the general area of approximation theory.
+ Both techniques are fundamentally ways of approximating complex functions or systems with simpler,
+ more tractable representations.
+\end_layout
+
+\begin_layout Itemize
+Function Approximation:
+ Both neural networks and FEM aim to approximate complex functions.
+ In FEM,
+ the complex function (often a PDE) is approximated by piecewise polynomials.
+ In contrast,
+ a neural network approximates a function through multiple layers of nonlinear transformations.
+ The fundamental idea is to capture the underlying pattern or mapping in the data.
+ 
+\end_layout
+
+\begin_layout Itemize
+Optimization:
+ Both approaches involve some form of optimization.
+ In FEM,
+ the coefficients of the polynomial basis functions are chosen to minimize the residual error in the equations.
+ In neural networks,
+ the weights and biases are updated iteratively to minimize a loss function that represents the discrepancy between the network's outputs and the true values.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Itemize
+Representation Learning:
+ Both methods can be seen as forms of representation learning.
+ The objective of FEM is to represent a complex system (usually a continuous physical system) in terms of simpler elements (finite elements).
+ Neural networks,
+ especially deep learning,
+ are also about representation learning,
+ as they transform the raw input data through multiple layers of computation,
+ thereby creating a hierarchy of learned features.
+ 
+\end_layout
+
+\begin_layout Itemize
+Nonlinearity:
+ Both methods are capable of dealing with nonlinearities.
+ FEM can handle nonlinear PDEs by using nonlinear basis functions or by linearizing the equations through methods like the Newton-Raphson method.
+ Neural networks inherently handle nonlinearities through the use of activation functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Standard
+While both neural networks and projection methods like FEM aim to approximate complex functions,
+ there are several important differences between the two,
+ and in some cases,
+ neural networks can offer distinct advantages:
+\end_layout
+
+\begin_layout Itemize
+Learning from Data:
+ The biggest advantage of neural networks is their ability to learn from data.
+ This is particularly valuable in situations where the underlying mathematical model is unknown or very complex.
+ In contrast,
+ projection methods like FEM typically require a known mathematical model of the system under study.
+ 
+\end_layout
+
+\begin_layout Itemize
+High-Dimensional & Complex Data:
+ Neural networks excel at handling high-dimensional and complex data,
+ such as images,
+ audio,
+ text,
+ or large datasets with many features.
+ This is a result of their hierarchical structure,
+ where each layer of the network can learn increasingly complex features of the input data.
+ FEM,
+ on the other hand,
+ can struggle with high-dimensional problems due to the so-called "curse of dimensionality".
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Itemize
+Nonlinearity:
+ Both FEM and neural networks can handle nonlinearity,
+ but neural networks do it more naturally via activation functions.
+ FEM requires special treatment like the use of nonlinear basis functions or iterative linearization methods to handle nonlinear problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Adaptive Learning:
+ Neural networks can continually learn and update their parameters as new data is received.
+ This makes them particularly useful in situations where the data changes over time,
+ or where continual learning is needed.
+ In contrast,
+ FEM does not inherently have this adaptability;
+ once the system is modeled and solved,
+ changes require a new solution of the system.
+ 
+\end_layout
+
+\begin_layout Itemize
+Universal Approximation:
+ Neural networks have the property of being "universal approximators",
+ meaning they can approximate any function given enough capacity (number of layers and neurons) and the right configuration.
+ FEM approximations are tied to the specific choice of basis functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Basis Function vs Activation Function
+\end_layout
+
+\begin_layout Itemize
+Basis Functions:
+ In projection methods,
+ basis functions are used to project a complex problem onto a simpler space where it can be solved more easily.
+ These basis functions are usually fixed,
+ well-defined mathematical functions like polynomials,
+ and they are chosen beforehand based on the specific characteristics of the problem at hand (e.g.,
+ continuity requirements,
+ boundary conditions).
+ Basis functions are combined in a weighted sum to approximate the solution,
+ with the weights often determined by solving a system of equations.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Basis Function vs Activation Function
+\end_layout
+
+\begin_layout Itemize
+Activation Functions:
+ In neural networks,
+ activation functions are applied to the linear transformation of the input data at each neuron in the network.
+ They introduce nonlinearity into the model,
+ allowing the neural network to capture complex patterns in the data.
+ Unlike basis functions,
+ activation functions are not chosen to satisfy any particular physical criteria or boundary conditions,
+ but rather are chosen based on their mathematical properties (like differentiability) and how well they work in practice for machine learning tasks.
+ Common examples include the sigmoid,
+ hyperbolic tangent,
+ and ReLU functions.
+\end_layout
+
+\begin_layout Itemize
+The connection between these two concepts lies in the fact that both are forms of basis functions in a broad sense:
+ they transform the input space to potentially make a problem easier to solve.
+ In neural networks,
+ the layers of transformations can be thought of as learning an appropriate basis for representing the data.
+ However,
+ these are learned from the data during the training process and are not fixed beforehand.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Solution methods based on NN
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The equilibrium conditions for the canonical optimal growth model can be characterized by the generalized Euler equation.
+\begin_inset Formula 
+\begin{equation}
+u'(c)=\beta\left[u'(c')\left(1-\delta_{k}+f'(k')\right)\right],\label{eq:euler_eq}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+In order to recast it as a machine learning problem,
+ we will define a slightly modified one as follows:
+\size scriptsize
+
+\begin_inset Formula 
+\begin{equation}
+\min_{g^{k}}\mathcal{L}\left(g^{k}\right)\equiv\frac{1}{N}\sum_{i=0}^{N}\left\{ \left[u'(c_{i})-\beta u'(c_{i}')\left(1-\delta_{k}+f'(k_{i}')\right)\right]-0\right\} ^{2},\label{eq:euler_nn}
+\end{equation}
+
+\end_inset
+
+
+\size default
+where 
+\begin_inset Formula $i$
+\end_inset
+
+ indexes different initial condition 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ coming from the stationary distribution,
+ 
+\begin_inset Formula $\mathcal{L}\left(g^{k}\right)$
+\end_inset
+
+ is the loss function and 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ is the unknown (to-be-determined) equilibrium policy function.
+ This boils down to find 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ such that 
+\begin_inset Formula 
+\begin{equation}
+\frac{d\mathcal{L}\left(g^{k}\right)}{dg^{k}}=0,\label{eq:euler_nn_foc}
+\end{equation}
+
+\end_inset
+
+where the derivative is with respect to functional equation and hence it is Frechet derivative.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The function 
+\begin_inset Formula $g^{k}(\cdot)$
+\end_inset
+
+ will be approximated by 
+\begin_inset Formula $2N$
+\end_inset
+
+ layer neural network
+\begin_inset Formula 
+\begin{equation}
+k\rightarrow\varGamma_{\gamma}(k)=\sigma_{N}\left(\mathbf{W}_{N}\cdot\left[...\sigma_{2}\left(\mathbf{W}_{2}\cdot\sigma_{1}\left(\mathbf{W}_{1}\cdot k+b_{1}\right)+b_{2}\right)...+b_{N}\right]\right),\label{eq:euler_nn_func-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathbf{W}_{n}$
+\end_inset
+
+ are weight matrixes and 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+ are bias vectors.
+ They are used to do linear adjustments.
+ While 
+\begin_inset Formula $\sigma_{n}$
+\end_inset
+
+ are nonlinear activation functions.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+Next,
+ we will use 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ and find the optimal 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to minimize the loss function via gradient descent.
+ 
+\begin_inset Formula 
+\begin{equation}
+\min_{\varGamma_{\gamma}}\mathcal{L}\left(\varGamma_{\gamma}\right).\label{eq:euler_nn_loss-1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Universal Approximation Theorem:
+ Whenever the activation function is bounded and non-constant,
+ a standard multilayer feedforward network can approximate any (Borel) measurable function arbitrarily well,
+ given that sufficiently many hidden units are considered.
+\end_layout
+
+\begin_layout Itemize
+It implies that we can find 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ by finding the optimal 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ minimizing the loss function,
+ and the corresponding 
+\begin_inset Formula $\varGamma_{\gamma}^{*}$
+\end_inset
+
+ will uniformly approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We find 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ via an iterative procedure.
+ Given 
+\begin_inset Formula $\gamma^{(j)}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\gamma^{(j+1)}$
+\end_inset
+
+ will be updated as follows:
+\begin_inset Formula 
+\begin{equation}
+\gamma^{(j+1)}=\gamma^{(j)}-\alpha^{learning}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma},\label{eq:euler_nn_update-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\alpha^{learning}$
+\end_inset
+
+ is the learning rate.
+ 
+\end_layout
+
+\end_deeper
+\end_body
+\end_document

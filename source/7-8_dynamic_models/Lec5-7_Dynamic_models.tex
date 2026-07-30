@@ -1,0 +1,4144 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+
+\makeatother
+
+\begin{document}
+\title{Workshop on AI, Machine Learning for Economists\\
+5-7: Solving Dynamic Equilibrium Models--VFI, Perturbation, Projection and Beyond}
+\author{Zhigang Feng}
+\date{\today\\
+
+}\makebeamertitle
+
+\begin{frame}{Outline}
+\begin{enumerate}
+  \item \textbf{Numerical Solutions of Dynamic Equilibrium Models} \\
+        \small Based on the framework of Santos (1998)
+  \item \textbf{Actor-Critic Algorithm (Reinforcement Learning)} \\
+        \small Solving dynamic models via iterative value and policy updates
+  \item \textbf{Euler Equation-Based Methods} \\
+        \small Perturbation and projection techniques (e.g., Galerkin, Collocation)
+  \item \textbf{Machine Learning Approaches} \\
+        \small Reframing the problem as a supervised/unsupervised learning task by constructing loss functions based on Euler equation residuals
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}{The basic framework}
+\begin{itemize}
+\item Almost any DP can be formulated as Markov decision process (MDP).
+But many economic problems cannot recast as a DP due to frictions,
+externalities, strategic behaviors etc. 
+\item An agent, given state $s_{t}\in S$ takes an optimal action $a_{t}\in A(s)$
+that determines current utility $u(s_{t},a_{t})$ and affects the
+distribution of next period’s state $s_{t+1}$ via a Markov chain
+$p(s_{t+1}|s_{t},a_{t})$. 
+\item The problem is to choose $\alpha=\{\alpha_{1},...,\alpha_{T}\}$,
+where $a_{t}=\alpha_{t}(s_{t})$, that solves 
+\[
+V(s)=\max_{\alpha}\mathbb{E}_{\alpha}\left\{ \sum_{t=0}^{T}\beta^{t}u(s_{t},a_{t})|s_{0}=s\right\} 
+\]
+\item The difficulty is that we are not looking for a set of numbers $a={a_{1},...,a_{T}}$
+but for a set of functions $\alpha=\{\alpha_{1},...,\alpha_{T}\}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The DP problem}
+\begin{itemize}
+\item DP simplifies the MDP problem, allowing us to find $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+using a recursive procedure. 
+\item Basically, it uses $V$ as a shadow price to map a stochastic/multiperiod
+problem into a deterministic/static optimization problem. 
+\item We are going to focus on infinite horizon problems, where V is the
+unique solution for the Bellman equation $V=B(V)$. 
+\item Where $B$ is called the Bellman operator, that is defined as:
+\[
+B(V)(s)=\max_{a}\left[u(s,a)+\beta\int V(s')p(s'|s,a)\right]
+\]
+\item $\alpha(s)$ is equal to the solution to the Bellman equation for
+each $s$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Bellman operator and the Bellman equation}
+\begin{itemize}
+\item We will review the mathematical foundations for the Bellman equation. 
+\item It has a very nice property: $B$ is a contraction mapping. 
+\item This will allow us to use some numerical procedures to find the solution
+to the Bellman equation recursively.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Computation: speed vs. accuracy}
+\begin{itemize}
+\item The approximating error $\varepsilon$ introduces a trade-off: better
+accuracy (lower $\varepsilon$) versus shorter time to find the solution
+(higher $\varepsilon$). 
+\item The time needed to find the solution also depends on the dimension
+of the problem: $d$. 
+\item We want the fastest method given a pair $(\varepsilon,d)$.
+\item Why do we want the fastest method? 
+\item Normally, this algorithms are nested into a bigger optimization algorithm.
+\item Hence, we will have to solve the Bellman equation for various values
+of the “structural” parameters defining $\beta$, $u$, and $p$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MDP definitions}
+\begin{itemize}
+\item A MDP is defined by the following objects: 
+\begin{itemize}
+\item A state space $S$. 
+\item An action space $A$. 
+\item A family of constraints $A(s)$ for $s\in S$. 
+\item A transition probability $p(ds\prime|s,a)=Pr(s_{t+1}=ds\prime|s_{t}=s,a_{t}=a)$. 
+\item A single period utility $u(s,a$). 
+\end{itemize}
+\item The agent problem is to choose $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+such that:
+\[
+\max_{\alpha}\int_{s_{0}}...\int_{s_{T}}[u(s_{t},\alpha_{t}(s_{t}))]p(ds_{t}|s_{t-1},\alpha(s_{t-1}))p_{0}(ds_{0})
+\]
+
+\begin{itemize}
+\item $p_{0}(ds_{0})$ is the probability distribution over the initial
+state. 
+\item This problem is very complicated: search over a set of functions $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+and make a $T+1$-dimension integral.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Bellman equation in the finite horizon problem}
+\begin{itemize}
+\item If $T<\infty$ (the problem has a finite horizon), DP is equivalent
+to backward induction. In the terminal period $\alpha_{T}$ is:
+\[
+\alpha_{T}(s_{T})=\arg\max_{\alpha_{T}\in A(s_{T})}u(s_{T},a_{T})
+\]
+and $V_{T}(s_{T})=u(s_{T},\alpha_{T}(s_{T}))$.
+\item For periods $t=1,...,T-1$, we can find $V_{t}$ and $\alpha_{t}$
+by recursion:
+\begin{align*}
+\alpha_{t}(s_{t}) & =\arg\max_{a_{t}\in A(s_{t})}\left[u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},a_{t})\right]\\
+V_{t}(s_{t}) & =u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},\alpha_{t}(s_{t}))
+\end{align*}
+\item It could be the case that $a_{t}=\alpha_{t}(s_{t},a_{t-1},s_{t-1},...)$
+depend on the whole history, but it can be shown that separability
+and the Markovian property of $p$ imply that $a_{t}=\alpha_{t}(s_{t})$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Bellman equation in the infinite horizon problem}
+\begin{itemize}
+\item If $T=\infty$, we do not have a finite state. 
+\item On the other hand, the separability and the Markovian property of
+$p$ imply that $a_{t}=\alpha(s_{t})$, that is, the problem has a
+stationary Markovian structure. 
+\item The optimal policy only depend on $s$, it does not depend on $t$. 
+\item Thus, the optimal stationary markovian rule is characterized by:
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+\item This equation is known as the Bellman equation. 
+\item It is a functional equation (mapping from functions to functions). 
+\item The function $V$ is the fixed point to this functional equation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Bellman equation in the infinite horizon problem}
+\begin{itemize}
+\item To determine existence and uniqueness, we need to impose: 
+\begin{enumerate}
+\item $S$ and $A$ are compact metric spaces. 
+\item $u(s,a)$ is jointly continuous and bounded. 
+\item $s\rightarrow A(s)$ is a continuous correspondence. 
+\end{enumerate}
+\item Let $\mathbb{B}(S)$ the Banach space of bounded, measurable real-valued
+functions on $S$. 
+\item Let $\parallel f\parallel=\sup_{s\in S}|f(s)|$ for $f\in\mathbb{B}(S)$
+be the sup norm. 
+\item The Bellman operator is:
+\[
+BV(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int W(s')p(ds'|s,a)\right]
+\]
+\item The Bellman equation is then a fixed point to the operator: $V=B(V)$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Bellman equation in the infinite horizon problem}
+\begin{itemize}
+\item Blackwell (1965) and Denardo (1967) show that the Bellman operator
+is a contraction mapping: for $W,V$ in $\mathbb{B}(S)$,
+\[
+\parallel B(V)-B(W)\parallel\leq\beta\parallel V-W\parallel
+\]
+\item Contraction mapping theorem: if $B$ is a contractor operator mapping
+on a Banach Space $\mathbb{B}$, then $B$ has an unique fixed point. 
+\item Blackwell’s theorem: the Stationary Markovian $\alpha$ defined by:
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+solves the associated MDP problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{A trivial example}
+\begin{itemize}
+\item Consider $u(s,a)=1$.
+\item Given that $u$ is constant, let us assume that $V$ is also constant. 
+\item If we substitute this result into the Bellman equation, we get:
+\[
+V=\max_{a\in A(s)}\left[1+\beta\int Vp(ds'|s,a)\right]
+\]
+\item And the unique solution is $V=\frac{1}{1-\beta}$. 
+\item Clearly, the MDP problem implies that $V=1+\beta+\beta^{2}+...$
+\item So, they are equivalent.
+\end{itemize}
+\end{frame}
+
+\section{A Numerical Dynamic Programming Algorithm}
+
+\begin{frame}{Numerical DP Algorithm}
+\begin{itemize}
+\item We have reviewed some theoretical background on dynamic programming.
+\item Now, we will discuss its numerical implementation. 
+\item Perhaps the most important solution algorithm to learn: 
+\begin{itemize}
+\item Wide applicability. 
+\item Many known results. 
+\item Template for other algorithms. 
+\end{itemize}
+\item Importance of keeping the “curse of dimensionality” under control.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Value function iteration}
+\begin{itemize}
+\item Well-known, basic algorithm of dynamic programming.
+\item We have tight convergence properties and bounds on errors. 
+\item Well suited for parallelization. 
+\item It will always (perhaps quite slowly) work. 
+\item How do we implement the operator?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Value function iteration}
+\begin{itemize}
+\item We begin with the Bellman operator:
+\[
+B(V)(s)=u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\]
+\item Specify $V^{(0)}$ and apply Bellman operator:
+\[
+V^{(1)}(s)=u(s,\alpha(s))+\beta\int V^{(0)}(s')p(ds'|s,\alpha(s))
+\]
+\item Iterate until convergence:
+\begin{align*}
+V^{(T)}(s) & =u(s,\alpha(s))+\beta\int V^{(T-1)}(s')p(ds'|s,\alpha(s))\\
+\parallel V^{(T)}-V^{(T-1)}\parallel & <tolw
+\end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Formulation of the Numerical Algorithm}
+
+\begin{itemize}
+\item Basic idea is restrict the set of functions to a finite-dimensional
+domain, which can be captured by a finite number of instructions.
+\item These functions will be defined over a compact domain $S$ via piecewise
+affine interpolation. Different interpolation schemes can be used.
+\item Our grid is a finite collection of simplices (in $R^{l}$ is the convex
+combination of $l+1$ points, so in $R$ it is an interval) $\{S^{j}\}$
+such that $\cup S^{j}=S,\:and\mbox{ \ensuremath{int(S^{i})\cap int(S^{j})=\textrm{Ø for all \ensuremath{i\neq j.}}}}$ 
+\item Also, we define a generic vertex by ($k^{j})$ and the mesh size as
+$h=max_{j}diam(S^{j}).$
+\item The space of functions we will employ, is
+\[
+{\normalcolor \mathcal{W}^{h}=\{V^{h}:S\rightarrow R\,\mbox{| \ensuremath{V^{h}} is bdd, continuous, and }}
+\]
+\[
+\ensuremath{DV^{h}}\mbox{ is constant in }\ensuremath{int(S^{j})\}.}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Formulation of the Numerical Algorithm}
+
+\begin{itemize}
+\item For a given grid $\{S^{j}\}$ with mesh size $h$ the following is
+the value function iteration algorithm
+
+\begin{enumerate}
+\item Initial step: select an accuracy level $TOLW$ and an initial guess
+$W_{0}^{h}\in\mathcal{W}^{h}.$
+\item Value function operator $T^{h}W_{n}^{h}$ can be defined at vertex
+point $k^{j}$ by
+\[
+W_{n+1}^{h}(k^{j})=\max_{k'}v(k^{j},k')+\beta W_{n}(k')
+\]
+\[
+s.t.\mbox{ \ensuremath{(k^{j},k')} feasible, and \ensuremath{k^{j},k'\in S.}}
+\]
+\item End of iteration: If $||W_{n+1}-W_{n}||\leq TOLW$ stop; else, increment
+$n$ by 1 and return to step 2
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Formulation of the Numerical Algorithm}
+
+\begin{itemize}
+\item Exact problem: 
+\[
+V(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]
+\]
+\item Approximated problem:
+\[
+\hat{V}(s)=\max_{a\in\hat{A}(s)}\left[u(s,a)+\beta\sum_{i=1}^{N}\hat{V}(s_{i}')p(ds_{i}'|s,a)\right]
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Discretization}
+
+\begin{itemize}
+\item Huge literature on numerical analysis on how to efficiently generate
+grids. 
+\item Two main issues: 
+\begin{itemize}
+\item How to select points $s_{i}$ .
+\item How to approximate $p$ by $\Pi_{N}$ .
+\end{itemize}
+\item See previous slides on:
+\begin{itemize}
+\item Interpolation;
+\item Approximation of AR(1);
+\item Numerical optimization
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Assumptions and implications}
+
+\begin{itemize}
+\item The state space is compact, and the feasible set for $\left(k,k'\right)$
+is convex.
+\item The ``indirect utility'' $v$ is continuous, and $C^{2}$ with bounded
+derivatives. Moreover, it satisfies a strong form of concavity: There
+exists a constant $\eta>0$ such that $v(k,k')+\frac{1}{2}\eta||k'||^{2}$
+is concave on $k,k'$
+\item Santos (1998): Optimal paths are interior.
+\item Theorem 3.1 and Corollary 3.2: These assumptions imply the true value
+function is $C^{2},$ and the policy function $C^{1}.$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Properties of the Numerical Algorithm}
+
+\begin{itemize}
+\item Lemma 4.1. Under our assumptions, the numerical algorithm has a unique
+limit $W^{h}\in\mathcal{W}^{h}.$ Further, this limit can be approached
+to arbitrary precision in a finite number of iterations (that is,
+for any $\epsilon>0$ there is $N<\infty:$ $sup_{k}|W_{\tilde{n}}^{h}-W^{h}|<\epsilon$
+for all $\tilde{n}>N).$
+\item Theorem 4.3. Let $W,g$ be the true value and policy functions (i.e.,
+the limit of the value function iteration operator without discretizing,
+and the corresponding policy) and $W^{h},g^{h}$ be the limit of the
+numerical algorithm above. Then, under our assumptions 
+\[
+||W-W^{h}||\leq\frac{M}{1-\beta}h^{2}
+\]
+\[
+||g(k^{j})-g^{h}(k^{j})||\leq\left(\frac{M}{1-\beta}\right)^{1/2}h\mbox{ for all \ensuremath{k^{j}.}}
+\]
+Where $M$ is a constant that depends on model primitives.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Intuition behind these results}
+
+Key for Theorem 4.3: If $T,T^{h}$ denote the value function iteration,
+and its discretized counterpart above, then
+
+$||W-W^{h}||=||TW-T^{h}W^{h}||\leq||TW-T^{h}W||+||T^{h}W-T^{h}W^{h}||$
+\[
+\leq||TW-T^{h}W||+\beta||W-W^{h}||
+\]
+
+Hence $||W-W^{h}||\leq\frac{||TW-T^{h}W||}{1-\beta}\leq\frac{\gamma h^{2}}{2(1-\beta)}$,
+where $\gamma$ is a bound on the second derivative of the true value
+function.
+\end{frame}
+
+\begin{frame}{Modifications to speed up the algorithm}
+
+\begin{itemize}
+\item Value function iteration is reliable, but it is very slow. A lot of
+iterations are needed, in general, to achieve $||W_{n+1}^{h}-W_{n}^{h}||$
+low enough.
+\item The number of iterations required is a function of how far the initial
+condition $W_{0}^{h}$ is from the actual fixed point of the operator.
+Since the true solution is ``close'' to the fixed point of the operator
+for any small $h$, the closer the initial guess is to the true solution,
+the closer we will converge.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Modifications to speed up the algorithm}
+
+\begin{itemize}
+\item Multigrid methods: solve the model under a relatively coarse grid
+with mesh size $h_{0},$ which results in a fixed point $W^{h_{0}}.$
+This function can then be used as initial condition for the value
+function iteration with a finer mesh size $h_{1}<h_{0}.$\medskip{}
+\item Explore certain properties of value and policy functions:
+\begin{itemize}
+\item monotonicity;
+\item concavity;\medskip{}
+\end{itemize}
+\item Endogenous grids.\medskip{}
+\item Reinforcement learning.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Improvement}
+
+\begin{itemize}
+\item In standard value iteration, each step involves updating the value
+function for all states in the state space. In contrast, Howard's
+improvement involves alternating between two steps: policy evaluation
+and policy improvement.
+\begin{itemize}
+\item In the policy evaluation step, the value of the current policy is
+calculated for each state. The value function is updated for each
+state according to the current policy. Once the policy evaluation
+step is complete, and the value function has been updated, the policy
+improvement step begins. 
+\item In the policy improvement step, the policy is updated by choosing
+the action that maximizes the expected value for each state, given
+the current value function.\medskip{}
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Improvement}
+\begin{itemize}
+\item The significant advantage of Howard's policy iteration is that the
+policy often converges to the optimal policy in fewer steps than it
+takes for the value function to converge in value iteration. Hence,
+it can be much more efficient, especially in problems with a large
+state space.
+\begin{itemize}
+\item Standard Value Iteration updates the value function in each iteration
+without waiting for it to converge. It only updates the policy once
+the value function has converged.
+\item Foundational algorithms in reinforcement learning, an area of machine
+learning that focuses on how an agent should act in an environment
+to maximize some notion of cumulative reward.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{DNN Based Value Function Iteration}
+
+
+%---------------------------------------
+% Slide 1: The Approximation of the Value Function
+%---------------------------------------
+\begin{frame}{Why Approximate the Value Function?}
+\begin{itemize}
+  \item In many dynamic equilibrium models (e.g., the optimal growth model), we need to solve
+    \[
+       V(k) \;=\; \max_{g(k)} \Big\{\, u\bigl(k, g(k)\bigr) \;+\; \beta \, V\bigl(f(k, g(k))\bigr)\Big\},
+    \]
+    where
+    \begin{itemize}
+      \item $k$ is the state (e.g., capital),
+      \item $g(k)$ is the policy (e.g., investment),
+      \item $u$ is the utility function (e.g., $\log$ utility),
+      \item $\beta$ is the discount factor.
+    \end{itemize}
+  \item Traditional methods (Chebyshev polynomials, finite elements, grid-based collocation) approximate $V(k)$ by discretizing the state space, but often suffer from the \textbf{curse of dimensionality}.
+  \item \textbf{Deep Neural Networks (DNNs)} can mitigate this by learning high-dimensional approximations more efficiently, given suitable training data (states and associated values).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 2: Approximating the Value Function with DNNs
+%---------------------------------------
+\begin{frame}{Approximating the Value and Policy Functions with DNNs}
+\begin{itemize}
+  \item We let 
+    \[
+      V(k) \approx \Gamma_{\gamma_v}(k), 
+      \quad 
+      g(k) \approx \Gamma_{\gamma_g}(k),
+    \]
+    where $\gamma_v$ and $\gamma_g$ are neural network parameters (weights and biases).
+  \item The idea is analogous to value function iteration:
+    \begin{enumerate}
+      \item Generate states $k \sim d(k)$ in the state space 
+            (where $d$ is some distribution or weighting measure).
+      \item Compute approximate target values or gradients for training:
+            \[
+              \hat{V}(k) \quad\text{or}\quad 
+              \nabla_{\gamma_g} \left\{ u(k,\Gamma_{\gamma_g}(k)) + \beta \, \Gamma_{\gamma_v}[f(k,\Gamma_{\gamma_g}(k))]\right\}.
+            \]
+      \item Train $\Gamma_{\gamma_v}$ or $\Gamma_{\gamma_g}$ using standard gradient-based methods to solve the relevant expectation-based objectives.
+    \end{enumerate}
+  \item This framework naturally handles high-dimensional $k$.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 3: One-Step (T=1) Value Function Update
+%---------------------------------------
+\begin{frame}{Value Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Fix a policy $g^{(n-1)}(k) = \Gamma_{\gamma_g}^{(n-1)}(k)$.
+  \item The one-step approximation for the value is:
+    \[
+      \hat{V}(k) 
+        \;=\; u\bigl(k, g^{(n-1)}(k)\bigr) 
+        \;+\; \beta\, \Gamma_{\gamma_v}^{(n-1)}\bigl(f(k, g^{(n-1)}(k))\bigr).
+    \]
+    \begin{itemize}
+      \item We are using $T_{sim}=1$ look-ahead for simplicity: immediate payoff plus approximate next-state value.
+    \end{itemize}
+  \item We then solve an \emph{expectation-based} least squares problem:
+    \[
+      \min_{\gamma_v^{(n)}} \; 
+        \mathbb{E}_{k \sim d(k)}\Bigl[\bigl(\Gamma_{\gamma_v}^{(n)}(k) - \hat{V}(k)\bigr)^2\Bigr],
+    \]
+    where $d(k)$ is the chosen state distribution (could be uniform, stationary, etc.).
+  \item In practice, this expectation is approximated by sampling states $\{k_i\}_{i=1}^{N_v}$ from $d(k)$:
+    \[
+      \min_{\gamma_v^{(n)}} \;
+         \frac{1}{N_v} \sum_{i=1}^{N_v} 
+         \Bigl(\Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)\Bigr)^2.
+    \]
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4: One-Step (T=1) Policy Function Update
+%---------------------------------------
+\begin{frame}{Policy Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Given $\Gamma_{\gamma_v}^{(n)}$, we improve the policy by solving:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \mathbb{E}_{k \sim d(k)}\Bigl[
+           u\bigl(k, \Gamma_{\gamma_g}^{(n)}(k)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k, \Gamma_{\gamma_g}^{(n)}(k))\bigr)
+         \Bigr].
+    \]
+    \begin{itemize}
+      \item Again, $T_{sim}=1$ for simplicity.
+      \item We typically solve this via gradient ascent methods applied to the neural net parameters $\gamma_g^{(n)}$.
+    \end{itemize}
+  \item Approximating by sample average:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \frac{1}{N_g}\sum_{i=1}^{N_g}\Bigl[
+           u\bigl(k_i, \Gamma_{\gamma_g}^{(n)}(k_i)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k_i, \Gamma_{\gamma_g}^{(n)}(k_i))\bigr)
+         \Bigr],
+    \]
+    where $\{k_i\}_{i=1}^{N_g} \sim d(k)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Choosing the Distribution $d(k)$ and Weights}
+\begin{itemize}
+  \item In the above, $\mathbb{E}_{k \sim d(k)}$ indicates an expectation with respect to the distribution or weighting measure $d(k)$.
+  \item Common choices:
+    \begin{itemize}
+      \item \textbf{Uniform distribution} on a bounded interval (simple, but may be inefficient for large state spaces).
+      \item \textbf{Stationary distribution} induced by an approximate policy (focuses on states the system is likely to visit).
+      \item \textbf{Adaptive or importance sampling} strategies to focus on high-value or high-uncertainty regions.
+    \end{itemize}
+  \item In practice, we often approximate the integral by a sample average:
+    \[
+      \mathbb{E}_{k \sim d(k)}[F(k)]
+      \;\approx\; \sum_{i=1}^N w_i F(k_i),
+      \quad \text{where} \sum_i w_i = 1.
+    \]
+  \item Weights $w_i$ may be uniform ($w_i = 1/N$) or adjusted to account for different sampling schemes.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 5: Bias-Variance Tradeoff of One-Step Methods
+%---------------------------------------
+\begin{frame}{Bias-Variance Tradeoff for $T_{sim} = 1$}
+\begin{itemize}
+  \item \(\mathbf{T_{sim}=1}\) approach:
+    \[
+      \hat {V}(k_i) \;\approx\; u\bigl(k_i,g^{(n-1)}(k_i)\bigr) + \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i,g^{(n-1)}(k_i))\bigr).
+    \]
+  \item \textbf{Pros:}
+    \begin{itemize}
+      \item Easy to implement and fast to sample/compute.
+      \item Lower \emph{variance} in target values \(\hat{V}(k_i)\).
+    \end{itemize}
+  \item \textbf{Cons:}
+    \begin{itemize}
+      \item Higher \emph{bias}: we rely heavily on the \emph{previous} value function approximation for future returns.
+      \item May converge more slowly or to a suboptimal policy if the approximation is poor.
+    \end{itemize}
+  \item A natural extension is to use \(\mathbf{T_{sim}}\)-step or multi-period look-ahead to reduce bias. This will, however, increase variance in the training targets.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (1/2)}
+\begin{itemize}
+  \item \textbf{Motivation:} Uniformly sampling \(\{k_i\}\) over a large domain can be highly inefficient:
+    \begin{itemize}
+      \item Many sampled states may be very unlikely to occur in practice.
+      \item This wastes model capacity on unimportant regions of the state space.
+    \end{itemize}
+  \item \textbf{Stationary Distribution Approach:}
+    \begin{itemize}
+      \item \emph{Simulate} the economy under the current or near-optimal policy for many periods.
+      \item Wait until the capital stock (or other state variables) converges to a \emph{stationary distribution}.
+      \item \emph{Draw training points} \(\{k_i\}\) from that distribution.
+    \end{itemize}
+  \item \textbf{Benefits}:
+    \begin{itemize}
+      \item \emph{Sample efficiency:} We focus on the part of the state space that truly matters for long-run outcomes.
+      \item Often converges faster because the DNN learns to approximate \(V(\cdot)\) and \(g(\cdot)\) well in the most relevant regions.
+      \item \emph{Law of Large Numbers:} By simulating long enough, the empirical distribution of states stabilizes, giving reliable samples without needing to handcraft a grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (2/2)}
+\begin{itemize}
+  \item \textbf{Why not Chebyshev or other grid-based methods here?}
+    \begin{itemize}
+      \item Chebyshev and finite-element methods typically \emph{must} approximate over the entire domain.
+      \item As dimensionality grows, covering the entire domain with a fine grid becomes infeasible (\emph{curse of dimensionality}).
+      \item In contrast, stationarity-based sampling zooms in on the \emph{likely} region of interest.
+    \end{itemize}
+  \item \textbf{Limitations:}
+    \begin{itemize}
+      \item \emph{Rare but important events} (e.g., extreme shocks or tail risks) may be under-represented or entirely missed if they have low probability but high impact.
+      \item If the system has multiple steady states or complex dynamics, a single stationary distribution might not capture important transient states.
+    \end{itemize}
+  \item \textbf{Possible Remedies:}
+    \begin{itemize}
+      \item Combine stationary distribution sampling with targeted sampling of rare states or shocks (sometimes called \emph{importance sampling}).
+      \item Conduct stress tests or out-of-distribution sampling separately to ensure the DNN’s performance does not degrade drastically in rare scenarios.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (1/3)}
+\begin{itemize}
+  \item \textbf{Recall One-Step Return:}
+    \[
+      \hat{V}(k_i) \;=\; 
+         u\bigl(k_i, g^{(n-1)}(k_i)\bigr) 
+         \;+\; \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i, g^{(n-1)}(k_i))\bigr).
+    \]
+    \(\Rightarrow\) \emph{Fast} but \emph{biased} if \(V(\cdot)\) is inaccurate.
+  \item \textbf{\(T_{sim}\)-Step Return Idea:}
+    \[
+      \hat{V}(k_i) \;=\;
+        \sum_{t=0}^{T_{sim}-1} \beta^t \, u\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)
+        \;+\; \beta^{T_{sim}}\, \Gamma_{\gamma_v}^{(n-1)}\bigl(k_{i,n}\bigr),
+    \]
+    where \(k_{i,t+1} = f\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)\).
+  \item \textbf{Pros \& Cons}:
+    \begin{itemize}
+      \item \(\mathbf{+}\) \emph{Lower bias}: uses actual simulated rewards over multiple steps.
+      \item \(\mathbf{-}\) \emph{Higher variance}: the simulated path can vary significantly, especially under uncertainty.
+    \end{itemize}
+  \item As \(n \to \infty\), we approximate the infinite horizon directly. But in practice, large \(n\) can be costly and noisy.
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (2/3)}
+\begin{itemize}
+  \item \textbf{Policy Function Update with \(T_{sim}\)-Step:}
+    \begin{itemize}
+      \item Similarly, when \emph{improving} the policy, we could maximize the \(n\)-step return plus the value function at the end of the \(n\)-step path:
+      \[
+        \max_{\gamma_g^{(n)}} 
+          \sum_{i=1}^{N_g}
+          \left[
+            \sum_{t=0}^{T_{sim}-1} \beta^t u\bigl(k_{i,t}, \Gamma_{\gamma_g}^{(n)}(k_{i,t})\bigr)
+            \;+\; 
+            \beta^{T_{sim}} \Gamma_{\gamma_v}^{(n)}(k_{i,n})
+          \right].
+      \]
+      \item This can potentially improve policy more significantly each iteration but also introduces more variability in gradients.
+    \end{itemize}
+    
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (3/3)}
+\begin{itemize}    
+\item \textbf{Uncertainty and the Role of Monte Carlo:}
+  \begin{itemize}
+    \item When the model includes stochastic elements or shocks, the future state evolves randomly.
+    \item Enumerating all possible future states or integrating over a high-dimensional shock space quickly becomes infeasible (another form of the curse of dimensionality).
+    \item \emph{Monte Carlo simulation} circumvents this by generating a large sample of \emph{realized} state-and-shock paths, and computing empirical averages to approximate expectations.
+    \item By drawing sufficiently many simulated paths \((k_{i,t}, \omega_{i,t}, \ldots)\), we can estimate the expected returns or value function without explicitly dealing with the full high-dimensional distribution.
+    \item DNNs then approximate the underlying functions (value or policy) from these simulated data points, relying on the law of large numbers for consistency.
+  \end{itemize}
+  \item \textbf{In Practice}:
+    \begin{itemize}
+      \item Choose \(T_{sim}\) to balance bias vs.\ variance.
+      \item Use parallel or GPU-based Monte Carlo to handle large simulation demands.
+      \item Combine with importance sampling if rare but influential shocks are of interest.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 8: Algorithm Summary
+%---------------------------------------
+\begin{frame}{Algorithm Summary}
+\begin{enumerate}
+  \item \textbf{Initialize:} 
+    \[
+      \Gamma_{\gamma_g}^{(0)}, \;\Gamma_{\gamma_v}^{(0)}.
+    \]
+  \item \textbf{Policy Evaluation (Value Function Update):}
+    \begin{itemize}
+       \item Generate training data \(\bigl\{k_i, \hat{V}(k_i)\bigr\}\) using either:
+         \begin{itemize}
+           \item \textbf{One-step} approach: \(T_{sim}=1\),
+
+           \item or a \(\mathbf{T_{\text{sim}}}\)-period Monte Carlo simulation for lower bias.
+         \end{itemize}
+       \item Solve
+         \[
+           \min_{\gamma_v^{(n)}}
+             \sum_i 
+             \bigl[
+                \Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)
+             \bigr]^2.
+         \]
+    \end{itemize}
+  \item \textbf{Policy Improvement (Policy Function Update):}
+    \begin{itemize}
+       \item Generate states \(\{k_i\}\) (e.g., from the stationary distribution).
+       \item Solve
+         \[
+           \max_{\gamma_g^{(n)}} 
+            \sum_i 
+            \bigl[
+               u(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)) 
+               + \beta\, \Gamma_{\gamma_v}^{(n)}(f(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)))
+            \bigr].
+         \]
+    \end{itemize}
+  \item \textbf{Check convergence} and repeat until \(\Gamma_{\gamma_g}\) and \(\Gamma_{\gamma_v}\) stabilize.
+\end{enumerate}
+\end{frame}
+
+
+
+
+%---------------------------------------
+% Slide X: Canonical Euler Equation
+%---------------------------------------
+\section{Euler Equation Based + ML}
+
+\begin{frame}{Euler Equation}
+\begin{itemize}
+  \item Capital accumulation: \(\displaystyle k' = g(k)\),  
+        consumption: \(c = f(k) + (1-\delta)k - g(k)\).
+  \item For CRRA utility \(u(c)=\frac{c^{1-\sigma}}{1-\sigma}\)  
+        and production \(f(k)=k^{\alpha} + (1-\delta)k\),  
+        the equilibrium satisfies
+        \[
+          u'(c)
+          \;=\;
+          \beta\,
+          u'\!\bigl(c'\bigr)\;
+          \Bigl[\alpha\,g(k)^{\,\alpha-1} + 1-\delta\Bigr].
+          \tag{EE}
+        \]
+  \item Goal: learn a policy \(g\) that makes the Euler residual
+        \(
+          \mathcal{R}(k\,;\,g)
+          \;=\;
+          u'(c)-
+          \beta\,u'(c')\bigl[\alpha g(k)^{\alpha-1}+1-\delta\bigr]
+        \)
+        vanish for all economically relevant \(k\).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+1: Casting the Euler Equation as a Learning Problem
+%---------------------------------------
+\begin{frame}{From Euler Residual to Loss Function}
+\begin{itemize}
+  \item Approximate the policy by a neural net  
+        \(\displaystyle g(k)\;\approx\;\Gamma_{\gamma_g}(k)\).
+  \item Sample \(k_i \sim d(k)\) (e.g.\ the stationary distribution used in the
+        earlier value-iteration slides).
+  \item Define the mean-squared Euler residual loss
+        \[
+          \mathcal{L}_g(\gamma_g)
+          \;=\;
+          \frac{1}{N}\sum_{i=1}^{N}
+          \bigl[
+            \mathcal{R}\bigl(k_i\,;\,\Gamma_{\gamma_g}\bigr)
+          \bigr]^2.
+          \tag{ML\,objective}
+        \]
+  \item Optimal policy parameters satisfy  
+        \(\displaystyle
+        \nabla_{\gamma_g}\,\mathcal{L}_g(\gamma_g^{\star}) = 0.
+        \)
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+2: Neural-Network Policy Approximation
+%---------------------------------------
+\begin{frame}{Neural Network for the Policy Function}
+\begin{itemize}
+  \item Two-hidden-layer MLP (64–64–1) with ReLU non-linearities:
+\end{itemize}
+\begin{equation*}
+  \boxed{
+    \Gamma_{\gamma_g}(k)=
+    \sigma_2
+    \Bigl(
+      W_{2}\,
+     \cdot  \sigma_1\!\bigl(
+        W_{1}\,k + b_{1}
+      \bigr)
+      + b_{2}
+    \Bigr),
+  }
+\end{equation*}
+\begin{itemize}
+  \item Output activation \(\sigma_1\) = \texttt{ReLU}, and \(\sigma_2\) = \texttt{Sigmoid};
+        we scale it to \([0,f(k)+(1-\delta)k-\varepsilon]\) so that
+        \(0 \le \Gamma_{\gamma_g}(k) \le f(k)+(1-\delta)k\).
+  \item All derivatives \(\partial \mathcal{L}_g /\partial \gamma_g\) needed in
+        the Euler residual are provided automatically by \texttt{autograd}.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+3: Training Loop and Convergence
+%---------------------------------------
+\begin{frame}{Minimising the Euler Residual Loss}
+\begin{itemize}
+  \item Initialise \(\gamma_g^{(0)}\); choose learning rate \(\alpha_g\).
+  \item \textbf{Repeat until convergence}
+        \begin{enumerate}
+          \item Draw a mini-batch \(\{k_i\}_{i=1}^{B}\).
+          \item Compute loss \(\mathcal{L}_g(\gamma_g)\) and its gradient
+                via back-propagation.
+          \item Gradient step
+                \[
+                  \gamma_g^{(j+1)}
+                  \;=\;
+                  \gamma_g^{(j)}
+                  - \alpha_g
+                  \,\nabla_{\gamma_g}\mathcal{L}_g\bigl(\gamma_g^{(j)}\bigr).
+                \]
+          \item Optionally resample \(k_i\) from the \emph{same}
+                distribution \(d(k)\) used earlier in value-iteration
+                slides (uniform grid, simulated stationary, or
+                importance-sampling mix).
+        \end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+
+
+%---------------------------------------
+% Slide: Case-Study Outline
+%---------------------------------------
+\section{Pytorch Implementation}
+\begin{frame}{VFI + DNN + RL}
+\begin{itemize}
+  \item \textbf{Goal}: Solve optimal-growth model
+        \begin{itemize}
+            \item \texttt{ValueNet} $\;\widehat V(k\,|\,\gamma_v)$
+            \item \texttt{PolicyNet} $\;\widehat g(k\,|\,\gamma_g)$
+        \end{itemize}
+  \item \textbf{Key steps}:
+        \begin{enumerate}
+          \item Network architecture
+          \item Bellman MSE evaluation
+          \item Policy gradient descent
+          \item Training loop
+        \end{enumerate}
+  \item Single Python file + JSON config
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Network Architecture
+%---------------------------------------
+\begin{frame}[fragile]{1--Network Architecture}  % Added [fragile] option
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+class ValueNet(nn.Module):
+    def __init__(self, nh=64):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1))
+    def forward(self, k): return self.net(k)
+
+class PolicyNet(nn.Module):
+    def __init__(self, alpha, eps, nh=64):
+        super().__init__()
+        self.alpha, self.eps = alpha, eps
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1), nn.Sigmoid())
+    def forward(self, k):
+        max_kp = torch.clamp(k**self.alpha - self.eps, 1e-9)
+        return self.net(k) * max_kp
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item \texttt{Sigmoid} ensures $g(k) \in [0, f(k)-\varepsilon]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Evaluation (Bellman Fit)
+%---------------------------------------
+\begin{frame}[fragile]{2--Policy Evaluation (Bellman MSE)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def value_update_step(self):
+        
+        self.value_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Current estimate: V(k)
+        v_current = self.value_net(k_batch)
+
+        # Next capital according to current policy
+        kp_batch = self.policy_net(k_batch)
+
+        # Bellman RHS: u + beta*V(k')
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch).detach()  # detach so we don't backprop through V(k') here
+        bellman_rhs = u_batch + self.beta * v_next
+
+        # MSE loss
+        loss = nn.functional.mse_loss(v_current, bellman_rhs)
+        loss.backward()
+        self.value_optimizer.step()
+
+        return loss.item()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\min_{\gamma_v}\mathbb{E}\!\left[(V - (u+\beta V'))^2\right]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Improvement (Gradient Ascent)
+%---------------------------------------
+\begin{frame}[fragile]{3--Policy Improvement (Gradient Descent)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def policy_step(self):
+       self.policy_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Proposed next capital
+        kp_batch = self.policy_net(k_batch)
+        # Evaluate the objective
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch)
+
+        # Mean objective
+        objective = torch.mean(u_batch + self.beta * v_next)
+
+        # We want to maximize -> so we minimize -objective
+        loss = -objective
+        loss.backward()
+        self.policy_optimizer.step()
+
+        # Return the positive objective for logging
+        return objective.item()
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\max_{\gamma_g}\mathbb{E}\bigl[u(k,\widehat g(k))+\beta \widehat V(\widehat g(k))\bigr]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Alternating Training Loop
+%---------------------------------------
+\begin{frame}[fragile]{4--Training Loop}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+ def train(self):
+        print(f"Training started on device={self.device}")
+        pbar = tqdm(range(self.n_epoch), desc="Outer Loop")
+
+        for _ in pbar:
+            # Value net update
+            for _ in range(self.n_inner_value):
+                v_loss = self.value_update_step()
+            self.value_losses.append(v_loss)
+
+            # Policy net update
+            for _ in range(self.n_inner_policy):
+                policy_obj = self.policy_update_step()
+            self.policy_objectives.append(policy_obj)
+
+            pbar.set_postfix({
+                "ValueLoss": f"{v_loss:.4e}",
+                "PolicyObj": f"{policy_obj:.4e}"
+            })
+\end{lstlisting}
+\end{frame}
+
+%---------------------------------------
+% Slide: Visualising Results
+%---------------------------------------
+\begin{frame}[fragile]{5--Visualization}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def plot_results(self):
+        with torch.no_grad():
+            # Evaluate the value function
+            V_eval = self.value_net(self.k_grid_eval).cpu().numpy()
+            # Evaluate the policy function
+            g_eval = self.policy_net(self.k_grid_eval).cpu().numpy()
+
+        # Plot Value Function
+        plt.figure(figsize=(12,5))
+        plt.subplot(1,2,1)
+        plt.plot(self.k_grid_eval.cpu().numpy(), V_eval, label="V(k)")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Value Function")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        # Plot Policy Function
+        plt.subplot(1,2,2)
+        plt.plot(self.k_grid_eval.cpu().numpy(), g_eval, label="g(k)", color="green")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Policy Function k'")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        plt.tight_layout()
+        plt.show()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+
+\end{frame}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Role \& Advantage of Reinforcement Learning }
+
+
+\begin{frame}{Actor-Critic Perspective}
+\begin{itemize}
+  \item The combination of:
+    \begin{itemize}
+      \item \textbf{Value function update}: \(\Gamma_{\gamma_v}^{(n)} \leftarrow \text{argmin}\, \|\Gamma_{\gamma_v}^{(n)} - \hat{V}\|^2\).
+      \item \textbf{Policy function update}: \(\Gamma_{\gamma_g}^{(n)} \leftarrow \text{argmax}\, \mathbb{E}[u + \beta V]\).
+    \end{itemize}
+  \item \(\Longrightarrow\) This is essentially an \textbf{Actor-Critic} algorithm:
+    \begin{itemize}
+      \item \(\Gamma_{\gamma_g}\) is the \emph{actor} (policy function),
+      \item \(\Gamma_{\gamma_v}\) is the \emph{critic} (value function).
+    \end{itemize}
+  \item In Reinforcement Learning (RL), actor-critic methods alternate between:
+    \[
+       \text{Policy Evaluation (Critic)} \quad\longleftrightarrow\quad
+       \text{Policy Improvement (Actor)}.
+    \]
+  \item We will discuss the RL perspective in more detail in a later \textbf{Lecture 10}.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why (Deep) Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Flexible Function Approximation with Neural Networks.}
+    \begin{itemize}
+        \item Traditional dynamic programming methods typically rely on \emph{functional approximation methods that require a structured grid}, 
+        such as polynomial expansions (e.g., Chebyshev) or piecewise polynomial interpolation.
+        \item As the dimension of the state space grows, the number of grid points needed for accurate approximation can increase exponentially---the so-called ``curse of dimensionality.'' Even sophisticated methods that use sparse grids (e.g., Smolyak’s algorithm) only partially mitigate this explosion of computational requirements, and can still become infeasible at moderate-to-high dimensions.
+        \item Deep neural networks, by contrast, do not require defining an exhaustive, structured grid. They can approximate high-dimensional 
+        value and policy functions directly, using parameters (weights/biases) that scale more gracefully with dimension.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}    
+    \item \textbf{Data Efficiency Through Generative Process and Sampling.}
+    \begin{itemize}
+        \item Reinforcement learning algorithms were originally developed for settings where the environment (i.e., model) is \emph{not} fully known a priori.
+        \item As a result, sophisticated data generating process and sampling strategies (e.g., trajectory rollouts) emerged to \emph{learn} both policies and value functions. 
+        \item In macroeconomic models, we often do know or hypothesize the environment,  but as the complexity of that environment increases---for example, 
+      in heterogeneous-agent settings---traditional solution methods can become computationally prohibitive or analytically intractable. 
+      \begin{itemize}
+        \item While a law of motion may be specified mathematically, 
+      it might not admit a closed-form solution for the evolution of the distribution--a state variable 
+      (e.g., except in special continuous-time cases that permit an analytic Kolmogorov Forward Equation). 
+       \item In such circumstances, RL-style data genetative techniques are especially valuable, 
+      as they can approximate the relevant regions of the state space 
+      without requiring a fully tractable analytical representation 
+      or an exhaustive grid-based approach.
+      \end{itemize}
+
+        \item This targeted approach to sampling can save substantial computation time compared to covering the entire domain via a uniform grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Parallel and Hardware Acceleration.}
+    \begin{itemize}
+        \item Neural network training is highly amenable to modern hardware such as GPUs and TPUs, since it relies on large-scale linear algebra (matrix multiplications) that can be parallelized efficiently.
+        \item While one can also parallelize standard DP algorithms (e.g., via MPI or multi-core CPU) by distributing grid points across workers, 
+        the underlying operations in grid-based DP may not leverage GPUs as effectively.
+        \item In contrast, RL-style methods combine batches of simulated data with gradient-based updates to the network, a pattern that fits well into GPU-accelerated frameworks such as TensorFlow or PyTorch.
+        \item Consequently, RL-based approaches can handle high-dimensional problems more smoothly, as the core update steps (forward/backward passes in the network) map directly onto GPU-friendly operations.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Exercise}
+\begin{itemize}
+  \item Carefully examine the code at the link below, which implements the canonical optimal growth model using an \emph{actor-critic} (policy/value iteration) approach as discussed.
+  \begin{itemize}
+    \item \url{https://www.dropbox.com/scl/fi/ocekb125ac9z3dqf5r5jr/opt_growth_vfi_nn.py?rlkey=696amt5vy49fbs27bzsijmyls&dl=0}
+  \end{itemize}
+  \item Your task is to \textbf{fine-tune the code} so that it produces a \emph{correct solution}.
+    \begin{itemize}
+      \item Verify correctness by setting the depreciation rate $\delta = 1$. 
+      \item Under this condition, compare the model’s output to the known analytical benchmark.
+    \end{itemize}
+  \item Hints:
+    \begin{itemize}
+      \item Pay attention to how states $k$ are sampled (the distribution or grid).
+      \item Ensure the value and policy neural networks are being updated properly (actor-critic steps).
+      \item Check hyperparameters (learning rate, number of epochs, network architecture, etc.) that might impact convergence.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Solution Methods Based on the Euler Equations}
+
+\begin{frame}{Euler equations}
+
+\begin{itemize}
+\item The Euler equation of the one sector growth model is
+\[
+\frac{1}{Ak_{t}^{\alpha}+(1-\delta)k_{t}-k_{t+1}}=\beta\frac{\alpha Ak_{t+1}^{\alpha-1}+1-\delta}{Ak_{t+1}^{\alpha}+(1-\delta)k_{t+1}-k_{t+2}}
+\]
+\item Further, because of the principle of optimality we know there is a
+unique $g(k)$ such that the sequence $\{k_{t}\},$ recursively generated
+by $k_{t+1}=g(k_{t})$, given $k_{0},$ solves the planner problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler equation residuals}
+\begin{itemize}
+\item Suppose we have an arbitrary $\tilde{g}(k)$ that satisfies, at all
+$k,$
+\[
+\frac{1}{Ak^{\alpha}+(1-\delta)k-\tilde{g}(k)}\approx\beta\frac{\alpha A(\tilde{g}(k))^{\alpha-1}+1-\delta}{A(\tilde{g}(k))^{\alpha}+(1-\delta)\tilde{g}(k)-\tilde{g}(\tilde{g}(k))}
+\]
+\item Can we say that $\tilde{g}(k)$ is a good approximation to the true
+solution of the model? See Santos ECTA 2000.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Euler equation residuals}
+\begin{itemize}
+\item Since small Euler equation residuals imply small approximation error
+the aim is to find a policy function $\hat{g}$ that achieves
+\[
+\max_{k}|v_{2}(k,\hat{g}(k))+\beta v_{1}(\hat{g}(k),\hat{g}(\hat{g}(k))|\leq\epsilon
+\]
+for our given choice of $\epsilon.$
+\item To make this computable, we have to work with policy functions that
+can be characterized by a finite vector of parameters, $\zeta\in R^{n}.$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Perturbation and Projection}
+
+\begin{itemize}
+\item Perturbation methods, pioneered by Judd and Guu (1997), take a Taylor
+approximation around a point where the system can be solved with arbitrary
+precision. This point typically corresponds to the deterministic steady
+state of the model. 
+\item Projection methods, developed by Judd (1992), aim instead at global
+approximations.
+\end{itemize}
+\end{frame}
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimal Growth Model via Perturbation}
+
+\begin{frame}
+\frametitle{Solving Functional Equations}
+\begin{itemize}
+\item We are interested in solving functional equations of the form:
+\[
+H(d, x, \theta) \;=\; 0,
+\]
+where \(d\) is an \textbf{unknown decision rule} we want to determine as a function of \((x,\theta)\).
+
+\item \textbf{Perturbation approach:} 
+  \begin{itemize}
+  \item We look for a solution \(d^n(x,\theta)\) expanded in a series (e.g., polynomial, power series) around a known point \((x_0,\theta_0)\).
+  \item Example of a polynomial expansion:
+  \[
+     d^n(x,\theta) \;=\; \sum_{i=0}^{n} \alpha_i\,(x - x_0)^i, 
+  \]
+  where \(\{\alpha_i\}\) depend on \(\theta\) or are further expanded in terms of \(\theta\).
+  \item Coefficients \(\{\alpha_i\}\) are determined by enforcing \(H(d^n(x,\theta), x, \theta) = 0\) \emph{to the desired order}.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+\begin{frame}
+\frametitle{Role of the Implicit Function Theorem}
+\begin{itemize}
+\item \textbf{Implicit Function Theorem (IFT):}
+  \begin{itemize}
+   \item Suppose we have \(H(d,x,\theta) = 0\) and at some point 
+   \((d_0, x_0, \theta_0)\), the partial derivative 
+   \(\frac{\partial H}{\partial d}(d_0, x_0, \theta_0)\neq 0\).
+   \item Then there exists a neighborhood of \((x_0,\theta_0)\) where we can solve for \(d\) \textbf{as a function} of \((x,\theta)\):
+   \[
+     d = f(x, \theta).
+   \]
+   \item In other words, the condition \(\frac{\partial H}{\partial d} \neq 0\) ensures \(\textit{local solvability}\).
+  \end{itemize}
+
+\item \textbf{Interpretation for Perturbation:}
+  \begin{itemize}
+   \item Once the IFT guarantees \(d=f(x,\theta)\) near \((x_0,\theta_0)\),
+         we can expand \(f\) in a power series or other functional approximation.
+   \item This is the core idea of “perturbation,” where we assume small deviations from \((x_0,\theta_0)\) and match terms order-by-order.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+\begin{frame}
+\frametitle{Why the Derivatives Matter}
+\begin{itemize}
+\item \textbf{Two different derivatives:}
+  \begin{enumerate}
+  \item \(\displaystyle \frac{\partial H}{\partial d}\) at \((d_0,x_0,\theta_0)\). 
+    \begin{itemize}
+      \item Must be nonzero for the IFT to hold.
+      \item Ensures we can \emph{locally} treat \(d\) as an explicit function of \((x,\theta)\).
+    \end{itemize}
+  \item \(\displaystyle \frac{\partial}{\partial (x,\theta)} \Bigl[H(d(x,\theta), x, \theta)\Bigr]\).
+    \begin{itemize}
+      \item After we know \(d = f(x,\theta)\) solves \(H(d, x, \theta)=0\), the function 
+      \[
+        G(x,\theta) \;=\; H\bigl(f(x,\theta),\,x,\,\theta\bigr)
+      \]
+      is identically zero for all \((x,\theta)\) (in the neighborhood).
+      \item Hence, \(\frac{\partial G}{\partial x} = \frac{\partial G}{\partial \theta} = 0\), because \(G\equiv0\).
+    \end{itemize}
+  \end{enumerate}
+  
+\item \textbf{No contradiction:}
+  \begin{itemize}
+    \item \(\frac{\partial H}{\partial d} \neq 0\) is about \emph{solvability in the \(d\)-direction}.
+    \item \(\frac{\partial G}{\partial (x,\theta)} = 0\) occurs because \(G(x,\theta)\equiv 0\) once we \emph{have} that solution \(d=f(x,\theta)\).
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+\begin{frame}
+\frametitle{Chain Rule and Matching Conditions}
+\begin{itemize}
+\item Define \(G(x,\theta) := H(f(x,\theta), x, \theta)\). Then \(G(x,\theta) \equiv 0\).
+\item By the chain rule:
+\[
+  \frac{\partial G}{\partial x}(x,\theta)
+   \;=\; \frac{\partial H}{\partial d}\bigl(f(x,\theta), x, \theta\bigr)\;
+          \frac{\partial f(x,\theta)}{\partial x}
+       \;+\; \frac{\partial H}{\partial x}\bigl(f(x,\theta), x, \theta\bigr).
+\]
+\[
+  \frac{\partial G}{\partial \theta}(x,\theta)
+   \;=\; \frac{\partial H}{\partial d}\bigl(f(x,\theta), x, \theta\bigr)\;
+          \frac{\partial f(x,\theta)}{\partial \theta}
+       \;+\; \frac{\partial H}{\partial \theta}\bigl(f(x,\theta), x, \theta\bigr).
+\]
+\item Since \(G \equiv 0\), these partial derivatives must be zero:
+\[
+  \frac{\partial G}{\partial x}(x,\theta) = 0, 
+  \quad
+  \frac{\partial G}{\partial \theta}(x,\theta) = 0.
+\]
+\item \textbf{Matching terms in a perturbation series:}  
+  \begin{itemize}
+    \item Expand \(f(x,\theta)\) in a series around \((x_0,\theta_0)\).
+    \item Plug into \(G(x,\theta)\) and match coefficients at each order to enforce these derivatives vanish.
+    \item Solve iteratively for the unknown coefficients of the series.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Perturbation Methods}
+\begin{itemize}
+\item When there is inequality constraints associated with Kuhn-Tuker conditions,
+we can do the following transformation.
+\item Consider the complementarity condition: 
+\begin{equation}
+a\geq0,\quad h\geq0,\quad\text{and}\quad ah=0,
+\end{equation}
+ where $a$ and $h$ are non-negative variables, and at least one
+of them must be zero. 
+\item The Fischer-Burmeister function for this condition is given by:
+\begin{equation}
+\Psi^{FB}(a,h)=a+h-\sqrt{a^{2}+h^{2}}=0.
+\end{equation}
+ This function behaves differently in various regions of the$(a,h)$
+space: 
+\begin{itemize}
+\item When $a>0$ and $h=0$, we have $\Psi^{FB}(a,0)=a-a=0$.
+\item When $a=0$ and $h>0$, we have $\Psi^{FB}(0,h)=h-h=0$. 
+\item When $a=0$ and $h=0$, we have $\Psi^{FB}(0,0)=0-0=0$.
+\end{itemize}
+\item In all these cases, the Fischer-Burmeister function satisfies the
+complementarity condition. However, for $a>0$ and $h>0$, the function
+yields a non-zero value, $\Psi^{FB}(a,h)<0$, due to the Cauchy-Schwarz
+inequality.
+\end{itemize}
+\end{frame}
+%
+%
+
+\begin{frame}
+
+\frametitle{Stochastic neoclassical growth model}
+
+\begin{align*}
+\max\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}\left\{ \log c_{t}\right\} \\
+c_{t}+k_{t+1}=e^{z_{t}}k_{t}^{\alpha},\forall t>0\\
+z_{t}=\rho z_{t-1}+\sigma\epsilon_{t},\epsilon_{t}\sim N(0,1)
+\end{align*}
+
+Equilibrium conditions:
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\alpha e^{z_{t+1}}k_{t+1}^{\alpha-1}\right\} \\
+c_{t}+k_{t+1} & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Solution and steady state}
+\begin{itemize}
+\item Exact solution (found by “guess and verify”):
+\begin{align*}
+c_{t} & =(1-\alpha\beta)e^{z_{t}}k_{t}^{\alpha}\\
+k_{t+1} & =\alpha\beta e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+\item Steady state is also easy to find:
+\begin{align*}
+k & =(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+c & =(\alpha\beta)^{\frac{\alpha}{1-\alpha}}-(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+z & =0
+\end{align*}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The goal}
+\begin{itemize}
+\item We are searching for decision rules:
+\[
+d=\begin{cases}
+c_{t}=c(k_{t},z_{t})\\
+k_{t+1}=k(k_{t},z_{t})
+\end{cases}
+\]
+\item Then we have: 
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+\item This is a system of functional equations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{A perturbation solution}
+\begin{itemize}
+\item Rewrite the problem in terms of perturbation parameter $\lambda$. 
+\item Different possibilities for $\lambda$. let try 
+\[
+z_{t}=\rho z_{t-1}+\lambda\sigma\epsilon_{t}
+\]
+
+\begin{itemize}
+\item when $\lambda=1$, the original model.
+\item when $\lambda=0$, deterministic case.
+\end{itemize}
+\item Now we are searching for the decision rules:
+\begin{align*}
+c_{t} & =c(k_{t},z_{t};\lambda)\\
+k_{t+1} & =k(k_{t},z_{t};\lambda)
+\end{align*}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Taylor’s theorem}
+\begin{itemize}
+\item We will build a local approximation around $(k,0;0)$.
+\item Given equilibrium conditions:
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+We will take derivatives with respect to $k_{t},z_{t}$, and $\lambda$
+and evaluate them around $(k,0;0)$. 
+\item Apply Taylor’s theorem and a version of the implicit-function theorem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why Perturb Around \(\lambda = 0\)?}
+\begin{itemize}
+  
+  \item \textbf{Idea of perturbation:}
+    \begin{itemize}
+      \item Expand the solution \(\bigl(c(k_t,z_t;\lambda),\,k(k_t,z_t;\lambda)\bigr)\)
+        around the \(\lambda=0\) case (the deterministic steady state).
+      \item Then treat \(\lambda\) as a “small” parameter controlling the shock size.
+      \item For \(\lambda \neq 0\), capture the effect of uncertainty in a Taylor expansion.
+    \end{itemize}
+
+  \item \textbf{Benefit:} By expanding around \(\lambda=0\), we see how a small amount
+    of uncertainty changes policy \emph{relative} to the deterministic solution.
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Taylor’s theorem}
+\begin{center}
+\begin{align*}
+c_{t} & =c\left(k_{t},z_{t};1\right)|_{k,0,0}=c\left(k,0;0\right)\\
+ & +c_{k}\left(k,0;0\right)\left(k_{t}-k\right)+c_{z}\left(k,0;0\right)z_{t}+c_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}c_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}c_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}c_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}c_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}c_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}c_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}c_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}c_{\lambda z}\left(k,0;0\right)\lambda z_{t}+\frac{1}{2}c_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Taylor’s theorem}
+\begin{center}
+\begin{align*}
+k_{t+1} & =k\left(k_{t},z_{t};1\right)|_{k,0,0}=k\left(k,0;0\right)\\
+ & +k_{k}\left(k,0;0\right)\left(k_{t}-k\right)+k_{z}\left(k,0;0\right)z_{t}+k_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}k_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}k_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}k_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}k_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}k_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}k_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}k_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}k_{\lambda z}\left(k,0;0\right)z_{t}+\frac{1}{2}k_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+\par\end{center}
+
+\end{frame}
+%
+
+%
+
+\begin{frame}{Defining \(\;F(k_t,z_t;\lambda)\;=\;0\)}
+\begin{itemize}
+  \item We rewrite the equilibrium conditions in a compact form:
+  \[
+    F(k_t, z_t; \lambda)
+    \;=\;
+    \begin{pmatrix}
+      \displaystyle
+      \frac{1}{c(k_t, z_t;\lambda)}
+      \;-\;
+      \beta\,\frac{\alpha\,e^{\rho\,z_t + \lambda\,\sigma\,\epsilon_{t+1}} \,
+            \bigl(k(k_t,z_t;\lambda)\bigr)^{\alpha-1}}{
+        c\Bigl(\!k\bigl(k_t,z_t;\lambda\bigr),\rho\,z_t + \lambda\,\sigma\,\epsilon_{t+1};\lambda\Bigr)
+      }
+      \\[1em]
+      c(k_t,z_t;\lambda)
+      + k(k_t,z_t;\lambda)
+      \;-\;
+      e^{z_t}\,k_t^{\alpha}
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+      0 \\[0.4em] 0
+    \end{pmatrix}.
+  \]
+  \item Equivalently, define
+  \[
+    F(k_t,z_t;\lambda)
+    \;=\;
+    H\Bigl(
+      c_t, \;c_{t+1}, \;k_t, \;k_{t+1}, \;z_t;\,\lambda
+    \Bigr),
+  \]
+  where
+  \[
+    H\!\Bigl(c_t, c_{t+1}, k_t, k_{t+1}, z_t;\lambda\Bigr)
+    =
+    H\Bigl(\,
+      c(k_t,z_t;\lambda), \;
+      c\bigl(k(k_t,z_t;\lambda),\,z_{t+1};\lambda\bigr), \;
+      k_t, \;
+      k(k_t,z_t;\lambda), \;
+      z_t;\,\lambda
+    \Bigr).
+  \]
+  
+  \item Denote $H_{i}$ as the partial derivative of $H$ with respect to
+the $i$ component and drop the evaluation at the steady state of
+the functions when we do not need it.
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{First-Order Derivatives of \(F\)}
+\begin{itemize}
+  \item Let \(F(k_t,z_t;\lambda) = \begin{pmatrix} F^1 \\ F^2 \end{pmatrix}\).
+    At the steady state \((k,0)\) and \(\lambda=0\), all partials must vanish:
+  \[
+    F_k(k,0;0) = \frac{\partial F}{\partial k}(k,0;0) = 0, \quad
+    F_z(k,0;0) = 0, \quad
+    F_{\lambda}(k,0;0) = 0.
+  \]
+  \item Concretely, each derivative is a combination of the partials of \(c\) and \(k\).
+    For example:
+    \[
+      F_k(k,0;0)
+      =
+      H_{1}\,c_{k} \;+\;
+      H_{2}\,\bigl(\dots\bigr)
+      \;+\;
+      H_{3}
+      \;+\;
+      H_{4}\,k_k
+      \;=\;0,
+    \]
+    and similarly for \(F_z, F_{\lambda}\).
+  \item Because \(F\equiv 0\) for \emph{all} \((k_t,z_t,\lambda)\) in a neighborhood
+    of the steady state, all these partial derivatives must be zero as well
+    (the function is identically zero).
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{First-order approximation}
+\begin{itemize}
+\item We take derivatives of $F(k_{t},z_{t};\lambda)$ around $k$, $0$,
+and $0$.
+\item Because $F(k_{t},z_{t};\lambda)$ must be equal to zero for any possible
+values of $k_{t}$ , $z_{t}$ , and $\lambda$, the derivatives of
+any order of $F$ must also be zero.
+\begin{itemize}
+\item Suppose we have a function $H(d,x,\theta)=0$, which defines $d$
+implicitly as a function of $x$ and $\theta$. The implicit function
+theorem states that if $H$ is continuously differentiable and the
+derivative of $H$ with respect to $d$ is nonzero at a particular
+point (say, $d_{0},x_{0},\theta_{0}$), then in some neighborhood
+of $(x_{0},\theta_{0})$, there exists a function $d=f(x,\theta)$
+that satisfies $H(d,x,\theta)=0$. In other words, we can express
+$d$ explicitly as a function of $x$ and $\theta$ near the point
+$(x_{0},\theta_{0})$.
+\item Furthermore, the function $H(d(x,\theta))$ = 0 is equal to zero for
+all values of $x,\theta$, then it is a constant function (equal to
+zero). The derivative of a constant function is zero, since the rate
+of change is zero: $H_{x}=H_{\theta}=0$.
+\end{itemize}
+\item Hence:
+\begin{align*}
+F_{k}(k,0;0) & =H_{1}c_{k}+H_{2}c_{k}k_{k}+H_{3}+H_{4}k_{k}=0\\
+F_{z}(k,0;0) & =H_{1}c_{z}+H_{2}\left(c_{k}k_{z}+c_{z}\rho\right)+H_{4}k_{z}+H_{5}=0\\
+F_{\lambda}(k,0;0) & =H_{1}c_{\lambda}+H_{2}\left(c_{k}k_{\lambda}+c_{\lambda}\right)+H_{4}k_{\lambda}+H_{6}=0
+\end{align*}
+\end{itemize}
+\end{frame}
+%
+
+%---------------------------------------------------------------------------------
+\begin{frame}{First-Order Approximation: Six Unknowns, but Two Disappear (1/2)}
+\begin{itemize}
+  \item \textbf{Six unknowns at linear order.}
+    \begin{itemize}
+      \item When we expand the policy functions 
+            \(\{\,c(k_t,z_t;\lambda),\, k(k_t,z_t;\lambda)\}\)
+            around \((k,0,\lambda=0)\), we introduce the partial derivatives:
+        \[
+          \bigl\{\,c_{k},\,c_{z},\,c_{\lambda},\,k_{k},\,k_{z},\,k_{\lambda}\bigr\}.
+        \]
+      \item Thus, \emph{a priori}, we have 6 unknown coefficients.
+    \end{itemize}
+
+  \item \textbf{The condition on \(\lambda\)-derivatives:} 
+    \[
+      F_{\lambda}(k,0;0)
+      \;=\;
+      H_{1}\,c_{\lambda}
+      \;+\;
+      H_{2}\,\bigl(c_{k}\,k_{\lambda} + c_{\lambda}\bigr)
+      \;+\;
+      H_{4}\,k_{\lambda}
+      \;+\;
+      H_{6}
+      \;=\;0.
+    \]
+    \begin{itemize}
+      \item This is \emph{linear} in \(\{c_{\lambda}, k_{\lambda}\}\).
+      \item If it is also \emph{homogeneous} (no constant term),
+        then the only solution is \(c_{\lambda} = k_{\lambda} = 0\).
+    \end{itemize}
+  \item \textbf{Implication:} 
+    \(\;c_{\lambda}=k_{\lambda}=0\;\Rightarrow\;\)
+    certainty equivalence at first order (no precautionary effect).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------------------------
+\begin{frame}{Why \(\;H_6 = 0\;\) and the System is Homogeneous (2/2)}
+\begin{itemize}
+  \item \textbf{Meaning of \(H_6\):}
+    \begin{itemize}
+      \item \(H_6\) is the term in \(F_{\lambda}\) that might act like a constant 
+            (i.e., it does not multiply \(c_{\lambda}\) or \(k_{\lambda}\)).
+      \item Often arises from the partial derivative of the equilibrium condition 
+            w.r.t.\ \(\lambda\) at \((k,0,\lambda=0)\).
+    \end{itemize}
+
+  \item \textbf{Why \(H_6\) typically evaluates to zero at the steady state:}
+    \begin{itemize}
+      \item At \(\lambda=0\), the model is deterministic with 
+            \(\mathbb{E}[\epsilon_{t+1}]=0\).
+      \item A “small” shock has no \emph{linear} effect on the system at the steady 
+            state, so the first-order term in \(\lambda\) drops out.
+      \item This leaves no free constant in the \(\lambda\)-derivative equation.
+    \end{itemize}
+
+  \item \textbf{Consequence:} 
+    \begin{itemize}
+      \item The equation becomes \emph{fully homogeneous} in 
+            \(\bigl\{c_{\lambda},\,k_{\lambda}\bigr\}\).
+      \item The unique non-degenerate solution is \(c_{\lambda}=0, k_{\lambda}=0\).
+      \item \(\implies\) \emph{Certainty equivalence} at linear order.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+%---------------------------------------------------------------------------------
+\begin{frame}{Why Exactly Four Equations Remain? (Role of \(F=0\))}
+\begin{itemize}
+  \item Recall \(F\) is a \emph{vector} of two equilibrium conditions:
+    \[
+      F(k_t,z_t;\lambda)
+      \;=\;
+      \begin{pmatrix} F^1 \\[3pt] F^2 \end{pmatrix}
+      =
+      \begin{pmatrix} 0 \\[3pt] 0 \end{pmatrix}.
+    \]
+  \item When we differentiate around \((k,0;0)\),
+    \begin{align*}
+      F_{k}(k,0;0) &= 0 
+        \quad\Longrightarrow\quad 
+        F^1_{k}=0 \;\;\text{and}\;\; F^2_{k}=0, \\[6pt]
+      F_{z}(k,0;0) &= 0
+        \quad\Longrightarrow\quad 
+        F^1_{z}=0 \;\;\text{and}\;\; F^2_{z}=0.
+    \end{align*}
+    \begin{itemize}
+      \item Each derivative (\(F^1_k, F^2_k, F^1_z, F^2_z\)) is one scalar equation.
+      \item Hence, 4 scalar equations in total.
+    \end{itemize}
+  \item After discarding \(c_{\lambda}, k_{\lambda}\) (both zero), we have exactly four remaining unknowns:
+    \[
+      c_{k},\; c_{z},\; k_{k},\; k_{z}.
+    \]
+  \item So these 4 equations solve for those 4 partial derivatives.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+\section{Blanchard–Kahn (1980)}
+
+
+\begin{frame}
+\frametitle{The Blanchard–Kahn conditions}
+
+\textbf{Objective:} Provide explicit conditions ensuring existence and uniqueness of solutions to linear rational expectation models.
+
+\vspace{0.5em}
+Consider a linearized rational expectations model expressed as:
+\begin{align*}
+A x_{t+1|t} &= B x_{t} + Cz_{t},\\
+z_{t+1} &= \rho z_t + \epsilon_{t+1}, \quad \epsilon_{t+1}\sim N(0,\sigma^{2}),
+\end{align*}
+where $x_t$ includes state and control variables, and $z_t$ is the exogenous state.
+
+\vspace{0.5em}
+\textbf{Key Idea:} Eigenvalue decomposition of system matrices determines stability and uniqueness of equilibrium.
+
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}
+\frametitle{Applying Blanchard–Kahn to the Stochastic Growth Model}
+
+Recall the linearized stochastic growth model around the steady state $(k,c,z)=(k^*, c^*,0)$:
+
+\begin{align*}
+\hat{k}_{t+1} &= a_{11}\hat{k}_t + a_{12} z_t + a_{13}\hat{c}_t,\\
+0 &= a_{21}\hat{k}_t + a_{22} z_t + a_{23}\hat{c}_t,\\
+z_{t+1} &= \rho z_t + \sigma \epsilon_{t+1}, \quad \epsilon_{t+1}\sim N(0,1),
+\end{align*}
+
+where hats ($\hat{k}_t, \hat{c}_t$) denote deviations from steady state.
+
+\vspace{0.5em}
+Express in matrix form:
+\[
+\begin{pmatrix}
+\hat{k}_{t+1} \\ 0
+\end{pmatrix}
+=
+\begin{pmatrix}
+a_{11} & a_{13} \\a_{21} & a_{23}
+\end{pmatrix}
+\begin{pmatrix}\hat{k}_t \\ \hat{c}_t\end{pmatrix}
++
+\begin{pmatrix}a_{12} \\ a_{22}\end{pmatrix}z_t
+\]
+
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}
+\frametitle{Eigenvalues and Stability (Stochastic Growth Model)}
+
+Define the transition matrix:
+
+\[
+A = \begin{pmatrix}
+a_{11} & a_{13} \\a_{21} & a_{23}
+\end{pmatrix}
+\]
+
+Compute eigenvalues $\lambda_1, \lambda_2$ of matrix $A$:
+
+\begin{itemize}
+\item Stability requires $|\lambda|<1$.
+\item Unstable eigenvalues ($|\lambda|>1$) indicate explosive dynamics.
+\end{itemize}
+
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}
+\frametitle{Eigenvalues and Stability (Stochastic Growth Model)}
+
+
+The eigenvalues determine the dynamic behavior of the model:
+\begin{itemize}
+  \item Predetermined variables (capital, $k_t$) must evolve smoothly.
+  \item Control variables (consumption, $c_t$) must adjust instantly to ensure bounded paths.
+\end{itemize}
+
+For this model:
+\begin{itemize}
+\item One predetermined state variable: $k_t$.
+\item One non-predetermined control variable: $c_t$.
+\end{itemize}
+
+\textbf{Blanchard–Kahn criterion:} Exactly one unstable eigenvalue is required for uniqueness and stability.
+
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}
+\frametitle{Interpreting Blanchard–Kahn Conditions}
+
+\textbf{Scenarios based on eigenvalues:}
+
+\begin{enumerate}
+\item \textbf{Uniqueness:} Exactly one eigenvalue outside the unit circle.
+\item \textbf{Indeterminacy:} No eigenvalues outside the unit circle (multiple solutions exist).
+\item \textbf{Non-existence:} More eigenvalues outside the unit circle than control variables (no stable solution exists).
+\end{enumerate}
+
+\vspace{0.5em}
+\textbf{Economic intuition:}
+\begin{itemize}
+\item Capital ($k_t$), a predetermined variable, cannot adjust immediately.
+\item Consumption ($c_t$), a jump variable, adjusts instantly to avoid explosive dynamics.
+\item One unstable eigenvalue ensures exactly one control variable adjustment, guaranteeing a unique equilibrium path.
+\end{itemize}
+
+\end{frame}
+
+%-----------------------------------------------
+
+\begin{frame}{Summary: Blanchard–Kahn in practice (Growth Model)}
+
+\textbf{Practical Steps:}
+\begin{itemize}
+\item Compute steady state $(k^*, c^*)$.
+\item Linearize Euler equation and resource constraint.
+\item Formulate the system in matrix form.
+\item Compute eigenvalues of the system matrix.
+\item Verify eigenvalue condition (exactly one eigenvalue outside unit circle).
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{Result:} Explicit condition ensuring the existence and uniqueness of the equilibrium solution.
+\end{frame}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Higher Order}
+
+
+%
+\begin{frame}
+
+\frametitle{Second-order approximation}
+\begin{itemize}
+\item We take second-order derivatives of $F(k_{t},z_{t};\lambda)$ around
+$\left(k,0,0\right)$:
+\begin{align*}
+F_{kk}(k,0;0) & =0\\
+F_{kz}(k,0;0) & =0\\
+F_{k\lambda}(k,0;0) & =0\\
+F_{zz}(k,0;0) & =0\\
+F_{z\lambda}(k,0;0) & =0\\
+F_{\lambda\lambda}(k,0;0) & =0
+\end{align*}
+\item We substitute the coefficients that we already know. A linear system
+of 12 equations on 12 unknowns.
+\item We have the term $\frac{1}{2}c_{\lambda\lambda}(k,0,0)$, which captures
+precautionary behavior.
+\item We can continue the iteration for as long as we want. And the procedure
+is recursive!
+\end{itemize}
+\end{frame}
+%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Solving the Dynamic Problem via Projection}
+
+\begin{frame}
+\frametitle{\textbf{Model Setup}}
+
+\begin{itemize}
+    \item The economic model consists of:
+    \begin{enumerate}
+        \item \textbf{Households}: Choose consumption \( c_t \) and labor \( l_t \) to maximize utility.
+        \item \textbf{Firms}: Produce output using capital \( k_t \), labor \( l_t \), and productivity \( z_t \).
+        \item \textbf{Aggregate Conditions}: Include resource constraints and the law of motion for capital.
+    \end{enumerate}
+    
+    \item The equilibrium system is characterized by the following equations:
+    \[
+    \begin{aligned}
+        \text{(Euler Equation)} & \quad \frac{1}{c_{t}} = \beta\,\mathbb{E}_{t}\!\Biggl[\frac{1}{c_{t+1}}\Bigl(1 + \alpha\,k_{t+1}^{\alpha-1} (e^{z_t} l_t)^{1-\alpha} - \delta \Bigr) \Biggr], \\[6pt]
+        \text{(Labor Supply)} & \quad \psi\,\frac{c_t}{1 - l_t} = (1-\alpha)\,k_{t+1}^{\alpha} (e^{z_t} l_t)^{-\alpha} \frac{1}{l_t}, \\[6pt]
+        \text{(Resource Constraint)} & \quad c_t + k_{t+1} = k_t^\alpha (e^{z_t} l_t)^{1-\alpha} + (1-\delta) k_{t}, \\[4pt]
+        \text{(Productivity Shock)} & \quad z_{t} = \rho\,z_{t-1} + \epsilon_{t}.
+    \end{aligned}
+    \]
+
+    \item \textbf{Objective:} Find a \emph{decision rule} \( d(x) \) that satisfies the system:
+    \[
+    H(d) = 0, \quad \text{where } d(x) \text{ represents optimal choices, e.g., } k_{t+1} = d(k_t, z_t), \quad l_t = \dots
+    \]
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Projection: The Core Concept}
+\begin{itemize}
+\item \textbf{Key idea}: Approximate the unknown function \(d(x)\) by restricting it to a finite-dimensional subspace of functions.
+\[
+  d^{n}(x;\theta) \;=\; \sum_{i=0}^{n} \theta_{i}\,\psi_{i}(x),
+\]
+where
+\begin{itemize}
+  \item \(\{\psi_i(x)\}\) is a chosen \emph{basis} (e.g., polynomials, splines, orthogonal polynomials).
+  \item \(\{\theta_i\}\) are the unknown coefficients to be solved for.
+  \item Instead of using fixed basis functions \( \psi_i(x) \), we can also approximate \( d(x) \) using a neural network:
+        \[
+        d^n(x; \theta) = \mathcal{N}(x; \theta),
+        \]
+        where \( \mathcal{N}(x; \theta) \) is a deep neural network with trainable weights \( \theta \).
+
+\end{itemize}
+\item The term \textbf{“projection”} arises because we:
+  \begin{enumerate}
+    \item \emph{Project} the infinite-dimensional problem onto a finite-dimensional space.
+    \item \emph{Enforce} that the residual \(R(x;\theta) = H(d^n(x;\theta))\) is “small” or zero in that finite-dimensional sense.
+  \end{enumerate}
+\end{itemize}
+\end{frame}
+%
+
+%-----------------------------------------------------------
+\begin{frame}
+\frametitle{Why “Projection”? Mathematical Intuition}
+\begin{itemize}
+\item The true solution \(d(x)\) might belong to a large function space (e.g., \(C^1\)(Continuously Differentiable Functions), \(L^2\) (Square-Integrable Functions), etc.).
+\item By picking a \(\{\psi_i(x)\}\) basis, we reduce the problem to \(\theta = (\theta_0,\ldots,\theta_n)\), a \textbf{finite} number of parameters.
+\item We then choose \(\theta\) to ensure the equation \(H(d^n)\) is satisfied in a \emph{projected sense}, for example:
+  \begin{itemize}
+    \item \textbf{Collocation}: \(R(x_j;\theta) = 0\) at selected points \(\{x_j\}\).
+    \item \textbf{Galerkin / Orthogonality}: \(\langle R(\cdot;\theta), \psi_i(\cdot)\rangle = 0\) for \(i=0,\ldots,n\).
+    \item \textbf{Least Squares}: Minimize \(\|R(\cdot;\theta)\|\) over the domain.
+  \end{itemize}
+\item Projected means that we are not enforcing \( H(d^n) = 0 \) everywhere in the (potentially infinite) domain. Instead, we ensure the \textbf{error or residual is small or zero} in a finite set of conditions (points, inner products, norms).  This allows us to handle otherwise \textit{infinite-dimensional} problems using only a finite number of parameters.
+\item This approach yields a \emph{global} solution (valid over the entire domain of \(x\)) provided the basis and projection scheme are suitably chosen.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+\begin{frame}
+\frametitle{Projection Method: Pros and Cons}
+\begin{itemize}
+\item \textbf{Pros}:
+  \begin{itemize}
+    \item A \textbf{global} solution valid over the entire state space (not just near a point).
+    \item Flexible in handling highly nonlinear structures, since you’re not linearizing around one point.
+  \end{itemize}
+\item \textbf{Cons}:
+  \begin{itemize}
+    \item Potentially \textbf{high computational cost}, especially in multidimensional problems (\(\Rightarrow\) “curse of dimensionality”).
+    \item Need to choose a suitable set of basis functions \(\{\psi_i\}\) and a robust method to handle the residual.
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Projection vs. Perturbation}}
+
+\begin{itemize}
+    \item \textbf{Perturbation Method}:
+    \begin{itemize}
+        \item \emph{Local Expansion}:  
+        Expand around a known point (e.g., steady state) using a Taylor or polynomial series.
+        \item \emph{Speed and Simplicity}:  
+        \begin{itemize}
+            \item \textbf{Fast to compute} and easy to implement.
+            \item Valid primarily \textbf{near the expansion point}.
+        \end{itemize}
+        \item \emph{High-Dimensional Feasibility}:  
+        \begin{itemize}
+            \item Typically more \textbf{tractable} for large state spaces, since only local information is used.
+            \item Accuracy \textbf{degrades} as you move away from the expansion point.
+        \end{itemize}
+    \end{itemize}
+    
+    \item \textbf{Projection Method}:
+    \begin{itemize}
+        \item \emph{Global Approximation}:  
+        \begin{itemize}
+            \item Approximates \( d(x) \) over the \textbf{entire domain} using basis functions.
+            \item No assumption of being close to a particular point.
+        \end{itemize}
+        \item \emph{Residual Minimization or Orthogonality}:  
+        \begin{itemize}
+            \item Uses techniques like \textbf{Galerkin}, \textbf{Collocation}, or \textbf{Least Squares}.
+            \item Ensures the \textbf{residual} is small or zero \textbf{globally}.
+        \end{itemize}
+        \item \emph{Computational Cost}:  
+        \begin{itemize}
+            \item May suffer from the \textbf{curse of dimensionality} in large-scale problems.
+            \item Generally more \textbf{accurate} over wide ranges of the state space.
+        \end{itemize}
+    \end{itemize}
+    
+    \end{itemize}
+
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Algorithm}
+\begin{itemize}
+\item Define $n+1$ known linearly independent functions $\psi_{i}:\Psi\rightarrow\mathbb{R}^{m}$,
+where $n<\infty$, where $\psi_{0}(\cdot)$,..., $\psi_{n}(\cdot)$
+are the basis functions .
+\item Define a vector of coefficients $\theta=[\theta_{0},\theta_{1},...,\theta_{n}]$.
+\item Define a combiniation of the basis functions and the $\theta$'s
+\[
+d^{n}(\cdot;\theta)=\sum_{i=0}^{n}\theta_{i}\psi_{i}(\cdot)
+\]
+\item Plug $d^{n}(\cdot;\theta)$ into $H()$ to find the residual equation:
+\[
+R(\cdot;\theta)=H\left(d^{n}(\cdot;\theta)\right)
+\]
+\item Find $\hat{\theta}$ that minimize the residual equation under some
+metrics:
+\[
+\hat{\theta}=\arg\max_{\theta}\rho\left[R(\cdot;\theta)\right]
+\]
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Algorithm}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{projection_1}
+\par\end{center}
+
+\end{frame}
+%
+
+\section{The Choice of Basis Functions}
+\begin{frame}
+
+\frametitle{Two issues}
+\begin{itemize}
+\item We need to decide: 
+\begin{itemize}
+\item Which basis we use? 
+\begin{enumerate}
+\item Pick a global basis \ensuremath{\Rightarrow} spectral methods. 
+\item Pick a local basis \ensuremath{\Rightarrow} finite elements methods.
+\end{enumerate}
+\item How do we “project”? 
+\end{itemize}
+\item Different choices in 1 and 2 will result in slightly different projection
+methods. 
+\item We can mix projection and perturbation methods in mixed approaches.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Spectral methods}
+\begin{itemize}
+\item Main reference: Judd (1992). 
+\item Spectral techniques use basis functions that are nonzero and smooth
+almost everywhere in $\Psi$. 
+\item Advantages: simplicity. 
+\item Disadvantages: difficult to capture local behavior
+\begin{itemize}
+\item Gibbs phenomenon: the oscillatory behavior of the Fourier series of
+a piecewise continuously differentiable periodic function around a
+jump discontinuity. 
+\end{itemize}
+\item Let us start first with unidimensional problems (trick with discretization).
+\end{itemize}
+\end{frame}
+%
+
+
+
+\begin{frame}{Gibbs Phenomenon in Polynomial Approximation}
+\begin{itemize}
+    \item \textbf{Definition:} 
+    Oscillations arise when approximating functions near discontinuities 
+    (or sharp corners) with polynomials or Fourier series.
+
+    \item \textbf{In Macroeconomics:}
+    \begin{itemize}
+        \item Policy/value functions may have kinks or binding constraints 
+              (e.g., credit constraints, irreversibility) 
+              that lead to non-smoothness.
+        \item Polynomial expansions (e.g., Chebyshev) can overshoot 
+              near these points, causing large local errors.
+    \end{itemize}
+
+    \item \textbf{Implications:}
+    \begin{itemize}
+        \item Increasing polynomial order does not eliminate the oscillations, 
+              only confines them closer to the discontinuity.
+        \item Piecewise approaches or neural network approximations 
+              can better handle sharp changes.
+    \end{itemize}
+    
+    \item \textbf{How DNNs Can Help:}
+    \begin{itemize}
+        \item Neural networks use adaptive, learned basis functions,  
+              which provide better local approximation near discontinuities  
+              and reduce oscillatory artifacts.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%
+
+
+\begin{frame}
+
+\frametitle{Polynomials}
+
+$1,x,x^{2},x^{3},...$
+\begin{itemize}
+\item Simple and intuitive. 
+\item If $\Omega$ is the space of bounded measurable functions on a compact
+set, the Stone-Weierstrass theorem assures completeness in the $L^{1}$
+norm. 
+\begin{itemize}
+\item every continuous function defined on a closed interval $[a,b]$ can
+be uniformly approximated as closely as desired by a polynomial function.
+\end{itemize}
+\item Problems: 
+\begin{itemize}
+\item (Nearly) multicollinearity. Compare the graph of x10 with x11. The
+LS problem of fitting a polynomial of degree 6 to a function (the
+Hilbert Matrix) is a popular test of numerical accuracy since it maximizes
+rounding errors! 
+\item Monomials vary considerably in size, leading to scaling problems and
+accumulation of numerical errors. 
+\end{itemize}
+\item We want an orthogonal basis. Why?
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+\frametitle{\textbf{Orthogonal Basis}}
+
+\begin{itemize}
+    \item In a \textbf{function space}, two functions are \textbf{orthogonal} if their \textbf{inner product} equals zero.
+    \item An \textbf{orthogonal basis} is beneficial for \textbf{projection methods} in \textbf{linear algebra}, \textbf{signal processing}, and \textbf{data analysis} due to several key advantages:
+    
+    \item \textbf{Simplicity}: 
+    \begin{itemize}
+        \item \textbf{Orthogonal vectors} simplify computations.
+        \item In an \textbf{orthogonal basis}, the \textbf{coordinates} of a vector are simply its \textbf{projections} onto the basis vectors.
+        \item \textbf{No need} to solve a system of equations to determine the coordinates.
+    \end{itemize}
+    
+    \item \textbf{Independence}:
+    \begin{itemize}
+        \item \textbf{Orthogonal vectors} are \textbf{linearly independent}.
+        \item Each basis vector captures a \textbf{unique dimension} of the data.
+    \end{itemize}
+
+\end{itemize}
+\end{frame}
+
+% Slide 2
+
+\begin{frame}
+\frametitle{\textbf{Orthogonal Basis (Continued)}}
+
+\begin{itemize}
+    \item \textbf{Numerical Stability}:
+    \begin{itemize}
+        \item Computations with \textbf{orthogonal vectors} are \textbf{more stable} and \textbf{less prone to large errors} caused by small input variations.
+    \end{itemize}
+
+    \item \textbf{Normalization}:
+    \begin{itemize}
+        \item If the \textbf{orthogonal basis} is also \textbf{normalized} (\textit{i.e.,} each vector has \textbf{length 1}), it becomes an \textbf{orthonormal basis}.
+        \item In an \textbf{orthonormal basis}, the \textbf{dot product} of a vector with a basis vector directly gives the \textbf{coordinate} in that direction.
+    \end{itemize}
+
+    \item \textbf{Interpretability}:
+    \begin{itemize}
+        \item \textbf{Orthogonal bases} improve interpretation in applications like \textbf{Principal Component Analysis (PCA)}.
+        \item \textbf{PCA transforms data} into a new \textbf{coordinate system} where the basis vectors (\textbf{principal components}) represent \textbf{directions of maximum variance}.
+        \item Each \textbf{principal component} is \textbf{orthogonal} (\textbf{uncorrelated}) to the others.
+    \end{itemize}
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{Projections in an Orthogonal Basis}}
+
+\begin{itemize}
+    \item \textbf{Key Idea:}  
+    In an \textbf{orthogonal basis} \( \{v_1, v_2, \dots, v_n\} \), any vector \( x \) can be expressed as:
+    \[
+    x = c_1 v_1 + c_2 v_2 + \dots + c_n v_n.
+    \]
+    The coefficients \( c_i \) are found using projections onto the basis vectors.
+
+    \item \textbf{Mathematical Justification:}
+    \begin{itemize}
+        \item Taking the \textbf{inner product} of both sides with \( v_i \):
+        \[
+        \langle x, v_i \rangle = \sum_{j=1}^{n} c_j \langle v_j, v_i \rangle.
+        \]
+        \item Since the basis is \textbf{orthogonal}, all terms vanish except when \( j = i \):
+        \[
+        \langle x, v_i \rangle = c_i \langle v_i, v_i \rangle.
+        \]
+        \item Solving for \( c_i \):
+        \[
+        c_i = \frac{\langle x, v_i \rangle}{\|v_i\|^2}.
+        \]
+        \item If the basis is \textbf{orthonormal} (\( \|v_i\| = 1 \)), this simplifies to:
+        \[
+        c_i = \langle x, v_i \rangle.
+        \]
+    \end{itemize}
+    
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{Projections in an Orthogonal Basis}}
+
+\begin{itemize}
+
+
+    \item \textbf{Example in \( \mathbb{R}^2 \):}
+    \begin{itemize}
+        \item Let \( x = (3,4) \), and use the orthonormal basis:
+        \[
+        v_1 = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right), \quad
+        v_2 = \left(\frac{-1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right).
+        \]
+        \item The coordinates are:
+        \[
+        c_1 = \langle x, v_1 \rangle = \frac{3}{\sqrt{2}} + \frac{4}{\sqrt{2}} = \frac{7}{\sqrt{2}}.
+        \]
+        \[
+        c_2 = \langle x, v_2 \rangle = \frac{-3}{\sqrt{2}} + \frac{4}{\sqrt{2}} = \frac{1}{\sqrt{2}}.
+        \]
+        \item Thus, \( x \) can be written as:
+        \[
+        x = \frac{7}{\sqrt{2}} v_1 + \frac{1}{\sqrt{2}} v_2.
+        \]
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Polynomials}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{polynominal}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Trigonometric series}
+
+$\frac{1}{\sqrt{2\pi}},\frac{\cos x}{\sqrt{2\pi}},\frac{\sin x}{\sqrt{2\pi}},...\frac{\cos kx}{\sqrt{2\pi}},\frac{\sin kx}{\sqrt{2\pi}},...$
+\begin{itemize}
+\item Periodic functions. 
+\item However economic problems are generally not periodic. 
+\item Periodic approximations to nonperiodic functions suffer from the Gibbs
+phenomenon.
+\begin{itemize}
+\item the rate of convergence to the true solution as $n\rightarrow\infty$
+is only $O(n)$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+\section{Chebyshev Polynomials}
+
+\begin{frame}
+\frametitle{\textbf{Orthogonal Polynomials}}
+
+\begin{itemize}
+    \item A \textbf{flexible class} of orthogonal polynomials belonging to the \textbf{Jacobi (or hypergeometric) family}.
+    
+    \item The \textbf{Jacobi polynomial} of degree \( n \), \( P_{n}^{\alpha,\beta}(x) \), for parameters \( \alpha, \beta > -1 \), is defined by the \textbf{orthogonality condition}:
+    \[
+    \int_{-1}^{1} (1-x)^{\alpha} (1+x)^{\beta} P_{n}^{\alpha,\beta}(x) P_{m}^{\alpha,\beta}(x) \,dx = 0, \quad \text{for } m \neq n.
+    \]
+    
+    \item \textbf{Explanation of Conditions:}
+    \begin{itemize}
+        \item The \textbf{weight function} \( (1-x)^{\alpha} (1+x)^{\beta} \) ensures that different Jacobi polynomials remain \textbf{orthogonal} over the interval \( [-1,1] \).
+        \item The condition \( \alpha, \beta > -1 \) guarantees that the integral is well-defined, preventing singularities in the weight function.
+    \end{itemize}
+    
+    \item \textbf{Two important cases of Jacobi polynomials:}
+    \begin{itemize}
+        \item \textbf{Chebyshev Polynomials}: \( \alpha = \beta = -\frac{1}{2} \)  
+        \quad - Used in approximation theory and numerical methods.
+        
+        \item \textbf{Legendre Polynomials}: \( \alpha = \beta = 0 \)  
+        \quad - Commonly used in solving Laplace's equation and spherical harmonics.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+%
+\begin{frame}
+
+\frametitle{Chebyshev polynomials}
+\begin{itemize}
+\item One of the most common tools of applied mathematics: 
+\begin{itemize}
+\item Chebyshev and Fourier Spectral Methods, John P. Boyd (2001).
+\item A Practical Guide to Pseudospectral Methods, Bengt Fornberg (1998). 
+\end{itemize}
+\item Advantages of Chebyshev Polynomials: 
+\begin{itemize}
+\item Numerous simple close-form expressions are available. 
+\item They are more robust than their alternatives for interpolation. 
+\item They are bounded between $[-1,1]$. 
+\item They are smooth functions. 
+\item The move between the coefficients of a Chebyshev expansion of a function
+and the values of the function at the Chebyshev nodes quickly performed
+by the cosine transform. 
+\item Several theorems bound the errors for Chebyshev polynomials interpolations.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Chebyshev polynomials}
+\begin{itemize}
+\item Recursive definition:
+\begin{align*}
+T_{0}(x) & =1\\
+T_{1}(x) & =x\\
+...\\
+T_{n+1}(x) & =2xT_{n}(x)-T_{n-1}(x)
+\end{align*}
+\item The first few polynomials are then $1,x,2x^{2}-1,4x^{3}-3x,8x^{4}-8x^{2}+1$,
+etc...
+\item The $n$ zeros of the polynominal $T_{n}(x_{k})=0$ are given by 
+\[
+x_{k}=\cos\frac{2k-1}{2n}\pi,k=1,...,n
+\]
+\item Notice that this zeros are clustered quadratically towards \textpm 1.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Chebyshev polynomials}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{cheby_1}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Chebyshev polynomials}
+
+\begin{align*}
+T_{n}(x) & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{|x|\leq}1}\\
+\frac{\left(x-\sqrt{x^{2}-1}\right)^{n}+\left(x+\sqrt{x^{2}-1}\right)^{n}}{2} & \text{for \ensuremath{|x|}}\geq1
+\end{cases}\\
+ & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{-1}}\leq x\leq1\\
+\cosh\left(n\text{arcosh}x\right) & \text{for \ensuremath{1\leq}}x\\
+(-1)^{n}\cosh\left(n\text{arcosh}(-x)\right) & \text{for }x\leq-1
+\end{cases}
+\end{align*}
+\[
+T_{n}(x)=n\sum_{k=0}^{n}(-2)^{k}\frac{(n+k-1)!}{(n-k)!(2k)!}(1-x)^{k},\text{for }n>0
+\]
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Chebyshev polynomials}
+\begin{itemize}
+\item The domain of the Chebyshev polynomials is $[-1,1]$. Since our state
+space is, in general, different, we use a linear translation from
+$[a,b]$ into $[-1,1]$:
+\[
+2\frac{x-a}{b-a}-1
+\]
+\item Chebyshev polynomials are orthogonal with respect to the weight function:
+\[
+\frac{1}{\sqrt{1-x^{2}}}
+\]
+\item Chebyshev Interpolation Theorem: If an approximating function is exact
+at the roots of the nth order Chebyshev polynomial then, as $n\rightarrow\infty$,
+the approximation error becomes arbitrarily small.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Multidimensional problems}
+\begin{itemize}
+\item Chebyshev polynomials are defined on $[-1,1]$. 
+\item However, most problems in economics are multidimensional. 
+\item How do we generalize the basis? 
+\item Curse of dimensionality.
+\end{itemize}
+\end{frame}
+%
+
+
+\begin{frame}
+\frametitle{\textbf{Tensors and Chebyshev Polynomial Approximation}}
+
+\begin{itemize}
+    \item \textbf{Goal:} Approximate a function \( F: [-1,1]^{d} \to \mathbb{R} \) using \textbf{Chebyshev polynomials}.
+    \item The \textbf{Chebyshev polynomial} of degree \( j \), denoted \( T_{j}(x) \), is defined recursively:
+    \[
+    T_0(x) = 1, \quad T_1(x) = x, \quad T_{j+1}(x) = 2x T_j(x) - T_{j-1}(x).
+    \]
+    \item We approximate \( F(x) \) using a \textbf{tensor product of Chebyshev polynomials} of degree \( \kappa \):
+    \[
+    \hat{F}(x) = \sum_{n_{1}=0}^{\kappa} \cdots \sum_{n_{d}=0}^{\kappa} \theta_{n_{1},\dots,n_{d}} T_{n_{1}}(x_{1}) \cdots T_{n_{d}}(x_{d}).
+    \]
+    \item \textbf{Key Property:}  
+    If the \textbf{one-dimensional Chebyshev basis} is orthogonal under a given norm, the \textbf{tensor product basis remains orthogonal} under the corresponding \textbf{product norm}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Curse of Dimensionality in Tensor Approximation}}
+
+\begin{itemize}
+    \item The number of basis terms \textbf{grows exponentially} with the number of dimensions \( d \).  
+    \item At maximum polynomial degree \( \kappa \), we must consider terms of the form:
+    \[
+    x_{1}^{\kappa} x_{2}^{\kappa} \cdots x_{d}^{\kappa}.
+    \]
+    \item \textbf{Total number of terms:} 
+    \[
+    (\kappa+1)^{d}.
+    \]
+    \item This exponential growth leads to \textbf{computational challenges}, making high-dimensional function approximation infeasible without efficient techniques such as:
+    \begin{itemize}
+        \item \textbf{Sparse grid methods}
+        \item \textbf{Low-rank tensor decompositions}
+        \item \textbf{Adaptive basis selection}
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{\textbf{Complete Homogeneous Symmetric Polynomials}}
+
+\begin{itemize}
+    \item \textbf{Challenge:} The tensor approximation includes too many terms, leading to high computational costs.
+    \item \textbf{Solution:} Reduce the number of elements in the tensor while maintaining accuracy and avoiding significant numerical degradation.
+    \item \textbf{Judd and Gaspar (1997) Approach:} Use \textbf{complete homogeneous symmetric polynomials}, defined as:
+    \[
+    P_{k}^{d} \equiv \left\{ x_{1}^{i_{1}} \cdots x_{d}^{i_{d}} \mid \sum_{j=1}^{d} i_{j} \leq k, \quad 0 \leq i_{1},\dots,i_{d} \right\}.
+    \]
+    
+ \end{itemize}
+
+\end{frame}
+
+\begin{frame}
+
+\frametitle{Complete homogeneous symmetric polynomials}
+\begin{itemize}   
+    \item \textbf{Intuition:} 
+    \begin{itemize}
+        \item Instead of allowing each variable to have an independent degree up to \( \kappa \), we restrict the sum of exponents across all variables to be at most \( k \).
+        \item This ensures that only \textbf{low-complexity interactions} between variables are retained while eliminating many high-order terms.
+        \item The approach is similar to selecting only smoother, lower-order interactions that contribute most to function approximation.
+    \end{itemize}
+
+    \item \textbf{Advantage:} 
+    \begin{itemize}
+        \item The number of terms is \textbf{much smaller} compared to the full tensor expansion.
+        \item Avoids evaluating terms of order \( d\kappa \), significantly reducing computational cost.
+    \end{itemize}
+
+    \item \textbf{Disadvantage:} 
+    \begin{itemize}
+        \item The number of elements is still large, especially for high \( d \) and \( k \).
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\section{Smolyak’s Algorithm}
+
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item Smolyak's algorithm is a method used for the approximation of multivariate
+functions. It is an adaptive sparse grid interpolation method. The
+main goal of the algorithm is to approximate a function of multiple
+variables with a manageable amount of computational resources.
+\item The standard method of approximating a function of d variables would
+be to create a grid with $N$ points in each dimension, resulting
+in $N^{d}$ total points. As the dimensionality ($d$) increases,
+the number of grid points increases exponentially, leading to a \textquotedbl curse
+of dimensionality\textquotedbl .
+\item Smolyak's algorithm alleviates this problem by creating a sparse grid,
+which reduces the number of points required for the approximation.
+The idea is to select a subset of the full grid that balances accuracy
+and computational tractability.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item Here are the main steps of the Smolyak algorithm:
+\begin{enumerate}
+\item Choose univariate basis functions and associated quadrature nodes
+and weights. 
+\item Define the level of approximation. 
+\item Compute the so-called Smolyak grid, which is a subset of the full
+tensor product grid. 
+\item Compute the function values at the points of the Smolyak grid. 
+\item Based on these function values, compute the coefficients for the basis
+functions using the Smolyak formula.
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{Smolyak Algorithm: Constructing the Grid (Overview)}}
+
+\begin{itemize}
+    \item \textbf{Goal:} Build a \textbf{sparse grid} in \( d \) dimensions that captures most of the function’s behavior \textit{without} using the full tensor product.
+    \item \textbf{Key Idea:}
+    \begin{itemize}
+        \item Use a \textbf{1D quadrature rule} (e.g., Gauss–Legendre, Clenshaw–Curtis) at multiple \textbf{levels} of refinement.
+        \item In each dimension, refine from a \textbf{coarse} to a \textbf{finer} set of points as needed.
+        \item Combine these 1D rules to form a \textbf{sparse multi-dimensional grid}.
+    \end{itemize}
+    \item \textbf{Smolyak Principle:} 
+    \begin{itemize}
+        \item Rather than taking the \textbf{full tensor product} of all fine-level grids (which grows exponentially),
+        \item \textbf{Selectively mix} coarse levels in some dimensions with fine levels in others, ensuring the total “level” does not exceed a chosen threshold.
+    \end{itemize}
+    \item \textbf{Why It Works:}
+    \begin{itemize}
+        \item Many high-dimensional functions vary more significantly in certain directions or regions.
+        \item The sparse grid \textbf{adapts} to these variations, avoiding unnecessary points in less significant directions.
+        \item Reduces \textbf{computational complexity} dramatically compared to a full grid.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{Smolyak Algorithm: Detailed Construction}}
+
+\begin{enumerate}
+    \item \textbf{Choose 1D Quadrature Rules:}
+    \begin{itemize}
+        \item For each level \( \ell = 1,2,\dots,L \), pick a \textbf{1D node set} \( X_\ell \) (e.g., Gauss–Legendre nodes).
+        \item The size of \( X_\ell \) grows with \( \ell \) (more points → finer approximation).
+    \end{itemize}
+
+    \item \textbf{Define the Level of Approximation \( A(L,d) \):}
+    \begin{itemize}
+        \item Let \((\ell_1, \ell_2, \dots, \ell_d)\) be a \textbf{multi-index} where \(\ell_i\) denotes the 1D approximation level in dimension \( i \).
+        \item Only consider combinations where 
+        \[
+        \ell_1 + \ell_2 + \dots + \ell_d \le L + (d - 1).
+        \]
+        \item This \textbf{restricts} how many dimensions can be at a high level simultaneously.
+    \end{itemize}
+
+    \item \textbf{Construct the Sparse Grid \( S(L,d) \):}
+    \begin{itemize}
+        \item For each valid multi-index \((\ell_1, \dots, \ell_d)\), form the \textbf{tensor product} of the 1D grids:
+        \[
+        X_{\ell_1} \times X_{\ell_2} \times \cdots \times X_{\ell_d}.
+        \]
+        \item \textbf{Combine} these tensor products (merge and remove duplicates) to get the \textbf{sparse grid points}.
+    \end{itemize}
+
+    \item \textbf{Why This Saves Points:}
+    \begin{itemize}
+        \item A \textbf{full grid} at level \( L \) in each dimension has \( |X_L|^d \) points → \textbf{exponential in \( d \)}.
+        \item \textbf{Smolyak grid} uses only “partial refinement” across dimensions → \textbf{far fewer points}.
+        \item Often, \textbf{similar accuracy} but at a \textbf{fraction of the cost}.
+    \end{itemize}
+\end{enumerate}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\frametitle{\textbf{What is a Smolyak “Level”? (1D Case)}}
+
+\begin{itemize}
+    \item \textbf{1D Quadrature Rules:} 
+    \begin{itemize}
+        \item Think of a sequence of \textbf{increasingly refined} grids on \([-1,1]\) (or another interval).
+        \item \(\ell = 1, 2, 3, \dots\) denotes the \textbf{level of refinement}.
+        \item Example (Clenshaw–Curtis):
+            \begin{itemize}
+                \item Level 1 might have 2 nodes (endpoints).
+                \item Level 2 might have 3 nodes.
+                \item Level 3 might have 5 nodes, etc.
+            \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Interpretation of “Level” in 1D:}
+    \begin{itemize}
+        \item Higher \(\ell\) = more points = \textbf{finer approximation}.
+        \item \(\ell=1\) is very coarse, \(\ell=4\) is more precise, etc.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{From 1D to \( d \) Dimensions — The Full Grid}}
+
+\begin{itemize}
+    \item In \( d \) dimensions, a \textbf{full tensor grid} at level \( \ell \) in each dimension takes the 1D grid of level \( \ell \) and forms the \textbf{Cartesian product}:
+    \[
+    X_{\ell}^{(1)} \times X_{\ell}^{(2)} \times \cdots \times X_{\ell}^{(d)}.
+    \]
+    \item \textbf{Number of points:}
+    \[
+    \big(|X_{\ell}|\big)^d.
+    \]
+    \item \textbf{Problem:} Exponential growth in \( d \). For large \( d \), the number of points grows as:
+    \[
+    (\kappa+1)^d,
+    \]
+    which quickly becomes impractical (\textbf{curse of dimensionality}).
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{\textbf{Sparse Grid Intuition: Mixing Different Levels}}
+
+\begin{itemize}
+    \item \textbf{Key Trick of Smolyak:}
+    \begin{itemize}
+        \item Not every dimension needs to be at the highest refinement simultaneously.
+        \item We can have dimension 1 at level 3, dimension 2 at level 1, dimension 3 at level 2, etc.
+    \end{itemize}
+
+    \item \textbf{Why This Helps:}
+    \begin{itemize}
+        \item Many functions in high-dimension \textbf{don’t vary equally} in each direction.
+        \item \textbf{Fewer points} overall if we only refine heavily where needed.
+    \end{itemize}
+
+    \item \textbf{Multi-Index \(\ell_1, \ell_2, \dots, \ell_d\):}
+    \begin{itemize}
+        \item Each \(\ell_i\) is the 1D level in dimension \(i\).
+        \item We’ll \textbf{combine} these to form the final sparse grid.
+    \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Why the Inequality \(\ell_1 + \ldots + \ell_d \leq L + (d-1)\)?}}
+
+\begin{itemize}
+    \item \textbf{Defining a Global “Level” \(L\):}
+    \begin{itemize}
+        \item \( L \) sets the \textbf{overall accuracy} we desire.
+        \item We allow each dimension’s \(\ell_i\) to vary from 1 up to \( L \), but \textbf{not all} can be maxed at once.
+    \end{itemize}
+
+    \item \textbf{Sum of Levels Restriction:}
+    \begin{itemize}
+        \item \(\ell_1 + \ell_2 + \dots + \ell_d \;\le\; L + (d-1)\).
+        \item This ensures the “combined refinement” across all dimensions \textbf{doesn’t exceed} a certain threshold.
+        \item We basically \textbf{skip} combinations where every dimension is at a high level simultaneously.
+    \end{itemize}
+    
+    \item \textbf{Comparing to a Full Grid:}
+    \begin{itemize}
+        \item \textbf{Full Grid:} \(\ell_1 = \ell_2 = \dots = \ell_d = L\). We get \( (n_L)^d \) points.
+        \item \textbf{Smolyak Grid:} We only use certain \((\ell_1, \ell_2, \dots, \ell_d)\) that satisfy the sum constraint. \textbf{Fewer combos} → \textbf{far fewer points}.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Intuitive Understanding of Smolyak and Its Accuracy}}
+
+\begin{itemize}
+    \item \textbf{Selective Refinement:}
+    \begin{itemize}
+        \item Imagine painting a landscape—only zoom in to add details where needed.
+        \item Smolyak refines some dimensions more than others, focusing on regions where the function varies the most.
+    \end{itemize}
+
+    \item \textbf{Smart Grid Combination:}
+    \begin{itemize}
+        \item Instead of building a dense grid over all dimensions, mix grids of different refinement levels.
+        \item This mix acts like assembling a puzzle—each piece adds detail without overwhelming the overall picture.
+    \end{itemize}
+
+    \item \textbf{Balancing Efficiency and Accuracy:}
+    \begin{itemize}
+        \item Fewer points are used, reducing computational cost while maintaining high-order accuracy.
+        \item The algorithm’s design ensures that even with less data, essential features of the function are captured reliably.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{2D Smolyak Example: Levels in Each Dimension}}
+
+\begin{itemize}
+    \item \textbf{Goal:} Approximate a function \( F(x_1, x_2) \) over a 2D domain, e.g. \([-1,1]\times[-1,1]\).
+    
+    \item \textbf{1D Grids: Levels 1 through \(L\):}
+    \begin{itemize}
+        \item For each dimension, we define \emph{multiple} 1D grids of increasing \textbf{level} \(\ell\):
+        \[
+        X_1, \quad X_2, \quad \ldots, \quad X_L,
+        \]
+        where \( X_\ell \) is the set of nodes at level \(\ell\).
+        \item Example (Clenshaw–Curtis):
+        \begin{itemize}
+            \item \(\ell=1\): 2 nodes (coarse).
+            \item \(\ell=2\): 3 nodes (finer).
+            \item \(\ell=3\): 5 nodes, and so on.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Dimensional Perspective:}
+    \begin{itemize}
+        \item \(\text{Dimension }1\) can be at level \(\ell_1\in\{1,\dots,L\}\).
+        \item \(\text{Dimension }2\) can be at level \(\ell_2\in\{1,\dots,L\}\).
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{2D Smolyak Construction: Tensor Products}}
+
+\begin{itemize}
+    \item \textbf{Full Grid (for comparison):}
+    \begin{itemize}
+        \item If we used a \textbf{single} 1D grid of level \(L\) in both dimensions,
+              we get
+        \[
+        X_L^{(1)} \times X_L^{(2)} \quad (\text{Cartesian product}).
+        \]
+        \item \(\#\text{points} = (|X_L|)^2 \). 
+        \item \textbf{Problem:} For higher \(d\), \((|X_L|)^d\) \(\Rightarrow\) exponential growth.
+    \end{itemize}
+    
+    \item \textbf{Sparse Grid (Smolyak):}
+    \begin{itemize}
+        \item Consider \emph{all} 1D levels \(\ell_1\in\{1,\ldots,L\}\) in dimension 1,
+              and \(\ell_2\in\{1,\ldots,L\}\) in dimension 2.
+        \item Only \textbf{keep} pairs \(\,(\ell_1,\ell_2)\,\) where
+        \[
+        \ell_1 + \ell_2 \;\le\; L \;+\; (2-1),
+        \]
+        i.e. \(\ell_1 + \ell_2 \le L+1\).
+        \item For each \textbf{valid pair}, form the \textbf{tensor product grid}
+        \[
+        X_{\ell_1}^{(1)} \times X_{\ell_2}^{(2)},
+        \]
+        then \textbf{union} them to get the \emph{sparse grid}.
+    \end{itemize}
+    
+    \item \textbf{Result:}
+    \begin{itemize}
+        \item We get a \textbf{smaller set of points} than a single full grid of level \(L\).
+        \item \(\text{Accuracy}\approx\) full grid in many cases, 
+              but \(\text{total points}\ll (|X_L|)^2\).
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{2D Visual Example (Schematic)}}
+
+\begin{itemize}
+    \item \textbf{Full Grid (Level \(L\)):}
+    \begin{itemize}
+        \item Typically looks like a dense \((|X_L|\times |X_L|)\) lattice 
+              across the 2D domain.
+    \end{itemize}
+
+    \item \textbf{Sparse Grid (Smolyak):}
+    \begin{itemize}
+        \item \textbf{Union} of multiple small grids:
+            \[
+            \bigcup_{\substack{\ell_1=1,\ldots,L \\ \ell_2=1,\ldots,L \\ 
+                               \ell_1+\ell_2 \le L+1}}
+            \Bigl(X_{\ell_1}^{(1)} \times X_{\ell_2}^{(2)}\Bigr).
+            \]
+        \item Each smaller grid has \(|X_{\ell_1}^{(1)}|\cdot |X_{\ell_2}^{(2)}|\) points.
+        \item Merged total is still \textbf{far fewer} than \((|X_L|)^2\).
+    \end{itemize}
+
+    \item \textbf{Intuitive Benefit:}
+    \begin{itemize}
+        \item Some pairs \((\ell_1,\ell_2)\) might be \((1,3),(2,2),(3,1)\), etc.
+        \item We \emph{cover} the domain \textbf{more adaptively}, 
+              refining certain axes more than others.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{From 2D to \(n\)-Dimensions}}
+
+\begin{itemize}
+    \item \textbf{In \(n\)-dimensions:}
+    \begin{itemize}
+        \item Each dimension \(i\) has 1D grids \(X_\ell^{(i)}\) for \(\ell=1,\ldots,L\).
+        \item We form multi-indices \((\ell_1,\ldots,\ell_n)\) with 
+        \(\ell_i \in \{1,\dots,L\}\).
+    \end{itemize}
+    
+    \item \textbf{The Smolyak Constraint:}
+    \[
+    \ell_1 + \ell_2 + \cdots + \ell_n \;\;\le\;\; L \;+\; (n - 1).
+    \]
+    \begin{itemize}
+        \item Limits total “refinement budget” across all \(n\) dims.
+        \item Skips combos that refine every dimension to max level simultaneously.
+    \end{itemize}
+    
+    \item \textbf{Sparse Grid Construction:}
+    \[
+    S(L,n) = 
+    \bigcup_{\substack{\ell_1=1,\ldots,L \\ \dots \\ \ell_n=1,\ldots,L \\ 
+                       \ell_1+\cdots+\ell_n \le L + (n-1)}}
+    \Bigl( X_{\ell_1}^{(1)} \times \cdots \times X_{\ell_n}^{(n)} \Bigr).
+    \]
+    
+    \item \textbf{Comparison to Full Grid:}
+    \begin{itemize}
+        \item \textbf{Full Grid (Level \(L\))}: 
+              \(\#\text{points} = (|X_L|)^n.\)
+        \item \textbf{Smolyak Sparse Grid}:
+              \(\#\text{points}\approx O\bigl(|X_L|\cdot (\log |X_L|)^{n-1}\bigr)\) (roughly),
+              much \textbf{smaller} for large \(n\).
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+\frametitle{\textbf{Why the Smolyak Construction Works}}
+
+\begin{itemize}
+    \item \textbf{Adaptive Refinement Across Dimensions:}
+    \begin{itemize}
+        \item Some dimensions are more “important” (function varies faster); Smolyak automatically refines those more.
+        \item Dimensions that are less significant stay at lower levels → fewer points.
+    \end{itemize}
+    \item \textbf{Avoids Full-Grid Explosion:}
+    \begin{itemize}
+        \item Full grid: exponential growth in points.
+        \item Sparse grid: partial combinations → \textbf{polynomial growth}.
+    \end{itemize}
+    \item \textbf{Mathematical Guarantee:}
+    \begin{itemize}
+        \item Smolyak \textbf{approximation error} is close to that of a full grid (spectral or polynomial accuracy) in many practical cases.
+        \item Often used for \textbf{high-dimensional integration and function approximation}.
+    \end{itemize}
+    \item \textbf{Practical Implementation:}
+    \begin{itemize}
+        \item We systematically build 1D rules from levels 1 to \(L\).
+        \item Combine these rules according to the sum constraint \(\ell_1 + \cdots + \ell_d \le L + d - 1\).
+        \item Merge points (removing duplicates) to form the final \textbf{sparse grid}.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item The final approximating function is then a linear combination of the
+basis functions, where the coefficients are determined by the Smolyak
+algorithm. By intelligently choosing which points to include in the
+approximation, the Smolyak algorithm can significantly reduce the
+computational burden of high-dimensional problems, while still maintaining
+a reasonable level of accuracy.
+\item The choice of the level of approximation, the basis functions, and
+their associated quadrature nodes and weights can significantly affect
+the accuracy and efficiency of the Smolyak algorithm.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item Malin, B., Krueger, D., Kubler, F., 2011. ``Solving the multi-country
+real business cycle model using a Smolyak-collocation method.'' J.
+Econ. Dyn. Control 35, 229--239. 
+\item Define $m_{1}=1$ and $m_{i}=2^{i-1}+1$, $i=2,...$
+\item Define $G^{i}=\left\{ x_{1}^{i},...,x_{m_{i}}^{i}\right\} \subset[-1,1]$
+as the set of the extrema of the Chebyshev polynomials
+\[
+x_{j}^{i}=-\cos\left(\frac{\pi(j-1)}{m_{i}-1}\right),\text{ \ensuremath{j=1,...,m_{i}}}
+\]
+with $G^{1}=\{0\}$, and $G^{i}\subset G^{i+1}$,$\forall i=1,2,...$.
+Note the extrema is defined as $\frac{dT_{n}(x)}{dx}=0$.
+\item Example:
+\begin{align*}
+i & =1,m_{1}=1,G^{1}=\{0\}\\
+i & =2,m_{2}=3,G^{2}=\{-1,0,1\}\\
+i & =3,m_{3}=5,G^{3}=\{-1,-\cos\left(\frac{\pi}{4}\right),0,-\cos\left(\frac{3\pi}{4}\right),1\}
+\end{align*}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item For $q>d$, where $d$ is the dimention of the problem. Define a sparse
+grid 
+\[
+\varPhi(q,d)=\underset{q-d+1\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+where $|i|=i_{1}+...+i_{d}$.
+\item The number $q$ defines the size of the grid and thus the precision
+of the approximation.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item Example: $d=3$, $\mu=2$, and $q=d+\mu$
+\[
+\varPhi(q,d)=\varPhi(5,2)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+\begin{align*}
+G^{1}\times G^{1}\times G^{1},G^{1}\times G^{2}\times G^{1},G^{1}\times G^{1}\times G^{2}\\
+G^{1}\times G^{3}\times G^{1},G^{1}\times G^{1}\times G^{3},G^{1}\times G^{2}\times G^{2}\\
+G^{2}\times G^{1}\times G^{1},G^{2}\times G^{2}\times G^{1},G^{2}\times G^{1}\times G^{2}\\
+G^{3}\times G^{1}\times G^{1}
+\end{align*}
+\item For $q>d$, we can approximate the smooth functions $f\in C^{k}([0,1]^{d})$
+as follows
+\[
+\hat{f}(q,d)(x)=\sum_{d\leq|i|\leq q}(-1)^{q-|i|}\left(\begin{array}{c}
+d-1\\
+q-|i|
+\end{array}\right)\left(U^{i_{1}}\bigotimes...\bigotimes U^{i_{d}}\right)(x)
+\]
+where $U^{i}=\sum_{j=1}^{m_{i}}\theta_{j}^{i}T_{j}(x^{i})$.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{smoyak_2}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item If $\mu=0$, then $2\leq i_{1}+i_{2}\leq2$. The only cell that satisfies
+this restriction is $i_{1}=1$ and $i_{2}=1$, so that the Smolyak
+grid has just one grid point.
+\[
+\varPhi(2,2)=\left\{ (0,0)\right\} 
+\]
+\item If $\mu=1$, then $2\leq i_{1}+i_{2}\leq3$. There are three cell
+that satisfies this restriction:
+\begin{itemize}
+\item $i_{1}=1$ and $i_{2}=1$;
+\item $i_{1}=1$ and $i_{2}=2$;
+\item $i_{1}=2$ and $i_{2}=1$
+\item so that the Smolyak grid has five grid points.
+\[
+\varPhi(3,2)=\left\{ (0,0),(-1,0),(1,0),(0,-1),(0,1)\right\} 
+\]
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{smoyak_1}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+\multicolumn{4}{|c|}{Size of the grid for $q=d+2$}\tabularnewline
+\hline 
+$d$ & $2^{q-d}+1$ & points in $\varPhi(q,d)$ & $\left(2^{q-d}+1\right)^{d}$\tabularnewline
+\hline 
+2 & 5 & 13 & 25\tabularnewline
+\hline 
+4 & 5 & 41 & 625\tabularnewline
+\hline 
+5 & 5 & 61 & 3125\tabularnewline
+\hline 
+12 & 5 & 313 & 244,140,625\tabularnewline
+\hline 
+\end{tabular}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Smolyak’s algorithm}
+\begin{itemize}
+\item To compute $\hat{f}(q,d)(x)$ one only needs to know function values
+at the \textquotedbl sparse grid\textquotedbl
+\[
+\varPhi(q,d)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+\item For the tensor product norm
+\[
+||h||_{k}=\max\left\{ ||D^{\alpha}h||_{L_{\infty}}:\alpha\in\mathbb{N}_{0}^{d},\alpha_{i}\leq k\right\} 
+\]
+the numerical error of $\hat{f}(q,d)(x)$ is bounded by
+\[
+C_{d}n^{-k}\left(\log n\right)^{(d-1)(k+1)}||f||_{k}
+\]
+where $n$ is the number of points in $\varPhi(q,d)$. 
+\end{itemize}
+\end{frame}
+%
+
+
+
+
+
+
+\section{Finite Elements Method}
+
+
+\begin{frame}
+\frametitle{\textbf{Finite Element Method (FEM)}}
+
+\begin{itemize}
+    \item \textbf{Use Cases:} 
+    \begin{itemize}
+        \item \textbf{Complex Geometries} or boundaries in the model’s domain.
+        \item State variables in economics or engineering with irregular shapes.
+    \end{itemize}
+    
+    \item \textbf{Discretization:}
+    \begin{itemize}
+        \item Partition the domain (state space) into smaller \textbf{elements} (e.g., triangles, rectangles, tetrahedrons).
+        \item This \textbf{mesh} can adapt to curves, corners, or other complexities.
+    \end{itemize}
+
+    \item \textbf{Basis Functions:}
+    \begin{itemize}
+        \item On each element, choose \textbf{piecewise polynomial} basis functions.
+        \item Typically, these functions are \textbf{1 at a specific node} and \textbf{0 at all other nodes}, creating a \textbf{partition of unity}.
+    \end{itemize}
+    
+    \item \textbf{Formulation of System:}
+    \begin{itemize}
+        \item Replace PDE derivatives with \textbf{finite-element approximations}.
+        \item Integrate (often using \textbf{integration by parts}) over each element.
+        \item Assemble the resulting equations into a \textbf{global algebraic system}.
+    \end{itemize}
+    
+    \item \textbf{Solution:}
+    \begin{itemize}
+        \item Solve the system for \textbf{unknown coefficients} at each node.
+        \item Yields a \textbf{piecewise polynomial} approximation of the original PDE solution.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Finite Elements vs. Smolyak (I)}}
+
+\begin{itemize}
+    \item \textbf{Basis Functions \& Interpolation}
+    \begin{itemize}
+        \item \textbf{FEM}: Uses \textbf{piecewise polynomial} basis defined on local elements. 
+            \begin{itemize}
+                \item The solution can differ \textbf{element-by-element}.
+            \end{itemize}
+        \item \textbf{Smolyak}: Generally uses \textbf{global} basis functions over the entire domain 
+            (e.g., \textbf{Chebyshev} polynomials or \textbf{splines}).
+            \begin{itemize}
+                \item Relies on \textbf{sparse grid interpolation}, reducing the number of nodes.
+            \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Discretization \& Grid}
+    \begin{itemize}
+        \item \textbf{FEM}: Domain is divided into a \textbf{mesh} of elements (triangles, tetrahedrons, etc.).
+            \begin{itemize}
+                \item Handles \textbf{irregular boundaries} very well.
+                \item Locally adaptive elements possible.
+            \end{itemize}
+        \item \textbf{Smolyak}: Constructs a \textbf{multi-dimensional grid} from a \textbf{tensor product} of 1D grids.
+            \begin{itemize}
+                \item Uses \textbf{sparse grids} to avoid the curse of dimensionality.
+                \item May be less natural for highly \textbf{irregular domains}.
+            \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{\textbf{Finite Elements vs. Smolyak (II)}}
+
+\begin{itemize}
+    \item \textbf{Computation \& Accuracy}
+    \begin{itemize}
+        \item \textbf{FEM}:
+            \begin{itemize}
+                \item Very \textbf{efficient} for \textbf{complex geometries} or boundary conditions.
+                \item Widely used in \textbf{engineering and applied sciences}.
+                \item Can become \textbf{computationally heavy} in \textbf{high dimensions}.
+            \end{itemize}
+        \item \textbf{Smolyak}:
+            \begin{itemize}
+                \item Designed to address the \textbf{curse of dimensionality} via \textbf{sparse grids}.
+                \item Highly \textbf{accurate} for many \textbf{high-dimensional} problems.
+                \item Less specialized for complex boundary shapes.
+            \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Key Trade-offs}
+    \begin{itemize}
+        \item \textbf{FEM}: 
+            \begin{itemize}
+                \item Excellent for \textbf{low- to moderate-dimensional} PDEs with \textbf{irregular domains}.
+                \item Local \textbf{element-based} approximation.
+            \end{itemize}
+        \item \textbf{Smolyak}:
+            \begin{itemize}
+                \item Optimal for \textbf{moderate- to high-dimensional} problems.
+                \item \textbf{Global} approximation with drastically \textbf{fewer grid points}.
+            \end{itemize}
+    \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Structure}
+\begin{itemize}
+\item Choose a basis for the policy functions in each element. 
+\item Since the elements are small, a linear basis is often good enough:
+\[
+g_{i}(k)=\begin{cases}
+\frac{x-x_{i-1}}{x_{i}-x_{i-1}} & \text{if \ensuremath{x\in[x_{i-1},x_{i}]}}\\
+\frac{x_{i-1}-x}{x_{i}-x_{i-1}} & if\ensuremath{x\in[x_{i},x_{i+1}]}\\
+0 & elsewhere
+\end{cases}
+\]
+\item Plug the policy function in the Equilibrium Conditions and find the
+unknown coefficients. 
+\item Paste it together to ensure continuity. 
+\item Advantages: we will need to invert an sparse matrix. 
+\item When should be choose this strategy? speed of computation versus accuracy.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Why Does This Lead to a Sparse Matrix?}}
+
+\begin{itemize}
+    \item \textbf{Local Support of Basis Functions:}  
+    \begin{itemize}
+        \item The chosen \textbf{linear basis functions} \( g_i(x) \) are \textbf{piecewise-defined} and have \textbf{compact support}.
+        \item Each basis function is \textbf{nonzero only over a small interval} \( [x_{i-1}, x_{i+1}] \) and \textbf{zero elsewhere}.
+    \end{itemize}
+
+    \item \textbf{Sparse System of Equations:}  
+    \begin{itemize}
+        \item Substituting the policy function into the equilibrium conditions leads to a system of equations:
+        \[
+        A \theta = b,
+        \]
+        where:
+        \begin{itemize}
+            \item \( A \) is the \textbf{coefficient matrix} determined by the basis functions.
+            \item \( \theta \) is the \textbf{vector of unknown coefficients}.
+            \item \( b \) is the \textbf{right-hand side vector} from the equilibrium conditions.
+        \end{itemize}
+        \item Due to the \textbf{local nature} of \( g_i(x) \), each row in \( A \) \textbf{only involves a few neighboring coefficients}, making most entries \textbf{zero}.
+    \end{itemize}
+
+
+\end{itemize}
+
+\end{frame}
+
+
+
+%
+\begin{frame}
+
+\frametitle{Structure}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{Triangular_function}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Structure}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{Triangular_function2}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Three different refinements}
+\begin{itemize}
+\item h-refinement: subdivide each element into smaller elements to improve
+resolution uniformly over the domain.
+\item r-refinement: subdivide each element only in those regions where there
+are high nonlinearities. 
+\item p-refinement: increase the order of the approximation in each element.
+If the order of the expansion is high enough, we will generate in
+that way an hybrid of finite and spectral methods knows as spectral
+elements.
+\end{itemize}
+\end{frame}
+%
+
+\section{To Determine the Coefficients for Basis Functions}
+
+\begin{frame}
+
+\frametitle{Objective function}
+\begin{itemize}
+\item Two issues:
+\begin{enumerate}
+\item Which basis we use? 
+\item How do we “project”? 
+\end{enumerate}
+\item The most common answer to the second question is given by a weighted
+residual.
+\item That is why often projection methods are also called weighted residual
+methods.
+\item This set of techniques propose to get the residual close to $0$ in
+the weighted integral sense. 
+\item Given some weight functions $f_{i}:\Omega\rightarrow\mathbb{R}^{m}$
+\[
+\rho\left(R(\cdot|\theta),0\right)=\begin{cases}
+0 & \text{ if \ensuremath{\int_{\Omega}f_{i}(x)}R(\ensuremath{\cdot}|\ensuremath{\theta})dx}=0,i=0,...,n\\
+1 & \text{ otherwise}
+\end{cases}
+\]
+\item Then the problem is to choose the $\theta$ that solve the system
+of equations
+\[
+\int_{\Omega}f_{i}(x)R(\cdot|\theta)dx=0,i=0,...,n
+\]
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Objective function}
+\begin{itemize}
+\item With the approximation of $d$, that solves $H(d)=0$, by some functions
+$g_{i}$ and the definition of some weight functions $f_{i}$, we
+have transform a rather intractable functional equation problem into
+the standard nonlinear equations system! 
+\item The solution of this system can be found using standard methods, as
+a Newton for relatively small problems or a conjugate gradient for
+bigger ones. 
+\item Issue: we have different choices for a weight function.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Weight function}
+\begin{itemize}
+\item The intuition behind including a weight function in the projection
+method is to address the issues that may arise due to the irregular
+behavior of the function you are approximating over the domain of
+interest. 
+\item For instance, the function could be changing rapidly in one part of
+the domain and slowly in other parts. 
+\item By including a weight function, you can give more emphasis to the
+parts of the domain where the function is changing rapidly (or has
+higher variation). This makes the approximation more accurate in these
+regions. 
+\item The weight function helps to handle heteroskedasticity in the function
+that you are approximating.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Weight function}
+\begin{itemize}
+\item Basis Function as the Weight: 
+\begin{itemize}
+\item When you use the basis function as the weight, the idea is to make
+the weight variable depending on the point of the function you are
+approximating. 
+\item The benefit of using the basis functions themselves as the weights
+is that these basis functions are likely to capture the variations
+in the function over the domain, especially if the basis functions
+are chosen wisely based on the characteristics of the function being
+approximated.
+\item Choosing the basis functions as weights ensures that the regions where
+the function changes rapidly get more weight and hence the approximation
+error in these regions is minimized. This choice can be particularly
+useful when the function has some local features that are best captured
+by the basis functions.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Weight function I: Least Squares}
+\begin{itemize}
+\item $f_{i}(x)=\frac{\partial R(x|\theta)}{\partial\theta_{i}}$.
+\item This choice is motivated by the solution of the variational problem:
+\[
+\min_{\theta}\int_{\Omega}R^{2}(\cdot|\theta)dx
+\]
+with first-order condition:
+\[
+\int_{\Omega}\frac{\partial R(x|\theta)}{\partial\theta_{i}}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+\item Variational problem is mathematically equivalent to a standard regression
+problem in econometrics.
+\item Least Squares always generates symmetric matrices, which are convenient
+theoretically (they simplify the proofs) and computationally (there
+are algorithms that exploit their structure to increase speed and
+decrease memory requirements). 
+\item However, least squares may lead to ill-conditioning and systems of
+equations complicated to solve numerically.
+\end{itemize}
+\end{frame}
+%
+
+\begin{frame}
+\frametitle{\textbf{Weight Function II: Subdomain Approach}}
+
+\begin{itemize}
+    \item \textbf{Idea:} Instead of enforcing the residual condition over the entire domain \( \Omega \), we split the domain into smaller subdomains and enforce it locally.
+    \item We divide \( \Omega \) into \( n \) subdomains \( \Omega_i \) and define the step functions:
+    \[
+    f_{i}(x) =
+    \begin{cases} 
+    1 & \text{if } x \in \Omega_i \\ 
+    0 & \text{otherwise}.
+    \end{cases}
+    \]
+    \item This choice simplifies the weighted residual condition, leading to a system of equations:
+    \[
+    \int_{\Omega_i} R(\cdot|\theta)dx = 0, \quad i = 0, \dots, n.
+    \]
+    \item \textbf{Intuition:}  
+    - Each subdomain acts independently, meaning we solve smaller, localized problems rather than one large system.
+    - This reduces computational effort and improves accuracy in regions where the function has more variation.
+\end{itemize}
+
+\end{frame}
+
+%
+\begin{frame}
+
+\frametitle{Weight function III: Moments}
+\begin{itemize}
+\item Take $\left\{ 0,x,x^{2},...,x^{n-1}\right\} $ and compute the first
+$n$ periods of the residual function:
+\[
+\int_{\Omega_{i}}x^{i}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+\item This approach, widely used in engineering works well for a low $n$
+(2 or 3). 
+\item However, for higher orders, its numerical performance is very low:
+high orders of $x$ are highly collinear and arise serious rounding
+error problems. 
+\item Hence, moments are to be avoided as weight functions.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Weight function IV: Collocation or pseudospectral}
+\begin{itemize}
+\item Let $f_{i}(x)=\delta(x-x_{i})$, where $\delta$ is the dirac delta
+function and $x_{i}$ are the collocation points.
+\item This method implies that the residual function is zero at the $n$
+collocation points. 
+\item Simple to compute since the integral only needs to be evaluated in
+one point. Specially attractive when dealing with strong nonlinearities. 
+\item A systematic way to pick collocation points is to use a density function:
+\[
+\mu_{\gamma}(x)=\frac{\Gamma(\frac{3}{2}-\gamma)\gamma}{(1-x^{2})^{\gamma}\sqrt{\pi}\Gamma(1-\gamma)}
+\]
+and find the collocation points $x_{j}$ as the solution to 
+\[
+\int_{-1}^{x_{j}}\mu_{\gamma}(x)dx=\frac{j}{n}
+\]
+\item For $\gamma=0$, the density function implies equi-spaced points.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{\textbf{Intuition: \(\mu_{\gamma}(x)\) and the Case \(\gamma = 0\)}}
+
+\begin{itemize}
+    \item \textbf{Goal:} Systematically pick collocation points \(\{x_j\}\) to optimize function approximation.
+    \item We use a \textbf{density function} \(\mu_{\gamma}(x)\) to \textbf{distribute} these points.
+
+    \item \textbf{Effect of \(\gamma\) on Distribution:}
+    \begin{itemize}
+        \item \(\displaystyle \mu_{\gamma}(x) = 
+        \frac{\Gamma\!\bigl(\tfrac{3}{2} - \gamma\bigr)\,\gamma}
+             {(1 - x^2)^{\gamma}\,\sqrt{\pi}\,\Gamma(1 - \gamma)}, 
+        \quad \text{for } \gamma > 0.
+        \)
+        \item \(\,(1 - x^2)^{-\gamma}\) \(\Longrightarrow\) \textbf{more collocation points} near boundaries (\(\,x=\pm 1\)), ideal for \textbf{sharp edges}.
+    \end{itemize}
+
+    \item \textbf{\(\gamma=0\) Case:}
+    \begin{itemize}
+        \item Substituting \(\gamma=0\) into \(\mu_{\gamma}(x)\) yields a \textbf{zero} function, not a valid PDF.
+        \item Hence, \(\gamma=0\) implies \textbf{equi-spaced} (uniform) collocation points, chosen \textbf{manually}.
+    \end{itemize}
+
+    \item \textbf{Key Takeaways:}
+    \begin{itemize}
+        \item \(\gamma>0\)\,: Points cluster near \(\pm 1\).
+        \item \(\gamma=0\)\,: Uniform spacing by a direct choice.
+        \item \textbf{Adaptive selection} of \(\gamma\) can improve accuracy in difficult regions.
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{\textbf{Dirac Delta Function \(\delta\) and Comparison}}
+
+\begin{itemize}
+    \item \textbf{Dirac Delta \(\delta(x - x_i)\):}
+    \begin{itemize}
+        \item \textbf{Generalized function}, zero everywhere except at \(\,x_i\).
+        \item Satisfies \(\,\int_{-\infty}^{\infty} \delta(x - x_i)\,dx = 1.\)
+        \item In \textbf{collocation (pseudospectral)} methods, used to enforce \(\,R(x_i;\theta)=0\).
+    \end{itemize}
+
+    \item \textbf{Collocation vs. Subdomain}
+    \begin{center}
+    \begin{tabular}{|l|c|c|}
+    \hline
+    \textbf{Aspect} & \textbf{Collocation} & \textbf{Subdomain} \\
+    \hline
+    \textbf{Weight} & \(\delta(x-x_i)\) & Step fn.\ \(f_i(x)\) \\
+    \hline
+    \textbf{Residual} & Zero at \textbf{pts.} & Zero over \textbf{subdoms.} \\
+    \hline
+    \textbf{Eval.} & \textbf{Pointwise} only & \textbf{Integrate} subdoms. \\
+    \hline
+    \textbf{Cost} & \textbf{Lower} & \textbf{Higher} \\
+    \hline
+    \textbf{Best for} & \textbf{Nonlinear}, spectral & \textbf{Smooth} PDE-like \\
+    \hline
+    \textbf{Limit} & Misses betw. pts. & Integration overhead \\
+    \hline
+    \end{tabular}
+    \end{center}
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Weight function V: Orthogonal collocation}
+\begin{itemize}
+\item Variation of the collocation method: 
+\begin{itemize}
+\item Basis functions are a set of orthogonal polynomials. 
+\item Collocation points given by the roots of the $n-th$ polynomial. 
+\end{itemize}
+\item Surprisingly good performance of orthogonal collocation methods.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+\begin{frame}
+\frametitle{\textbf{Weight Function V: Orthogonal Collocation}}
+
+\begin{itemize}
+    \item \textbf{What is Orthogonal Collocation?}
+    \begin{itemize}
+        \item A variation of collocation where the \textbf{basis functions} are \textbf{orthogonal polynomials} (e.g., Legendre, Chebyshev).
+        \item \textbf{Collocation points} are chosen as the \textbf{roots (zeros) of the \( n \)-th order polynomial} in the basis.
+    \end{itemize}
+    
+    \item \textbf{How It Works:}
+    \begin{enumerate}
+        \item Select an \textbf{orthogonal polynomial family} (e.g., Legendre, Chebyshev).
+        \item Compute the \textbf{roots} of the \( n \)-th polynomial.
+        \item Use these roots as \textbf{collocation points} to enforce residual conditions.
+    \end{enumerate}
+
+    \item \textbf{Why Use Polynomial Roots?}
+    \begin{itemize}
+        \item They distribute collocation points optimally to minimize interpolation errors.
+        \item More points are placed near the endpoints, capturing rapid changes.
+        \item Avoids numerical instabilities common in equi-spaced collocation.
+    \end{itemize}
+
+    \item \textbf{Advantages:}
+    \begin{itemize}
+        \item \textbf{Higher accuracy}—converges exponentially for smooth functions.
+        \item \textbf{Efficient for solving differential equations} (spectral methods).
+        \item \textbf{Stable approximation}—avoids Runge’s phenomenon.
+    \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Weight function VI: Galerkin or Rayleigh-Ritz}
+\begin{itemize}
+\item Define the weight function such that the residual is orthogonal to
+each of the basis functions.
+\[
+\int_{\Omega}\phi_{i}(x)H\left(\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)\right)dx=0,i=0,...,n
+\]
+\item Galerkin is a highly accurate and robust but difficult to code. 
+\item If the basis functions are complete over \textit{the space of bounded
+measurable functions on a compact set}, then the Galerkin solution
+will converge pointwise to the true solution as $n\rightarrow\infty$:
+\[
+\lim_{n\rightarrow\infty}\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)=d(x)
+\]
+\item Experience suggests that a Galerkin approximation of order $n$ is
+as accurate as a Pseudospectral $n+1$ or $n+2$ expansion.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Projection vs Neural Networks}
+
+The relationship between Projection Methods such as the Finite Element
+Method (FEM) and Neural Networks lies primarily in the general area
+of approximation theory. Both techniques are fundamentally ways of
+approximating complex functions or systems with simpler, more tractable
+representations.
+\begin{itemize}
+\item Function Approximation: Both neural networks and FEM aim to approximate
+complex functions. In FEM, the complex function (often a PDE) is approximated
+by piecewise polynomials. In contrast, a neural network approximates
+a function through multiple layers of nonlinear transformations. The
+fundamental idea is to capture the underlying pattern or mapping in
+the data. 
+\item Optimization: Both approaches involve some form of optimization. In
+FEM, the coefficients of the polynomial basis functions are chosen
+to minimize the residual error in the equations. In neural networks,
+the weights and biases are updated iteratively to minimize a loss
+function that represents the discrepancy between the network's outputs
+and the true values. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Projection vs Neural Networks}
+\begin{itemize}
+\item Representation Learning: Both methods can be seen as forms of representation
+learning. The objective of FEM is to represent a complex system (usually
+a continuous physical system) in terms of simpler elements (finite
+elements). Neural networks, especially deep learning, are also about
+representation learning, as they transform the raw input data through
+multiple layers of computation, thereby creating a hierarchy of learned
+features. 
+\item Nonlinearity: Both methods are capable of dealing with nonlinearities.
+FEM can handle nonlinear PDEs by using nonlinear basis functions or
+by linearizing the equations through methods like the Newton-Raphson
+method. Neural networks inherently handle nonlinearities through the
+use of activation functions.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Projection vs Neural Networks}
+
+While both neural networks and projection methods like FEM aim to
+approximate complex functions, there are several important differences
+between the two, and in some cases, neural networks can offer distinct
+advantages:
+\begin{itemize}
+\item Learning from Data: The biggest advantage of neural networks is their
+ability to learn from data. This is particularly valuable in situations
+where the underlying mathematical model is unknown or very complex.
+In contrast, projection methods like FEM typically require a known
+mathematical model of the system under study. 
+\item High-Dimensional \& Complex Data: Neural networks excel at handling
+high-dimensional and complex data, such as images, audio, text, or
+large datasets with many features. This is a result of their hierarchical
+structure, where each layer of the network can learn increasingly
+complex features of the input data. FEM, on the other hand, can struggle
+with high-dimensional problems due to the so-called \textquotedbl curse
+of dimensionality\textquotedbl . 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Projection vs Neural Networks}
+\begin{itemize}
+\item Nonlinearity: Both FEM and neural networks can handle nonlinearity,
+but neural networks do it more naturally via activation functions.
+FEM requires special treatment like the use of nonlinear basis functions
+or iterative linearization methods to handle nonlinear problems. 
+\item Adaptive Learning: Neural networks can continually learn and update
+their parameters as new data is received. This makes them particularly
+useful in situations where the data changes over time, or where continual
+learning is needed. In contrast, FEM does not inherently have this
+adaptability; once the system is modeled and solved, changes require
+a new solution of the system. 
+\item Universal Approximation: Neural networks have the property of being
+\textquotedbl universal approximators\textquotedbl , meaning they
+can approximate any function given enough capacity (number of layers
+and neurons) and the right configuration. FEM approximations are tied
+to the specific choice of basis functions.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Basis Function vs Activation Function}
+\begin{itemize}
+\item Basis Functions: In projection methods, basis functions are used to
+project a complex problem onto a simpler space where it can be solved
+more easily. These basis functions are usually fixed, well-defined
+mathematical functions like polynomials, and they are chosen beforehand
+based on the specific characteristics of the problem at hand (e.g.,
+continuity requirements, boundary conditions). Basis functions are
+combined in a weighted sum to approximate the solution, with the weights
+often determined by solving a system of equations. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Basis Function vs Activation Function}
+\begin{itemize}
+\item Activation Functions: In neural networks, activation functions are
+applied to the linear transformation of the input data at each neuron
+in the network. They introduce nonlinearity into the model, allowing
+the neural network to capture complex patterns in the data. Unlike
+basis functions, activation functions are not chosen to satisfy any
+particular physical criteria or boundary conditions, but rather are
+chosen based on their mathematical properties (like differentiability)
+and how well they work in practice for machine learning tasks. Common
+examples include the sigmoid, hyperbolic tangent, and ReLU functions.
+\item The connection between these two concepts lies in the fact that both
+are forms of basis functions in a broad sense: they transform the
+input space to potentially make a problem easier to solve. In neural
+networks, the layers of transformations can be thought of as learning
+an appropriate basis for representing the data. However, these are
+learned from the data during the training process and are not fixed
+beforehand.
+\end{itemize}
+\end{frame}
+
+
+
+%---------------------------------------
+% Section: Euler Equation Based Methods via DNN
+%---------------------------------------
+\section{Euler Equation Based Methods via DNN}
+
+%---------------------------------------
+% Slide 1: Euler Equation for the Optimal Growth Model
+%---------------------------------------
+\begin{frame}{Optimal Growth Model --- Euler Equation}
+\begin{itemize}
+  \item Recall the \textbf{canonical optimal growth model} with capital \(k\),
+    consumption \(c\), and discount factor \(\beta\).
+  \item The first-order (Euler) condition characterizing the optimum can be written:
+  \[
+    u'(c)
+    \;=\;
+    \beta \,\bigl[u'(c')\bigl(1 - \delta_k + f'(k')\bigr)\bigr],
+  \]
+  where
+  \[
+    c = f(k) - k', \quad
+    \text{and} \quad
+    c' = f(k') - k''.
+  \]
+  \item In some cases, constraints (e.g., \(k' \ge 0\)) introduce \emph{Kuhn--Tucker} conditions. One can convert the inequality to an equality using \textbf{Fischer--Burmeister} functions or, for more complex models, add \textbf{penalty terms} in the loss function. 
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Formulating the Euler Equation as a Learning Problem}
+\begin{itemize}
+  \item We want to find a \textbf{policy function} $g^k(\cdot)$ 
+    (e.g., next-period capital $k' = g^k(k)$) that satisfies the \textbf{Euler equation}:
+    \[
+      u'(c_t) 
+      \;=\; 
+      \beta 
+      \,\bigl(1 - \delta_k + f'(k_{t+1})\bigr) 
+      \,u'(c_{t+1}), 
+      \quad \text{where} \; c_t = f(k_t) - g^k(k_t).
+    \]
+  \item We form an \emph{expectation-based} loss function that penalizes deviations from the Euler equation:
+    \[
+      \mathcal{L}(g^k) 
+      \;=\; 
+      \mathbb{E}_{k \sim d}\Bigl[\,
+        u'\bigl(f(k) - g^k(k)\bigr)
+        \;-\;
+        \beta\,u'\bigl(f(k') - g^k(k')\bigr)\,\bigl(1 - \delta_k + f'(k')\bigr)
+      \Bigr]^2.
+    \]
+    \begin{itemize}
+      \item Here $k' = g^k(k)$.
+      \item $d(k)$ represents the distribution of states (often the \emph{stationary distribution} or a region of interest).
+    \end{itemize}
+  \item In practice, we approximate this \emph{expectation} by sampling states $\{k_i\}_{i=1}^N \sim d(k)$:
+    \[
+      \mathcal{L}(g^k)
+      \;\approx\;
+      \frac{1}{N} \sum_{i=1}^{N}
+        \Bigl[\,
+          u'\bigl(f(k_i) - g^k(k_i)\bigr)
+          \;-\;
+          \beta\,u'\bigl(f(k_i') - g^k(k_i')\bigr)\,\bigl(1 - \delta_k + f'(k_i')\bigr)
+        \Bigr]^2.
+    \]
+  \item Minimizing $\mathcal{L}(g^k)$ enforces that Euler equation residuals 
+    are \emph{close to zero on average} (under the chosen distribution $d$).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 3: Implementing the Loss Function
+%---------------------------------------
+\begin{frame}{Implementing the Loss Function \(\mathcal{L}\)}
+\begin{itemize}
+  \item \(\mathcal{L}(g^k)\) measures the squared error of the Euler equation \emph{residual}:
+    \[
+      \text{residual}_i
+      \;=\;
+      u'\bigl(c_i\bigr)
+      \;-\;
+      \beta\,u'\bigl(c_i'\bigr)\bigl(1 - \delta_k + f'(k_i')\bigr).
+    \]
+  \item If there are \emph{inequality constraints} (Kuhn--Tucker), we can:
+    \begin{itemize}
+      \item Use the \textbf{Fischer--Burmeister function} to rewrite
+        \(\varphi(a,b) = a + b - \sqrt{a^2 + b^2}\) to handle \(a \ge 0, b \ge 0, ab=0\).
+      \item Or introduce \textbf{penalty terms} in \(\mathcal{L}\) to enforce \(k' \ge 0\), etc.
+    \end{itemize}
+  \item The \textbf{gradient of \(\mathcal{L}\)} w.r.t.\ the parameters of \(g^k\) is computed via backpropagation. 
+  \item We \(\min_{g^k}\mathcal{L}(g^k)\) using \(\gamma^{(j+1)} = \gamma^{(j)} - \alpha \,\nabla_{\gamma}\mathcal{L}(\gamma^{(j)})\).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4: Comparison with Collocation or Galerkin Methods
+%---------------------------------------
+\begin{frame}{Comparison with Collocation or Galerkin Methods}
+\begin{itemize}
+  \item \textbf{Collocation / Galerkin}:
+    \begin{itemize}
+      \item Typically require choosing a \emph{functional basis} (e.g., polynomials, Chebyshev polynomials) and \emph{collocation points} or \emph{weight functions}.
+      \item The Euler equation is enforced at these collocation points in a weighted sense (e.g., orthogonal projection).
+    \end{itemize}
+  \item \textbf{DNN Approach}:
+    \begin{itemize}
+      \item We approximate \(g^k\) with a flexible neural network \(\Gamma_{\gamma}\) \emph{without} explicitly choosing a polynomial or spline basis.
+      \item Instead of a weight function for integration, we rely on \emph{sampling} (often via Monte Carlo) to cover the relevant distribution of states. 
+      \item The \emph{loss function} is an \emph{empirical} average of squared residuals, which implicitly gives uniform weight across sampled points (or can be extended to importance sampling if desired).
+    \end{itemize}
+  \item \textbf{Key Difference}:
+    \begin{itemize}
+      \item Collocation/Galerkin define a \emph{weighted residual} in a functional space.
+      \item The DNN approach uses an \emph{empirical average} of residuals over a sampled set of states. No explicit weight function is needed (unless we choose to incorporate one for emphasis).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 5: Extensions and Future Directions
+%---------------------------------------
+\begin{frame}{Extensions and Future Directions}
+\begin{itemize}
+  \item \textbf{Penalty Methods for Complex Constraints}:
+    \begin{itemize}
+      \item In heterogeneous-agent models or more intricate constraints, we can add penalty terms to the loss to handle inequality constraints without explicit projection or direct transformations.
+      \item This becomes crucial when we have, e.g., borrowing constraints, multiple asset classes, or piecewise-defined taxes.
+    \end{itemize}
+  \item \textbf{Fischer--Burmeister vs.\ Penalty}:
+    \begin{itemize}
+      \item Fischer--Burmeister is elegant for certain complementarity conditions, but can be less straightforward for large-scale problems.
+      \item Penalty methods are more general but may require careful tuning of penalty coefficients for stable training.
+    \end{itemize}
+  \item \textbf{Broader Applicability}:
+    \begin{itemize}
+      \item Once formulated as \(\min \mathcal{L}(g^k)\), we can incorporate uncertainty, higher dimensions, or other state variables. The neural network’s flexibility helps mitigate (though not fully eliminate) the curse of dimensionality.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Connection to Galerkin and Weighted Residual Methods}
+\begin{itemize}
+  \item \textbf{Projection methods} (Galerkin, Collocation, etc.) solve functional equations by enforcing that the \emph{residual} (e.g., Euler equation deviation) is orthogonal to some function space or zero at selected points:
+    \begin{itemize}
+      \item \textbf{Collocation:} Force the residual to be zero at chosen collocation points.
+      \item \textbf{Galerkin:} Require the residual to be orthogonal to a set of basis functions.
+      \item \textbf{Weighted Residual:} Require $\int w(x) \times \bigl[\text{residual}(x)\bigr]\,dx = 0$ for certain weighting functions $w(\cdot)$.
+    \end{itemize}
+  \item In our \textbf{loss-based} approach:
+    \[
+      \mathcal{L}(g^k) 
+      \;=\; 
+      \mathbb{E}_{k \sim d}\bigl[\text{residual}(k)\bigr]^2 
+      \;=\; 
+      \int \bigl[\text{residual}(k)\bigr]^2 d(k)\,dk.
+    \]
+    \begin{itemize}
+      \item Minimizing this is akin to a \textbf{least-squares} weighted residual method:
+        \[
+          \int w(k)\,\bigl[\text{residual}(k)\bigr]^2 \,dk,
+          \quad \text{where } w(k) = d(k).
+        \]
+    \end{itemize}
+  \item \textbf{Interpretation:} 
+    \begin{itemize}
+      \item If $d(k)$ is uniform over a grid, it resembles a \emph{Collocation} method with equally weighted points.
+      \item If $d(k)$ represents the \emph{stationary distribution}, we emphasize states that are visited often, making the solution accurate where it matters most in practice.
+      \item This approach is a general \emph{weighted residual method} where the weighting function is chosen to reflect the model’s state distribution or domain of interest.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Exercise: Extending the Euler-Equation Approach}
+\begin{itemize}
+  \item Review the provided code that solves the canonical optimal growth model 
+        via the Euler-equation residual minimization approach:
+    \begin{itemize}
+      \item \url{https://www.dropbox.com/scl/fi/9yjtwr36cvh6hwutjsfmu/opt_growth_nn_4.py?rlkey=svfkpiq7ei5d07336tvkkyk9m&dl=0}
+    \end{itemize}
+  \item \textbf{Task:} Extend this code to incorporate a TFP (Total Factor Productivity) shock:
+    \begin{itemize}
+      \item Allow $f(k)$ to become $A \cdot f(k)$, where $A$ follows some exogenous stochastic process (e.g., AR(1)).
+      \item Modify the Euler equation and the sampling procedure to account for the stochastic shock in each period.
+      \item Ensure you sample both $k$ and $A$ from their joint distribution when forming the expectation.
+    \end{itemize}
+  \item \textbf{Goal:} Observe how the policy function and the Euler equation residuals change when TFP is random.
+  \item \textbf{Hint:} 
+    \begin{itemize}
+      \item You may need to track $(k_t, A_t)$ as the \emph{combined state}.
+      \item The updated Euler equation should include the expectation over next-period shocks.
+      \item Carefully adapt the loss function to reflect $\mathbb{E}_{k,A}\bigl[\cdot\bigr]$.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

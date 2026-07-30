@@ -1,0 +1,6007 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+
+
+% --- Font and encoding ---
+\usepackage{babel}
+
+
+% --- Math and graphics ---
+\usepackage{amstext}\usepackage{multirow}
+\usepackage{aecompl}% improves the quality of Type 1 fonts
+
+% --- Document structure ---
+
+
+
+% --- Colors ---
+
+\definecolor{LightGray}{RGB}{230,230,230}       % Title page background
+\definecolor{RedTitle}{RGB}{0,0,200}             % Title text on title page
+\definecolor{VeryLightGray}{RGB}{245,245,245}    % Slide title background
+\definecolor{DarkText}{RGB}{0,0,0}               % General text
+
+  % Set overall document font color
+
+% --- Hyperref settings ---
+
+
+% --- Beamer theme and font settings ---
+\usetheme{metropolis}              % A clean, modern theme
+\usefonttheme{professionalfonts}   % Use standard fonts
+
+% --- Beamer color settings ---
+% Title page settings
+\setbeamercolor{background canvas}{bg=LightGray} % For the title page
+\setbeamercolor{title}{fg=RedTitle}
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText} % Slide title
+\setbeamercolor{background canvas}{bg=white}              % Slide background
+\setbeamercolor{normal text}{fg=DarkText}                 % General text
+
+% --- Layout adjustments ---
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}} % Reduce space below frame title
+
+% Macro to reduce vertical space when needed
+\newcommand{\reducevspace}{\vspace{-0.5cm}}
+
+% Remove navigation symbols for a cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% --- Custom commands and TOC adjustments ---
+
+% Redefine \tableofcontents to ignore optional arguments if not provided
+\let\origtableofcontents=\tableofcontents
+\def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+\def\gobbletableofcontents#1{\origtableofcontents}
+% Command to create a title slide as a frame
+\newcommand{\makebeamertitle}{\frame{\maketitle}}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 10
+\spacing single
+\use_hyperref true
+\pdf_bookmarks false
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref section
+\pdf_pdfusetitle false
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\fontcolor #808080
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Workshop on AI,
+ Machine Learning for Economists
+\begin_inset Newline newline
+\end_inset
+
+ 9:
+ Heterogenous Agents Models using ML & RL
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Aiyagari-Bewley-Hugget Model
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Aiyagari (1994,
+ QJE):
+ Heterogeneity among Households
+\end_layout
+
+\begin_layout Itemize
+Continuum of infinitely lived households with total measure 1.
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Households are subject to uninsurable income shocks.
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Households are 
+\emph on
+ex-ante
+\emph default
+ identical,
+ i.e.
+ before income shocks are realized.
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Households differ 
+\emph on
+ex-post
+\emph default
+,
+ i.e.
+ after income shocks have materialized,
+ with respect to asset holdings,
+ depending on the sequence of income shocks.
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Incomplete markets models endogenously generate wealth inequality and social mobility.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+General Equilibrium:
+ Ex-Post Heterogeneity
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Income shocks 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ are idiosyncratic,
+ i.e.
+ 
+\emph on
+i.i.d.
+
+\emph default
+ across 
+\emph on
+households
+\emph default
+ (but not necessarily iid across 
+\emph on
+time
+\emph default
+).
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Aggregate income is assumed to be constant.
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Households can trade a risk-free one-period bond 
+\begin_inset Formula $a$
+\end_inset
+
+ at market price.
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Labor supply is inelastic:
+ income shocks are interpreted as shocks to labor productivity.
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Shocks follow Markov chain with transition matrix 
+\begin_inset Formula $\pi(\epsilon,\epsilon')$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Household's Problem
+\end_layout
+
+\begin_layout Itemize
+Recursive formulation:
+ 
+\begin_inset Formula 
+\[
+v(a,\epsilon;\lambda)=\max_{c,a'}\{u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon';\lambda')\pi(\epsilon,\epsilon')\}
+\]
+
+\end_inset
+
+s.t.
+ 
+\begin_inset Formula 
+\begin{eqnarray*}
+c+a' & = & (1+r(\lambda))a+w(\lambda)\epsilon\\
+a' & \geq & -\underline{a}
+\end{eqnarray*}
+
+\end_inset
+
+where 
+\begin_inset Formula $r\equiv\tilde{r}-\delta$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ are shocks to labor productivtiy and 
+\begin_inset Formula $\lambda(a,\epsilon)$
+\end_inset
+
+ is the distribution of households across states 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Budget Constraint
+\end_layout
+
+\begin_layout Itemize
+Assets 
+\begin_inset Formula $a$
+\end_inset
+
+ are traded at price 1 today with return 
+\begin_inset Formula $1+r$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Assets contain claims to physical production capital 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Interest rate is determined by the marginal product of capital 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Timing assumption:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+(i) production takes place,
+ 
+\end_layout
+
+\begin_layout Itemize
+(ii) income is distributed,
+ 
+\end_layout
+
+\begin_layout Itemize
+(iii) households consume 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula $r$
+\end_inset
+
+ is stationary over time,
+ this is equivalent to specification given above (zero-bond) 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Firms
+\end_layout
+
+\begin_layout Itemize
+Competitive firms that produce a homogenous output good 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Firms act as price takers 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Production technology has constant returns to scale 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Hence,
+ firm size is indeterminate:
+ we consider a 
+\emph on
+single,
+ representative firm
+\emph default
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Stationary Recursive Competitive Equilibrium
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stationarity
+\end_layout
+
+\begin_layout Itemize
+We want prices 
+\begin_inset Formula $r$
+\end_inset
+
+ and 
+\begin_inset Formula $w$
+\end_inset
+
+ to be time-invariant 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+This requires the distribution of households across states to be invariant:
+ the probability distribution will permanently reproduce itself 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\lambda(a,\epsilon)=\lambda'(a,\epsilon)=\lambda^{*}(a,\epsilon)$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+A 
+\series bold
+Stationary Recursive Competitive Equilibrium (SRCE)
+\series default
+ is a value function 
+\begin_inset Formula $v(a,\epsilon)$
+\end_inset
+
+,
+ policy functions 
+\begin_inset Formula $a'(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $c(a,\epsilon)$
+\end_inset
+
+,
+ a probability distribution 
+\begin_inset Formula $\lambda^{*}(a,\epsilon)$
+\end_inset
+
+,
+ and positive real numbers 
+\begin_inset Formula $(K,L,r,w)$
+\end_inset
+
+ such that 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+The prices 
+\begin_inset Formula $(w,r)$
+\end_inset
+
+ satisfy 
+\begin_inset Formula 
+\begin{eqnarray*}
+w & = & F_{L}(K,L)\\
+r & = & F_{K}(K,L)-\delta
+\end{eqnarray*}
+
+\end_inset
+
+where 
+\begin_inset Formula $F(K,N)=AK^{\alpha}L^{1-\alpha}$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+Given 
+\begin_inset Formula $r,w$
+\end_inset
+
+,
+ the optimal policy functions 
+\begin_inset Formula $a'(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $c(a,\epsilon)$
+\end_inset
+
+ solve the household's problem and 
+\begin_inset Formula $v$
+\end_inset
+
+ is the associated value function 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+The labor market clears:
+ 
+\begin_inset Formula $L=\sum_{a,\epsilon}\epsilon\lambda^{*}(a,\epsilon)$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+The capital market clears:
+ 
+\begin_inset Formula $K=\sum_{a,\epsilon}a'(a,\epsilon)\lambda^{*}(a,\epsilon)$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+The probability distribution 
+\begin_inset Formula $\lambda^{*}(a,\epsilon)$
+\end_inset
+
+ is a stationary distribution associated with 
+\begin_inset Formula $a'(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $\pi(\epsilon,\epsilon')$
+\end_inset
+
+;
+ that is,
+ it satisfies 
+\begin_inset Formula 
+\[
+\lambda^{*}(a',\epsilon')=\sum_{\epsilon}\sum_{a:a'=a'(a,\epsilon)}\lambda^{*}(a,\epsilon)\pi(\epsilon,\epsilon')
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Existence and Uniqueness of 
+\series bold
+SRCE
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Existence and Uniqueness of 
+\series bold
+SRCE
+\end_layout
+
+\begin_layout Itemize
+General equilibrium requires market clearing in two markets:
+ capital and labor (goods market redundant by Walras' law) 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Two prices:
+ 
+\begin_inset Formula $r$
+\end_inset
+
+ and 
+\begin_inset Formula $w$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Because labor supply is exogenous,
+ 
+\begin_inset Formula $w$
+\end_inset
+
+ is a function of 
+\begin_inset Formula $r$
+\end_inset
+
+ only 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+General equilibrium is a function of 
+\begin_inset Formula $r$
+\end_inset
+
+ only 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Determination of 
+\begin_inset Formula $r$
+\end_inset
+
+:
+ Demand for Capital
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K(r)$
+\end_inset
+
+:
+ capital demand of the firm 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Implicitly defined such that marginal product equals interest rate:
+ 
+\begin_inset Formula 
+\[
+r=F_{K}(K,L)-\delta
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+From Inada conditions on 
+\begin_inset Formula $F$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\lim_{r\rightarrow-\delta}K(r)=\infty$
+\end_inset
+
+ and 
+\begin_inset Formula $\lim_{r\rightarrow\infty}K(r)=0$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K(r)$
+\end_inset
+
+ is continuous 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Determination of 
+\begin_inset Formula $r$
+\end_inset
+
+:
+ Supply of Capital
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $A(r)$
+\end_inset
+
+:
+ capital supply of households:
+ 
+\begin_inset Formula 
+\[
+A(r)=\sum_{a,\epsilon}a'(a,\epsilon;r)\lambda^{*}(a,\epsilon;r)
+\]
+
+\end_inset
+
+
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+We know that 
+\begin_inset Formula $\lim_{r\rightarrow\frac{1}{\beta}-1}A(r)=\infty$
+\end_inset
+
+ and 
+\begin_inset Formula $\lim_{r\rightarrow-\delta}A(r)<\infty$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $A(r)$
+\end_inset
+
+ is continuous,
+ an equilibrium with 
+\begin_inset Formula $r\in(-\delta,\frac{1}{\beta}-1)$
+\end_inset
+
+ exists 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Is 
+\begin_inset Formula $A(r)$
+\end_inset
+
+ Continuous?
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $a'(a,\epsilon;r)$
+\end_inset
+
+ is continuous in 
+\begin_inset Formula $r$
+\end_inset
+
+ by Corollary 6.1 in Acemoglu (2009).
+ Also see Proposition 17.5 in Acemoglu (2009).
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\lambda^{*}(a,\epsilon;r)$
+\end_inset
+
+ is continuous in 
+\begin_inset Formula $r$
+\end_inset
+
+ by Theorem 12.13 in Stokey/Lucas (1989) 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Necessary pre-requisite:
+ Existence and uniqueness of invariant probability distribution 
+\begin_inset Formula $\lambda^{*}(a,\epsilon;r)$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Probability Measure
+\end_layout
+
+\begin_layout Itemize
+We are interested under which condition a unique stationary probability distribution 
+\begin_inset Formula $\lambda^{*}(a',\epsilon')$
+\end_inset
+
+ exists 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $Q:\lambda\rightarrow\lambda'$
+\end_inset
+
+ be transition function of 
+\begin_inset Formula $\lambda$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\lambda'(a',\epsilon')=\underbrace{\sum_{\epsilon}\sum_{a:a'=a'(a,\epsilon)}\pi(\epsilon,\epsilon')}_{\equiv Q}\lambda(a,\epsilon)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Probability Measure
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\begin_inset Formula $Q$
+\end_inset
+
+ needs to satisfy 3 conditions:
+ 
+\begin_inset VSpace bigskip
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\emph on
+Feller property
+\emph default
+,
+ for existence 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\emph on
+Mixing property
+\emph default
+,
+ for uniqueness 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\emph on
+Monotonicity
+\emph default
+,
+ for convergence 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\begin_inset VSpace bigskip
+\end_inset
+
+ Then,
+ by Theorem 12.12 in Stokey & Lucas (1989),
+ there exists a unique invariant probability measure 
+\begin_inset Formula $\lambda^{*}$
+\end_inset
+
+ and 
+\begin_inset Formula $Q$
+\end_inset
+
+ ensures convergence,
+ independently of the starting measure 
+\begin_inset Formula $\lambda^{0}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Feller Property,
+ Existence
+\end_layout
+
+\begin_layout Itemize
+Requires that 
+\begin_inset Formula $Q$
+\end_inset
+
+ maps continuous and bounded functions into the space of continuous and bounded functions 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Fulfilled because 
+\begin_inset Formula $a'(a,\epsilon)$
+\end_inset
+
+ is continuous and bounded (if 
+\begin_inset Formula $\beta(1+r)<1)$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Intuitively,
+ the Feller property ensures that 
+\begin_inset Formula $Q$
+\end_inset
+
+ is indeed a transition function 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Mixing Property,
+ Uniqueness
+\end_layout
+
+\begin_layout Itemize
+Also called 'American Dream,
+ American Nightmare' condition 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Requires that probability of moving away from worst state of the economy 
+\begin_inset Formula $(\underline{a},\underline{\epsilon})$
+\end_inset
+
+ in a finite number of periods is positive (
+\begin_inset Quotes qrd
+\end_inset
+
+American Dream
+\begin_inset Quotes qrd
+\end_inset
+
+) and vice versa from the best state 
+\begin_inset Formula $(\bar{a},\bar{\epsilon})$
+\end_inset
+
+(
+\begin_inset Quotes qrd
+\end_inset
+
+American Nightmare
+\begin_inset Quotes qrd
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Mixing Property,
+ Uniqueness
+\end_layout
+
+\begin_layout Itemize
+Fulfilled since income shocks 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ are transitory (income process is mean-reverting) 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+They will increase (decrease) savings in response to high (low) shocks 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Start with 
+\begin_inset Formula $(\underline{a},\underline{\epsilon})$
+\end_inset
+
+ ((
+\begin_inset Formula $\bar{a},\bar{\epsilon}$
+\end_inset
+
+)) 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Consider a long sequence of high (low) shocks:
+ this event occurs with positive probability 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Household will move away from 
+\begin_inset Formula $(\underline{a},\underline{\epsilon})$
+\end_inset
+
+ ((
+\begin_inset Formula $\bar{a},\bar{\epsilon}$
+\end_inset
+
+)) 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Mixing Property,
+ Uniqueness
+\end_layout
+
+\begin_layout Itemize
+Counterexample,
+ where mixing property does not hold:
+ 
+\begin_inset Formula 
+\[
+Q=\left(\begin{array}{cc}
+1 & 0\\
+0 & 1
+\end{array}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Households stay in the state they started in 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Any
+\emph default
+ measure is invariant 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Monotonicity,Convergence
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\lambda(a,\epsilon)$
+\end_inset
+
+ is high,
+ then 
+\begin_inset Formula $\lambda'(a,\epsilon)$
+\end_inset
+
+ will be high too 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Requires 'positive autocorrelation' of 
+\begin_inset Formula $Q$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Fulfilled if 
+\begin_inset Formula $a'(a,\epsilon)$
+\end_inset
+
+ increasing and Markov chain is monotone (e.g.
+ features positive autocorrelation in the income process) 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Monotonicity,
+ Convergence
+\end_layout
+
+\begin_layout Itemize
+Counterexample,
+ where monotoniticty does not hold:
+ 
+\begin_inset Formula 
+\[
+Q=\left(\begin{array}{cc}
+0 & 1\\
+1 & 0
+\end{array}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Households keep switching back and forth between the two states 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+No convergence possible 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+A Possible Equilibrium
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+centering
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Graphics
+	filename equilibrium.bmp
+	lyxscale 30
+	scale 50
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Aggregate Precautionary Savings
+\end_layout
+
+\begin_layout Itemize
+Compare aggregate capital stock in the economy with earnings uncertainty (
+\begin_inset Formula $K_{1}$
+\end_inset
+
+) to economy without earnings uncertainty/complete markets (
+\begin_inset Formula $K_{0}$
+\end_inset
+
+) 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K_{0}$
+\end_inset
+
+ corresponds to the steady-state capital stock of the representative agent economy,
+ where 
+\begin_inset Formula $\beta(1+r)=1$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Uninsurable idiosyncratic shocks boosts aggregate savings and lowers 
+\begin_inset Formula $r$
+\end_inset
+
+ such that 
+\begin_inset Formula $\beta(1+r)<1$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Uniqueness
+\end_layout
+
+\begin_layout Itemize
+Huggett (1997) shows that 
+\emph on
+any
+\emph default
+ steady-state capital stock in the neoclassical growth model with uninsurable labor endowment shocks lies above its deterministic counterpart 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+So,
+ 
+\begin_inset Formula $r$
+\end_inset
+
+ will be always such that 
+\begin_inset Formula $\beta(1+r)<1$
+\end_inset
+
+ 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+However,
+ we do not know whether there is a unique 
+\begin_inset Formula $r^{*}$
+\end_inset
+
+ that clears the market 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+This is due to the unknown relative strength of substitution/income effect:
+ sign of 
+\begin_inset Formula $A_{r}(r)$
+\end_inset
+
+ is unclear 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Applications
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+Models with incomplete markets are used to understand 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Emergence of wealth inequality 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Quantitative importance of precautionary savings for aggregate capital stock 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Asset pricing 
+\begin_inset VSpace smallskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Welfare implications of earnings uncertainty 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+See Heathcote,
+ Storesletten and Violante (2009,
+ Annual Review of Economics) and Guvenen (2011,
+ NBER WP 17622) 
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Section
+Computation of 
+\series bold
+SRCE
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Computation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+Involves three steps:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Fix an 
+\begin_inset Formula $r\in\left(-\delta,\frac{1}{\beta}-1\right)$
+\end_inset
+
+.
+ For a fixed 
+\begin_inset Formula $r$
+\end_inset
+
+,
+ solve household’s recursive problem.
+ This yields a value function 
+\begin_inset Formula $v_{r}$
+\end_inset
+
+ and decision rules 
+\begin_inset Formula $a'_{r}$
+\end_inset
+
+,
+\begin_inset Formula $c_{r}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The policy function 
+\begin_inset Formula $a'_{r}$
+\end_inset
+
+ and 
+\begin_inset Formula $\pi$
+\end_inset
+
+ induce Markov transition function 
+\begin_inset Formula $Q_{r}$
+\end_inset
+
+ .
+ Compute the unique stationary measure 
+\begin_inset Formula $\lambda_{r}$
+\end_inset
+
+ associated with this transition function.
+ 
+\end_layout
+
+\begin_layout Itemize
+Compute excess demand for capital 
+\begin_inset Formula 
+\[
+d(r)=K(r)-\int a(r)
+\]
+
+\end_inset
+
+If zero,
+ stop,
+ if not,
+ adjust 
+\begin_inset Formula $r$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%------------------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Overview:
+ Solving the Canonical Aiyagari Model
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Step 1:
+
+\series default
+ For a given interest rate 
+\begin_inset Formula $r$
+\end_inset
+
+,
+ solve the household's recursive problem to obtain policy functions 
+\begin_inset Formula $a'_{r}(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $c_{r}(a,\epsilon)$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Step 2:
+
+\series default
+ Use the policy function and the idiosyncratic income process 
+\begin_inset Formula $\pi(\epsilon,\epsilon')$
+\end_inset
+
+ to compute the Markov transition function 
+\begin_inset Formula $Q_{r}$
+\end_inset
+
+ and the unique stationary distribution 
+\begin_inset Formula $\lambda_{r}(a,\epsilon)$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Step 3:
+
+\series default
+ Compute aggregate capital 
+\begin_inset Formula $K(r)$
+\end_inset
+
+ and the excess demand 
+\begin_inset Formula $d(r)$
+\end_inset
+
+,
+ and adjust 
+\begin_inset Formula $r$
+\end_inset
+
+ until the capital market clears.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%------------------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Step 1:
+ Solving the Household Problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Fix an interest rate:
+
+\series default
+ Choose an 
+\begin_inset Formula $r\in\left(-\delta,\frac{1}{\beta}-1\right)$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Recursive formulation:
+
+\series default
+ 
+\begin_inset Formula 
+\[
+v(a,\epsilon)=\max_{c,a'}\Big\{ u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon')\pi(\epsilon,\epsilon')\Big\}
+\]
+
+\end_inset
+
+subject to:
+ 
+\begin_inset Formula 
+\[
+c+a'=(1+r)a+w\epsilon,\quad a'\geq-\underline{a}.
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Outcome:
+
+\series default
+ Obtain the value function 
+\begin_inset Formula $v_{r}$
+\end_inset
+
+ and the policy functions 
+\begin_inset Formula $a'_{r}(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $c_{r}(a,\epsilon)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%------------------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Step 2:
+ Computing the Stationary Distribution
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The optimal policy 
+\begin_inset Formula $a'_{r}(a,\epsilon)$
+\end_inset
+
+ and the income process 
+\begin_inset Formula $\pi(\epsilon,\epsilon')$
+\end_inset
+
+ induce a Markov transition function 
+\begin_inset Formula $Q_{r}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Stationary distribution:
+
+\series default
+ Find 
+\begin_inset Formula $\lambda_{r}(a,\epsilon)$
+\end_inset
+
+ satisfying:
+ 
+\begin_inset Formula 
+\[
+\lambda_{r}(a',\epsilon')=\sum_{\epsilon\in E}\sum_{a:\,a'_{r}(a,\epsilon)=a'}\lambda_{r}(a,\epsilon)\pi(\epsilon,\epsilon').
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This distribution represents the long-run fraction of households in each state 
+\begin_inset Formula $(a,\epsilon)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%------------------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Step 3:
+ Market Clearing and Adjusting the Interest Rate
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Aggregate capital:
+
+\series default
+ Compute 
+\begin_inset Formula 
+\[
+K(r)=\sum_{a,\epsilon}a'_{r}(a,\epsilon)\,\lambda_{r}(a,\epsilon).
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Excess demand:
+
+\series default
+ Define 
+\begin_inset Formula 
+\[
+d(r)=K(r)-\int a\,d\lambda_{r}.
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Adjustment:
+
+\series default
+ Update 
+\begin_inset Formula $r$
+\end_inset
+
+ (using methods like bisection or fixed-point iteration) until 
+\begin_inset Formula $d(r)=0$
+\end_inset
+
+,
+ so that the capital market clears.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Once 
+\begin_inset Formula $r$
+\end_inset
+
+ is determined,
+ compute the equilibrium wage via:
+ 
+\begin_inset Formula 
+\[
+w=F_{L}(K,L),\quad r=F_{K}(K,L)-\delta,
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $F(K,L)=AK^{\alpha}L^{1-\alpha}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%------------------------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Algorithm Summary
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\series bold
+Initialize:
+
+\series default
+ Choose an initial guess for 
+\begin_inset Formula $r$
+\end_inset
+
+,
+ say 
+\begin_inset Formula $r^{(0)}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Iteration:
+
+\series default
+ For each 
+\begin_inset Formula $r^{(i)}$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Solve the household’s recursive problem to obtain 
+\begin_inset Formula $a'_{r}$
+\end_inset
+
+ and 
+\begin_inset Formula $c_{r}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Compute the stationary distribution 
+\begin_inset Formula $\lambda_{r}$
+\end_inset
+
+ from the induced Markov transition function.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Evaluate the aggregate capital 
+\begin_inset Formula $K(r^{(i)})$
+\end_inset
+
+ and excess demand 
+\begin_inset Formula $d(r^{(i)})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Adjust 
+\begin_inset Formula $r$
+\end_inset
+
+ to reduce 
+\begin_inset Formula $d(r^{(i)})$
+\end_inset
+
+,
+ setting 
+\begin_inset Formula $r^{(i+1)}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Convergence:
+
+\series default
+ Repeat until 
+\begin_inset Formula $d(r)$
+\end_inset
+
+ is sufficiently close to zero.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Equilibrium:
+
+\series default
+ Output the equilibrium policy functions,
+ stationary distribution,
+ and prices 
+\begin_inset Formula $(r,w)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Solving the Household’s Recursive Problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Any valid solution method for recursive problems (e.g.,
+ value function iteration,
+ projection methods,
+ etc.) is acceptable.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+However,
+ computational speed is critical.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plain value function iteration—
+without enhancements—
+may be too slow.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Use standard refinements such as exploiting monotonicity and concavity.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Make intelligent use of initial guesses to accelerate convergence.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Calibrate by fixing variable values in the steady state rather than parameters.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Consider multigrid schemes to improve efficiency.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Computing the Unique Stationary Measure
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Let 
+\begin_inset Formula $A=\{a_{1},\dots,a_{M}\}$
+\end_inset
+
+ denote the discretized grid for assets and assume there are 
+\begin_inset Formula $N$
+\end_inset
+
+ discrete values for the idiosyncratic shock 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The stationary measure 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ is represented as an 
+\begin_inset Formula $M\times N\times1$
+\end_inset
+
+ column vector.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Define the transition matrix 
+\begin_inset Formula 
+\[
+Q=\left(q_{i,j;k,l}\right),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\[
+q_{i,j;k,l}=\Pr\Bigl[(a',\epsilon')=(a_{k},\epsilon_{l})\mid(a,\epsilon)=(a_{i},\epsilon_{j})\Bigr].
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The stationary measure satisfies the matrix equation 
+\begin_inset Formula 
+\[
+\lambda=Q^{T}\lambda.
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Hence,
+ 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ is an eigenvector of 
+\begin_inset Formula $Q^{T}$
+\end_inset
+
+ associated with the eigenvalue 1.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Since 
+\begin_inset Formula $Q^{T}$
+\end_inset
+
+ is a stochastic matrix,
+ it always has at least one unit eigenvalue.
+ If more than one exists,
+ a continuum of stationary measures arises.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Transitional dynamics
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Often,
+ we are interested in the effects of the change in a parameter of the model (transitory or permanent).
+ 
+\end_layout
+
+\begin_layout Itemize
+We want to compute both the new steady state and the transitional dynamics.
+ 
+\end_layout
+
+\begin_layout Itemize
+Example:
+ permanent introduction of a capital income tax at rate 
+\begin_inset Formula $\tau$
+\end_inset
+
+.
+ Receipts are rebated lump-sum to households as government transfers 
+\begin_inset Formula $T$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Stationary equilibrium and transitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A stationary equilibrium is an equilibrium such that all elements of the equilibrium that are indexed by 
+\begin_inset Formula $t$
+\end_inset
+
+ are constant over time.
+ 
+\end_layout
+
+\begin_layout Itemize
+Transitions are likely to be asymptotic.
+ 
+\end_layout
+
+\begin_layout Itemize
+However,
+ assume that after 
+\begin_inset Formula $T$
+\end_inset
+
+ periods the transition from old to new stationary equilibrium is completed.
+ 
+\end_layout
+
+\begin_layout Itemize
+Under the assumption 
+\begin_inset Formula $v^{T}=v^{\infty}$
+\end_inset
+
+,
+ for a given sequence of prices 
+\begin_inset Formula $\left\{ r_{t},w_{t}\right\} _{t=1}^{T}$
+\end_inset
+
+ household problem can be solved backwards.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Computation of transitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Fix T.
+ 
+\end_layout
+
+\begin_layout Itemize
+Compute stationary equilibrium 
+\begin_inset Formula $\lambda_{0},v_{0},r_{0},w_{0},K_{0}$
+\end_inset
+
+ associated with 
+\begin_inset Formula $\tau_{0}=0$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Compute stationary equilibrium 
+\begin_inset Formula $\lambda_{\infty},v_{\infty},r_{\infty},w_{\infty},K_{\infty}$
+\end_inset
+
+ associated with 
+\begin_inset Formula $\tau_{\infty}=\tau$
+\end_inset
+
+.
+ Assume that 
+\begin_inset Formula 
+\[
+\left\{ \lambda_{T},v_{T},r_{T},w_{T},K_{T}\right\} =\left\{ \lambda_{\infty},v_{\infty},r_{\infty},w_{\infty},K_{\infty}\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Guess sequence of capital stocks 
+\begin_inset Formula $\left\{ \hat{K}_{t}\right\} _{t=1}^{T}$
+\end_inset
+
+.
+ The capital stock at time 
+\begin_inset Formula $t=1$
+\end_inset
+
+ is determined by decisions at time 
+\begin_inset Formula $0$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\hat{K}_{1}=K_{0}$
+\end_inset
+
+.
+ Note that 
+\begin_inset Formula $L_{t}=L_{0}=L$
+\end_inset
+
+ is fixed.
+ We also obtain 
+\begin_inset Formula 
+\begin{align*}
+\hat{w}_{t} & =F_{L}(\hat{K}_{t},L)\\
+\hat{r}_{t} & =F_{K}(\hat{K}_{t},L)\\
+\hat{T}_{t} & =\tau_{t}\hat{r}_{t}\hat{K_{t}}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We need also guess sequence of labor supply 
+\begin_inset Formula $\left\{ \hat{L}_{t}\right\} _{t=1}^{T}$
+\end_inset
+
+ if there is labor-leisure choice.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Computation of transitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Since we know 
+\begin_inset Formula $v(a,\epsilon)$
+\end_inset
+
+ and 
+\begin_inset Formula $\left\{ \hat{r}_{t},\hat{w}_{t},\hat{T}_{t}\right\} _{t=1}^{T-1}$
+\end_inset
+
+,
+ we can solve for 
+\begin_inset Formula $\left\{ \hat{v}_{t},\hat{c}_{t},\hat{a}_{t+1}\right\} _{t=1}^{T-1}$
+\end_inset
+
+ backwards.
+ 
+\end_layout
+
+\begin_layout Itemize
+With policy functions 
+\begin_inset Formula $\left\{ \hat{a}_{t+1}\right\} $
+\end_inset
+
+ define transition laws 
+\begin_inset Formula $\left\{ \hat{\Gamma}_{t}\right\} _{t=1}^{T-1}$
+\end_inset
+
+.
+ We know 
+\begin_inset Formula $\lambda_{0}=\lambda_{1}$
+\end_inset
+
+ from the initial stationary equilibrium.
+ Iterate the distributions forward 
+\begin_inset Formula 
+\[
+\hat{\lambda}_{t+1}=\hat{\Gamma}_{t}(\hat{\lambda}_{t})
+\]
+
+\end_inset
+
+for 
+\begin_inset Formula $t=1,...,T-1$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+With 
+\begin_inset Formula $\left\{ \hat{\lambda}_{t}\right\} _{t=1}^{T}$
+\end_inset
+
+ we can compute 
+\begin_inset Formula $\hat{A}_{t}=\int ad\hat{\lambda}_{t}$
+\end_inset
+
+ for 
+\begin_inset Formula $t=1,...,T$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Computation of transitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula 
+\[
+\max_{1<t<T}|\hat{A}_{t}-\hat{K}_{t}|<tol_{A}
+\]
+
+\end_inset
+
+go to the next step.
+ If not,
+ adjust your guesses for 
+\begin_inset Formula $\left\{ \hat{K}_{t}\right\} _{t=1}^{T-1}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula 
+\[
+\parallel\hat{\lambda}_{T}-\lambda_{T}\parallel<tol_{\lambda}
+\]
+
+\end_inset
+
+the transition converges smoothly into the new steady state and we are done and should save 
+\begin_inset Formula 
+\[
+\left\{ \hat{v}_{t},\hat{a}_{t+1},\hat{c}_{t},\hat{\lambda}_{t},\hat{r}_{t},\hat{w}_{t},\hat{K}_{t}\right\} 
+\]
+
+\end_inset
+
+If not,
+ increase 
+\begin_inset Formula $T$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We can be smart with the initial guess:
+ compute associated RA transition.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Welfare analysis
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+This procedure determines aggregate variables such as 
+\begin_inset Formula $\left\{ r_{t},w_{t},\lambda_{t},K_{t}\right\} $
+\end_inset
+
+ and individual decision rules 
+\begin_inset Formula $\left\{ c_{t},a_{t+1}\right\} $
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The value functions enable us to make statements about the welfare consequences of the tax reform.
+ 
+\end_layout
+
+\begin_layout Itemize
+We have value functions 
+\begin_inset Formula $\left\{ v_{t}\right\} _{t=0}^{T}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We can use 
+\begin_inset Formula $v_{0}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $v_{1}$
+\end_inset
+
+ and 
+\begin_inset Formula $v_{T}$
+\end_inset
+
+ to determine the welfare consequences from the reform.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Consumption equivalent variation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose that 
+\begin_inset Formula $U(c)=\frac{c^{1-\sigma}}{1-\sigma}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Optimal consumption allocation in initial stationary equilibrium,
+ in sequential formulation,
+ 
+\begin_inset Formula $\left\{ c_{s}\right\} _{s=0}^{\infty}$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+v_{0}(a,\epsilon)=\mathbb{E}_{0}\sum_{s=0}^{\infty}\beta^{s}\frac{c_{s}^{1-\sigma}}{1-\sigma}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+If increase consumption in each date,
+ in each state,
+ in the old stationary equilibrium,
+ by a fraction 
+\begin_inset Formula $g$
+\end_inset
+
+.
+ Then 
+\begin_inset Formula 
+\begin{align*}
+v_{0}(a,\epsilon;g) & =\mathbb{E}_{0}\sum_{s=0}^{\infty}\beta^{s}\frac{\left((1+g)c_{s}\right)^{1-\sigma}}{1-\sigma}\\
+ & =(1+g)^{1-\sigma}v_{0}(a,y)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+By what percent g do we have to increase consumption in the old stationary equilibrium for agent to be indifferent between old stationary equilibrium and transition induced by policy reform?
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Consumption equivalent variation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+This percent 
+\begin_inset Formula $g$
+\end_inset
+
+ solves 
+\begin_inset Formula 
+\[
+v_{0}(a,\epsilon;g)=v_{1}(a,\epsilon)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Note that 
+\begin_inset Formula $v_{1}(a,\epsilon)$
+\end_inset
+
+ has considered the transition dynamics and new stationary equilibrium.
+ 
+\end_layout
+
+\begin_layout Itemize
+This yields 
+\begin_inset Formula 
+\[
+g(a,\epsilon)=\left[\frac{v_{1}(a,\epsilon)}{v_{0}(a,\epsilon)}\right]^{\frac{1}{1-\sigma}}-1
+\]
+
+\end_inset
+
+which varies with idiosyncratic shocks.
+ 
+\end_layout
+
+\begin_layout Itemize
+Similarly,
+ we can compute the welfare gain/loss in steady state.
+ 
+\begin_inset Formula 
+\[
+g_{ss}(a,\epsilon)=\left[\frac{v_{T}(a,\epsilon)}{v_{0}(a,\epsilon)}\right]^{\frac{1}{1-\sigma}}-1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Computation of Equilibrium:
+ Global Solution
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Global Solution via Deep Neural Networks (DNN)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+From Stationarity to Global Dynamics:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The previous algorithm targets the stationary distribution—
+analogous to finding the steady state in representative agent models.
+ 
+\end_layout
+
+\begin_layout Itemize
+For a global solution,
+ we must model the entire evolution of the distribution over time.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+DNN for Value and Policy Functions:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The value and policy functions now depend on the full distribution as an additional state variable.
+ 
+\end_layout
+
+\begin_layout Itemize
+Deep Neural Networks are well-suited to approximate such high-dimensional functions.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Simulating Distribution Dynamics:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Begin with initial guesses for the policy and value functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+Simulate the economy using the current policy to generate the evolution of the distribution.
+ 
+\end_layout
+
+\begin_layout Itemize
+Use these simulated paths to update the DNN approximations in an iterative fashion.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%--------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Household’s Problem with Evolving Distribution
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Extended State Space:
+
+\series default
+ The state now includes:
+ 
+\begin_inset Formula 
+\[
+(a,\epsilon,\lambda),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\lambda(a,\epsilon)$
+\end_inset
+
+ is the distribution of households.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Recursive Formulation:
+
+\series default
+ 
+\begin_inset Formula 
+\[
+v(a,\epsilon;\lambda)=\max_{c,a'}\Biggl\{ u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon';\lambda')\pi(\epsilon,\epsilon')\Biggr\},
+\]
+
+\end_inset
+
+subject to:
+ 
+\begin_inset Formula 
+\[
+c+a'=(1+r(\lambda))a+w(\lambda)\epsilon,\quad a'\geq-\underline{a}.
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Law of Motion:
+
+\series default
+ The distribution evolves via 
+\begin_inset Formula 
+\[
+\lambda'=\mathcal{T}(a',\epsilon',\lambda,\pi),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathcal{T}$
+\end_inset
+
+ captures the updating of 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ based on individual decisions and shock realizations.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%--------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Global Solution via DNN:
+ An Overview
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Motivation:
+
+\series default
+ The equilibrium above corresponds to a stationary solution.
+ To study dynamics,
+ we model the evolution of the distribution 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ over time.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Extended State Variables:
+
+\series default
+ Now the value and policy functions depend on 
+\begin_inset Formula $(a,\epsilon,\lambda)$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Simulation Setup:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Index individual assets by 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ shocks by 
+\begin_inset Formula $j$
+\end_inset
+
+,
+ and distribution by 
+\begin_inset Formula $k$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+for each 
+\begin_inset Formula $(i,j,k)$
+\end_inset
+
+,
+ simulate a long sequence to capture the evolution of 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ and associated prices.
+ 
+\end_layout
+
+\begin_layout Itemize
+the evolution of 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ can be done via analytical characterization,
+ or simulations based on the current policy function.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+DNN Approximation:
+
+\series default
+ Use deep neural networks (DNN) to approximate the high-dimensional functions:
+ 
+\begin_inset Formula 
+\[
+\Gamma_{\gamma_{v}}(a,\epsilon,\lambda)\quad\text{and}\quad\Gamma_{\gamma_{g}}(a,\epsilon,\lambda).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Approximation of Distribution
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The evolution of the distribution 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ is driven by the individual asset choices.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We discretize the space of 
+\begin_inset Formula $\mathbb{A}$
+\end_inset
+
+ for individual asset holding 
+\begin_inset Formula $a$
+\end_inset
+
+,
+ with 
+\begin_inset Formula $\left\{ \phi_{i}^{a}\right\} _{i=1}^{N_{a}}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\bigcup_{i}\phi_{i}^{a}=\Omega_{A}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\Omega_{A}$
+\end_inset
+
+ represents the truncated space of 
+\begin_inset Formula $\mathbb{A}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+We approximate the distribution of asset using a vector notation,
+ 
+\begin_inset Formula 
+\[
+\hat{f_{a}}=\left[\begin{array}{cccc}
+x_{1} & ... & ... & x_{N}\end{array}\right],
+\]
+
+\end_inset
+
+where each element 
+\begin_inset Formula $x_{i}$
+\end_inset
+
+ signifies the density of 
+\begin_inset Formula $a$
+\end_inset
+
+ within the corresponding bin 
+\begin_inset Formula $\phi_{i}^{a}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+It is crucial to note that these densities must sum to 
+\begin_inset Formula $1$
+\end_inset
+
+,
+ i.e.,
+ 
+\begin_inset Formula $\sum_{i}x_{i}=1$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Each bin 
+\begin_inset Formula $\phi_{i}^{a}$
+\end_inset
+
+ is defined by an interval 
+\begin_inset Formula $\left[\underline{\phi}_{i}^{a},\bar{\phi}_{i}^{a}\right]$
+\end_inset
+
+,
+ and represented by the mean value 
+\begin_inset Formula $\bar{a_{i}}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Approximation of Distribution
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename app_dist.png
+	lyxscale 20
+	width 14cm
+	special height=7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+DNN-Representation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+During iteration 
+\begin_inset Formula $n$
+\end_inset
+
+,
+ we approximate both the policy function 
+\begin_inset Formula $g^{(n)}$
+\end_inset
+
+ and the value function 
+\begin_inset Formula $V^{(n)}$
+\end_inset
+
+ using multilayer deep neural networks (DNNs).
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Denote these approximators by 
+\begin_inset Formula $f_{g}^{(L_{g},n)}$
+\end_inset
+
+ and 
+\begin_inset Formula $f_{V}^{(L_{V},n)}$
+\end_inset
+
+,
+ where the state is 
+\begin_inset Formula 
+\[
+S=\{a,\epsilon,\lambda\},
+\]
+
+\end_inset
+
+with 
+\begin_inset Formula $a$
+\end_inset
+
+ (assets),
+ 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ (idiosyncratic shock),
+ and 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ (the joint distribution).
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Each DNN is characterized by a set of parameters:
+ 
+\begin_inset Formula 
+\[
+\Theta_{x}=\Biggl\{\Bigl[b_{x,i}^{(l)},\,\bigl(w_{x,i,j}^{(l)}\bigr)_{j=1}^{U_{l-1}}\Bigr]_{i=1}^{U_{l}}\Biggr\}_{l=1}^{L_{x}}\cup\Biggl\{\Bigl[\tilde{b}_{x,i},\,\bigl(\tilde{w}_{x,i,j}\bigr)_{j=1}^{U_{L_{x}}}\Bigr]_{i=1}^{N_{x}}\Biggr\},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $x\in\{g,V\}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $U_{l}$
+\end_inset
+
+ is the number of nodes in layer 
+\begin_inset Formula $l$
+\end_inset
+
+ (with 
+\begin_inset Formula $U_{0}$
+\end_inset
+
+ corresponding to the input dimension),
+ and 
+\begin_inset Formula $N_{x}$
+\end_inset
+
+ is the output dimension.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Evolving the Distribution–Simulation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Start with 
+\begin_inset Formula $N$
+\end_inset
+
+ agents.
+ Each agent draws an initial asset 
+\begin_inset Formula $a_{i}$
+\end_inset
+
+ and an idiosyncratic shock 
+\begin_inset Formula $\epsilon_{j}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The joint distribution 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ is approximated by a histogram.
+ For simplicity,
+ assume that 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ takes 2 values;
+ then the joint distribution can be characterized by the histogram over the asset grid for each shock value.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Simulate the economy forward for 
+\begin_inset Formula $T$
+\end_inset
+
+ periods.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+At each period 
+\begin_inset Formula $t$
+\end_inset
+
+,
+ record:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Each agent’s asset 
+\begin_inset Formula $a_{i,t}$
+\end_inset
+
+,
+ the realized shock 
+\begin_inset Formula $\epsilon_{j,t}$
+\end_inset
+
+;
+ 
+\end_layout
+
+\begin_layout Itemize
+The current distribution 
+\begin_inset Formula $\lambda_{k,t}$
+\end_inset
+
+,
+ which will be approximated by histogram for the 
+\begin_inset Formula $N$
+\end_inset
+
+ agents;
+ 
+\end_layout
+
+\begin_layout Itemize
+Their decisions based on the state variables above and the current policy function.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Evolving the Distribution–Characterization
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Start with an initial distribution and we focus on a particular agent.
+ The agent draws an initial asset 
+\begin_inset Formula $a_{i}$
+\end_inset
+
+ and an idiosyncratic shock 
+\begin_inset Formula $\epsilon_{j}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Simulate the economy forward for 
+\begin_inset Formula $T$
+\end_inset
+
+ periods.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+At each period 
+\begin_inset Formula $t$
+\end_inset
+
+,
+ record:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Each agent’s asset 
+\begin_inset Formula $a_{i,t}$
+\end_inset
+
+,
+ the realized shock 
+\begin_inset Formula $\epsilon_{j,t}$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+The current distribution 
+\begin_inset Formula $\lambda_{k,t}$
+\end_inset
+
+ of the joint distribution;
+ 
+\end_layout
+
+\begin_layout Itemize
+Individual decision based on the state variables above and the current policy function;
+\end_layout
+
+\begin_layout Itemize
+The distribution in the next period will be calculated based on the current policy functions and the law of motion,
+ discussed later.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Update Value Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Given the current policy function 
+\begin_inset Formula $f_{g}^{(L_{g},n)}(S)$
+\end_inset
+
+,
+ we generate a large number 
+\begin_inset Formula $N_{V}$
+\end_inset
+
+ of initial states 
+\begin_inset Formula 
+\[
+S_{i,0}=\left\{ \left\{ a_{i,0},\epsilon_{i,0}\right\} _{i=1}^{N},\lambda_{i,0}\right\} 
+\]
+
+\end_inset
+
+sampled from the state space 
+\begin_inset Formula $\mathfrak{S}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For each state 
+\begin_inset Formula $S_{i,0}$
+\end_inset
+
+,
+ we simulate forward for 
+\begin_inset Formula $T_{V}$
+\end_inset
+
+ periods.
+ At each period 
+\begin_inset Formula $t$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The agent’s asset and shock evolve according to the policy 
+\begin_inset Formula $g$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+Consumption is determined via the budget constraint 
+\begin_inset Formula 
+\[
+c_{i,t}+a_{i,t+1}=(1+r(\lambda_{t}))\,a_{i,t}+w(\lambda_{t})\,\epsilon_{i,t}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Update Value Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The realized utility (target value) is then given by 
+\begin_inset Formula 
+\[
+\hat{V}(S_{i,0})=\sum_{t=0}^{T_{V}-1}\beta^{t}\,u\Bigl(c_{i,t}\Bigr),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $u(c)$
+\end_inset
+
+ depends solely on consumption.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We update the value network by mapping each 
+\begin_inset Formula $S_{i,0}$
+\end_inset
+
+ to 
+\begin_inset Formula $\hat{V}(S_{i,0})$
+\end_inset
+
+ via deep learning:
+ 
+\begin_inset Formula 
+\[
+\min_{f_{V}^{(L_{V},n+1)}}\,\mathbb{E}_{S\in\mathfrak{S}}\Bigl\{\mathcal{L}\Bigl(\hat{V}(S),f_{V}^{(L_{V},n+1)}(S)\Bigr)\Bigr\},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathcal{L}$
+\end_inset
+
+ denotes a suitable loss function.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Update Policy Function
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Taking the updated value function 
+\begin_inset Formula $f_{V}^{(L_{V},n+1)}$
+\end_inset
+
+ as given,
+ we update the policy network.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For each state 
+\begin_inset Formula $S_{i,t}=\{a_{i,t},\lambda_{t},\epsilon_{i,t}\}$
+\end_inset
+
+,
+ the policy network 
+\begin_inset Formula $f_{g}^{(L_{g},n+1)}(S_{i,t})$
+\end_inset
+
+ determines the next period asset choice 
+\begin_inset Formula $a_{i,t+1}$
+\end_inset
+
+ (and hence consumption via the budget constraint).
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The objective is to maximize the expected discounted utility:
+ 
+\begin_inset Formula 
+\[
+\max_{f_{g}^{(L_{g},n+1)}}\,\mathbb{E}_{S\in\mathfrak{S}}\left\{ \sum_{t=0}^{T_{g}-1}\beta^{t}\,u\Bigl(c_{i,t}\Bigr)+\beta^{T_{g}}\,f_{V}^{(L_{V},n+1)}\Bigl(S_{i,T_{g}}\Bigr)\right\} ,
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $c_{i,t}$
+\end_inset
+
+ is determined by 
+\begin_inset Formula 
+\[
+c_{i,t}=(1+r(\lambda_{t}))\,a_{i,t}+w(\lambda_{t})\,\epsilon_{i,t}-f_{g}^{(L_{g},n+1)}(S_{i,t}).
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The policy update is performed subject to the model’s budget constraint.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Update Transition Function 
+\begin_inset Formula $G$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The transition function 
+\begin_inset Formula $G$
+\end_inset
+
+ is represented by a matrix 
+\begin_inset Formula $\hat{G}$
+\end_inset
+
+ whose element 
+\begin_inset Formula $\hat{G}_{i,j}$
+\end_inset
+
+ is the probability that an agent moves from bin 
+\begin_inset Formula $\phi_{i}^{a}$
+\end_inset
+
+ to 
+\begin_inset Formula $\phi_{j}^{a}$
+\end_inset
+
+ according to the policy function 
+\begin_inset Formula $g$
+\end_inset
+
+ and the realized shock 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\hat{G}_{i,j}=\sum_{k}w_{k}\,\Pr\Bigl(\underline{\phi}_{j}^{a}\le a_{+}\le\bar{\phi}_{j}^{a}\,\Big|\,a\in\phi_{i}^{a}\Bigr),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $a_{+}=f_{g}^{(L_{g},n+1)}(a,\epsilon,\lambda)$
+\end_inset
+
+ is the next-period asset choice and 
+\begin_inset Formula $w_{k}$
+\end_inset
+
+ are weights for the discretized shock values.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Update Transition Function 
+\begin_inset Formula $G$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Given a policy function 
+\begin_inset Formula $a_{+}\left(S\right)$
+\end_inset
+
+,
+ we define a transitional kernel (conditional on 
+\begin_inset Formula $A$
+\end_inset
+
+) as follows:
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\Gamma_{+}(z_{+}\in\mathcal{Z},a_{+}\in\mathcal{A})=\int_{\mathbb{Z}\times\mathbb{A}}\mathbf{1}_{\left\{ a_{+}(A,\Gamma,z,a)\in\mathcal{A},\;z_{+}(A,\Gamma,z,a)\in\mathcal{Z}\right\} }\mathbf{d}\Gamma(z,a),\label{eq:transition_gamma_1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathcal{A},\mathcal{Z}$
+\end_inset
+
+ are two arbitrary Borel measurable sets in 
+\begin_inset Formula $\mathbb{A}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mathbb{Z}$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Similarly,
+ we have the conditional transition kernel 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\begin_inset Formula 
+\begin{equation}
+\Gamma_{+}(z_{+}\in\mathcal{Z}',a_{+}\in\mathcal{A}'|z\in\mathcal{Z},a\in\mathcal{A})=\int_{\mathcal{Z}\times\mathcal{A}}\mathbf{1}_{\left\{ a_{+}(A,\Gamma,z,a)\in\mathcal{A}',\;z_{+}(A,\Gamma,z,a)\in\mathcal{Z}'\right\} }\mathbf{d}\Gamma(z,a),\label{eq:transition_gamma_2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Update Transition Function 
+\begin_inset Formula $G$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Under mild regularity condition,
+ the optimal saving decision of the household is continuous,
+ differentiable in 
+\begin_inset Formula $a$
+\end_inset
+
+.
+ Hence,
+ for each 
+\begin_inset Formula $z>0$
+\end_inset
+
+ and 
+\begin_inset Formula $\varsigma_{a}>\underline{a}$
+\end_inset
+
+,
+ there exists 
+\begin_inset Formula $\hat{a}>\underline{a}$
+\end_inset
+
+ such that 
+\begin_inset Formula $a_{+}(\Gamma,z,\hat{a})=\varsigma_{a}$
+\end_inset
+
+.
+ Let 
+\begin_inset Formula $H(\Gamma,z,\varsigma_{a})=\hat{a}$
+\end_inset
+
+.
+ Thus,
+ we have:
+ 
+\begin_inset Formula 
+\begin{align}
+\Gamma_{+}(\varsigma_{z},\varsigma_{a}|z,a) & =\Pr(z_{+}\leq\varsigma_{z},a_{+}\leq\varsigma_{a}),\\
+ & =\int_{(0,\infty)\times[\underline{a},\infty)}\Pr(z_{+}\leq\varsigma_{z}|z)\cdot\Pr(a_{+}\leq\varsigma_{a}|z,a)\mathbf{d}\Gamma(z,a|A)
+\end{align}
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+This recursive relationship induces a stochastic process 
+\begin_inset Formula $\{\Gamma_{t}\}_{t=0}^{\infty}$
+\end_inset
+
+ in the Wasserstein space,
+ which consists of all probability measures.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%--------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Actor-Critic Perspective for the Global Solution
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Critic (Value Network):
+
+\series default
+ 
+\begin_inset Formula 
+\[
+\Gamma_{\gamma_{v}}^{(n)}\leftarrow\arg\min\mathbb{E}_{S\in\mathfrak{S}}\Bigl\|\Gamma_{\gamma_{v}}^{(n)}(a_{i},\lambda_{j},\epsilon_{k})-\hat{V}(a_{i},\lambda_{j},\epsilon_{k})\Bigr\|^{2}.
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Actor (Policy Network):
+
+\series default
+ 
+\begin_inset Formula 
+\[
+\Gamma_{\gamma_{g}}^{(n)}\leftarrow\arg\max\mathbb{E}_{S\in\mathfrak{S}}\Bigl[u\bigl(a_{i},\Gamma_{\gamma_{g}}^{(n)}(a_{i},\lambda_{j},\epsilon_{k})\bigr)+\beta\,\Gamma_{\gamma_{v}}^{(n)}\bigl(f(a_{i},\Gamma_{\gamma_{g}}^{(n)}(a_{i},\lambda_{j},\epsilon_{k})),\lambda',\epsilon'\bigr)\Bigr].
+\]
+
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The procedure alternates between:
+ 
+\begin_inset Formula 
+\[
+\text{Policy Evaluation (Critic)}\quad\longleftrightarrow\quad\text{Policy Improvement (Actor)},
+\]
+
+\end_inset
+
+similar to standard actor-critic algorithms in reinforcement learning.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Krusell and Smith (1998)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+There is a continuum of households,
+ and each one is endowed with one unit of time.
+ 
+\end_layout
+
+\begin_layout Itemize
+Households can provide 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ units of labor.
+ 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ can take value 0 (unemployed) or 1 (employed).
+\end_layout
+
+\begin_layout Itemize
+There is also a stochastic shock to the aggregate productivity of the only firm,
+ 
+\begin_inset Formula $z_{t}.$
+\end_inset
+
+ This shock can take two values 
+\begin_inset Formula $z_{g},z_{b}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Individual and aggregate shocks are correlated.
+ Shocks are Markov processes.
+ Individual shocks are such that the fraction of unemployed is 
+\begin_inset Formula $u_{g}$
+\end_inset
+
+ when aggregate productivity is good,
+ and 
+\begin_inset Formula $u_{b}$
+\end_inset
+
+ when it is bad.
+ 
+\end_layout
+
+\begin_layout Itemize
+There is only one asset.
+ Capital,
+ and each agent is constrained to hold a positive amount at any given state.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+Households collect income from working and from renting their capital to the firm.
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ be the current measure of consumers over holdings of capital and employment.
+\end_layout
+
+\begin_layout Itemize
+The firm employs an aggregate measure of time 
+\begin_inset Formula $\bar{l}$
+\end_inset
+
+ and capital 
+\begin_inset Formula $\bar{k.}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+The production function is Cobb-Douglas and thus 
+\begin_inset Formula $w=(1-\alpha)\bar{k}^{\alpha}\bar{l}^{-\alpha};r=\alpha\bar{k}^{\alpha-1}\bar{l}^{1-\alpha}$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Production economy with a continuum of households:
+ each HH 
+\begin_inset Formula $i$
+\end_inset
+
+ solves 
+\begin_inset Formula 
+\[
+\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}u\left(c_{i,t}\right)
+\]
+
+\end_inset
+
+subject to budget constraint 
+\begin_inset Formula 
+\[
+a_{i,t+1}=w_{t}\bar{\ell}y_{i,t}+R_{t}a_{i,t}-c_{i,t}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+\color red
+Idiosyncratic shocks
+\color inherit
+ on employment status 
+\begin_inset Formula $y_{i,t}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Representative firm produces 
+\begin_inset Formula $Y_{t}=Z_{t}F(K_{t},\bar{L})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+\color red
+Aggregate shock
+\color inherit
+ 
+\begin_inset Formula $Z_{t}\sim$
+\end_inset
+
+ two-state Markov,
+ and enters HH's problem through competitive factor prices:
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\size small
+\begin_inset Formula 
+\[
+R_{t}=Z_{t}\partial_{K}F(K_{t},\bar{L})-\delta,\;w_{t}=Z_{t}\partial_{L}F(K_{t},\bar{L})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\color red
+Curse of dimensionality
+\color inherit
+ shows up in recursive form of HH 
+\begin_inset Formula $i$
+\end_inset
+
+'s problem:
+ 
+\begin_inset Formula 
+\begin{equation}
+V(a_{i},y_{i},Z,\Gamma)=\max_{c_{i},a'_{i}}\left\{ u(c_{i})+\beta\mathbb{E}V\left(a'_{i},y'_{i},Z',\Gamma'|y_{i},Z\right)\right\} \label{bellman1}
+\end{equation}
+
+\end_inset
+
+subject to budget and borrowing constraints.
+ :
+ distribution of all HHs' states.
+\begin_inset Newline newline
+\end_inset
+
+ 
+\begin_inset VSpace bigskip
+\end_inset
+
+Krusell-Smith method (KS,
+ 1998;
+ Maliar et al.,
+ 2010):
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Approximate state vector:
+ 
+\begin_inset Formula $\hat{s}_{i}=(a_{i},y_{i},Z,m_{1})$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $m_{1}$
+\end_inset
+
+ is first moment of individual asset distribution.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Log linear law of motion for 
+\begin_inset Formula $m_{1}$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\log(m_{1,t+1})=A(Z)+B(Z)\log(m_{1t}).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size small
+Very costly in complex HA models with multiple assets or multiple shocks.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Krusell-Smith Model:
+ DeepHAM
+\end_layout
+
+\begin_layout Itemize
+Based on Jiequn Han,
+ YuchengYang and Weinan E (2025),
+ 
+\begin_inset Quotes eld
+\end_inset
+
+
+\series bold
+\shape italic
+DeepHAM:
+ A global solution method for heterogeneous agent models with aggregate shocks
+\series default
+\shape default
+
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+In 
+\begin_inset Formula $N$
+\end_inset
+
+-agent Krusell-Smith problem (
+\begin_inset Formula $N$
+\end_inset
+
+ finite but large),
+ define cumulative utility for HH 
+\begin_inset Formula $i$
+\end_inset
+
+ up to 
+\begin_inset Formula $t$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\tilde{U}_{i,t}=\sum_{\tau=0}^{t}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Solve Markov Nash equilibrium:
+ optimal policy 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+ solve HH 
+\begin_inset Formula $i$
+\end_inset
+
+'s problem:
+ 
+\begin_inset Formula 
+\[
+V(s_{i,0})=\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\tilde{U}_{i,\infty}=\max_{\{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}\}_{t=0}^{T}}\mathbb{E}_{0}\left(\tilde{U}_{i,T}+\beta^{T}V(s_{i,T})\right)
+\]
+
+\end_inset
+
+subject to the constraint that all other HHs also follow 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $s_{i}=(a_{i},y_{i},Z,\Gamma)$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is distribution of all HHs' states.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Value function 
+\begin_inset Formula $V(s)$
+\end_inset
+
+ and policy function 
+\begin_inset Formula $\mathcal{C}(s)$
+\end_inset
+
+ are parameterized by deep neural networks.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Outline of Algorithm
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\size small
+Initialization:
+ initial policy 
+\begin_inset Formula $\mathcal{C}^{(0)}$
+\end_inset
+
+,
+ initial value and policy neural networks with parameters 
+\begin_inset Formula $\Theta^{V}$
+\end_inset
+
+ and 
+\begin_inset Formula $\Theta^{C}$
+\end_inset
+
+.
+ In the 
+\begin_inset Formula $k$
+\end_inset
+
+-th iteration:
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Prepare the stationary distribution 
+\begin_inset Formula $\mu(\mathcal{C}^{(k-1)})$
+\end_inset
+
+ according to the policy 
+\begin_inset Formula $\mathcal{C}^{(k-1)}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Given policy 
+\begin_inset Formula $\Theta^{C}$
+\end_inset
+
+,
+ update the value function by solving 
+\begin_inset Formula 
+\[
+\min_{\Theta^{V}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[V_{\text{NN}}(s_{i};\Theta^{V})-\widehat{V}_{i}\right]^{2},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\widehat{V}_{i}=\sum_{\tau=0}^{T_{v}}\beta^{\tau}u(c_{\tau}^{i})$
+\end_inset
+
+ is truncated lifetime utility with large 
+\begin_inset Formula $T_{v}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Given value 
+\begin_inset Formula $\Theta^{V}$
+\end_inset
+
+,
+ optimize the policy function by solving 
+\begin_inset Formula 
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[\sum_{t=0}^{T}\beta^{t}u(c_{i,t})+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right],
+\]
+
+\end_inset
+
+following the spirit of fictitious play.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Value Function Learning
+\end_layout
+
+\begin_layout Standard
+In iteration 
+\begin_inset Formula $k$
+\end_inset
+
+,
+ given policy function 
+\begin_inset Formula $\mathcal{C}^{(k-1)}(s)$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_layout Enumerate
+Simulate the economy many times for 
+\begin_inset Formula $T_{v}$
+\end_inset
+
+ periods (
+\begin_inset Formula $T_{v}\gg T$
+\end_inset
+
+),
+ sample states 
+\begin_inset Formula $s$
+\end_inset
+
+ from simulations.
+ Then the value of each state 
+\begin_inset Formula $s$
+\end_inset
+
+ can be approximately calculated as cumulative utility in the following 
+\begin_inset Formula $T$
+\end_inset
+
+ periods:
+ 
+\begin_inset Formula 
+\[
+\tilde{V}^{(k)}(s)\approx\mathbb{E}\tilde{U}_{T}=\mathbb{E}\sum_{\tau=0}^{T}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Learn 
+\color red
+value function
+\color inherit
+ 
+\begin_inset Formula $V^{(k)}(s)$
+\end_inset
+
+ parameterized by deep neural networks with 
+\color red
+supervised-learning
+\color inherit
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DeepHAM:
+ Policy Function Iteration
+\end_layout
+
+\begin_layout Standard
+I
+\size small
+n iteration 
+\begin_inset Formula $k$
+\end_inset
+
+,
+ given value function 
+\begin_inset Formula $V^{(k)}(s)$
+\end_inset
+
+,
+ optimize 
+\color red
+policy function
+\color inherit
+ 
+\begin_inset Formula $\mathcal{C}^{(k)}(s)$
+\end_inset
+
+ in a 
+\color red
+fictitious play
+\color inherit
+.
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Fictitious play:
+ separate 
+\begin_inset Formula $N$
+\end_inset
+
+-agent problem into 
+\begin_inset Formula $N$
+\end_inset
+
+ individual problems where other agents strategies are fixed and follow the policy in the past 
+\begin_inset Quotes eld
+\end_inset
+
+play
+\begin_inset Quotes erd
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Solve the following problem iteratively:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\size small
+At round 
+\begin_inset Formula $\ell+1$
+\end_inset
+
+,
+ everybody's policy 
+\begin_inset Formula $\mathcal{C}^{(k,\ell)}(s)$
+\end_inset
+
+ is known.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+For agent 
+\begin_inset Formula $i=1$
+\end_inset
+
+,
+ solve for her optimal policy 
+\begin_inset Formula $\mathcal{C}^{(k,\ell+1)}(s)$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Formula 
+\[
+\max_{\mathcal{C}^{(k,\ell+1)}(s)}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\tilde{U}{}_{i,T}+\beta^{T}V^{(k)}(s_{i,T})\right)
+\]
+
+\end_inset
+
+subject to others all following 
+\begin_inset Formula $\mathcal{C}^{(k,\ell)}(s)$
+\end_inset
+
+ in the first 
+\begin_inset Formula $T$
+\end_inset
+
+ periods (
+\begin_inset Formula $T$
+\end_inset
+
+ large).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\size small
+Optimization is solved on Monte Carlo simulation with 
+\begin_inset Formula $N$
+\end_inset
+
+ agents on a large number of sample paths in a 
+\color red
+computational graph
+\color inherit
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Computational Graph Formulation for DeepHAM
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Formula 
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\widetilde{U}_{i,T}+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right)
+\]
+
+\end_inset
+
+
+\begin_inset VSpace -0.3cm
+\end_inset
+
+ 
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\size small
+\begin_inset Graphics
+	filename KSwithDL_architecture_price_new.pdf
+	width 88text%
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% 
+\backslash
+caption{Computational Graph Formulation:
+ Krusell and Smith}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+Budget constraint 
+\begin_inset Formula $a_{i,t+1}=\textcolor{blue}{R_{t}}a_{i,t}+\textcolor{blue}{w_{t}}\bar{\ell}y_{i,t}-c_{i,t}$
+\end_inset
+
+.
+ 
+\begin_inset Formula $s_{t}=(a_{i,t},y_{i,t},Z_{t},\mathbf{\Gamma}_{t})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+DL-Based Model Reduction and Generalized Moments
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+General form of value & policy functions are like (ignore 
+\begin_inset Formula $y$
+\end_inset
+
+):
+ 
+\begin_inset Formula 
+\[
+V(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z),\quad c(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+For permutational invariance,
+ specify its approximated form with 
+\color red
+symmetry preserving generalized moments
+\color inherit
+ 
+\begin_inset Formula $\frac{1}{N}\sum_{i}Q_{j}(a_{i})$
+\end_inset
+
+,
+ with basis function 
+\begin_inset Formula $Q_{1}(\cdot),...,Q_{J}(\cdot)$
+\end_inset
+
+ parameterized by (sub) neural networks:
+ 
+\begin_inset Formula 
+\begin{align*}
+V(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)\\
+c(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Special case:
+ 
+\begin_inset Formula $Q(a)=a$
+\end_inset
+
+ yields the first moment.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+The algorithm optimally solve 
+\color red
+generalized moments
+\color inherit
+ that matters most for policy and value functions.
+ (
+\begin_inset Quotes eld
+\end_inset
+
+numerically determined sufficient statistics
+\begin_inset Quotes erd
+\end_inset
+
+) 
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Generalized moments provide 
+\color red
+interpretabilitiy
+\color inherit
+ on how heterogeneity matters in model.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Interpretation of Generalized Moments
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\size small
+\begin_inset Graphics
+	filename KS_0fm1gm_v1_valuegmbasis_sub.pdf
+	lyxscale 50
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Deep Learning for High Dimensional Models
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\size small
+Deep learning has achieved success in high dimensional problems.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+\size small
+Our idea
+\series default
+:
+ use deep learning to 
+\begin_inset Quotes eld
+\end_inset
+
+learn
+\begin_inset Quotes erd
+\end_inset
+
+ policy function,
+ value function,
+ and distribution representation in high dimensional HA models.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\size small
+Three key elements to 
+\begin_inset Quotes eld
+\end_inset
+
+learn
+\begin_inset Quotes erd
+\end_inset
+
+ high-dim functions:
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\size small
+Deep neural networks to represent function:
+ 
+\begin_inset Formula 
+\begin{align*}
+f(x) & =\ml^{out}\circ\ml^{N_{h}}\circ\ml^{N_{h}-1}\circ\cdots\circ\ml^{1}(x),\\
+h_{p} & =\ml^{p}(h_{p-1})=\sigma\big(W_{p}h_{p-1}+b_{p}\big),
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula $\sigma:$
+\end_inset
+
+ element-wise nonlinear activation function:
+ e.g.
+ 
+\begin_inset Formula $\max(0,x)$
+\end_inset
+
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Cast high-dim function into an objective function:
+ 
+\begin_inset Formula 
+\[
+\min_{\theta}\frac{1}{N}\sum_{i=1}^{N}L(f(x_{i};\theta)).
+\]
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% 	$
+\backslash
+theta$ include all the parameters in the neural networks.
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+
+\size small
+Efficient optimization:
+ stochastic gradient descent (SGD).
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Exercise
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+For the code below
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\end_body
+\end_document

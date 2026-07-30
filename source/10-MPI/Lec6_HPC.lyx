@@ -1,0 +1,5578 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding global
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 2
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Quant Macro w/ Machine Learning
+\begin_inset Newline newline
+\end_inset
+
+6: Parallel Computing
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+University of Nebraska
+\begin_inset Newline newline
+\end_inset
+
+Zhongnan University of Economics and Law
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Serial computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename serialProblem.gif
+	width 80text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename parallelProblem.gif
+	lyxscale 80
+	width 80text%
+	rotateOrigin center
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Benefit of parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Time Efficiency: Parallel computing can significantly reduce the amount
+ of time needed to solve a problem.
+ Tasks are divided and executed concurrently, leading to faster results.
+ This is particularly advantageous in situations where real-time or near-real-ti
+me processing is needed.
+ 
+\end_layout
+
+\begin_layout Itemize
+Cost Efficiency: Parallel computing allows for more efficient use of expensive
+ resources.
+ Instead of purchasing one high-performance supercomputer, multiple lower-cost
+ machines can be used to achieve similar or better performance.
+ The cost of electricity, cooling, and maintenance may also be lower.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Parallel computing allows you to tackle problems that would be impossible
+ or impractical to solve on a single machine.
+ This is due to the increased computational power and combined memory resources
+ of multiple processors.
+ This can be particularly beneficial in fields like scientific computing,
+ big data analysis, or machine learning, where large-scale problem-solving
+ is common.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Benefit of parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Parallel computing is not confined to a single location.
+ You can use resources distributed across different locations or even different
+ continents.
+ This can help improve the reliability of your system (through redundancy)
+ and allow you to leverage geographically distributed resources, which can
+ be more cost-effective or efficient depending on the task.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Serial computing, where tasks are completed one after the other, has physical
+ and practical limitations.
+ Processor speed can only be increased so much before issues like overheating
+ occur, and serial computing is inherently limited by the time it takes
+ to execute each task sequentially.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Parallel computing overcomes these limitations by enabling multiple tasks
+ to be processed simultaneously.
+ This scalability is one of the key advantages of parallel computing and
+ is becoming increasingly important as data sizes and computational complexities
+ continue to grow.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Application in Economics
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+OLG with Indeterminacy
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename olg_indet.eps
+	lyxscale 60
+	width 12cm
+	height 6cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Application in Economics
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Macroeconomic models often require the computation of equilibrium or the
+ solution of high-dimensional optimization problems.
+ Parallel computing allows for the efficient simulation of these models,
+ even when they include many sectors, regions, or agents.
+ 
+\end_layout
+
+\begin_layout Itemize
+Cai and Lontzek (2019) solved their model in 8 hours using 110,688 cores
+ in parallel on the Blue Waters supercomputer.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Hardware for parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename xt6.jpg
+	lyxscale 50
+	width 90text%
+	height 80pheight%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Concepts and terminology
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Supercomputing / High Performance Computing (HPC)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Supercomputing, also known as High Performance Computing (HPC), is the use
+ of parallel processing for running advanced application programs efficiently,
+ reliably, and quickly.
+ 
+\end_layout
+
+\begin_layout Itemize
+These are typically used for solving advanced computation-intensive problems.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+CPU / Socket / Processor / Core
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+CPU (Central Processing Unit): The primary component of a computer that
+ performs most of the processing inside the computer.
+ It interprets and carries out the basic instructions that operate a computer.
+ 
+\end_layout
+
+\begin_layout Itemize
+Socket: The component that provides the mechanical and electrical connections
+ between the processor and the motherboard.
+ 
+\end_layout
+
+\begin_layout Itemize
+Core: A processor core is an independent processing unit within the CPU
+ that reads and executes program instructions
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Concepts and terminology
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Shared Memory
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Shared memory is a method where multiple processors in a system have access
+ to the same memory.
+ It's typically used in parallel computing for efficient data exchange between
+ threads.
+ 
+\end_layout
+
+\begin_layout Itemize
+An example would be using shared memory in a multi-threaded programming
+ model where threads can access and modify the same memory.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Distributed Memory
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In distributed memory systems, each processor has its own private memory
+ (computational memory).
+ Information is exchanged by passing messages between the processors.
+ 
+\end_layout
+
+\begin_layout Itemize
+This method can handle larger, more complex computations as you can add
+ more nodes as needed.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Concepts and terminology
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Communications
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In parallel computing, communication refers to how individual processes
+ exchange data and coordinate their actions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The choice of communication method has a significant impact on the performance
+ of parallel programs.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Synchronization
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Synchronization is the coordination of threads to ensure the correct sequence
+ of computation and access to shared resources.
+ 
+\end_layout
+
+\begin_layout Itemize
+It helps prevent issues like race conditions (A race condition occurs in
+ a multi-threaded environment when two or more threads can access shared
+ data and they try to change it at the same time) or deadlocks (a state
+ in which each member of a group is waiting for another member, including
+ itself, to take action, such as sending a message or more commonly releasing
+ a lock).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Concepts and terminology
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Massively Parallel
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Massively parallel refers to the use of a large number of processors (or
+ separate computers) simultaneously.
+ 
+\end_layout
+
+\begin_layout Itemize
+This term is typically used to describe "supercomputers" that perform complex
+ calculations involving large amounts of data.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Embarrassingly Parallel
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Embarrassingly parallel is a term used to describe a problem that can be
+ naturally separated into a large number of independent tasks.
+ Each task can be solved without needing to communicate with any others.
+ 
+\end_layout
+
+\begin_layout Itemize
+Examples include simulations or parameter sweeps.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Scalability
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Scalability in the context of parallel computing refers to a system's ability
+ to maintain performance levels as the number of processors (or the load
+ on the processors) is increased.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallel computer memory architectures
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Shared Memory: 
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Pros: easy to program, data sharing are fast.
+\end_layout
+
+\begin_layout Itemize
+Cons: lack of scalability between memory and CPUs.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Distributed Memory: 
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Pros: Memory is scalable with the number of processors.
+ Cost effectiveness.
+\end_layout
+
+\begin_layout Itemize
+More involved in programming.
+\end_layout
+
+\begin_layout Itemize
+\noindent
+Hybrid Distributed-Shared Memory
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Graphics
+	filename hybird.png
+	lyxscale 70
+	width 70text%
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Limits and costs of parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Amdahl's Law: a principle from computer science which offers a way to find
+ the maximum improvement to an overall system when only a part of that system
+ can be improved.
+ It is named after the computer scientist Gene Amdahl, and is commonly used
+ in parallel computing to predict the theoretical maximum speedup using
+ multiple processors.
+\begin_inset Formula 
+\[
+speedup=\frac{1}{\frac{P}{\#CPU}+S}
+\]
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Limits and costs of parallel computing
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename amdahl2.gif
+	lyxscale 70
+	width 70text%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+An example: evaluate function at grid points
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Serial:
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color blue
+do j = 1,n 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+do i = 1,n 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+a(i,j) = fcn(i,j) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+end do 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+end do
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Parallel:
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color blue
+do j = mystart, myend 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+do i = 1,n 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+a(i,j) = fcn(i,j) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+end do 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+end do
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Basic MPI operations
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Before any MPI routine is called, the MPI environment must be initialized
+ by MPI_Init.
+ It should be noted that all MPI programs must call MPI_Init and it must
+ be called before any other MPI routine.
+ MPI_Finalize is used to terminate the MPI environment.
+ No more MPI routines may be called after MPI_Finalize.
+ 
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color red
+MPI_Init, MPI_Finalize
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+To find out the total number of processes 
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color red
+MPI_Comm_size 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Basic MPI operations
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+MPI_Comm_rank returns the rank of the calling process within the specified
+ communicator.
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color red
+MPI_Comm_rank 
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+MPI_Gather is a collective communication routine that gathers data from
+ all processes and delivers it to the root process.
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color red
+MPI_Gather
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+MPI_Bcast is a collective communication routine that broadcasts a message
+ from the process with rank "root" to all other processes within the communicato
+r.
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\color red
+MPI_Bcast 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallel example - Pseudo code
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Init
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Comm_size
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Comm_rank
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+if I am MASTER
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+do until no more jobs 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+calculate a(i,j) = fcn(i,j)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+end do
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\shape smallcaps
+\color green
+collect data from WORKER
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Gather
+\end_layout
+
+\begin_layout Standard
+
+\shape smallcaps
+\color green
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+distribute data to WORKER
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Bcast
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+else if I am WORKER
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+do until no more jobs 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+calculate a(i,j) = fcn(i,j), send results to MASTER
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+end do
+\end_layout
+
+\begin_layout Standard
+
+\color black
+endif
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\color magenta
+MPI_Finalize
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Basic Operators
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename mpi_operator.PNG
+	lyxscale 50
+	width 85text%
+	height 80pheight%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+A canonical optimal growth model
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The household solves the following dynamic optimization problem
+\begin_inset Formula 
+\[
+\max_{\left\{ c_{t},k_{t+1}\right\} _{t=0}^{\infty}}\sum_{t=0}^{\infty}\beta^{t}\log c_{t}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+c_{t}+k_{t+1}=Ak_{t}^{\alpha}+(1-\delta)k_{t}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\beta\in(0,1),\mbox{ }A>0,\mbox{ }\alpha\in(0,1),\mbox{ }\delta\in[0,1]
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+k_{t},\mbox{ }c_{t}\geq0,\mbox{ }k_{0}\mbox{ given, \ensuremath{t=0,1,2,....}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Recursive formulation
+\begin_inset Formula 
+\[
+v(k)=\max_{k_{+}}\log c+\beta v(k_{+})
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+(k,k_{+})\in\Omega
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\Omega:=\{(k,k_{+})|Ak^{\alpha}+(1-\delta)k-c-k_{+}\geq0,\mbox{ \ensuremath{k\in R^{+}}},\mbox{ \ensuremath{k_{+}\in R^{+}}}\}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Equilibrium: value function 
+\begin_inset Formula $v(k)$
+\end_inset
+
+, policy function 
+\begin_inset Formula $k_{+}=g(k)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Numerical algorithm
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Discritization of the state space: 
+\begin_inset Formula 
+\[
+K=\bigcup_{i}K^{i}\mbox{, }
+\]
+
+\end_inset
+
+we approximate 
+\begin_inset Formula $v(k)$
+\end_inset
+
+ with 
+\begin_inset Formula $\left\{ k_{i}\rightarrow v(k_{i})\right\} _{i=1}^{N_{k}}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Initial step: set an accuracy level 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ and an initial guess 
+\begin_inset Formula $v^{0}(k)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Value function evaluation: let
+\begin_inset Formula 
+\[
+v^{(n+1)}(k_{i})=\max_{k_{+}}\log\left[Ak^{\alpha}+(1-\delta)k-k_{+}\right]+\beta v^{(n)}(k_{+})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+End of iteration: if 
+\begin_inset Formula $\parallel v^{(n+1)}-v^{(n)}\parallel\leq\epsilon$
+\end_inset
+
+ then stop; else 
+\begin_inset Formula $v^{(n)}=v^{(n+1)}$
+\end_inset
+
+ ans return to step 3.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallelization - Pseudo code
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+do until convergence reached
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\shape default
+\color inherit
+computation
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+all CPU
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+do until no more jobs 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+calculate element: 
+\begin_inset Formula $V^{1}(k_{i})=\max u(c(k_{i}))+\beta V^{0}(k_{+})$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+send results to MASTER 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color red
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color blue
+end do
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\shape default
+\color inherit
+updating
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+if I am MASTER
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+collect dada for 
+\begin_inset Formula $V_{1}$
+\end_inset
+
+ from WORKERs
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+set 
+\begin_inset Formula $V_{0}=V_{1}$
+\end_inset
+
+ and distribute 
+\begin_inset Formula $V_{0}$
+\end_inset
+
+ to WORKERs
+\end_layout
+
+\begin_layout Standard
+end do
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Sample code
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+MPI_Status status; 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+MPI_Init(&argc, &argv);
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+MPI_Comm_rank(MPI_COMM_WORLD, &rank); 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color blue
+MPI_Comm_size(MPI_COMM_WORLD, &n_proc); 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color black
+do { 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color black
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+for (int iv = 0; iv < Nk; iv++) { vzero[iv] = -vone[iv]; }
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+for (
+\series bold
+\shape smallcaps
+\color green
+int ik = 0; ik < Nk/n_proc; ik++
+\series default
+\shape italic
+\color red
+) { 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+k0 = k_vec[
+\series bold
+\shape smallcaps
+\color green
+rank*Nk/n_proc + ik
+\series default
+\shape italic
+\color red
+];
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+minimizor(value_function); 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+argmax_k1 = xmin; 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+msg[ik] = value_function(tmp_k1); 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+} 
+\color black
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+to be continued..
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color black
+} while (!checkEnd());
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Sample code
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color black
+do { 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+continued..
+\color black
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\color black
+MPI_Barrier(MPI_COMM_WORLD);
+\shape default
+\color inherit
+ 
+\shape italic
+\color black
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+stat = MPI_Gather(msg, N_msg, MPI_DOUBLE, msg_Array, 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+N_msg, MPI_DOUBLE, root, MPI_COMM_WORLD); 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+if (rank == root){ 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+for (int row = 0; row < Nk; row++) { 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+vone[ik] = msg_Array[ik]; 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+} 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+}
+\color black
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+stat = MPI_Bcast (vone, Nk, MPI_DOUBLE, root, 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color red
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+MPI_COMM_WORLD);
+\color black
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\color black
+} while (!checkEnd());
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallel Computing in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Data Parallelism: Parallelizing the data input, where the data is divided
+ into smaller chunks and each chunk is processed independently.
+ 
+\end_layout
+
+\begin_layout Itemize
+Model Parallelism: The model is split across the computing units, each computing
+ unit calculates different parts of the same model.
+ 
+\end_layout
+
+\begin_layout Itemize
+Hybrid Parallelism: A combination of both data and model parallelism.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Parallel Computing in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+PyTorch provides utilities for both Data Parallelism and Model Parallelism.
+ 
+\end_layout
+
+\begin_layout Itemize
+The PyTorch tensors can be distributed across devices and machines to paralleliz
+e the computations.
+ 
+\end_layout
+
+\begin_layout Itemize
+PyTorch supports GPU acceleration using NVIDIA's CUDA, making computations
+ significantly faster.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Using GPU with PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+PyTorch makes it easy to switch between CPU and GPU.
+ To move tensors or models to GPU, we use the .to method.
+ 
+\end_layout
+
+\begin_layout Itemize
+The device where a tensor is currently located can be accessed with .device
+ attribute.
+ 
+\end_layout
+
+\begin_layout Itemize
+Example of how to move tensors between devices.
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+import torch
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Check if CUDA is available and set the device 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Define a tensor 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+tensor_cpu = torch.zeros(2, 2)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Check the current device of tensor 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+print(tensor_cpu.device) # This will output: cpu
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Move the tensor to GPU if it's available 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+tensor_gpu = tensor_cpu.to(device)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Check the current device of tensor 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+print(tensor_gpu.device) # This will output: cuda:0 if GPU is available,
+ else cpu 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Data Parallelism in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+PyTorch's nn.DataParallel class allows us to wrap any module and it will
+ be parallelized over batch dimension.
+ This enables simultaneous computation over multiple GPUs.
+ 
+\end_layout
+
+\begin_layout Itemize
+An example code for using nn.DataParallel.
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Check if multiple GPUs are available 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+if torch.cuda.device_count() > 1: 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+print("Let's use", torch.cuda.device_count(), "GPUs!") 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+# dim = 0 [30, xxx] -> [10, ...], [10, ...], [10, ...] on 3 GPUs 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+model = nn.DataParallel(model)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Define your input data 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+input_data = torch.randn(30, 10)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+# Use the model 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+output = model(input_data)
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+In this example, if multiple GPUs are available, we wrap our model with
+ nn.DataParallel, which will distribute the computations across all GPUs.
+ The input data is automatically split on the first dimension and sent to
+ each GPU, where a separate process computes the forward pass.
+ Then, the results are collected back onto the first GPU.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Model Parallelism in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+PyTorch allows you to split your model into various parts and run these
+ parts on different devices by using nn.Module.
+ 
+\end_layout
+
+\begin_layout Itemize
+An example code for implementing model parallelism.
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+class Model(nn.Module): 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+def __init__(self, device1, device2): 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+super(Model, self).__init__() 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+self.device1 = device1 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+self.device2 = device2 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+self.layer1 = nn.Linear(10, 10).to(device1) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+self.layer2 = nn.Linear(10, 10).to(device2)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+def forward(self, x): 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+# Forward pass on the first device 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+x = self.layer1(x.to(self.device1)) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+# Move tensor to the next device 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+x = x.to(self.device2) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+# Forward pass on the second device 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+x = self.layer2(x) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size footnotesize
+\color blue
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+
+\begin_inset space \space{}
+\end_inset
+
+return x
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Model Parallelism in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+In this example, we manually split our model across two GPUs.
+ The first layer of the model is placed on cuda:0 and the second layer on
+ cuda:1.
+ During the forward pass, the input data is first moved to cuda:0 where
+ it goes through layer1.
+ The output of layer1 is then moved to cuda:1 where it goes through layer2.
+\end_layout
+
+\begin_layout Itemize
+While this does allow for larger models that don't fit on a single GPU,
+ it doesn't provide any performance improvement unless the computation time
+ for the two parts of the model is roughly equal.
+ Also, the process of moving data between GPUs can introduce significant
+ overhead, which might even lead to slower computations compared to using
+ a single GPU.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Distributed Data Parallelism in PyTorch
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+DistributedDataParallel (DDP) is a wrapper that allows us to easily parallelize
+ computations across multiple GPUs.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+DDP wraps around any PyTorch module and replicates it across multiple GPUs.
+\end_layout
+
+\begin_layout Itemize
+Each GPU is assigned a portion of the input data and performs forward and
+ backward passes independently.
+ 
+\end_layout
+
+\begin_layout Itemize
+The gradients calculated on each GPU are then synchronized across all GPUs.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+As part of the torch.nn.parallel package in PyTorch, DDP reduces the amount
+ of computation per GPU, allows us to train larger models and batches.
+ It uses collective communications from torch.distributed package for synchronizi
+ng gradients and buffers.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{frame}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+frametitle
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\end_inset
+
+Working with DistributedDataParallel
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+DistributedDataParallel (DDP) is a special form of Data Parallelism.
+ 
+\end_layout
+
+\begin_layout Itemize
+While Data Parallelism splits the input data across multiple GPUs within
+ a single machine, DDP extends this concept to work across multiple machines,
+ each with multiple GPUs.
+ 
+\end_layout
+
+\begin_layout Itemize
+Just like in Data Parallelism, in DDP, each GPU computes the entire model
+ but on a different subset of the data.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{frame}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

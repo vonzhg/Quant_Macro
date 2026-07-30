@@ -1,0 +1,2285 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} June, 2025  }
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 10
+\spacing single
+\use_hyperref true
+\pdf_bookmarks false
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref section
+\pdf_pdfusetitle false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+% Title page
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+titlepage
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+% Generate title page
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Pioneers like Alan Turing introduced foundational concepts such as the "universal machine" and the famous "Turing test," laying the theoretical groundwork for AI,
+ Turing (1950).
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+In 1956,
+ John McCarthy coined the term "Artificial Intelligence" at the Dartmouth Conference,
+ marking the official birth of AI as an independent academic field,
+ Mccarthy (2006).
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The widespread adoption of deep learning,
+ large language models (LLMs),
+ and advanced algorithms has enabled AI to process vast amounts of information,
+ achieving unprecedented levels of sophistication,
+ Lecun (2015).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Artificial intelligence (AI) has become increasingly significant in the social sciences.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Psychologists utilize machine learning algorithms to predict individual behavioral outcomes,
+ such as mental health risks,
+ academic performance,
+ and consumer habits,
+ Yarkoni (2017).
+ 
+\end_layout
+
+\begin_layout Itemize
+Sociologists increasingly apply AI and machine learning to social network analysis,
+ gaining insights into how social relationships form and shape behavior.
+ For instance,
+ Bail et al.
+ (2018) used machine learning to analyze large-scale social media data,
+ exploring how exposure to opposing political views influences political polarization.
+ 
+\end_layout
+
+\begin_layout Itemize
+Anthropologists employ data mining to identify cultural patterns and investigate cultural transmission and change,
+ Acerbi (2019).
+ In political science,
+ predictive models help forecast election outcomes and assess policy impacts,
+ Chatsiou & Mikhaylov (2024).
+ 
+\end_layout
+
+\begin_layout Itemize
+AI is also widely applied to large social datasets to identify crime patterns Perry (2013) and health trends Miotto (2018).
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+AI for Economics:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+how AI enhances the effectiveness of traditional research methods,
+ provides new perspectives,
+ and raises new research questions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Economics of AI:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the significant effects of AI on automation,
+ data control,
+ and cultural change,
+ exploring how these developments challenge existing social structures and introduce new research questions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Intelligence
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+What is intelligence
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Problem-Solving
+\series default
+:
+ The capacity to identify problems and devise effective solutions.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Adaptability
+\series default
+:
+ The ability to adjust behavior in response to changes in the environment.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Learning
+\series default
+:
+ Acquiring new knowledge or skills through experience and education.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Reasoning
+\series default
+:
+ Drawing conclusions based on available information,
+ including logical reasoning and inference.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Classification and Categorization in Human Cognition
+\end_layout
+
+\begin_layout Itemize
+This review focuses on the abilities to 
+\series bold
+categorize
+\series default
+,
+ 
+\series bold
+find patterns
+\series default
+,
+ and 
+\series bold
+generalize.
+\series default
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+
+\shape italic
+The first step in wisdom is to know the things themselves;
+ this notion consists in having a true idea of the objects;
+ objects are distinguished and known by classifying them methodically and giving them appropriate names.
+ Therefore,
+ classification and name-giving will be the foundation of our science.
+\shape default
+
+\begin_inset Quotes erd
+\end_inset
+
+ – Linnaeus (1758)
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Rosch (1975):
+ people categorize objects and ideas not by rigid definitions but by comparing them to an idealized example within a category.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chomsky (1965):
+ all human languages share a common underlying structure rooted in our biological makeup.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Human Intelligence and the Scientific Method
+\end_layout
+
+\begin_layout Itemize
+Sargent (2023):
+ the methodologies employed by scientists like 
+\series bold
+Galileo Galilei
+\series default
+ and 
+\series bold
+Charles Darwin
+\series default
+ can be viewed as early examples of what we now refer to as classical machine learning:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+collecting data,
+ 
+\end_layout
+
+\begin_layout Itemize
+identifying patterns,
+ 
+\end_layout
+
+\begin_layout Itemize
+generalizing findings into theories.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Human Intelligence Processes to AI
+\end_layout
+
+\begin_layout Itemize
+In AI,
+ machine learning algorithms categorize data,
+ recognize patterns within large datasets,
+ and make predictions based on learned models.
+ This parallels how humans naturally classify information and derive insights from their surroundings.
+\end_layout
+
+\begin_layout Itemize
+Fei-Fei Li’s work on the ImageNet project,
+ which developed a large-scale structured dataset with over 14 million images spanning approximately 22,000 categories,
+ Deng et al.
+ (2009).
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+inspired by Irving Biederman (1987) estimate that humans can recognize around 30,000 basic object categories.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A key distinction between human intelligence and AI
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Humans excel at 
+\series bold
+abductive reasoning
+\end_layout
+
+\begin_layout Itemize
+AI excels in 
+\series bold
+inductive reasoning
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Artificial Intelligence
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Artificial Intelligence
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/AI.webp
+	lyxscale 50
+	width 15cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/machine_learning.webp
+	lyxscale 50
+	width 15cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key AI Technologies–Machine Learning
+\end_layout
+
+\begin_layout Itemize
+Supervised learning is one of the most widely used approaches in machine learning,
+ where algorithms are trained on 
+\shape italic
+labeled data
+\shape default
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Unsupervised learning operates on unlabeled data,
+ aiming to uncover latent patterns or structures without predefined outputs.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Reinforcement Learning (RL) differs from supervised and unsupervised learning by focusing on how agents learn to make sequential decisions through interactions with their environment.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key AI Technologies–Deep Learning
+\end_layout
+
+\begin_layout Itemize
+Deep Learning is a subset of machine learning that uses neural networks with multiple layers (deep neural networks) to model complex patterns in data.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+A neural network consists of layers of interconnected nodes (neurons),
+ where each neuron computes a weighted sum of its inputs and applies a non-linear activation function.
+ The basic operation of a neuron is given by:
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset Formula 
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $x_{i}$
+\end_inset
+
+ are the inputs,
+ 
+\begin_inset Formula $w_{i}$
+\end_inset
+
+ are the weights,
+ 
+\begin_inset Formula $b$
+\end_inset
+
+ is the bias,
+ and 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ is the activation function (e.g.,
+ sigmoid,
+ ReLU).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Deep neural networks stack multiple such layers to capture complex relationships.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Natural Language Processing (NLP)
+\end_layout
+
+\begin_layout Itemize
+Natural Language Processing focuses on enabling computers to understand,
+ interpret,
+ and generate human language.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the Bag-of-Words model:
+ represents text as a vector of word counts,
+ disregarding grammar and word order but capturing word frequency;
+\end_layout
+
+\begin_layout Itemize
+Term Frequency-Inverse Document Frequency:
+ weights words by their frequency in a document relative to their frequency across all documents;
+\end_layout
+
+\begin_layout Itemize
+Word embeddings:
+ map words to continuous vectors in a high-dimensional space,
+ capturing semantic relationships.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Large Language Models (LLMs)
+\end_layout
+
+\begin_layout Itemize
+Large Language Models are advanced NLP models that utilize deep learning architectures,
+ particularly Transformers Vaswani et al.
+ (2017),
+ to understand and generate human-like text.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Mathematically,
+ an LLM models the probability distribution of word sequences.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+embeddings:
+ Each word or token 
+\begin_inset Formula $w_{i}$
+\end_inset
+
+ is mapped to an embedding vector 
+\begin_inset Formula $\mathbf{e}_{i}$
+\end_inset
+
+ in a continuous vector space,
+ capturing semantic meaning.
+\end_layout
+
+\begin_layout Itemize
+positional encoding:
+ added to embeddings to retain information about the position of words in a sequence,
+ essential for understanding context.
+ 
+\end_layout
+
+\begin_layout Itemize
+the Transformer architecture:
+ employs self-attention mechanisms to weigh the relevance of different words in a sequence,
+ allowing the model to capture long-range dependencies.
+\end_layout
+
+\begin_layout Itemize
+decoding,
+ the model generates text by predicting the next word based on the previous context.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Computer Vision
+\end_layout
+
+\begin_layout Itemize
+Computer Vision enables machines to interpret and understand visual information from images or videos,
+ emulating the human visual system.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Mathematically,
+ an image is represented as a matrix 
+\begin_inset Formula $I\in\mathbb{R}^{H\times W\times C}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $H$
+\end_inset
+
+ is the height,
+ 
+\begin_inset Formula $W$
+\end_inset
+
+ is the width,
+ and 
+\begin_inset Formula $C$
+\end_inset
+
+ is the number of channels (e.g.,
+ RGB color channels).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Convolutional Neural Networks (CNNs) process this input through layers that apply convolution operations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The Tokenisation of Everything
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/nvidia.png
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The Tokenisation of Everything
+\end_layout
+
+\begin_layout Itemize
+The token growth that comes from companies finding practical uses for increasingly complex models:
+ meaning yet more chip demand.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Data centre construction already added 1 percentage point to US GDP in the first quarter of 2025,
+ based on Apollo Global Management.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Nvidia's Huang argues that the launch of “reasoning” bots that think,
+ check and double-check before answering can end up using 1,000 times as many chunks of data per query than in simpler,
+ earlier AI models.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Intelligence vs AI
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Soft vs Hard Analysis
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Limited Understanding of Human Intelligence
+\series default
+:
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+AI for Economics
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Data Analysis and Big Data Integration
+\end_layout
+
+\begin_layout Itemize
+AI's ability to process and integrate big data has significantly advanced economic research by enabling the analysis of large,
+ complex datasets that often include high-dimensional and unstructured information.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Khandani et al.
+ (2010) used ML algorithms to improve credit risk modeling by analyzing extensive consumer credit data.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Einav and Levin (2014) highlight the transformative impact of big data on economic research,
+ emphasizing how large-scale datasets from online markets provide granular views of consumer behavior,
+ pricing strategies,
+ and market dynamics.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Athey and Imbens (2017) discuss how machine learning is reshaping the field of economics by enabling the integration of diverse datasets—
+including traditional numerical data,
+ as well as text,
+ images,
+ and network data.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Dell (2024) introduces deep learning techniques to economists,
+ providing practical guidance on the use of classifiers,
+ regression models,
+ generative AI,
+ and embedding models.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Forecasting and Predictive Analytics
+\end_layout
+
+\begin_layout Itemize
+AI,
+ particularly machine learning (ML) and deep learning models,
+ reshapes predictive analytics by offering more flexible,
+ data-driven approaches that can capture intricate patterns and dependencies without heavily relying on these assumptions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Machine learning models have also greatly enhanced nowcasting—
+the prediction of the present or very near future state of key economic indicators like GDP,
+ inflation,
+ or unemployment rates.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+AI is expanding the types of data that can be used for economic forecasts.
+ While traditional models typically rely on structured,
+ time-series data,
+ AI methods can integrate unstructured data sources such as text,
+ images,
+ and social media activity.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Causal Inference with AI Tools
+\end_layout
+
+\begin_layout Itemize
+A significant contribution in this area is the development of causal forests,
+ an extension of random forests designed for estimating heterogeneous treatment effects (HTEs).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Athey et al.
+ (2019) developed generalized random forests,
+ extending causal forests to estimate a wider range of quantities,
+ such as quantile treatment effects and instrumental variable estimates.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Double machine learning (DML),
+ Chernozhukov (2018),
+ integrates machine learning algorithms into the estimation of causal parameters while controlling for high-dimensional confounders.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Solving DSGE Models
+\end_layout
+
+\begin_layout Itemize
+AI techniques,
+ especially deep learning,
+ offer promising solutions by representing complex functions and solving optimization problems within these abstract economic spaces,
+ making it feasible to analyze more nuanced and detailed models.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+AI also shows potential in simulating economic agents' behavior directly.
+ For instance,
+ Horton (2022) explore large language models (LLMs) as simulated economic agents,
+ presenting an innovative framework for understanding decision-making processes within economic environments.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Text Analysis and LLMs
+\end_layout
+
+\begin_layout Itemize
+NLP techniques allow economists to systematically process and quantify these text sources,
+ uncovering patterns,
+ sentiments,
+ and relationships that were previously difficult to measure.
+\end_layout
+
+\begin_layout Itemize
+LLMs have demonstrated remarkable potential not only in analyzing text data but also in assisting with various stages of the research process.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+idea generation
+\end_layout
+
+\begin_layout Itemize
+writing and editing
+\end_layout
+
+\begin_layout Itemize
+retrieve and synthesize relevant literature
+\end_layout
+
+\begin_layout Itemize
+data analysis and cleaning
+\end_layout
+
+\begin_layout Itemize
+solving equations
+\end_layout
+
+\begin_layout Itemize
+enhance teaching
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Labor Markets
+\end_layout
+
+\begin_layout Itemize
+Artificial Intelligence (AI) is significantly transforming labor markets by automating tasks and displacing routine and middle-skill jobs.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The ability of LLMs to perform tasks across a wide range of professions—
+including those requiring advanced education and specialized skills—
+underscores the pervasive potential of AI to transform work.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Economics of AI
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Concentration of Economic Power
+\end_layout
+
+\begin_layout Itemize
+Artificial Intelligence (AI) also contributes to widening income inequality and the concentration of economic power.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Firms like Google,
+ Amazon,
+ and Facebook leverage AI to dominate markets,
+ creating barriers to entry for smaller competitors.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+As high-skill workers command higher wages due to increased productivity facilitated by AI,
+ low-skill workers face stagnant or declining wages.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Contrasting impacts on worker productivity:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Noy and Zhang (2023):
+ ChatGPT made writers 40% faster while improving output quality and disproportionately helping writers with weaker skills;
+\end_layout
+
+\begin_layout Itemize
+Manning (2024):
+ high-skilled,
+ high-income workers are most likely to benefit from AI in the short term.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Altering Power Dynamics
+\end_layout
+
+\begin_layout Itemize
+AI Enhances Surveillance and Alters Power Dynamics:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The deployment of AI in surveillance technologies allows governments and corporations to monitor individuals and groups more extensively.
+ 
+\end_layout
+
+\begin_layout Itemize
+This shift leads to asymmetries of knowledge and power,
+ as described by Zuboff's concept of 
+\begin_inset Quotes eld
+\end_inset
+
+surveillance capitalism.
+\begin_inset Quotes erd
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Biases in AI Systems Perpetuate Discrimination:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI technologies like facial recognition and predictive policing algorithms often exhibit biases against marginalized communities.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Altering Power Dynamics
+\end_layout
+
+\begin_layout Itemize
+Lack of Transparency and Accountability in AI Decision-Making:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the opacity of AI algorithms in areas such as law enforcement,
+ credit scoring,
+ and welfare services can result in unfair outcomes without avenues for recourse.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+black box
+\begin_inset Quotes erd
+\end_inset
+
+ systems lack fairness and transparency,
+ necessitating regulatory oversight to prevent unintended harm and ensure ethical AI deployment.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Concentration of AI Power Requires Ethical Frameworks:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The monopolization of AI capabilities by a few entities amplifies concerns about control and governance.
+ 
+\end_layout
+
+\begin_layout Itemize
+There is a critical need for frameworks that promote algorithmic transparency,
+ accountability,
+ and fairness
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Reflections on AI Technologies
+\end_layout
+
+\begin_layout Itemize
+Sensitivity to Hyperparameters and Initial Conditions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Local Minima and Saddle Points.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Algorithmic Monoculture and Systemic Errors.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Data Leakage and Overestimation of Performance.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Creative Collaboration and Hypothesis Generation
+\end_layout
+
+\begin_layout Itemize
+AI as a Creative Collaborator:
+ AI enhances human potential by generating novel ideas and solutions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Transformative Role in Hypothesis Generation:
+ In social sciences,
+ AI acts as an "intelligent guess machine," identifying patterns and correlations in complex datasets.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Interdisciplinary Data Integration:
+ AI's ability to process and synthesize diverse datasets fosters comprehensive understandings of societal dynamics.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Ensuring Scientific Robustness:
+ While AI-generated hypotheses offer significant potential,
+ they also risk producing spurious correlations.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Facilitating Interdisciplinary Research
+\end_layout
+
+\begin_layout Itemize
+Catalyst for Interdisciplinary Innovation:
+ AI integrates diverse datasets across fields,
+ enabling advancements in areas like bioinformatics,
+ precision medicine,
+ and urban planning by fostering holistic models and optimizing complex systems.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Transformative Impact in Social Sciences:
+ AI tools like sentiment analysis and natural language processing enhance economic forecasting,
+ reveal societal dynamics,
+ and uncover historical trends,
+ enabling more comprehensive interdisciplinary research.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Advancing Sustainability and Policy Insights:
+ AI combines ecological,
+ psychological,
+ and economic data to assess the sustainability of activities and societal impacts of policies,
+ driving new methodologies and frameworks.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Challenges in Interdisciplinary AI:
+ Risks like epistemic drift and methodological conflicts highlight the need for transparency,
+ interpretability,
+ and collaboration between AI experts and domain specialists to ensure ethical,
+ robust,
+ and socially aligned outcomes.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+The Middle-intelligence Trap
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Information Dynamics Shifts
+\end_layout
+
+\begin_layout Itemize
+Internet era:
+ information became abundant while deep explanation stayed scarce;
+ cognitive cost moved to finding good explanations.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Generative\SpecialChar nobreakdash
+AI era:
+ marginal cost of explanation collapses—
+LLMs deliver instant,
+ customized interpretations.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The scarce resource flips to meta\SpecialChar nobreakdash
+explanation ability:
+ questioning,
+ calibrating,
+ and validating the narratives machines produce.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Recursive Feedback Loop
+\end_layout
+
+\begin_layout Itemize
+Micro level:
+ individuals outsource filtering,
+ synthesis,
+ and expression to AI assistants.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Macro level:
+ model outputs reshape user beliefs;
+ those beliefs feed back as future training data,
+ continuously tuning the model.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Risk / Opportunity:
+ without transparency and oversight,
+ local biases can snowball into systemic distortions;
+ with auditing and provenance,
+ the same loop can drive bias correction.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The 
+\emph on
+Middle-intelligence Trap
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Limited Understanding of Human Intelligence
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI systems are built on an incomplete understanding of human cognition.
+ 
+\end_layout
+
+\begin_layout Itemize
+This limitation constrains their ability to replicate the transformative and exploratory power of human intelligence.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Influence of Initial Conditions and Randomness
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI models,
+ particularly large language models (LLMs),
+ rely on initial conditions such as parameter settings and prompt design.
+\end_layout
+
+\begin_layout Itemize
+Moreover,
+ their outputs often depend on probabilistic sampling from statistical distributions.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Over\SpecialChar nobreakdash
+outsourcing the Explanation\SpecialChar nobreakdash
+to\SpecialChar nobreakdash
+Action Chain:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+excessive automation dulls human meta\SpecialChar nobreakdash
+cognition and critical thinking,
+ locking in stagnation.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Book Projects
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+ML for Quant Macro
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI for Economists
+\end_layout
+
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Course
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Quant Macro with AI and ML
+\end_layout
+
+\end_deeper
+\begin_layout Section
+
+\size largest
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+Conclusion
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Conclusion
+\end_layout
+
+\begin_layout Itemize
+The integration of artificial intelligence (AI) into social science research represents a profound shift,
+ offering both opportunities and challenges.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+As AI transforms research paradigms,
+ it also introduces ethical challenges.
+ Issues of bias,
+ privacy,
+ and the potential for algorithmic discrimination require careful attention.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The synergy between human creativity and AI’s computational power offers immense potential for scientific discovery.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\end_body
+\end_document

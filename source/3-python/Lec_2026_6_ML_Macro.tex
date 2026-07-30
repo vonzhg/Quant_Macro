@@ -1,0 +1,1801 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+\usepackage{hyperref}
+
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, shapes.geometric, arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Define Python syntax highlighting
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\lstset{
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{gray},
+  deletekeywords={...},
+  escapeinside={\%*}{*)},
+  firstnumber=1,
+  frame=lines,
+  keywordstyle=\color{blue},
+  morekeywords={align, align*, equation, equation*, itemize, enumerate},
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\tiny\color{gray},
+  rulecolor=\color{black},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  stringstyle=\color{red},
+  tabsize=2,
+  title=\lstname
+}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% A simple dot to overcome graphicx limitations
+\newcommand{\lyxdot}{.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+
+
+\makeatother
+
+\begin{document}
+\title{Quantitative Macroeconomics w/ AI and ML\\ Lec. 6: Solving Macroeconomic Models Using Machine Learning}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+\makebeamertitle
+%
+%
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimal Growth Model}
+
+\begin{frame}{Classical Optimal Growth Model: Basic Setup}
+   \begin{itemize}
+        \item \textbf{Objective:} Maximize the discounted sum of utilities:
+        \[
+        \max_{\{k_{t+1}\}} \sum_{t=0}^{\infty} \beta^t u\Big( f(k_t) - k_{t+1} \Big)
+        \]
+        \item \textbf{Production Function:} \( f(k_t) = k_t^\alpha \)
+        \item \textbf{Resource Constraint:} Consumption is given by
+        \[
+        c_t = f(k_t) - k_{t+1}
+        \]
+        \item \textbf{Depreciation:} The model includes a depreciation parameter \(\delta\), which in our code is set to \(\delta=1\) (full depreciation) but can be adjusted for more general cases.
+        \item \textbf{Steady State:} Capital converges to a steady state \( k_{ss} \), computed as:
+        \[
+        k_{ss} = \left( \frac{1}{\alpha \beta} \right)^{\frac{1}{\alpha - 1}}
+        \]
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Note:} In this model, the parameter \(\delta\) is explicitly part of the configuration. Future extensions could incorporate partial depreciation (\(\delta < 1\)) for a more realistic setting.
+ 
+ \end{frame}
+
+
+\begin{frame}{Value Function Iteration (VFI) Algorithm}
+   \begin{itemize}
+        \item \textbf{Bellman Equation:} The recursive formulation is:
+        \[
+        V(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V(k') \Big\}
+        \]
+        \item \textbf{Iterative Procedure:}
+        \begin{itemize}
+            \item Start with an initial guess \( V^0(k) \).
+            \item Update using the Bellman operator \( T \) as:
+            \[
+            V^{n+1}(k) = T V^n(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V^n(k') \Big\}
+            \]
+            \item Repeat until \(\| V^{n+1} - V^n \| < \text{tolerance}\).
+        \end{itemize}
+        \item \textbf{Contraction Mapping:} Under standard assumptions, the Bellman operator \( T \) is a contraction with modulus \(\beta\) on the space of bounded functions, ensuring convergence to a unique fixed point \( V^* \).
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Monte Carlo Simulation with a Constrained Policy Network}
+    \begin{itemize}
+        \item \textbf{Policy Network:} A neural network whose output is constrained using a sigmoid layer and further scaled to lie within the feasible range.
+        \item \textbf{Monte Carlo Approach:} 
+        \begin{itemize}
+            \item Randomly generate initial capital values.
+            \item Simulate next-period capital decisions using the policy network.
+            \item Compute consumption, utility, continnuation values and the Euler equation errors.
+        \end{itemize}
+        \item \textbf{Loss Function:} Formulated as the value function, or the mean squared error (MSE) between the Euler equation error and zero.
+    \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Why Reframe as a Machine Learning Problem?}
+    \begin{itemize}
+        \item The optimal growth model can be recast as a learning problem where the decision rule (policy) is approximated by a neural network.
+        \item The first order conditions provide a natural loss function that guides the training.
+        \item This formulation allows us to use modern optimization methods (e.g., AdamW) and automatic differentiation.
+        \item \textbf{Note:} Detailed technical explanations and connections with reinforcement learning concepts will be explored in a future lecture.
+        
+        
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+\section{DNN Based Value Function Iteration}
+
+
+%---------------------------------------
+% Slide 1: The Approximation of the Value Function
+%---------------------------------------
+\begin{frame}{Why Approximate the Value Function?}
+\begin{itemize}
+  \item In many dynamic equilibrium models (e.g., the optimal growth model), we need to solve
+    \[
+       V(k) \;=\; \max_{g(k)} \Big\{\, u\bigl(k, g(k)\bigr) \;+\; \beta \, V\bigl(f(k, g(k))\bigr)\Big\},
+    \]
+    where
+    \begin{itemize}
+      \item $k$ is the state (e.g., capital),
+      \item $g(k)$ is the policy (e.g., investment),
+      \item $u$ is the utility function (e.g., $\log$ utility),
+      \item $\beta$ is the discount factor.
+    \end{itemize}
+  \item Traditional methods as discussed in following lectures (Chebyshev polynomials, finite elements, grid-based collocation) approximate $V(k)$ by discretizing the state space, but often suffer from the \textbf{curse of dimensionality}.
+  \item \textbf{Deep Neural Networks (DNNs)} can mitigate this by learning high-dimensional approximations more efficiently, given suitable training data (states and associated values).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 2: Approximating the Value Function with DNNs
+%---------------------------------------
+\begin{frame}{Approximating the Value and Policy Functions with DNNs}
+\begin{itemize}
+  \item We let 
+    \[
+      V(k) \approx \Gamma_{\gamma_v}(k), 
+      \quad 
+      g(k) \approx \Gamma_{\gamma_g}(k),
+    \]
+    where $\gamma_v$ and $\gamma_g$ are neural network parameters (weights and biases) as discussed in previous lecture.
+  \item The idea is analogous to value function iteration:
+    \begin{enumerate}
+      \item Generate states $k \sim d(k)$ in the state space 
+            (where $d$ is some distribution or weighting measure).
+      \item Compute approximate target values or gradients for training:
+            \[
+              \hat{V}(k) \quad\text{or}\quad 
+              \nabla_{\gamma_g} \left\{ u(k,\Gamma_{\gamma_g}(k)) + \beta \, \Gamma_{\gamma_v}[f(k,\Gamma_{\gamma_g}(k))]\right\}.
+            \]
+      \item Train $\Gamma_{\gamma_v}$ or $\Gamma_{\gamma_g}$ using standard gradient-based methods to solve the relevant expectation-based objectives.
+    \end{enumerate}
+  \item This framework naturally handles high-dimensional $k$.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 2a: Embedding Equilibrium Conditions in Neural Networks
+%---------------------------------------
+\begin{frame}{Embedding Equilibrium Conditions in Neural Networks}
+\begin{itemize}
+  \item Neural network approximations can (and often should) incorporate \textbf{equilibrium conditions} directly into their architecture or training:
+    \begin{itemize}
+      \item \textbf{Feasibility constraints}: Ensure $g(k) \in \mathcal{G}(k)$, where $\mathcal{G}(k)$ defines the feasible action set (e.g., $0 \leq c \leq f(k)$).
+      \item \textbf{Market clearing}: In general equilibrium models, enforce conditions like $\sum_i c_i = Y$ or asset market clearing $\sum_i a_i = A$.
+      \item \textbf{Budget constraints}: Incorporate household or government budget balance.
+    \end{itemize}
+  \item \textbf{Implementation strategies}:
+    \begin{enumerate}
+      \item \emph{Output transformations}: Use activation functions (e.g., sigmoid, softmax) to bound outputs within feasible ranges.
+      \item \emph{Penalty methods}: Add constraint violation terms to the loss function.
+      \item \emph{Lagrangian approaches}: Treat constraints via dual variables updated during training.
+      \item \emph{Architectural design}: Structure the network so outputs automatically satisfy certain identities.
+    \end{enumerate}
+  \item Building in economic structure improves convergence and ensures economically meaningful solutions.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 3: One-Step (T=1) Value Function Update
+%---------------------------------------
+\begin{frame}{Value Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Fix a policy $g^{(n-1)}(k) = \Gamma_{\gamma_g}^{(n-1)}(k)$.
+  \item The one-step approximation for the value is:
+    \[
+      \hat{V}(k) 
+        \;=\; u\bigl(k, g^{(n-1)}(k)\bigr) 
+        \;+\; \beta\, \Gamma_{\gamma_v}^{(n-1)}\bigl(f(k, g^{(n-1)}(k))\bigr).
+    \]
+    \begin{itemize}
+      \item We are using $T_{sim}=1$ look-ahead for simplicity: immediate payoff plus approximate next-state value.
+    \end{itemize}
+  \item We then solve an \emph{expectation-based} least squares problem:
+    \[
+      \min_{\gamma_v^{(n)}} \; 
+        \mathbb{E}_{k \sim d(k)}\Bigl[\bigl(\Gamma_{\gamma_v}^{(n)}(k) - \hat{V}(k)\bigr)^2\Bigr],
+    \]
+    where $d(k)$ is the chosen state distribution (could be uniform, stationary, etc.).
+  \item In practice, this expectation is approximated by sampling states $\{k_i\}_{i=1}^{N_v}$ from $d(k)$:
+    \[
+      \min_{\gamma_v^{(n)}} \;
+         \frac{1}{N_v} \sum_{i=1}^{N_v} 
+         \Bigl(\Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)\Bigr)^2.
+    \]
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 3a: The Role of Value Function in Policy Evaluation
+%---------------------------------------
+\begin{frame}{The Role of Value Function in Policy Evaluation}
+\begin{itemize}
+  \item Note that $\Gamma_{\gamma_v}^{(n-1)}(k)$ is also \textbf{given} (fixed) when computing $\hat{V}(k)$.
+  \item \textbf{Key insight}: The value function network serves as an \emph{evaluator} of the policy function:
+    \begin{itemize}
+      \item If $\Gamma_{\gamma_v}^{(n-1)}$ is close to the true equilibrium value function $V^*$, and
+      \item If $g^{(n-1)}$ is close to the equilibrium policy $g^*$,
+      \item Then the computed value $\hat{V}(k)$ will be close to $V^*(k)$.
+    \end{itemize}
+  \item \textbf{On the expectation operator}: The expectation $\mathbb{E}_{k \sim d(k)}[\cdot]$ is taken over the \emph{state space}, not over stochastic uncertainty.
+    \begin{itemize}
+      \item Even in deterministic models (no shocks), we average over sampled states.
+      \item \textbf{Rationale}: If a candidate policy function performs well \emph{on average} across all sampled state values, it must be a good approximation globally.
+      \item Conversely, poor average performance indicates the policy is inadequate somewhere in the state space.
+    \end{itemize}
+  \item This ``average fitness'' criterion ensures the approximation is robust across the entire domain of interest.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4: One-Step (T=1) Policy Function Update
+%---------------------------------------
+\begin{frame}{Policy Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Given $\Gamma_{\gamma_v}^{(n)}$, we improve the policy by solving:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \mathbb{E}_{k \sim d(k)}\Bigl[
+           u\bigl(k, \Gamma_{\gamma_g}^{(n)}(k)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k, \Gamma_{\gamma_g}^{(n)}(k))\bigr)
+         \Bigr].
+    \]
+    \begin{itemize}
+      \item Again, $T_{sim}=1$ for simplicity.
+      \item We typically solve this via gradient ascent methods applied to the neural net parameters $\gamma_g^{(n)}$.
+    \end{itemize}
+  \item Approximating by sample average:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \frac{1}{N_g}\sum_{i=1}^{N_g}\Bigl[
+           u\bigl(k_i, \Gamma_{\gamma_g}^{(n)}(k_i)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k_i, \Gamma_{\gamma_g}^{(n)}(k_i))\bigr)
+         \Bigr],
+    \]
+    where $\{k_i\}_{i=1}^{N_g} \sim d(k)$.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4a: Gradient-Based Policy Improvement
+%---------------------------------------
+\begin{frame}{Gradient-Based Policy Improvement}
+\begin{itemize}
+  \item To obtain the new policy $\gamma_g^{(n)}$, we use \textbf{gradient ascent}:
+    \[
+      \gamma_g^{(n)} = \gamma_g^{(n-1)} + \alpha \cdot \nabla_{\gamma_g} J(\gamma_g)\Big|_{\gamma_g = \gamma_g^{(n-1)}},
+    \]
+    where $J(\gamma_g)$ is the objective function and $\alpha > 0$ is the learning rate (step size).
+  \item \textbf{Two roles of the gradient}:
+    \begin{enumerate}
+      \item \textbf{Direction}: $\nabla_{\gamma_g} J$ tells us \emph{which direction} in parameter space improves the objective.
+      \item \textbf{Magnitude of improvement}: Combined with the learning rate $\alpha$, it determines \emph{how far} we move from $\gamma_g^{(n-1)}$ toward $\gamma_g^{(n)}$.
+    \end{enumerate}
+  \item The update can be written explicitly as:
+    \[
+      \gamma_g^{(n)} = \gamma_g^{(n-1)} + \alpha \cdot \frac{1}{N_g}\sum_{i=1}^{N_g} \nabla_{\gamma_g}\Bigl[
+           u\bigl(k_i, \Gamma_{\gamma_g}(k_i)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k_i, \Gamma_{\gamma_g}(k_i))\bigr)
+         \Bigr]\Bigg|_{\gamma_g^{(n-1)}}.
+    \]
+  \item In practice, optimizers like Adam or SGD with momentum adaptively adjust step sizes for faster and more stable convergence.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Choosing the Distribution $d(k)$ and Weights}
+\begin{itemize}
+  \item In the above, $\mathbb{E}_{k \sim d(k)}$ indicates an expectation with respect to the distribution or weighting measure $d(k)$.
+  \item Common choices:
+    \begin{itemize}
+      \item \textbf{Uniform distribution} on a bounded interval (simple, but may be inefficient for large state spaces).
+      \item \textbf{Stationary distribution} induced by an approximate policy (focuses on states the system is likely to visit).
+      \item \textbf{Adaptive or importance sampling} strategies to focus on high-value or high-uncertainty regions.
+    \end{itemize}
+  \item In practice, we often approximate the integral by a sample average:
+    \[
+      \mathbb{E}_{k \sim d(k)}[F(k)]
+      \;\approx\; \sum_{i=1}^N w_i F(k_i),
+      \quad \text{where} \sum_i w_i = 1.
+    \]
+  \item Weights $w_i$ may be uniform ($w_i = 1/N$) or adjusted to account for different sampling schemes.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 5: Bias-Variance Tradeoff of One-Step Methods
+%---------------------------------------
+\begin{frame}{Bias-Variance Tradeoff for $T_{sim} = 1$}
+\begin{itemize}
+  \item \(\mathbf{T_{sim}=1}\) approach:
+    \[
+      \hat {V}(k_i) \;\approx\; u\bigl(k_i,g^{(n-1)}(k_i)\bigr) + \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i,g^{(n-1)}(k_i))\bigr).
+    \]
+  \item \textbf{Pros:}
+    \begin{itemize}
+      \item Easy to implement and fast to sample/compute.
+      \item Lower \emph{variance} in target values \(\hat{V}(k_i)\).
+    \end{itemize}
+  \item \textbf{Cons:}
+    \begin{itemize}
+      \item Higher \emph{bias}: we rely heavily on the \emph{previous} value function approximation for future returns.
+      \item May converge more slowly or to a suboptimal policy if the approximation is poor.
+    \end{itemize}
+  \item A natural extension is to use \(\mathbf{T_{sim}}\)-step or multi-period look-ahead to reduce bias. This will, however, increase variance in the training targets.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (1/2)}
+\begin{itemize}
+  \item \textbf{Motivation:} Uniformly sampling \(\{k_i\}\) over a large domain can be highly inefficient:
+    \begin{itemize}
+      \item Many sampled states may be very unlikely to occur in practice.
+      \item This wastes model capacity on unimportant regions of the state space.
+    \end{itemize}
+  \item \textbf{Stationary Distribution Approach:}
+    \begin{itemize}
+      \item \emph{Simulate} the economy under the current or near-optimal policy for many periods.
+      \item Wait until the capital stock (or other state variables) converges to a \emph{stationary distribution}.
+      \item \emph{Draw training points} \(\{k_i\}\) from that distribution.
+    \end{itemize}
+  \item \textbf{Benefits}:
+    \begin{itemize}
+      \item \emph{Sample efficiency:} We focus on the part of the state space that truly matters for long-run outcomes.
+      \item Often converges faster because the DNN learns to approximate \(V(\cdot)\) and \(g(\cdot)\) well in the most relevant regions.
+      \item \emph{Law of Large Numbers:} By simulating long enough, the empirical distribution of states stabilizes, giving reliable samples without needing to handcraft a grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (2/2)}
+\begin{itemize}
+  \item \textbf{Why not Chebyshev or other grid-based methods here?}
+    \begin{itemize}
+      \item Chebyshev and finite-element methods typically \emph{must} approximate over the entire domain.
+      \item As dimensionality grows, covering the entire domain with a fine grid becomes infeasible (\emph{curse of dimensionality}).
+      \item In contrast, stationarity-based sampling zooms in on the \emph{likely} region of interest.
+    \end{itemize}
+  \item \textbf{Limitations:}
+    \begin{itemize}
+      \item \emph{Rare but important events} (e.g., extreme shocks or tail risks) may be under-represented or entirely missed if they have low probability but high impact.
+      \item If the system has multiple steady states or complex dynamics, a single stationary distribution might not capture important transient states.
+    \end{itemize}
+  \item \textbf{Possible Remedies:}
+    \begin{itemize}
+      \item Combine stationary distribution sampling with targeted sampling of rare states or shocks (sometimes called \emph{importance sampling}).
+      \item Conduct stress tests or out-of-distribution sampling separately to ensure the DNN’s performance does not degrade drastically in rare scenarios.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (1/3)}
+\begin{itemize}
+  \item \textbf{Recall One-Step Return:}
+    \[
+      \hat{V}(k_i) \;=\; 
+         u\bigl(k_i, g^{(n-1)}(k_i)\bigr) 
+         \;+\; \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i, g^{(n-1)}(k_i))\bigr).
+    \]
+    \(\Rightarrow\) \emph{Fast} but \emph{biased} if \(V(\cdot)\) is inaccurate.
+  \item \textbf{\(T_{sim}\)-Step Return Idea:}
+    \[
+      \hat{V}(k_i) \;=\;
+        \sum_{t=0}^{T_{sim}-1} \beta^t \, u\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)
+        \;+\; \beta^{T_{sim}}\, \Gamma_{\gamma_v}^{(n-1)}\bigl(k_{i,n}\bigr),
+    \]
+    where \(k_{i,t+1} = f\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)\).
+  \item \textbf{Pros \& Cons}:
+    \begin{itemize}
+      \item \(\mathbf{+}\) \emph{Lower bias}: uses actual simulated rewards over multiple steps.
+      \item \(\mathbf{-}\) \emph{Higher variance}: the simulated path can vary significantly, especially under uncertainty.
+    \end{itemize}
+  \item As \(n \to \infty\), we approximate the infinite horizon directly. But in practice, large \(n\) can be costly and noisy.
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (2/3)}
+\begin{itemize}
+  \item \textbf{Policy Function Update with \(T_{sim}\)-Step:}
+    \begin{itemize}
+      \item Similarly, when \emph{improving} the policy, we could maximize the \(n\)-step return plus the value function at the end of the \(n\)-step path:
+      \[
+        \max_{\gamma_g^{(n)}} 
+          \sum_{i=1}^{N_g}
+          \left[
+            \sum_{t=0}^{T_{sim}-1} \beta^t u\bigl(k_{i,t}, \Gamma_{\gamma_g}^{(n)}(k_{i,t})\bigr)
+            \;+\; 
+            \beta^{T_{sim}} \Gamma_{\gamma_v}^{(n)}(k_{i,n})
+          \right].
+      \]
+      \item This can potentially improve policy more significantly each iteration but also introduces more variability in gradients.
+    \end{itemize}
+    
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (3/3)}
+\begin{itemize}    
+\item \textbf{Uncertainty and the Role of Monte Carlo:}
+  \begin{itemize}
+    \item When the model includes stochastic elements or shocks, the future state evolves randomly.
+    \item Enumerating all possible future states or integrating over a high-dimensional shock space quickly becomes infeasible (another form of the curse of dimensionality).
+    \item \emph{Monte Carlo simulation} circumvents this by generating a large sample of \emph{realized} state-and-shock paths, and computing empirical averages to approximate expectations.
+    \item By drawing sufficiently many simulated paths \((k_{i,t}, \omega_{i,t}, \ldots)\), we can estimate the expected returns or value function without explicitly dealing with the full high-dimensional distribution.
+    \item DNNs then approximate the underlying functions (value or policy) from these simulated data points, relying on the law of large numbers for consistency.
+  \end{itemize}
+  \item \textbf{In Practice}:
+    \begin{itemize}
+      \item Choose \(T_{sim}\) to balance bias vs.\ variance.
+      \item Use parallel or GPU-based Monte Carlo to handle large simulation demands.
+      \item Combine with importance sampling if rare but influential shocks are of interest.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 8: Algorithm Summary
+%---------------------------------------
+\begin{frame}{Algorithm Summary}
+\begin{enumerate}
+  \item \textbf{Initialize:} 
+    \[
+      \Gamma_{\gamma_g}^{(0)}, \;\Gamma_{\gamma_v}^{(0)}.
+    \]
+  \item \textbf{Policy Evaluation (Value Function Update):}
+    \begin{itemize}
+       \item Generate training data \(\bigl\{k_i, \hat{V}(k_i)\bigr\}\) using either:
+         \begin{itemize}
+           \item \textbf{One-step} approach: \(T_{sim}=1\),
+
+           \item or a \(\mathbf{T_{\text{sim}}}\)-period Monte Carlo simulation for lower bias.
+         \end{itemize}
+       \item Solve
+         \[
+           \min_{\gamma_v^{(n)}}
+             \sum_i 
+             \bigl[
+                \Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)
+             \bigr]^2.
+         \]
+    \end{itemize}
+  \item \textbf{Policy Improvement (Policy Function Update):}
+    \begin{itemize}
+       \item Generate states \(\{k_i\}\) (e.g., from the stationary distribution).
+       \item Solve
+         \[
+           \max_{\gamma_g^{(n)}} 
+            \sum_i 
+            \bigl[
+               u(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)) 
+               + \beta\, \Gamma_{\gamma_v}^{(n)}(f(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)))
+            \bigr].
+         \]
+    \end{itemize}
+  \item \textbf{Check convergence} and repeat until \(\Gamma_{\gamma_g}\) and \(\Gamma_{\gamma_v}\) stabilize.
+\end{enumerate}
+\end{frame}
+
+
+
+
+%---------------------------------------
+% Slide X: Canonical Euler Equation
+%---------------------------------------
+\section{Euler Equation Based + ML}
+
+%---------------------------------------
+% Slide: Context - Standard Solution Methods
+%---------------------------------------
+\begin{frame}{Context: Standard Solution Methods}
+\begin{itemize}
+  \item Before introducing the neural network approach, recall how \textbf{standard methods} solve dynamic models:
+  \item \textbf{Perturbation methods}:
+    \begin{itemize}
+      \item Linearize (or higher-order expand) around the \emph{steady state}.
+      \item Fast and accurate locally, but may lose accuracy far from steady state.
+      \item Will be discussed in detail in upcoming lectures.
+    \end{itemize}
+  \item \textbf{Projection / value function iteration methods}:
+    \begin{itemize}
+      \item Construct a sequence of policy functions $\{g^{(n)}\}$ that converges \emph{monotonically} to the equilibrium policy $g^*$.
+      \item Relies on contraction mapping properties of the Bellman operator.
+      \item Globally accurate but computationally intensive in high dimensions.
+    \end{itemize}
+  \item \textbf{Neural network methods} combine ideas from both: they approximate policy functions globally (like projection) using flexible function approximators trained via gradient-based optimization.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Euler Equation - The Optimality Condition
+%---------------------------------------
+\begin{frame}{Euler Equation: The Optimality Condition}
+\begin{itemize}
+  \item Capital accumulation: \(\displaystyle k' = g(k)\),  
+        consumption: \(c = f(k) + (1-\delta)k - g(k)\).
+  \item For CRRA utility \(u(c)=\frac{c^{1-\sigma}}{1-\sigma}\)  
+        and production \(f(k)=k^{\alpha} + (1-\delta)k\),  
+        the equilibrium satisfies
+        \[
+          u'(c)
+          \;=\;
+          \beta\,
+          u'\!\bigl(c'\bigr)\;
+          \Bigl[\alpha\,g(k)^{\,\alpha-1} + 1-\delta\Bigr].
+          \tag{EE}
+        \]
+  \item The Euler equation characterizes \emph{intertemporal optimality}: the marginal cost of saving today equals the discounted marginal benefit tomorrow.
+  \item \textbf{Goal}: Learn a policy \(g\) that makes the Euler residual
+        \[
+          \mathcal{R}(k\,;\,g)
+          \;=\;
+          u'(c)-
+          \beta\,u'(c')\bigl[\alpha g(k)^{\alpha-1}+1-\delta\bigr]
+        \]
+        vanish for all economically relevant \(k\).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Euler Equation - Necessary but Not Sufficient
+%---------------------------------------
+\begin{frame}{Euler Equation: Necessary but Not Sufficient}
+\begin{itemize}
+  \item \textbf{Important caveat}: The Euler equation is a \emph{necessary} condition for optimality, but \textbf{not sufficient} by itself.
+  \item For a complete characterization, we also need:
+    \begin{itemize}
+      \item \textbf{Transversality condition}: $\displaystyle \lim_{t\to\infty} \beta^t u'(c_t) k_{t+1} = 0$.
+      \item \textbf{Boundary / feasibility constraints}: $c \geq 0$, $k' \geq 0$, etc.
+    \end{itemize}
+  \item \textbf{Handling inequality constraints}:
+    \begin{itemize}
+      \item Kuhn-Tucker complementary slackness conditions (e.g., $\mu \geq 0$, $g \geq 0$, $\mu \cdot g = 0$) arise with inequality constraints.
+      \item These can often be \emph{converted to equalities} using techniques like Fischer-Burmeister functions or penalty methods.
+      \item We will discuss these transformations in a future lecture.
+    \end{itemize}
+  \item For now, we focus on interior solutions where Euler equation holds with equality throughout.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: From Euler Residual to Loss Function
+%---------------------------------------
+\begin{frame}{From Euler Residual to Loss Function}
+\begin{itemize}
+  \item Approximate the policy by a neural net  
+        \(\displaystyle g(k)\;\approx\;\Gamma_{\gamma_g}(k)\).
+  \item Sample \(k_i \sim d(k)\) (e.g.\ the stationary distribution used in the
+        earlier value-iteration slides).
+  \item Define the \textbf{mean-squared Euler residual} loss:
+        \[
+          \mathcal{L}_g(\gamma_g)
+          \;=\;
+          \frac{1}{N}\sum_{i=1}^{N}
+          \bigl[
+            \mathcal{R}\bigl(k_i\,;\,\Gamma_{\gamma_g}\bigr)
+          \bigr]^2.
+          \tag{ML\,objective}
+        \]
+  \item Optimal policy parameters satisfy  
+        \(\displaystyle
+        \nabla_{\gamma_g}\,\mathcal{L}_g(\gamma_g^{\star}) = 0.
+        \)
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: The Mean Value Intuition
+%---------------------------------------
+\begin{frame}{The Mean Value Intuition}
+\begin{itemize}
+  \item \textbf{Key insight}: We minimize the \emph{average} Euler residual across sampled states:
+    \[
+      \mathcal{L}_g(\gamma_g) = \mathbb{E}_{k \sim d(k)}\Bigl[\mathcal{R}(k;\Gamma_{\gamma_g})^2\Bigr] \approx \frac{1}{N}\sum_{i=1}^{N} \mathcal{R}(k_i;\Gamma_{\gamma_g})^2.
+    \]
+  \item \textbf{Intuition}:
+    \begin{itemize}
+      \item If a candidate policy function satisfies the Euler equation \emph{on average} across all sampled state values, it should be a good approximation to the true equilibrium policy.
+      \item Conversely, if the average Euler residual is large, the policy must be violating optimality conditions somewhere in the state space.
+    \end{itemize}
+  \item This ``average fitness'' criterion:
+    \begin{itemize}
+      \item Ensures global accuracy across the domain of interest.
+      \item Is computationally tractable via Monte Carlo sampling.
+      \item Naturally integrates with gradient-based neural network training.
+    \end{itemize}
+  \item The distribution $d(k)$ can be chosen to emphasize economically relevant regions (e.g., near steady state, or the ergodic distribution).
+\end{itemize}
+\end{frame}
+%---------------------------------------
+% Slide X+2: Neural-Network Policy Approximation
+%---------------------------------------
+\begin{frame}{Neural Network for the Policy Function}
+\begin{itemize}
+  \item Two-hidden-layer MLP (64–64–1) with ReLU non-linearities:
+\end{itemize}
+\begin{equation*}
+  \boxed{
+    \Gamma_{\gamma_g}(k)=
+    \sigma_2
+    \Bigl(
+      W_{2}\,
+     \cdot  \sigma_1\!\bigl(
+        W_{1}\,k + b_{1}
+      \bigr)
+      + b_{2}
+    \Bigr),
+  }
+\end{equation*}
+\begin{itemize}
+  \item Output activation \(\sigma_1\) = \texttt{ReLU}, and \(\sigma_2\) = \texttt{Sigmoid};
+        we scale it to \([0,f(k)+(1-\delta)k-\varepsilon]\) so that
+        \(0 \le \Gamma_{\gamma_g}(k) \le f(k)+(1-\delta)k\).
+  \item All derivatives \(\partial \mathcal{L}_g /\partial \gamma_g\) needed in
+        the Euler residual are provided automatically by \texttt{autograd}.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+3: Training Loop and Convergence
+%---------------------------------------
+\begin{frame}{Minimising the Euler Residual Loss}
+\begin{itemize}
+  \item Initialise \(\gamma_g^{(0)}\); choose learning rate \(\alpha_g\).
+  \item \textbf{Repeat until convergence}
+        \begin{enumerate}
+          \item Draw a mini-batch \(\{k_i\}_{i=1}^{B}\).
+          \item Compute loss \(\mathcal{L}_g(\gamma_g)\) and its gradient
+                via back-propagation.
+          \item Gradient step
+                \[
+                  \gamma_g^{(j+1)}
+                  \;=\;
+                  \gamma_g^{(j)}
+                  - \alpha_g
+                  \,\nabla_{\gamma_g}\mathcal{L}_g\bigl(\gamma_g^{(j)}\bigr).
+                \]
+          \item Optionally resample \(k_i\) from the \emph{same}
+                distribution \(d(k)\) used earlier in value-iteration
+                slides (uniform grid, simulated stationary, or
+                importance-sampling mix).
+        \end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+
+
+%---------------------------------------
+% Slide: Case-Study Outline
+%---------------------------------------
+\section{Pytorch Implementation}
+\begin{frame}{VFI + DNN + RL}
+\begin{itemize}
+  \item \textbf{Goal}: Solve optimal-growth model
+        \begin{itemize}
+            \item \texttt{ValueNet} $\;\widehat V(k\,|\,\gamma_v)$
+            \item \texttt{PolicyNet} $\;\widehat g(k\,|\,\gamma_g)$
+        \end{itemize}
+  \item \textbf{Key steps}:
+        \begin{enumerate}
+          \item Network architecture
+          \item Bellman MSE evaluation
+          \item Policy gradient descent
+          \item Training loop
+        \end{enumerate}
+  \item Single Python file + JSON config
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Network Architecture
+%---------------------------------------
+\begin{frame}[fragile]{1--Network Architecture}  % Added [fragile] option
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+class ValueNet(nn.Module):
+    def __init__(self, nh=64):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1))
+    def forward(self, k): return self.net(k)
+
+class PolicyNet(nn.Module):
+    def __init__(self, alpha, eps, nh=64):
+        super().__init__()
+        self.alpha, self.eps = alpha, eps
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1), nn.Sigmoid())
+    def forward(self, k):
+        max_kp = torch.clamp(k**self.alpha - self.eps, 1e-9)
+        return self.net(k) * max_kp
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item \texttt{Sigmoid} ensures $g(k) \in [0, f(k)-\varepsilon]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Evaluation (Bellman Fit)
+%---------------------------------------
+\begin{frame}[fragile]{2--Policy Evaluation (Bellman MSE)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def value_update_step(self):
+        
+        self.value_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Current estimate: V(k)
+        v_current = self.value_net(k_batch)
+
+        # Next capital according to current policy
+        kp_batch = self.policy_net(k_batch)
+
+        # Bellman RHS: u + beta*V(k')
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch).detach()  # detach so we don't backprop through V(k') here
+        bellman_rhs = u_batch + self.beta * v_next
+
+        # MSE loss
+        loss = nn.functional.mse_loss(v_current, bellman_rhs)
+        loss.backward()
+        self.value_optimizer.step()
+
+        return loss.item()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\min_{\gamma_v}\mathbb{E}\!\left[(V - (u+\beta V'))^2\right]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Improvement (Gradient Ascent)
+%---------------------------------------
+\begin{frame}[fragile]{3--Policy Improvement (Gradient Descent)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def policy_step(self):
+       self.policy_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Proposed next capital
+        kp_batch = self.policy_net(k_batch)
+        # Evaluate the objective
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch)
+
+        # Mean objective
+        objective = torch.mean(u_batch + self.beta * v_next)
+
+        # We want to maximize -> so we minimize -objective
+        loss = -objective
+        loss.backward()
+        self.policy_optimizer.step()
+
+        # Return the positive objective for logging
+        return objective.item()
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\max_{\gamma_g}\mathbb{E}\bigl[u(k,\widehat g(k))+\beta \widehat V(\widehat g(k))\bigr]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Alternating Training Loop
+%---------------------------------------
+\begin{frame}[fragile]{4--Training Loop}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+ def train(self):
+        print(f"Training started on device={self.device}")
+        pbar = tqdm(range(self.n_epoch), desc="Outer Loop")
+
+        for _ in pbar:
+            # Value net update
+            for _ in range(self.n_inner_value):
+                v_loss = self.value_update_step()
+            self.value_losses.append(v_loss)
+
+            # Policy net update
+            for _ in range(self.n_inner_policy):
+                policy_obj = self.policy_update_step()
+            self.policy_objectives.append(policy_obj)
+
+            pbar.set_postfix({
+                "ValueLoss": f"{v_loss:.4e}",
+                "PolicyObj": f"{policy_obj:.4e}"
+            })
+\end{lstlisting}
+\end{frame}
+
+%---------------------------------------
+% Slide: Visualising Results
+%---------------------------------------
+\begin{frame}[fragile]{5--Visualization}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def plot_results(self):
+        with torch.no_grad():
+            # Evaluate the value function
+            V_eval = self.value_net(self.k_grid_eval).cpu().numpy()
+            # Evaluate the policy function
+            g_eval = self.policy_net(self.k_grid_eval).cpu().numpy()
+
+        # Plot Value Function
+        plt.figure(figsize=(12,5))
+        plt.subplot(1,2,1)
+        plt.plot(self.k_grid_eval.cpu().numpy(), V_eval, label="V(k)")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Value Function")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        # Plot Policy Function
+        plt.subplot(1,2,2)
+        plt.plot(self.k_grid_eval.cpu().numpy(), g_eval, label="g(k)", color="green")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Policy Function k'")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        plt.tight_layout()
+        plt.show()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Role \& Advantage of Reinforcement Learning}
+
+%---------------------------------------
+% Slide 1: Motivation - The Problem with Status Quo
+%---------------------------------------
+\begin{frame}{From Standard DP to Deep RL: Why the Shift?}
+\begin{itemize}
+  \item \textbf{Standard dynamic programming} relies on:
+    \begin{itemize}
+      \item Contraction mapping theorems guaranteeing convergence.
+      \item Structured grids (uniform, Chebyshev nodes, Smolyak sparse grids).
+    \end{itemize}
+  \item \textbf{These methods work well} for low-dimensional, smooth problems.
+  \item \textbf{But they struggle when}:
+    \begin{itemize}
+      \item \textbf{Curse of Dimensionality:} Cost scales exponentially with state dimension ($N^d$).
+      \item \textbf{Kinks \& Non-convexities:} FOCs often fail or require complex root-finding.
+      \item \textbf{Unknown Transitions:} When the law of motion (e.g., distribution $\Gamma'$) is hard to compute explicitly.
+    \end{itemize}
+  \item \textbf{Deep RL offers a different paradigm}: Learn from sampled experience (simulation) rather than exhaustive grid evaluation.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 2: Inspiration - AlphaGo
+%---------------------------------------
+\begin{frame}{The Inspiration: AlphaGo}
+\begin{itemize}
+  \item \textbf{AlphaGo} (DeepMind, 2016) solved a problem with $\sim 10^{170}$ states.
+  \item \textbf{How?} It did not solve the full Bellman equation on a grid.
+  \item \textbf{It used two networks:}
+    \begin{itemize}
+      \item \textbf{Policy Net (Actor):} "Intuition" regarding which move to play.
+      \item \textbf{Value Net (Critic):} "Judgment" regarding who is winning.
+    \end{itemize}
+  \item \textbf{Lesson for Economics:} 
+  When the state space is too vast to enumerate (like the distribution of wealth in a HA model), we can use the same two-network approach to find the solution.
+\end{itemize}
+
+\end{frame}
+
+%---------------------------------------
+% Slide 3: The Architecture - Actor-Critic
+%---------------------------------------
+\begin{frame}{The Architecture: Actor-Critic}
+\begin{itemize}
+    \item \textbf{Why not just classical Value Function Iteration?}
+    \begin{itemize}
+        \item In Deep RL, the value function is a neural network (non-convex).
+        \item Finding $a^* = \arg\max_a Q(s, a)$ requires a slow numerical optimization \emph{inside} every simulation step.
+    \end{itemize}
+    \vspace{0.2cm}
+    \item \textbf{The Solution: Two Networks}
+    \begin{enumerate}
+        \item \textbf{The Actor ($\pi$):} "The Doer." 
+        \begin{itemize}
+            \item Inputs state $s \to$ Outputs action $a$ directly.
+            \item Avoids the expensive max-step.
+        \end{itemize}
+        \item \textbf{The Critic ($V$):} "The Judge." 
+        \begin{itemize}
+            \item Inputs state $s \to$ Estimates value $V(s)$.
+            \item Minimizes the \textbf{Bellman Residual} (The prediction error).
+        \end{itemize}
+    \end{enumerate}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4: Translation - Macro to RL
+%---------------------------------------
+\begin{frame}{Mapping Macroeconomics to Reinforcement Learning}
+To apply RL, we translate economic models into the standard tuple $(S, A, P, R, \gamma)$.
+
+\vspace{0.2cm}
+\begin{table}[]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\scriptsize
+\begin{tabular}{l | l | l}
+\textbf{RL Concept} & \textbf{Economic Equivalent} & \textbf{Note} \\
+\hline
+\textbf{Agent} & Household / Firm & The optimizer. \\
+\hline
+\textbf{Environment} & Constraints \& Prices & The rules of the game. \\
+\hline
+\textbf{State ($S$)} & $(k, z, \Delta)$ & Wealth ($k$), Shocks ($z$), \textbf{Distribution ($\Delta$)}. \\
+\hline
+\textbf{Action ($A$)} & $c, i, l$ & Consumption, Investment. \\
+\hline
+\textbf{Transition ($P$)} & $k' = (1-\delta)k + i$ & \textbf{Micro:} Known perfectly. \\
+& $\Delta' = H(\Delta)$ & \textbf{Macro:} Often unknown/intractable. \\
+\end{tabular}
+\end{table}
+
+\vspace{0.2cm}
+\textbf{The Synergy:} RL allows us to handle the complexity of the macro transition $\Delta'$ by simply simulating it, without needing to derive the law of motion explicitly.
+\end{frame}
+
+%---------------------------------------
+% Slide 5: Technical Advantage 1 - Flexible Approximation
+%---------------------------------------
+\begin{frame}{Advantage I: Flexible Function Approximation}
+\begin{itemize}
+    \item \textbf{Old Way: Structured Grids}
+    \begin{itemize}
+        \item Requires tensor product grids or sparse grids (Smolyak).
+        \item \emph{Curse of Dimensionality:} Adding one state variable multiplies the grid size.
+    \end{itemize}
+    \item \textbf{New Way: Neural Networks}
+    \begin{itemize}
+        \item Neural networks are \textbf{Universal Approximators}.
+        \item Parameter count grows linearly (or polynomially) with dimension, not exponentially.
+        \item \textbf{Result:} We can handle high-dimensional states (e.g., the entire history of shocks, or a fine-grained distribution) that breaks grid-based methods.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 6: Technical Advantage 2 - Mesh-Free Synergy
+%---------------------------------------
+\begin{frame}{Advantage II: The "Mesh-Free" Synergy}
+Why is the combination of \textbf{Monte Carlo (MC)} and \textbf{Deep Learning (DL)} so powerful?
+
+\begin{itemize}
+  \item \textbf{1. The Data Structure (Monte Carlo):}
+    \begin{itemize}
+      \item MC simulation produces a "cloud" of points concentrated in the **Ergodic Set** (the economically relevant states).
+      \item Traditional interpolators (Chebyshev, Splines) fail on such irregular, clustered data (Runge's phenomenon).
+    \end{itemize}
+  \item \textbf{2. The Approximator (Deep Learning):}
+    \begin{itemize}
+      \item Neural Networks are **"Mesh-Free"**.
+      \item They do not require a grid. They simply minimize error on \emph{whatever} points you give them.
+    \end{itemize}
+  \item \textbf{Conclusion:} MC generates the \emph{right data} (relevant states), and DL is the \emph{right tool} to fit that irregular data.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 7: Technical Challenge - Infinite Horizon
+%---------------------------------------
+\begin{frame}{Addressing the Infinite Horizon Paradox}
+\textbf{The Puzzle:}
+\begin{itemize}
+    \item Macro models maximize over an \textbf{infinite horizon}: $\sum_{t=0}^\infty \beta^t u_t$.
+    \item Monte Carlo simulations are always \textbf{finite}.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{The Solution: Bootstrapping}
+\begin{itemize}
+    \item We do not need to simulate to infinity. We rely on the recursive Bellman structure.
+    \item We use the \textbf{Estimated Value Function} (Critic) as a proxy for the infinite future.
+    $$ \text{Total Value} \approx \underbrace{u_t}_{\text{Current Data}} + \beta \underbrace{\hat{V}(s_{t+1})}_{\text{Learned Proxy for } \infty} $$
+    \item This allows us to learn infinite-horizon policies using only short-term simulation steps (transitions).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 8: Hardware Acceleration
+%---------------------------------------
+\begin{frame}{Advantage III: Hardware Acceleration}
+\begin{itemize}
+    \item \textbf{Parallelism:}
+    \begin{itemize}
+        \item We can simulate thousands of economic agents in parallel on a GPU.
+        \item Neural network training (matrix multiplication) is highly optimized for GPUs/TPUs.
+    \end{itemize}
+    \item \textbf{Comparison:}
+    \begin{itemize}
+        \item Traditional VFI is often serial or hard to parallelize efficiently.
+        \item Deep RL allows us to scale up the model size (more agents, more shocks) simply by adding more compute power.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ------------------------------------------------------------
+% New Section: Structured Neural Networks for Equilibrium Models
+% Place this block before the \end{document} line of your main deck
+% ------------------------------------------------------------
+% ------------------------------------------------------------
+% Structured Neural Networks for Equilibrium Models
+% (Insert before \end{document})
+% ------------------------------------------------------------
+
+%------------------------------------------------------------
+\section{Structured Neural Networks for Equilibrium Models}
+
+%------------------------------------------------------------
+% SLIDE 1: The Context - Why standard DL struggles in Macro
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{The Computational Challenge in Quantitative Macro}
+\begin{itemize}
+    \item \textbf{Nested ``Russian Doll'' Structure:} Quantitative macro models typically involve \emph{multiple} nested optimization problems.
+    \item \textbf{Typical Hierarchy:}
+    \begin{enumerate}
+        \item \textbf{Outer Loop:} Market clearing / calibration (solve for prices $p^*$ or parameters $\theta$).
+        \item \textbf{Middle Loop:} Value function iteration (solve Bellman equations).
+        \item \textbf{Inner Loop:} Agent optimization (choose $c, \ell, k'$ given state and prices).
+    \end{enumerate}
+    \vspace{0.25cm}
+    \item \textbf{Problem with Unstructured Nets:}
+    \begin{itemize}
+        \item Approximating key objects (value functions, costs, demands) with generic FFNNs turns the \emph{inner} problem into a non-convex optimization.
+        \item \textbf{Consequences:} 
+        \begin{itemize}
+            \item Multiple local optima and unstable outer iterations.
+            \item Economic misspecification (e.g., upward-sloping demand, non-concave value functions).
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 2: The Solution - Structural Inductive Biases
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Idea: Inject Economic Structure into the Network}
+\textbf{Key idea:} Design architectures that \emph{respect} economic shape restrictions \emph{by construction}.
+
+\vspace{0.4cm}
+\centering
+\begin{table}[]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{l | l | l}
+\textbf{Property} & \textbf{Mathematical Gain} & \textbf{Economic Payoff} \\
+\hline
+\textbf{Convexity / Concavity} & Unique global optimum & Stable policy rules / VFI \\
+\hline
+\textbf{Monotonicity} & Invertible mappings & Well-behaved supply/demand \\
+\hline
+\textbf{Homogeneity} & $f(\lambda x) = \lambda f(x)$ & Consistency with balanced growth \\
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+\begin{itemize}
+    \item This turns the neural net from a \textbf{black box} into a \textbf{glass box}: flexible enough to fit data, but disciplined by theory.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 3: The Baseline - Standard FFNN
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Baseline: Standard Feed-Forward Networks}
+\textbf{Generic architecture:}
+\begin{itemize}
+    \item Composition of affine maps and nonlinearities:
+    $$ y = f_\theta(x) = W_L \sigma\bigl(\dots \sigma(W_1 x + b_1)\bigr). $$
+    \item Layer weights $W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ are unconstrained.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{The Optimization Trap:}
+\begin{itemize}
+    \item Even if the \emph{true} economic object (e.g., a cost or value function) is convex/concave, the FFNN approximation generally is not.
+    \item When agents optimize against this approximation:
+    \begin{itemize}
+        \item First-order conditions are \emph{necessary} but not \emph{sufficient} for optimality.
+        \item Numerical solvers can converge to spurious local optima.
+        \item Comparative statics and equilibrium mappings can be erratic.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 4: The Architecture - Input Convex Neural Networks (ICNN)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Input Convex Neural Networks (ICNN)}
+\framesubtitle{Amos, Xu \& Kolter (ICML 2017)}
+
+\textbf{Goal:} Construct $f(x)$ that is convex in $x$ by design.
+
+\vspace{0.2cm}
+\textbf{Recursive definition:}
+\begin{equation*}
+    z_{l+1} = \sigma_l \left( \sum_{i=0}^l W_{l,i}^{(z)} z_i + W_{l}^{(x)} x + b_l \right).
+\end{equation*}
+
+\textbf{Sufficient conditions for convexity:}
+\begin{enumerate}
+    \item \textbf{Non-negative recurrent weights:} all $W_{l,i}^{(z)} \ge 0$.
+    \item \textbf{Convex, non-decreasing activations:} $\sigma_l$ is convex and non-decreasing (e.g., ReLU, leaky ReLU, Softplus).
+\end{enumerate}
+
+\textbf{Result:}
+\begin{itemize}
+    \item $f(x)$ is convex in $x$ as a composition of convex, non-decreasing functions.
+    \item \textbf{Crucial:} Direct input weights $W_l^{(x)}$ can be unconstrained (including negative entries). This allows the network to learn the \emph{linear} placement and slope of the convex function freely.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 5: Why Convexity Matters for Quantitative Macro
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Why Impose Convexity in Macro?}
+\small
+Using ICNNs for value functions $V$ or pricing kernels delivers three benefits:
+
+\begin{enumerate}
+    \item \textbf{Robust Value Function Iteration (VFI)}
+    \begin{itemize}
+        \item We solve $\displaystyle \max_{x'} \bigl\{ u(x,x') + \beta \hat{V}(x') \bigr\}$.
+        \item If $\hat{V}$ is concave (or $-\hat{V}$ convex via ICNN), the objective is globally concave.
+        \item \textbf{Benefit:} Fast, gradient-based \emph{convex} optimization with no local-maxima issues.
+    \end{itemize}
+
+    \item \textbf{Well-Behaved Equilibrium Prices}
+    \begin{itemize}
+        \item General equilibrium requires inverting demand to back out prices.
+        \item Convex preferences $\Rightarrow$ monotone demand; ICNNs can preserve such monotonicity.
+        \item \textbf{Benefit:} Unique, stable market-clearing price vectors.
+    \end{itemize}
+
+    \item \textbf{Scalability to High Dimensions}
+    \begin{itemize}
+        \item Grids suffer from the curse of dimensionality.
+        \item ICNNs scale to high-dimensional state spaces while retaining the structure needed for Bellman contractions.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------------------
+% NEW SLIDE A: Universal Approximation (Theorist Reassurance)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Do Constraints Limit Expressivity?}
+\textbf{The Concern:} By restricting $W_z \ge 0$, do we lose the "universal approximation" property of standard neural networks?
+
+\vspace{0.3cm}
+\textbf{Theorem (Chen, Man \& Amos, 2019):}
+\begin{quote}
+An Input Convex Neural Network (ICNN) can approximate \emph{any} convex function over a compact domain to arbitrary accuracy.
+\end{quote}
+
+\vspace{0.2cm}
+\textbf{Intuition:}
+\begin{itemize}
+    \item A maximum of affine functions ($\max_i \{a_i^T x + b_i\}$) is convex and can approximate any convex shape.
+    \item An ICNN with ReLU activations acts as a hierarchical max-affine approximator.
+\end{itemize}
+
+\textbf{Implication for Macro:}
+\begin{itemize}
+    \item You are not imposing a specific parametric form (like CES or Cobb-Douglas).
+    \item You are imposing a \textbf{shape restriction} (convexity) while retaining non-parametric flexibility.
+\end{itemize}
+\end{frame}
+
+\section{ICNN Example \& Implementation}
+
+%------------------------------------------------------------
+% SLIDE 1: The Optimization Landscape Comparison
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Optimization Landscapes: FFNN vs. ICNN}
+\begin{columns}
+    % Column 1: Text explanation
+    \begin{column}{0.4\textwidth}
+        \textbf{Standard FFNN}
+        \begin{itemize}
+            \item \textbf{Shape:} Rugged, highly non-convex landscape.
+            \item \textbf{Issue:} Many local minima; outcome depends on initialization.
+        \end{itemize}
+        
+        \vspace{0.4cm}
+        
+        \textbf{ICNN}
+        \begin{itemize}
+            \item \textbf{Shape:} Smooth, convex basin.
+            \item \textbf{Implication:} A unique global minimum; optimization is predictable.
+        \end{itemize}
+    \end{column}
+
+    % Column 2: Visual Representation (TikZ)
+    \begin{column}{0.6\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \begin{axis}[
+                width=8cm, height=5cm,
+                axis lines=center,
+                xlabel=$x$ (parameters), ylabel=Loss,
+                xtick=\empty, ytick=\empty,
+                ymin=0, ymax=8, xmin=-3, xmax=3,
+                legend pos=north east,
+                legend style={nodes={scale=0.7, transform shape}}
+            ]
+                % FFNN - Non-convex wavy line
+                \addplot[red, thick, domain=-3:3, samples=100] 
+                {0.5*x^2 + 1.5*sin(deg(3*x)) + 2.5};
+                \addlegendentry{FFNN (Non-convex)}
+                
+                % ICNN - Convex Bowl
+                \addplot[blue, thick, dashed, domain=-3:3, samples=100] 
+                {0.5*x^2 + 1};
+                \addlegendentry{ICNN (Convex)}
+                
+                % Indicate local minima on FFNN
+                \node[circle,fill=red,inner sep=1.5pt] at (axis cs:-2.5, 4.5) {};
+                \node[red, below, scale=0.7] at (axis cs:-2.5, 4.5) {Local min};
+                \node[circle,fill=red,inner sep=1.5pt] at (axis cs:0.5, 2.8) {};
+                \node[red, below, scale=0.7] at (axis cs:0.5, 2.8) {Local min};
+                
+                % Indicate global min on ICNN
+                \node[circle,fill=blue,inner sep=2pt] at (axis cs:0, 1) {};
+                \node[blue, below, scale=0.7] at (axis cs:0, 0.9) {Global min};
+            \end{axis}
+        \end{tikzpicture}
+    \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 2: ICNN Architecture (Visual)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{ICNN: Architectural Changes}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+        \textbf{Key differences vs. FFNN:}
+        \begin{enumerate}
+            \item \textbf{Skip connections from $x$:}
+            The input $x$ is fed into \emph{every} hidden layer.
+            \item \textbf{Constrained recurrent weights:}
+            Hidden-to-hidden weights $W_z$ are restricted to $W_z \ge 0$.
+        \end{enumerate}
+        
+        \vspace{0.2cm}
+        \[
+        z_{l+1} = \sigma\bigl(\underbrace{W_{z} z_l}_{\ge 0} + \underbrace{W_{x} x}_{\text{free}} + b\bigr).
+        \]
+    \end{column}
+
+    \begin{column}{0.5\textwidth}
+        \centering
+        % TIKZ DIAGRAM FOR ICNN
+        \begin{tikzpicture}[scale=0.7, transform shape,
+            neuron/.style={circle, draw, minimum size=0.8cm},
+            layer label/.style={above, font=\bfseries},
+            skip conn/.style={->, red!70!black, thick, dashed, bend right=45}
+        ]
+            % Input
+            \node[neuron, fill=gray!20] (I) at (0,0) {$x$};
+            \node[layer label] at (0, 1.5) {Input};
+
+            % Hidden 1
+            \node[neuron, fill=green!10] (H1a) at (2.5, 0.8) {};
+            \node[neuron, fill=green!10] (H1b) at (2.5, -0.8) {};
+            \node[layer label] at (2.5, 1.5) {H1 ($W_z \ge 0$)};
+
+            % Hidden 2
+            \node[neuron, fill=green!10] (H2a) at (5, 0.8) {};
+            \node[neuron, fill=green!10] (H2b) at (5, -0.8) {};
+            \node[layer label] at (5, 1.5) {H2 ($W_z \ge 0$)};
+
+            % Output
+            \node[neuron, fill=red!20] (O) at (7.5, 0) {$y$};
+            \node[layer label] at (7.5, 1.5) {Output};
+
+            % Sequential recurrent connections (>=0)
+            \draw[->, double, thick] (H1a) -- (H2a); 
+            \draw[->, double, thick] (H1a) -- (H2b);
+            \draw[->, double, thick] (H1b) -- (H2a); 
+            \draw[->, double, thick] (H1b) -- (H2b);
+            \node[scale=0.7, align=center] at (3.75, 0) {$W_z \ge 0$};
+
+            \draw[->, double, thick] (H2a) -- (O); 
+            \draw[->, double, thick] (H2b) -- (O);
+
+            % Skip connections (Wx free)
+            \draw[skip conn] (I) to (H1a);
+            \draw[skip conn] (I) to (H1b);
+            \draw[skip conn, bend right=60] (I) to node[midway, below, scale=0.7] {$W_x$ (free)} (H2b);
+            \draw[->, red!70!black, thick, dashed] (I) -- +(1,-2.5) -| (H2a);
+            \draw[skip conn, bend right=70] (I) to (O);
+        \end{tikzpicture}
+        \vspace{0.1cm}
+        {\tiny Red dashed arrows: skip connections from input $x$.}
+    \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 3: Proof Sketch (Intuition)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Why the ICNN is Convex: Proof Sketch}
+We prove by induction that each $z_l(x)$ is convex in $x$.
+
+\vspace{0.2cm}
+\textbf{Step 1: Base Case}
+\begin{itemize}
+    \item $z_0(x) = x$ is linear, hence convex.
+\end{itemize}
+
+\vspace{0.25cm}
+\textbf{Step 2: Inductive Step}
+\[
+z_{l+1}(x) = \sigma\bigl( W_z^{(l)} z_l(x) + W_x^{(l)} x + b_l \bigr).
+\]
+\begin{itemize}
+    \item By induction, $z_l(x)$ is convex.
+    \item With $W_z^{(l)} \ge 0$, $W_z^{(l)} z_l(x)$ is a non-negative sum of convex functions $\Rightarrow$ convex.
+    \item Adding the linear term $W_x^{(l)} x + b_l$ preserves convexity.
+    \item Applying a convex, non-decreasing activation $\sigma(\cdot)$ to a convex argument preserves convexity.
+\end{itemize}
+
+\vspace{0.15cm}
+\textbf{Therefore:} All layers $z_l(x)$, and hence $f(x)$, are convex in $x$.
+\end{frame}
+
+%------------------------------------------------------------
+% NEW SLIDE B: Partial Convexity (Crucial for Macro)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{The Macro Reality: Partial Convexity}
+\textbf{The Issue:}
+Value functions $V(k, z)$ are typically:
+\begin{itemize}
+    \item \textbf{Concave} in endogenous states $k$ (capital, assets).
+    \item \textbf{Non-concave / Arbitrary} in exogenous states $z$ (TFP, income shocks).
+\end{itemize}
+A standard ICNN would incorrectly enforce convexity on $z$ as well.
+
+\vspace{0.2cm}
+\textbf{The Solution: Partial ICNN (PICNN)}
+Modify the architecture to distinguish between convex inputs ($u$) and non-convex inputs ($v$).
+
+$$ z_{l+1} = \sigma \left( \underbrace{W_z^{(l)} z_l}_{\ge 0} + \underbrace{W_u^{(l)} (u \circ v)}_{\text{interaction}} + \underbrace{W_v^{(l)} v}_{\text{free}} + b_l \right) $$
+
+\textbf{Key Implementation Details:}
+\begin{enumerate}
+    \item Pass $k$ through the "convex path" (constrained weights).
+    \item Pass $z$ through a separate standard FFNN path.
+    \item Combine them such that convexity w.r.t $k$ is preserved (e.g., via non-negative mixing weights).
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 4: Implementation (Robust)
+%------------------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Robust PyTorch Implementation}
+\textbf{Strategy:} Use reparameterization (Softplus) instead of Clamping to enforce $W_z \ge 0$. This improves gradient stability.
+\scriptsize
+\begin{lstlisting}[language=Python]
+class ICNN(nn.Module):
+    def __init__(self, d_in, hidden_sizes):
+        super().__init__()
+        # 1. Passthrough weights (Input -> Hidden) [unconstrained]
+        self.W_x = nn.ParameterList([
+            nn.Parameter(torch.randn(h, d_in)) 
+            for h in hidden_sizes
+        ])
+        
+        # 2. Recurrent weights (Hidden -> Hidden) [unconstrained params]
+        # We will apply Softplus() to these during forward pass
+        self.W_z_params = nn.ParameterList([
+            nn.Parameter(torch.randn(h, h_prev)) 
+            for h, h_prev in zip(hidden_sizes[1:], hidden_sizes[:-1])
+        ])
+        self.biases = nn.ParameterList([
+            nn.Parameter(torch.zeros(h)) for h in hidden_sizes
+        ])
+
+    def forward(self, x):
+        z = x # Input layer
+        for i, (Wz_p, Wx, b) in enumerate(zip(self.W_z_params, self.W_x, self.biases)):
+            # Enforce non-negativity via Softplus
+            Wz = F.softplus(Wz_p) 
+            
+            # Convex combination + Linear Skip + Bias
+            z_next = F.linear(z, Wz) + F.linear(x, Wx) + b
+            z = F.relu(z_next)
+        return z
+\end{lstlisting}
+\end{frame}
+
+
+\section{Monotonic Neural Networks}
+
+%------------------------------------------------------------
+% SLIDE 1: The Core Mechanism
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Monotonic Neural Networks (MNNs)}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+        \textbf{Objective:} Ensure output $f(x)$ is non-decreasing w.r.t input $x$.
+        $$ x_i \uparrow \implies f(x) \uparrow $$
+        
+        \vspace{0.2cm}
+        \textbf{Two Necessary Constraints:}
+        \begin{enumerate}
+            \item \textbf{Non-Negative Weights:}
+            \begin{itemize}
+                \item $W^{(l)} \geq 0$ for all layers.
+                \item Biases $b$ are \textbf{unconstrained}.
+            \end{itemize}
+            \item \textbf{Monotonic Activations:}
+            \begin{itemize}
+                \item $\sigma(\cdot)$ must be non-decreasing ($\sigma' \ge 0$).
+                \item Valid: ReLU, Sigmoid, Tanh, Softplus.
+            \end{itemize}
+        \end{enumerate}
+    \end{column}
+
+    \begin{column}{0.5\textwidth}
+        \centering
+        % Diagram: Sign Propagation
+        \begin{tikzpicture}[scale=0.8, transform shape,
+            neuron/.style={circle, draw, minimum size=0.9cm},
+            arrow/.style={->, thick}
+        ]
+            % Input
+            \node[neuron, fill=green!10] (I) at (0,0) {$x \uparrow$};
+            
+            % Hidden
+            \node[neuron, fill=blue!10] (H) at (2.5,0) {$z \uparrow$};
+            
+            % Output
+            \node[neuron, fill=red!10] (O) at (5,0) {$y \uparrow$};
+            
+            % Connections
+            \draw[arrow] (I) -- (H) node[midway, above] {$W_1 \ge 0$} node[midway, below, scale=0.7] {(Preserves Sign)};
+            \draw[arrow] (H) -- (O) node[midway, above] {$W_2 \ge 0$};
+            
+            % Explanation Bubble
+            \node[draw, dashed, align=left, scale=0.8] at (2.5, -2) {
+                \textbf{Logic:} \\
+                If $x$ increases (+), and $W \ge 0$, \\
+                then input to next layer increases.\\
+                Since $\sigma$ is monotonic, output increases.
+            };
+            \draw[dashed, gray] (H) -- (2.5, -1.3);
+        \end{tikzpicture}
+    \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 2: The Optimization Conflict
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{The Optimization Conflict}
+\begin{columns}
+    \begin{column}{0.6\textwidth}
+        \textbf{The Conflict:}
+        \begin{itemize}
+            \item \textbf{Theory requires:} $W \ge 0$ (to ensure Monotonicity).
+            \item \textbf{Optimizer wants:} To minimize Loss $L$, regardless of constraints.
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        \textbf{What happens without intervention?}
+        \begin{itemize}
+            \item Gradient descent might push a weight from $0.1$ down to $-0.5$.
+            \item \textbf{Result:} Monotonicity is broken.
+        \end{itemize}
+    \end{column}
+
+    \begin{column}{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            % Axis
+            \draw[->] (-2,0) -- (2,0) node[right] {$W$};
+            \draw (0,-0.2) -- (0,0.2);
+            
+            % Feasible Region
+            \fill[green!20] (0,-0.5) rectangle (2,0.5);
+            \node[scale=0.7, green!40!black] at (1, 0.7) {Safe Zone ($W \ge 0$)};
+            
+            % Path
+            \draw[->, red, thick, dashed] (0.5, 0.2) to[bend left] (-1, 0);
+            
+            \node[scale=0.7, red] at (-0.25, 1.2) {SGD Update};
+            
+            \node[circle, fill=red, inner sep=1.5pt] at (-1, 0) {};
+            \node[scale=0.7, red, below=5pt] at (-1, 0) {Oops! ($W < 0$)};
+        \end{tikzpicture}
+    \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 3: The Solutions (Clamping vs Reparameterization)
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Enforcing Constraints: Two Methods}
+How do we ensure $W \ge 0$ during training?
+
+\vspace{0.4cm}
+\begin{columns}
+    \begin{column}{0.5\textwidth}
+        \textbf{1. Clamping (Projected Gradient)}
+        \begin{itemize}
+            \item \textbf{Step:} After every optimizer update, manually set negative weights to zero.
+            \item \texttt{W.data.clamp\_(min=0)}
+            \item \textbf{Pros:} Simple.
+            \item \textbf{Cons:} Can "kill" neurons permanently if gradients are consistently negative.
+        \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+        \textbf{2. Reparameterization (Preferred)}
+        \begin{itemize}
+            \item \textbf{Step:} Learn an unconstrained parameter $v$, use $W = \text{Softplus}(v)$ in the model.
+            \item $W = \ln(1 + e^v)$
+            \item \textbf{Pros:} $W$ is always strictly positive; gradients flow smoothly even if $v$ is negative.
+            \item \textbf{Cons:} Slightly more compute.
+        \end{itemize}
+    \end{column}
+\end{columns}
+\end{frame}
+
+\section{Applications \& Summary}
+
+%------------------------------------------------------------
+% SLIDE 1: Worked Example - Expenditure Minimization
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Worked Example: Recovering Preferences}
+\textbf{Economic Problem: Expenditure Minimization}
+\begin{align*}
+E(p, u) &= \min_{c \geq 0} \: p \cdot c \\
+\text{s.t.} \quad & U_\theta(c) \geq u \quad \text{(Target Utility)}
+\end{align*}
+\emph{Challenge:} We don't know $U_\theta(c)$. We observe prices $p$ and demands $c$.
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Worked Example: Recovering Preferences}
+
+\textbf{ The "Structured" Solution (ICNN):}
+Instead of learning $U_\theta$ directly, we learn the \textbf{Expenditure Function} $E_\theta(p, u)$ using an ICNN.
+\begin{itemize}
+    \item \textbf{Theory:} $E(p, u)$ must be \textbf{concave} in prices $p$ (Shephard's Lemma).
+    \item \textbf{Implementation:} Train a "Concave ICNN" (negative weights or $-ICNN$) to approximate $E(p,u)$.
+\end{itemize}
+
+\textbf{Why this is powerful:}
+\begin{enumerate}
+    \item \textbf{Shephard's Lemma (Auto-Diff):}
+    $$ c^*(p, u) = \nabla_p E_\theta(p, u) $$
+    We get demand functions $c^*$ for free by differentiating the network!
+    \item \textbf{Integrability:} Because $E_\theta$ is structurally concave, the resulting demands $c^*$ are guaranteed to satisfy the Slutsky matrix properties.
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------------------
+% SLIDE 2: Summary & Tool Selection
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Summary: Choosing the Right Tool}
+Don't use a black box when you have a blueprint.
+
+\begin{table}[]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabular}{l | l | l}
+\textbf{Economic Property} & \textbf{Recommended Architecture} & \textbf{Key Mechanism} \\
+\hline
+\textbf{Convexity} & ICNN & Non-neg weights + Skip conn. \\
+(Utility, Costs) & & \\
+\hline
+\textbf{Partial Convexity} & \textbf{Partial ICNN (PICNN)} & Split paths (Convex/Free) \\
+(Value Functions) & & \\
+\hline
+\textbf{Monotonicity} & Monotonic NN (MNN) & Non-neg weights \\
+(Supply/Demand) & Deep Lattice Nets (DLN) & Interpolation \\
+\hline
+\textbf{Equilibrium} & Deep Equilibrium (DEQ) & Fixed Point Iteration \\
+(Market Clearing) & & \\
+\end{tabular}
+\end{table}
+
+\textbf{Takeaway:} Imposing structure improves interpretability, sample efficiency, and ensures your model respects economic theory.
+\end{frame}
+
+\end{document}

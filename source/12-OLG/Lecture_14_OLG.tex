@@ -1,0 +1,2278 @@
+%% Based on lecture note style
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\definecolor{document_fontcolor}{rgb}{0.503906, 0.503906, 0.503906}
+\color{document_fontcolor}
+\usepackage{babel}
+\usepackage{float}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{babel}
+\usepackage{aecompl}
+
+% --- Colors ---
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{RedTitle}{RGB}{0,0,200}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+
+% --- Beamer theme and font settings ---
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+% --- Beamer color settings ---
+\setbeamercolor{background canvas}{bg=LightGray}
+\setbeamercolor{title}{fg=RedTitle}
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=DarkText}
+
+% --- Layout adjustments ---
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}
+
+\newcommand{\reducevspace}{\vspace{-0.5cm}}
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+\makeatother
+
+\begin{document}
+
+\title{Computational Methods for\\Heterogeneous-Agent OLG Models}
+\author{Zhigang Feng}
+\date{Fall 2025}
+
+\makebeamertitle
+
+\begin{frame}{Lecture Overview}
+\begin{itemize}
+  \item \textbf{The Challenge:}
+    \begin{itemize}
+      \item Many agents per generation: one per generation without idiosyncratic shocks, \textcolor{red}{infinitely many} with idiosyncratic shocks
+      \item Distribution as state variable with aggregate uncertainty
+    \end{itemize}
+  \item \textbf{Part I: No Aggregate Uncertainty}
+    \begin{itemize}
+      \item Model with idiosyncratic shocks only
+      \item Stationary recursive competitive equilibrium
+      \item Computational algorithm: nested fixed point
+    \end{itemize}
+  \item \textbf{Part II: With Aggregate Uncertainty}
+    \begin{itemize}
+      \item Model without idiosyncratic shocks (simplified OLG)
+      \item Distribution of assets by generation as state variable
+      \item Solution via machine learning (homotopy methods)
+    \end{itemize}
+  \item \textbf{Extensions:} Models with both types of shocks (DeepHAM)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+
+\textbf{Main Reference for This Lecture:}
+\begin{itemize}
+\item Nishiyama, S. and Smetters, K. (2013): "Analyzing Fiscal Policies in a Heterogeneous-Agent Overlapping-Generations Economy," \textit{Handbook of Computational Economics}, Vol. 3, Chapter 3
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Machine Learning Approaches:}
+\begin{itemize}
+\item Azinovic, M., Gaegauf, L., and Scheidegger, S. (2022): "Deep Equilibrium Nets," \textit{International Economic Review}
+\item Zemlicka, J. and Azinovic, M. (2023): "Economics-Inspired Neural Networks with Stabilizing Homotopies"
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Extensions:}
+\begin{itemize}
+\item Zhang, Adam (2025): "Lifecycle Financial Portfolios in General Equilibrium"
+\end{itemize}
+\end{frame}
+
+\section{The Challenge}
+
+\begin{frame}
+\frametitle{Why Heterogeneous-Agent OLG Models?}
+
+\textbf{Advantages over Representative Agent Models:}\smallskip
+\begin{itemize}
+\item Life-cycle properties matter for labor supply and savings decisions\smallskip
+\item Intra-generational heterogeneity essential for distributional analysis\smallskip
+\item Inter-generational wealth distribution important for tax timing\smallskip
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{The Computational Challenge:}\smallskip
+\begin{itemize}
+\item \textcolor{red}{Many agents per generation}
+\begin{itemize}
+  \item Without idiosyncratic shocks: one representative agent per generation
+  \item With idiosyncratic shocks: \textcolor{red}{infinitely many} heterogeneous agents per generation (different asset holdings, earnings history)
+\end{itemize}
+\item Distribution evolves over time
+\item General equilibrium: prices affect decisions, decisions affect prices
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature: Foundations of OLG Models}
+
+\textbf{Theoretical Foundations:}\smallskip
+\begin{itemize}
+\item \textbf{Samuelson (1958):} First formal OLG model
+\item \textbf{Diamond (1965):} Neoclassical growth with OLG structure
+\item \textbf{Auerbach \& Kotlikoff (1987):} Dynamic Fiscal Policy
+  \begin{itemize}
+  \item First computational general equilibrium OLG model
+  \item Transition dynamics for policy analysis
+  \item Became standard framework for fiscal policy evaluation
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Adding Heterogeneity (Deterministic):}\smallskip
+\begin{itemize}
+\item \textbf{Fullerton \& Rogers (1993):} Multiple lifetime income groups
+\item \textbf{Kotlikoff, Smetters \& Walliser (1998, 1999, 2007):} Progressive taxation and Social Security
+\item \textbf{Altig et al. (2001):} Fundamental tax reform in the U.S.
+\end{itemize}
+
+\vspace{0.3cm}
+
+These models allow heterogeneity by lifetime income but remain deterministic
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature: Heterogeneous Agents with Uncertainty}
+
+\textbf{Idiosyncratic Risk (No Aggregate Uncertainty):}\smallskip
+\begin{itemize}
+\item \textbf{Bewley (1986), Huggett (1993), Aiyagari (1994):} Incomplete markets
+  \begin{itemize}
+  \item Uninsurable idiosyncratic wage shocks
+  \item Precautionary savings
+  \item Wealth inequality
+  \end{itemize}
+\item \textbf{İmrohoroğlu et al. (1995):} Life cycle analysis of Social Security
+\item \textbf{Hubbard, Skinner \& Zeldes (1995):} Precautionary saving
+\item \textbf{Conesa \& Krueger (1999, 2006):} Social Security reform with heterogeneity
+\item \textbf{Nishiyama \& Smetters (2005, 2007):} Consumption taxes and Social Security
+\item \textbf{Conesa, Kitao \& Krueger (2009):} Capital taxation
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Feature:} Aggregate variables (prices) are deterministic, but individuals face idiosyncratic shocks
+\end{frame}
+
+\begin{frame}
+\frametitle{Literature: Aggregate Uncertainty (Current Frontier)}
+
+\textbf{OLG with Aggregate Shocks:}\smallskip
+\begin{itemize}
+\item \textbf{Krueger \& Kubler (2004, 2006):} Stochastic production in OLG
+  \begin{itemize}
+  \item Computing equilibrium with aggregate uncertainty
+  \item Key challenge: distribution of wealth is a state variable
+  \end{itemize}
+\item \textbf{Hasanhodzic \& Kotlikoff (2013):} Generational risk
+  \begin{itemize}
+  \item 80-period OLG model with aggregate shocks
+  \item Early application of advanced computational methods
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Machine Learning Approaches:}\smallskip
+\begin{itemize}
+\item \textbf{Azinovic, Gaegauf \& Scheidegger (2022):} Deep Equilibrium Nets
+\item \textbf{Maliar, Maliar \& Winant (2021):} Deep learning for heterogeneous agents
+\item \textbf{Zemlicka \& Azinovic (2023):} Homotopy methods
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Current Challenge:} Models with \textcolor{red}{both} aggregate and idiosyncratic uncertainty
+\begin{itemize}
+\item \textbf{Zhang (2025):} combines both types of shocks
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Major Applications in Economics Research}
+
+\textbf{1. Fiscal Policy Analysis:}\smallskip
+\begin{itemize}
+\item Tax reform: income tax vs. consumption tax
+\item Social Security reform and privatization
+\item Government debt and deficit policies
+\item Intergenerational redistribution
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{2. Distributional Analysis:}\smallskip
+\begin{itemize}
+\item Wealth and income inequality
+\item Winners and losers from policy changes
+\item Welfare analysis across generations and income groups
+\item Transition costs of reforms
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{3. Social Insurance Programs:}\smallskip
+\begin{itemize}
+\item Social Security benefit design
+\item Medicare and healthcare reform
+\item Unemployment insurance
+\item Disability insurance
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Major Applications (continued)}
+
+\textbf{4. Life-Cycle Behavior:}\smallskip
+\begin{itemize}
+\item Savings and portfolio choice over the life cycle
+\item Labor supply decisions at different ages
+\item Retirement timing
+\item Precautionary savings against uninsurable risks
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{5. Asset Pricing and Macroeconomics:}\smallskip
+\begin{itemize}
+\item Equity premium puzzle (limited participation)
+\item Risk-free rate with incomplete markets
+\item Term structure of interest rates
+\item Business cycle implications
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{6. Climate and Environmental Policy:}\smallskip
+\begin{itemize}
+\item Carbon taxes and intergenerational equity
+\item Climate change mitigation costs
+\item Long-run environmental policies
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why OLG is Essential:} These questions inherently involve \textcolor{red}{age structure}, \textcolor{red}{heterogeneity}, and \textcolor{red}{intergenerational transfers}
+\end{frame}
+
+\begin{frame}
+\frametitle{Two Types of Uncertainty}
+
+\textbf{1. Idiosyncratic Shocks:}\smallskip
+\begin{itemize}
+\item Wage/productivity shocks that average out in aggregate
+\item Create heterogeneity within generations
+\item Example: Some workers have high income, others low, but aggregate labor income predictable
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{2. Aggregate Shocks:}\smallskip
+\begin{itemize}
+\item Economy-wide shocks affecting everyone (business cycles, TFP shocks)
+\item Factor prices (wages, interest rates) become stochastic
+\item Example: Recessions affect all workers simultaneously
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Key Distinction:}
+\begin{itemize}
+\item \textbf{Without aggregate shocks:} Can work with stationary distributions
+\item \textbf{With aggregate shocks:} Must track distribution as state variable
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{State Variables: Two Scenarios}
+
+\textbf{Scenario 1: Aggregate Uncertainty, No Idiosyncratic Shocks}\smallskip
+
+State variables: $\{Z_t, a_{1,t}, a_{2,t}, \ldots, a_{I,t}\}$
+\begin{itemize}
+\item $Z_t$: aggregate productivity shock
+\item $a_{i,t}$: asset holdings of generation $i$ at time $t$
+\item One representative agent per generation
+\item Manageable: $I$ continuous state variables (e.g., 80 generations)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Scenario 2: Aggregate Uncertainty + Idiosyncratic Shocks}\smallskip
+
+State variables: $\{Z_t, \Lambda_{1,t}(\cdot), \Lambda_{2,t}(\cdot), \ldots, \Lambda_{I,t}(\cdot)\}$
+\begin{itemize}
+\item $\Lambda_{i,t}(a)$: \textcolor{red}{distribution function} of assets for generation $i$ at time $t$
+\item \textcolor{red}{Infinite-dimensional} state space per generation!
+\item This is the "curse of dimensionality"
+\end{itemize}
+
+\vspace{0.3cm}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{State Variables: Two Scenarios}
+
+\textbf{This Lecture:}\smallskip
+\begin{enumerate}
+\item Start: Idiosyncratic shocks only (stationary equilibrium, no aggregate uncertainty)
+\item Then: Aggregate shocks only (distribution as state, ML solution)
+\end{enumerate}
+\end{frame}
+
+\section{Part I: Model with Idiosyncratic Shocks Only}
+
+\begin{frame}
+\frametitle{Model Components}
+
+\textbf{Households:}\smallskip
+\begin{itemize}
+\item Live $i = 1,\ldots,I$ periods (ages 21-100)
+\item Retire at age $I_R$ (age 65)
+\item Face idiosyncratic wage shocks: $\ln z_i = \rho \ln z_{i-1} + \epsilon_i$
+\item Choose consumption $c$, labor $h$, savings $a'$
+\item Individual state: $s = (i, a, b, e)$
+\begin{itemize}
+\item $i$: age, $a$: assets, $b$: earnings history, $e$: working ability
+\end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Firms:}\smallskip
+\begin{itemize}
+\item Perfectly competitive, CRS: $F(K,L) = AK^\theta L^{1-\theta}$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Government:}\smallskip
+\begin{itemize}
+\item Progressive income tax, Social Security, consumption tax
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{No Aggregate Uncertainty:} Prices $(r,w)$ are deterministic and constant
+\end{frame}
+
+\begin{frame}
+\frametitle{Household Optimization Problem}
+
+\textbf{Value Function:}
+\begin{equation*}
+v(s; r, w) = \max_{c,h,a'} \left\{ u(c,h) + \tilde{\beta}\phi_i \mathbb{E}[v(s'; r, w)|s] \right\}
+\end{equation*}
+
+where $s' = (i+1, a', b', e')$ and prices $(r,w)$ taken as given
+
+\vspace{0.3cm}
+
+\textbf{Budget Constraint:}
+\begin{align*}
+a' &= \frac{1}{1+\mu}\Big[(1+r)a + weh - \tau_I(ra, weh) - \tau_P(weh)\\
+&\qquad\qquad + tr_{SS}(i,b) + tr_{LS} + \mathbf{1}_{\{i<I_R\}}q - (1+\tau_C)c\Big]
+\end{align*}
+
+\vspace{0.3cm}
+
+\textbf{Key Features:}\smallskip
+\begin{itemize}
+\item Progressive income tax $\tau_I(y)$, Social Security $tr_{SS}(i,b)$
+\item Idiosyncratic shock $e$ with AR(1) process, transition matrix $\Pi_i$
+\item Prices $(r,w)$ treated as parameters (partial equilibrium)
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Distribution of Households}
+
+\textbf{Measure of Households:} $\lambda(i,a,b,e)$\smallskip
+
+Interpretation: Fraction of population with state $(i,a,b,e)$
+
+\vspace{0.3cm}
+
+Properties:
+\begin{itemize}
+\item Non-negative: $\lambda(i,a,b,e) \geq 0$ for all $(i,a,b,e)$
+\item Integrates to one: $\sum_{i,a,b,e} \lambda(i,a,b,e) = 1$
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Law of Motion:}\smallskip
+
+Given decision rules $a'(s;r,w)$, $b'(s;r,w)$ and transition matrix $\Pi_i(e'|e)$:
+\begin{equation*}
+\lambda(i+1,a',b',e') = \frac{\phi_i}{1+\nu} \sum_{a,b,e} \mathbf{1}_{\{a'(s)=a', b'(s)=b'\}} \Pi_i(e'|e) \lambda(i,a,b,e)
+\end{equation*}
+
+where:
+\begin{itemize}
+\item $\phi_i/(1+\nu)$: survival rate adjusted for population growth
+\item $\mathbf{1}_{\{a'(s)=a', b'(s)=b'\}}$: indicator for optimal choices
+\item $\Pi_i(e'|e)$: transition probability for idiosyncratic shocks
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Computing the Distribution: Two Methods}
+
+\textbf{Goal:} Find the distribution $\lambda(i,a,b,e)$ consistent with decision rules
+
+\vspace{0.5cm}
+
+\textbf{Method 1: Forward Simulation}\smallskip
+\begin{itemize}
+\item Start with large population of agents (e.g., 50,000-100,000)
+\item Initialize: all agents start at age $i=1$ with $a=0$, $b=0$, $e$ drawn from $\Pi_1(e)$
+\item For each period, agents:
+  \begin{itemize}
+  \item Make decisions using optimal policy functions
+  \item Age by one period, some die (survival rate $\phi_i$)
+  \item Receive new shock $e'$ from transition matrix $\Pi_i(e'|e)$
+  \item New cohort enters with $a=0$, $b=0$
+  \end{itemize}
+\item Run until distribution stabilizes (typically 500-1000 periods)
+\item Construct histogram to approximate $\lambda(i,a,b,e)$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Advantages:} Simple to implement, easy to parallelize
+
+\textbf{Disadvantages:} Slower convergence, requires many agents for accuracy
+\end{frame}
+
+\begin{frame}
+\frametitle{Computing the Distribution: Transition Matrix Method}
+
+\textbf{Method 2: Direct Iteration with Transition Matrix}\smallskip
+
+\textbf{Setup:}
+\begin{itemize}
+\item Discretize state space: $(i,a,b,e) \in \{1,\ldots,I\} \times \{a_1,\ldots,a_J\} \times \{b_1,\ldots,b_K\} \times \{e_1,\ldots,e_L\}$
+\item Total nodes: $N = I \times J \times K \times L$ (e.g., 80 × 65 × 20 × 5 = 332,800 nodes)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Algorithm:}
+\begin{enumerate}
+\item \textbf{Initialize:} Set $\lambda^{(0)}(1,0,0,e) = \Pi_1(e)$ (newborns), others to 0
+\item \textbf{Iterate forward in age:} For $i=1,\ldots,I-1$, iterate until convergence
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Key Challenge:} Policy functions $a'(i,a,b,e)$ and $b'(i,a,b,e)$ typically do not lie on grid points $(a_j, b_k)$
+
+\vspace{0.3cm}
+
+\textcolor{red}{Details on next slides...}
+\end{frame}
+
+\begin{frame}
+\frametitle{Bilinear Interpolation: Distributing Mass}
+
+\textbf{Problem:} Optimal choice $(a', b')$ not on grid $\Rightarrow$ must distribute mass to neighboring grid points
+
+\vspace{0.3cm}
+
+\textbf{Bilinear Interpolation Procedure:}
+
+For each state $(i,a_j,b_k,e_l)$ with population mass $\lambda(i,a_j,b_k,e_l)$:
+
+\vspace{0.2cm}
+
+\textbf{Step 1:} Compute optimal next period assets:
+\begin{equation*}
+a' = a'(i,a_j,b_k,e_l), \quad b' = b'(i,a_j,b_k,e_l)
+\end{equation*}
+
+\textbf{Step 2:} Find grid indices: $a_{j'} \leq a' < a_{j'+1}$, $b_{k'} \leq b' < b_{k'+1}$
+
+\textbf{Step 3:} Compute interpolation weights:
+\begin{align*}
+\omega_a &= \frac{a' - a_{j'}}{a_{j'+1} - a_{j'}} \in [0,1]\\
+\omega_b &= \frac{b' - b_{k'}}{b_{k'+1} - b_{k'}} \in [0,1]
+\end{align*}
+
+\textbf{Step 4:} Distribute mass to 4 adjacent nodes:
+\begin{align*}
+(a_{j'}, b_{k'}) &: \text{weight } (1-\omega_a)(1-\omega_b)\\
+(a_{j'}, b_{k'+1}) &: \text{weight } (1-\omega_a)\omega_b\\
+(a_{j'+1}, b_{k'}) &: \text{weight } \omega_a(1-\omega_b)\\
+(a_{j'+1}, b_{k'+1}) &: \text{weight } \omega_a \omega_b
+\end{align*}
+\end{frame}
+
+\begin{frame}
+\frametitle{Updating the Distribution: Complete Formula}
+
+\textbf{Full Update Equation:}
+
+For next period state $(i+1, a_{j'}, b_{k'}, e_{l'})$:
+
+\begin{equation*}
+\lambda^{(n+1)}(i+1, a_{j'}, b_{k'}, e_{l'}) = \frac{\phi_i}{1+\nu} \sum_{j,k,l} W_{jk \to j'k'}(i) \cdot \Pi_i(e_{l'}|e_l) \cdot \lambda^{(n)}(i, a_j, b_k, e_l)
+\end{equation*}
+
+where $W_{jk \to j'k'}(i)$ is the interpolation weight matrix
+
+\vspace{0.3cm}
+
+\textbf{For Each Age and Shock:}
+\begin{itemize}
+\item Weights $W$ depend on policy functions $a'(i,a_j,b_k,e_l)$, $b'(i,a_j,b_k,e_l)$
+\item Four non-zero weights per source node (bilinear interpolation)
+\item Transition matrix $\Pi_i(e_{l'}|e_l)$ for idiosyncratic shocks
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Property:} Bilinear interpolation preserves total measure:
+\begin{equation*}
+\sum_{j',k',l'} \lambda^{(n+1)}(i+1, a_{j'}, b_{k'}, e_{l'}) = \frac{\phi_i}{1+\nu} \sum_{j,k,l} \lambda^{(n)}(i, a_j, b_k, e_l)
+\end{equation*}
+
+\textbf{Convergence:} Iterate until $\max_{i,j,k,l} |\lambda^{(n+1)} - \lambda^{(n)}| < \epsilon$
+\end{frame}
+
+\begin{frame}
+\frametitle{Eigenvector Approach: Matrix Formulation}
+
+\textbf{Alternative: Solve as Eigenvector Problem}\smallskip
+
+\vspace{0.3cm}
+
+\textbf{Key Insight:} Stationary distribution satisfies $\lambda^* = T\lambda^*$ where $T$ is the transition operator
+
+\vspace{0.3cm}
+
+\textbf{Matrix Formulation:}
+
+\textbf{Step 1:} Stack distribution into vector $\vec{\lambda} \in \mathbb{R}^N$ where $N = I \times J \times K \times L$
+
+For example: $\vec{\lambda} = [\lambda(1,a_1,b_1,e_1), \lambda(1,a_1,b_1,e_2), \ldots, \lambda(I,a_J,b_K,e_L)]^T$
+
+\vspace{0.3cm}
+
+\textbf{Step 2:} Construct transition matrix $\mathbf{T} \in \mathbb{R}^{N \times N}$:
+
+Each element captures probability of transitioning from state $(i,a_j,b_k,e_l)$ to $(i',a_{j'},b_{k'},e_{l'})$:
+
+\begin{equation*}
+T_{(i',j',k',l'),(i,j,k,l)} = \begin{cases}
+\frac{\phi_i}{1+\nu} \cdot W_{jk \to j'k'}(i) \cdot \Pi_i(e_{l'}|e_l) & \text{if } i'=i+1 \\
+0 & \text{otherwise}
+\end{cases}
+\end{equation*}
+
+where $W_{jk \to j'k'}(i)$ are bilinear interpolation weights from previous slide
+
+\vspace{0.3cm}
+
+\textbf{Step 3:} Stationary distribution is eigenvector: $\mathbf{T} \vec{\lambda}^* = \vec{\lambda}^*$
+
+This is eigenvalue problem with eigenvalue = 1
+\end{frame}
+
+\begin{frame}
+\frametitle{Solving the Eigenvector Problem: Algorithms}
+
+\textbf{Method 1: Power Iteration}\smallskip
+
+Simple iterative algorithm:
+\begin{enumerate}
+\item Start with initial guess: $\vec{\lambda}^{(0)} = [1/(N), 1/(N), \ldots, 1/(N)]^T$ (uniform)
+\item Iterate: $\vec{\lambda}^{(n+1)} = \mathbf{T} \vec{\lambda}^{(n)}$
+\item Normalize: $\vec{\lambda}^{(n+1)} = \vec{\lambda}^{(n+1)} / \|\vec{\lambda}^{(n+1)}\|_1$
+\item Check convergence: if $\|\vec{\lambda}^{(n+1)} - \vec{\lambda}^{(n)}\| < \epsilon$, stop
+\end{enumerate}
+
+Convergence rate depends on spectral gap: $|\lambda_2|$ where $|\lambda_1| = 1$
+
+\vspace{0.3cm}
+
+\textbf{Method 2: Sparse Eigenvalue Solvers}\smallskip
+
+Use specialized algorithms for sparse matrices:
+\begin{itemize}
+\item \textbf{Arnoldi iteration:} Build Krylov subspace, find eigenvector
+\item \textbf{Software:} ARPACK, SciPy's \texttt{sparse.linalg.eigs}, MATLAB's \texttt{eigs}
+\item Find eigenvector corresponding to eigenvalue closest to 1
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Advantage of Matrix Sparsity:}
+\begin{itemize}
+\item $\mathbf{T}$ is very sparse: each row has at most $4L$ non-zero entries (bilinear interpolation × shock transitions)
+\item Sparsity ratio: $\sim 4L/N \approx 20/(332,800) \approx 0.006\%$
+\item Can exploit sparse matrix storage and algorithms
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Eigenvector Approach: Practical Considerations}
+
+\textbf{Advantages:}
+\begin{itemize}
+\item Mathematically elegant: solves for exact stationary distribution
+\item Can use highly optimized sparse eigenvalue solvers
+\item No need for forward iteration loop
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Disadvantages:}
+\begin{itemize}
+\item \textbf{Memory:} Must store sparse matrix $\mathbf{T}$ ($\sim 4L \times N$ non-zero entries)
+  \begin{itemize}
+  \item Example: $4 \times 5 \times 332,800 = 6,656,000$ entries
+  \item With 16 bytes per entry (index + value): $\sim$100 MB
+  \end{itemize}
+\item \textbf{Construction cost:} Building $\mathbf{T}$ requires evaluating policy function at all grid points
+\item \textbf{Not needed in practice:} Forward iteration (Method 2) converges in 10-30 iterations, usually faster
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{When to Use:}
+\begin{itemize}
+\item Research/debugging: verify forward iteration results
+\item Multiple distributions: if solving for stationary distribution many times with same policy functions
+\item Theoretical analysis: study spectral properties of transition operator
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Practical Recommendation:} Use forward iteration (Method 2) for most applications
+\end{frame}
+
+\begin{frame}
+\frametitle{Stationary Distribution}
+
+\textbf{Definition:} A distribution $\lambda^*$ is stationary if:
+\begin{equation*}
+\lambda^*(i+1,a',b',e') = \frac{\phi_i}{1+\nu} \sum_{a,b,e} \mathbf{1}_{\{a'(s)=a', b'(s)=b'\}} \Pi_i(e'|e) \lambda^*(i,a,b,e)
+\end{equation*}
+
+\vspace{0.3cm}
+
+In words: The distribution reproduces itself over time when households follow optimal decision rules
+
+\vspace{0.5cm}
+
+\textbf{Implications:}\smallskip
+\begin{itemize}
+\item Aggregate variables $(K, L, Y)$ are constant
+\item Prices $(r,w)$ are constant
+\item Distribution across $(i,a,b,e)$ is time-invariant
+\item This simplifies computation: we seek a fixed point $(\lambda^*, r^*, w^*)$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why does this work?}
+\begin{itemize}
+\item No aggregate shocks $\Rightarrow$ aggregate quantities predictable
+\item Idiosyncratic shocks average out across many agents
+\item Distribution evolves deterministically to its stationary counterpart
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Market Clearing Conditions}
+
+\textbf{Asset Market:}
+\begin{equation*}
+K^* = \sum_{i,a,b,e} a \cdot \lambda^*(i,a,b,e)
+\end{equation*}
+
+Capital demand (from firms): $K^d(r,w)$ from FOC $r = F_K(K,L) - \delta$
+
+\vspace{0.5cm}
+
+\textbf{Labor Market:}
+\begin{equation*}
+L^* = \sum_{i,a,b,e} h(s; r, w) \cdot e \cdot \lambda^*(i,a,b,e)
+\end{equation*}
+
+Labor demand (from firms): $L^d(r,w)$ from FOC $w = F_L(K,L)$
+
+\vspace{0.5cm}
+
+\textbf{Market Clearing:}
+\begin{itemize}
+\item $K^* = K^d(r^*, w^*)$
+\item $L^* = L^d(r^*, w^*)$
+\item Prices must adjust so aggregate supply equals aggregate demand
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Stationary Recursive Competitive Equilibrium (SRCE)}
+
+\textbf{Definition:} A SRCE consists of:
+\begin{enumerate}
+\item Prices: $(r^*, w^*)$
+\item Value function: $v^*(s; r^*, w^*)$
+\item Decision rules: $c^*(s; r^*, w^*)$, $h^*(s; r^*, w^*)$, $a'^*(s; r^*, w^*)$
+\item Stationary distribution: $\lambda^*(i,a,b,e)$
+\end{enumerate}
+
+such that:
+
+\vspace{0.3cm}
+
+\textbf{1. Household Optimization:} Given $(r^*, w^*)$, $(v^*, c^*, h^*, a'^*)$ solve the household problem
+
+\vspace{0.2cm}
+
+\textbf{2. Stationary Distribution:} $\lambda^*$ is consistent with decision rules:
+\begin{equation*}
+\lambda^*(i+1,a',b',e') = \frac{\phi_i}{1+\nu} \sum_{a,b,e} \mathbf{1}_{\{a'^*(s)=a', b'^*(s)=b'\}} \Pi_i(e'|e) \lambda^*(i,a,b,e)
+\end{equation*}
+
+\textbf{3. Market Clearing:} 
+\begin{align*}
+\sum_{i,a,b,e} a \cdot \lambda^*(i,a,b,e) &= K^d(r^*, w^*)\\
+\sum_{i,a,b,e} h^*(s) \cdot e \cdot \lambda^*(i,a,b,e) &= L^d(r^*, w^*)
+\end{align*}
+\end{frame}
+
+\begin{frame}
+\frametitle{Beyond Steady State: Transition Dynamics}
+
+\textbf{Why Study Transition Dynamics?}
+
+\vspace{0.3cm}
+
+Stationary equilibrium analysis is useful but limited:
+\begin{itemize}
+\item Compares two steady states (before/after policy change)
+\item Ignores the path from one steady state to another
+\item Cannot analyze short-run vs. long-run effects
+\item Misses welfare costs of transition
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Key Questions Requiring Transition Analysis:}
+\begin{enumerate}
+\item \textbf{Policy reforms:} What happens when government changes tax rates or Social Security?
+\item \textbf{Welfare analysis:} Who wins/loses during transition?
+\item \textbf{Aggregate shocks:} How does economy respond to unexpected TFP shocks?
+\item \textbf{Demographic changes:} Effects of aging population over time
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Example:} Social Security privatization
+\begin{itemize}
+\item Long-run: Higher capital, lower taxes, better off
+\item Transition: Current workers pay twice (support retirees + save for themselves)
+\item Transition can last 40-60 years!
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Transition Dynamics: Problem Setup}
+
+\textbf{Setting:}
+\begin{itemize}
+\item Economy in initial steady state at $t=0$
+\item At $t=1$: policy change announced and implemented
+\item Economy gradually transitions to new steady state
+\item Need to solve for entire equilibrium path: $t=1,2,\ldots,T$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{What Changes Over Time:}
+\begin{itemize}
+\item Distribution $\lambda_t(i,a,b,e)$ evolves period by period
+\item Prices $(r_t, w_t)$ adjust as capital and labor supplies change
+\item Policy variables adjust (if policy is phased in gradually)
+\item Households have perfect foresight about future prices
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{What We Need to Find:}
+
+Sequence of equilibria for $t=1,\ldots,T$ where for each $t$:
+\begin{itemize}
+\item Decision rules: $c_t(s), h_t(s), a'_t(s)$ given anticipated future prices
+\item Distribution: $\lambda_t(s)$ consistent with past decisions
+\item Prices: $(r_t, w_t)$ that clear markets given $\lambda_t$
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Computing Transition Dynamics: Overview}
+
+\textbf{Key Difference from Steady State:}
+
+\begin{itemize}
+\item Steady state: Find single set of prices $(r^*, w^*)$
+\item Transition: Find sequence of prices $\{(r_t, w_t)\}_{t=1}^T$
+\item Much higher dimensional problem!
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Computational Challenge:}
+
+State space expands dramatically:
+\begin{itemize}
+\item Not just individual state $(i,a,b,e)$
+\item Also need to track time $t$ and entire future price path
+\item Households form expectations about $\{(r_s, w_s)\}_{s=t+1}^T$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Solution Approach: Backward Induction with Iteration}
+
+\begin{enumerate}
+\item Choose $T$ large enough that economy reaches new steady state
+\item \textcolor{red}{Backward solve} household problems from $T$ to 1
+\item \textcolor{red}{Forward simulate} distribution from 1 to $T$
+\item Check market clearing for all $t$
+\item Update price path and iterate
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textcolor{red}{Detailed algorithm on next slides...}
+\end{frame}
+
+\begin{frame}
+\frametitle{Transition Dynamics Algorithm: Step-by-Step}
+
+\textbf{Step 0: Initialization}
+
+\begin{enumerate}
+\item Compute initial steady state (period 0): $(r_0, w_0, \lambda_0^*)$
+\item Compute final steady state (period $T$): $(r_T, w_T, \lambda_T^*)$
+\item Choose $T$ large enough (typically 100-200 years)
+\item Initialize price path: $\{r_t^{(0)}, w_t^{(0)}\}_{t=1}^{T-1}$
+   \begin{itemize}
+   \item Simple approach: linear interpolation from initial to final steady state
+   \item Better: use prices from final steady state throughout
+   \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Iteration $n = 1, 2, \ldots$ until convergence:}
+
+\begin{enumerate}
+\item \textbf{Backward solve household problems} (from $t=T-1$ down to $t=1$)
+\item \textbf{Forward simulate distributions} (from $t=1$ up to $t=T$)
+\item \textbf{Compute market clearing errors}
+\item \textbf{Update price path}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textcolor{red}{Details on next slides...}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 1: Backward Solving Household Problems}
+
+\textbf{Goal:} Find decision rules $d_t(s) = \{c_t(s), h_t(s), a'_t(s)\}$ for each $t$
+
+\vspace{0.3cm}
+
+\textbf{Backward Induction from $t=T-1$ to $t=1$:}
+
+\vspace{0.2cm}
+
+\textbf{At $t=T$:} In final steady state, use steady state value function and decision rules
+
+\textbf{At $t=T-1, T-2, \ldots, 1$:} For each age $i=I,I-1,\ldots,1$:
+
+\begin{enumerate}
+\item Know value function for next period: $v_{t+1}(i+1, a', b', e')$ from previous iteration
+\item Know prices: $r_t^{(n)}, w_t^{(n)}$ from current guess
+\item Solve household problem:
+\begin{equation*}
+v_t(i,a,b,e) = \max_{c,h,a'} \left\{u(c,h) + \tilde{\beta}\phi_i \mathbb{E}[v_{t+1}(i+1,a',b',e')|e]\right\}
+\end{equation*}
+subject to budget constraint with prices $(r_t^{(n)}, w_t^{(n)})$
+
+\item Use Newton solver with interpolation for $v_{t+1}$ (as in steady state)
+\item Store decision rules: $c_t(i,a,b,e)$, $h_t(i,a,b,e)$, $a'_t(i,a,b,e)$
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Key Point:} Households have \textcolor{red}{perfect foresight} about future prices $\{r_s^{(n)}, w_s^{(n)}\}_{s=t+1}^T$
+
+\textbf{Storage:} Need to store decision rules for all $(t,i,a,b,e)$ - memory intensive!
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 2: Forward Simulating Distributions}
+
+\textbf{Goal:} Compute $\{\lambda_t\}_{t=1}^T$ consistent with decision rules
+
+\vspace{0.3cm}
+
+\textbf{Forward Iteration from $t=1$ to $t=T$:}
+
+\vspace{0.2cm}
+
+\textbf{At $t=1$:} Start with initial steady state distribution $\lambda_1 = \lambda_0^*$
+
+\textbf{For $t=1,2,\ldots,T-1$:}
+
+Use law of motion with decision rules from Step 1:
+\begin{equation*}
+\lambda_{t+1}(i+1,a',b',e') = \frac{\phi_i}{1+\nu} \sum_{a,b,e} \mathbf{1}_{\{a'_t(s)=a', b'_t(s)=b'\}} \Pi_i(e'|e) \lambda_t(i,a,b,e)
+\end{equation*}
+
+Use bilinear interpolation as before for $a'_t(i,a,b,e)$, $b'_t(i,a,b,e)$ not on grid
+
+\vspace{0.3cm}
+
+\textbf{Verification:}
+\begin{itemize}
+\item At $t=T$: Check if $\lambda_T \approx \lambda_T^*$ (final steady state distribution)
+\item If not close, need larger $T$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Result:} Have sequence of distributions $\{\lambda_t\}_{t=1}^T$ consistent with household behavior given prices $\{r_t^{(n)}, w_t^{(n)}\}_{t=1}^T$
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 3-4: Market Clearing and Price Updates}
+
+\textbf{Step 3: Compute Excess Demands}
+
+For each $t=1,\ldots,T$:
+
+\begin{enumerate}
+\item Aggregate supplies from distribution:
+\begin{align*}
+K_t^s &= \sum_{i,a,b,e} a \cdot \lambda_t(i,a,b,e)\\
+L_t^s &= \sum_{i,a,b,e} h_t(i,a,b,e) \cdot e \cdot \lambda_t(i,a,b,e)
+\end{align*}
+
+\item Compute factor demands from firm FOCs:
+\begin{align*}
+r_t^{(n)} &= F_K(K_t^s, L_t^s) - \delta\\
+w_t^{(n)} &= F_L(K_t^s, L_t^s)
+\end{align*}
+
+\item Compute excess demands:
+\begin{equation*}
+ED_{K,t} = K_t^s - K_t^d(r_t^{(n)}, w_t^{(n)}), \quad ED_{L,t} = L_t^s - L_t^d(r_t^{(n)}, w_t^{(n)})
+\end{equation*}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Step 4: Update Price Path}
+
+\begin{itemize}
+\item Update with damping: For $t=1,\ldots,T-1$:
+\begin{align*}
+K_t^{(n+1)} &= K_t^{(n)} + \eta \cdot ED_{K,t}, \quad \text{or equivalently update } (r_t, w_t)
+\end{align*}
+\item Typical damping: $\eta \in [0.5, 0.7]$
+\item Monitor $K/L$ ratio instead of individual prices for stability
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Convergence and Computational Cost}
+
+\textbf{Convergence Check:}
+
+Stop when price path is stable:
+\begin{equation*}
+\max_{t=1,\ldots,T-1} \left|\frac{K_t^{(n+1)} - K_t^{(n)}}{1 + K_t^{(n)}}\right| < \epsilon
+\end{equation*}
+
+Typical tolerance: $\epsilon = 10^{-4}$
+
+\vspace{0.3cm}
+
+\textbf{Computational Cost:}
+
+\begin{itemize}
+\item Steady state: 6-10 iterations, $\sim$1 hour total
+\item Transition: 6-10 iterations, but each iteration:
+  \begin{itemize}
+  \item Solve household problem for $T \times I \times J \times K \times L$ nodes
+  \item Example: $T=150$, total nodes $\approx 50$ million
+  \item Time per iteration: $\sim$1-2 hours on modern workstation
+  \item \textbf{Total: 10-20 hours} for full transition path
+  \end{itemize}
+\item Storage: Must store decision rules for all $(t,i,a,b,e)$
+  \begin{itemize}
+  \item Example: 4 decision rules × 50 million nodes × 8 bytes $\approx$ 1.6 GB
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Parallelization Opportunities:}
+\begin{itemize}
+\item Household problems at same age/time are independent $\Rightarrow$ parallelize across states
+\item Distribution update can be parallelized by age
+\item Modern implementation: use GPUs or multi-core CPUs
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why Transition Dynamics Matter: Example}
+
+\textbf{Social Security Privatization (from Nishiyama \& Smetters 2007):}
+
+\vspace{0.3cm}
+
+\textbf{Policy:} Cut benefits by 50\%, reduce payroll taxes
+
+\vspace{0.3cm}
+
+\textbf{Long-Run Steady State Effects (t > 100):}
+\begin{itemize}
+\item Capital stock: +24\% (more private savings)
+\item GDP: +11\% (higher capital and labor)
+\item Welfare of newborns: +6.9\% (lower taxes, higher wages)
+\end{itemize}
+
+$\Rightarrow$ Looks great if we only compare steady states!
+
+\vspace{0.3cm}
+
+\textbf{But Transition Effects (t=1-40):}
+\begin{itemize}
+\item Current workers: -2.9\% welfare (pay twice: support retirees + save for own retirement)
+\item Capital builds gradually over 40+ years
+\item Different cohorts win/lose at different times
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Insight:} \textcolor{red}{Winners from long-run analysis can be losers once we account for transition}
+
+\vspace{0.2cm}
+
+$\Rightarrow$ Need transition dynamics to properly evaluate welfare and political feasibility
+\end{frame}
+
+\begin{frame}
+\frametitle{Transition Dynamics: Connection to Part II}
+
+\textbf{From Stationary to Aggregate Shocks:}
+
+\vspace{0.3cm}
+
+The transition dynamics algorithm prepares us for models with aggregate uncertainty:
+
+\vspace{0.3cm}
+
+\textbf{Similarities:}
+\begin{itemize}
+\item Both require tracking distribution evolution over time
+\item Both involve sequences of prices and distributions
+\item Both require perfect foresight / rational expectations
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Difference:}
+\begin{itemize}
+\item \textbf{Transition:} Deterministic path, solve once
+\item \textbf{Aggregate shocks:} Stochastic paths, need policy functions $r(\mathbf{x}_t, Z_t)$, $w(\mathbf{x}_t, Z_t)$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{The Challenge in Part II:}
+
+With aggregate uncertainty:
+\begin{itemize}
+\item Distribution $\mathbf{x}_t$ itself becomes a state variable
+\item Cannot pre-compute fixed price sequence
+\item Need policy functions that map $(Z_t, \mathbf{x}_t) \to$ prices and decisions
+\item High-dimensional state space: $(Z_t, a_{1,t}, \ldots, a_{I,t})$ $\Rightarrow$ use ML
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textcolor{red}{This motivates the machine learning approach in Part II!}
+\end{frame}
+
+\begin{frame}
+
+\textbf{High-Level Conceptual View:}
+
+\vspace{0.3cm}
+
+Stationary equilibrium is a \textcolor{red}{nested fixed point} problem:
+
+\vspace{0.5cm}
+
+\textbf{Outer Loop (Price Fixed Point):}
+\begin{itemize}
+\item Guess prices $(r, w)$
+\item For given prices, solve inner loop
+\item Check if markets clear
+\item Update prices if not, iterate until convergence
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Inner Loop (Distribution Fixed Point):}
+\begin{itemize}
+\item Given prices $(r, w)$, solve household problem $\Rightarrow$ get decision rules
+\item Given decision rules, find stationary distribution $\lambda^*$
+\item Distribution is a fixed point: $\lambda^* = T(\lambda^*)$ where $T$ is the transition operator
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Insight:} Prices matter for household decisions, household decisions determine aggregate supplies, aggregate supplies must equal demands for equilibrium prices
+\end{frame}
+
+\begin{frame}
+\frametitle{Algorithm Overview: Nested Fixed Point (Part 1)}
+
+\textbf{Step 0: Initialization}
+\begin{itemize}
+\item Initialize prices $(r^{(0)}, w^{(0)})$ using steady-state approximation
+\item Set convergence tolerance $\epsilon$ (typically $10^{-4}$)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Step 1.1: Solve Household Problem}
+
+Given $(r^{(n)}, w^{(n)})$:
+\begin{itemize}
+\item Use backward induction (value function iteration)
+\item For each age $i=I$ down to $i=1$:
+  \begin{itemize}
+  \item Solve optimization problem for all states $(a,b,e)$
+  \item Use Newton solver for complementarity problem
+  \item Interpolate marginal values for next period
+  \end{itemize}
+\item Obtain decision rules: $a'^*(s; r^{(n)}, w^{(n)})$, $h^*(s; r^{(n)}, w^{(n)})$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Step 1.2: Find Stationary Distribution (Inner Fixed Point)}
+
+\begin{itemize}
+\item Guess $\lambda^{(0)}$, set $\lambda(1,0,0,e) = \Pi_1(e)$ (newborns)
+\item Iterate: $\lambda^{(k+1)} = T(\lambda^{(k)})$ using bilinear interpolation
+\item Continue until $\|\lambda^{(k+1)} - \lambda^{(k)}\| < \epsilon$
+\item Transition operator $T$ uses decision rules from Step 1.1
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Algorithm Overview: Nested Fixed Point (Part 2)}
+
+\textbf{Step 1.3: Compute Aggregate Supplies}
+
+Using stationary distribution $\lambda^*$:
+\begin{align*}
+K^s &= \sum_{i,a,b,e} a \cdot \lambda^*(i,a,b,e)\\
+L^s &= \sum_{i,a,b,e} h^*(s; r^{(n)}, w^{(n)}) \cdot e \cdot \lambda^*(i,a,b,e)
+\end{align*}
+
+\vspace{0.3cm}
+
+\textbf{Step 1.4: Compute Excess Demands}
+
+\begin{align*}
+ED_K &= K^s - K^d(r^{(n)}, w^{(n)}) \quad \text{where } K^d \text{ from firm FOC}\\
+ED_L &= L^s - L^d(r^{(n)}, w^{(n)})
+\end{align*}
+
+\vspace{0.3cm}
+
+\textbf{Step 1.5: Check Convergence}
+
+\begin{itemize}
+\item If $|ED_K| < \epsilon$ and $|ED_L| < \epsilon$: 
+  \begin{itemize}
+  \item Stop: $(r^{(n)}, w^{(n)})$ are equilibrium prices
+  \end{itemize}
+\item Otherwise: Update prices and return to Step 1.1
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Step 1.6: Update Prices}
+
+Use damping to ensure stability ($\eta \approx 0.6$):
+\begin{align*}
+r^{(n+1)} &= r^{(n)} + \eta \cdot ED_K\\
+w^{(n+1)} &= w^{(n)} + \eta \cdot ED_L
+\end{align*}
+
+Or equivalently, update $K/L$ ratio for better stability
+\end{frame}
+
+\begin{frame}
+\frametitle{Computational Details}
+
+\textbf{Household Problem:}\smallskip
+\begin{itemize}
+\item Discretize $(a,b,e)$ space (typically 100-500 points per dimension)
+\item Value function iteration with linear/bilinear interpolation
+\item Backward induction from age $I$ to age 1
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Distribution:}\smallskip
+\begin{itemize}
+\item Forward iteration from age 1 to age $I$
+\item Use bilinear interpolation to preserve measure
+\item Young cohort enters with $a=0$, $b=0$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Aggregation:}\smallskip
+\begin{itemize}
+\item Compute $K^s$, $L^s$ by summing over all grid points
+\item Use numerical integration (trapezoidal rule)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Computational Cost:}
+\begin{itemize}
+\item Grid size: $\sim$300,000 nodes (100 ages $\times$ 100 assets $\times$ 30 shocks)
+\item Computation time: $<$1 hour on modern workstation
+\item Memory: $\sim$2-4 GB
+\end{itemize}
+\end{frame}
+
+\section{Part II: Model with Aggregate Uncertainty Only}
+
+\begin{frame}
+\frametitle{Motivation: Why Machine Learning?}
+
+\textbf{The Problem with Aggregate Uncertainty:}
+\begin{itemize}
+\item State space: $(Z_t, a_{1,t}, \ldots, a_{I,t})$ where $I \approx 80$ generations
+\item \textcolor{red}{80+ continuous state variables}
+\item Traditional grid methods: curse of dimensionality
+  \begin{itemize}
+  \item $100^{80}$ grid points $\Rightarrow$ completely infeasible
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Machine Learning Solution:}
+\begin{itemize}
+\item Use neural networks to approximate policy functions and prices
+\item No need for explicit grids
+\item Scalable to high dimensions
+\item Based on: Azinovic, Gaegauf \& Scheidegger (2022), Zemlicka \& Azinovic (2023)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Innovation:} Market clearing layer + stabilizing homotopy
+\end{frame}
+
+\begin{frame}
+\frametitle{Model Setup: Demographics and Preferences}
+
+\textbf{Households:}
+\begin{itemize}
+\item Live for $H$ periods deterministically (e.g., $H=7$ representing ages 20-90)
+\item No bequest motive: $k_t^{H-1} = b_t^{H-1} = 0$
+\item CRRA utility: $u(c) = \frac{c^{1-\gamma}-1}{1-\gamma}$ with $\gamma = 2$
+\item Patience: $\beta = 0.96$ (annual)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Labor Supply:}
+\begin{itemize}
+\item Exogenous labor endowment $l_t^h$ follows hump-shaped profile over life cycle
+\item Work for first $\sim$60\% of life, retire afterwards
+\item Total labor: $L_t = \sum_{h=0}^{H-1} l_t^h$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{No Idiosyncratic Shocks:}
+\begin{itemize}
+\item One representative agent per generation
+\item All age-$h$ households identical
+\item Distribution is degenerate: just track asset holdings by generation
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Model Setup: Technology and Uncertainty}
+
+\textbf{Aggregate Uncertainty:}
+\begin{itemize}
+\item TFP shock: $\log(Z_{t+1}) = \rho_Z \log(Z_t) + \sigma_Z \epsilon_t$
+  \begin{itemize}
+  \item $\rho_Z = 0.85$, $\sigma_Z = 0.03$ (typical business cycle calibration)
+  \end{itemize}
+\item Depreciation depends on TFP: $\delta_t = \min\left\{\delta \frac{2}{1 + Z_t}, 1\right\}$
+  \begin{itemize}
+  \item Higher TFP $\Rightarrow$ lower depreciation
+  \item Increases dispersion of capital returns
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Production:}
+\begin{itemize}
+\item Cobb-Douglas: $Y_t = Z_t K_t^\alpha L_t^{1-\alpha}$ with $\alpha = 1/3$
+\item Firm FOCs determine factor prices:
+  \begin{align*}
+  r_t &= \alpha Z_t K_t^{\alpha-1} L_t^{1-\alpha}\\
+  w_t &= (1-\alpha) Z_t K_t^\alpha L_t^{-\alpha}
+  \end{align*}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Model Setup: Budget Constraints and Assets}
+
+\textbf{Two Assets:}
+\begin{enumerate}
+\item \textbf{Capital} $k_t^h \geq 0$ (no short sales)
+  \begin{itemize}
+  \item Risky: return depends on TFP shocks
+  \item Subject to adjustment costs: $\psi^k(k_t^h - k_{t-1}^{h-1})^2$
+  \end{itemize}
+\item \textbf{Bonds} $b_t^h \geq \underline{b}$ (borrowing constraint)
+  \begin{itemize}
+  \item Riskless: price $p_t^b$ determined in equilibrium
+  \item Net supply: $B = 0$ (market clears)
+  \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Budget Constraint:}
+\begin{align*}
+c_t^h + p_t^b b_t^h + k_t^h + \psi^k(k_t^h - k_{t-1}^{h-1})^2 = l_t^h w_t + b_{t-1}^{h-1} + k_{t-1}^{h-1}(1 - \delta_t + r_t)
+\end{align*}
+
+\vspace{0.2cm}
+
+where consumption $c_t^h$ and savings $(k_t^h, b_t^h)$ are chosen optimally
+
+\vspace{0.3cm}
+
+\textbf{Euler Equations:}
+\begin{align*}
+u'(c_t^h) &= \beta \mathbb{E}_t\left[\frac{1}{p_t^b} u'(c_{t+1}^{h+1})\right] \quad \text{(bonds)}\\
+u'(c_t^h) &= \beta \mathbb{E}_t\left[u'(c_{t+1}^{h+1}) \cdot R^k_{t+1,h}\right] \quad \text{(capital)}
+\end{align*}
+
+where $R^k_{t+1,h}$ includes returns and adjustment costs
+\end{frame}
+
+\begin{frame}
+\frametitle{State Variables and Distribution (Part 1)}
+
+\textbf{State of the Economy:}
+\begin{equation*}
+\mathbf{x}_t = (Z_t, k_{0,t}, k_{1,t}, \ldots, k_{H-1,t}, b_{0,t}, b_{1,t}, \ldots, b_{H-1,t})
+\end{equation*}
+
+\begin{itemize}
+\item $Z_t$: aggregate TFP shock (1 scalar)
+\item $k_{h,t}$: capital holdings of age-$h$ cohort ($H$ scalars)
+\item $b_{h,t}$: bond holdings of age-$h$ cohort ($H$ scalars)
+\item \textbf{Total dimension:} $1 + 2H$ (e.g., $\sim$15 dimensions for $H=7$, $\sim$160 for $H=80$)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Interpretation as Distribution:}
+\begin{itemize}
+\item No idiosyncratic shocks $\Rightarrow$ distribution is degenerate
+\item All agents of age $h$ hold same amounts $(k_{h,t}, b_{h,t})$
+\item "Distribution" = vector of asset holdings by generation
+\item This vector evolves over time based on:
+  \begin{itemize}
+  \item Optimal savings decisions
+  \item Aging (assets shift forward one generation)
+  \item TFP shocks
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{State Variables and Distribution (Part 2)}
+
+\textbf{Law of Motion:}
+
+The state evolves as:
+\begin{equation*}
+\mathbf{x}_{t+1} = (Z_{t+1}, k_{0,t+1}, \ldots, k_{H-1,t+1}, b_{0,t+1}, \ldots, b_{H-1,t+1})
+\end{equation*}
+
+\textbf{Components:}
+\begin{enumerate}
+\item \textbf{TFP shock:} $\log(Z_{t+1}) = \rho_Z \log(Z_t) + \sigma_Z \epsilon_{t+1}$
+
+\item \textbf{Asset holdings:} Assets of generation $h$ at time $t+1$ are savings of generation $h-1$ at time $t$:
+  \begin{align*}
+  k_{0,t+1} &= 0, \quad b_{0,t+1} = 0 \quad \text{(newborns)}\\
+  k_{h,t+1} &= g^k_{h-1}(\mathbf{x}_t), \quad b_{h,t+1} = g^b_{h-1}(\mathbf{x}_t) \quad \text{for } h = 1, \ldots, H-1
+  \end{align*}
+  where $g^k_h, g^b_h$ are policy functions
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Why track distribution?}
+\begin{itemize}
+\item Aggregate capital: $K_t = \sum_{h=0}^{H-1} k_{h,t}$ determines factor prices
+\item Prices affect all households' decisions
+\item Decisions today determine tomorrow's distribution
+\item Must be consistent in equilibrium
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Recursive Competitive Equilibrium: Definition}
+
+\textbf{A recursive competitive equilibrium consists of:}
+
+\vspace{0.3cm}
+
+\textbf{1. Policy Functions:}
+\begin{itemize}
+\item Capital savings: $k_t^h = g^k_h(\mathbf{x}_t)$ for $h = 0, \ldots, H-2$
+\item Bond savings: $b_t^h = g^b_h(\mathbf{x}_t)$ for $h = 0, \ldots, H-2$
+\item Bond price: $p_t^b = p^b(\mathbf{x}_t)$
+\item Terminal generation: $k_t^{H-1} = b_t^{H-1} = 0$ (no bequest motive)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{2. Value Functions:}
+\begin{itemize}
+\item $V^h(\mathbf{x}_t)$ for each generation $h = 0, \ldots, H-1$
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{3. Aggregate Quantities:}
+\begin{itemize}
+\item Aggregate capital: $K_t = \sum_{h=0}^{H-1} k_t^h = \sum_{h=0}^{H-1} g^k_h(\mathbf{x}_t)$
+\item Aggregate labor: $L_t = \sum_{h=0}^{H-1} l_t^h$ (exogenous labor supply profile)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textcolor{red}{Continued on next slides...}
+\end{frame}
+
+\begin{frame}
+\frametitle{Recursive Competitive Equilibrium: Law of Motion}
+
+\textbf{4. Law of Motion of State:}
+
+The state vector evolves as:
+\begin{equation*}
+\mathbf{x}_{t+1} = (Z_{t+1}, k_{0,t+1}, \ldots, k_{H-1,t+1}, b_{0,t+1}, \ldots, b_{H-1,t+1})
+\end{equation*}
+
+\textbf{Components:}
+
+\vspace{0.2cm}
+
+\textbf{(a) TFP Evolution:}
+\begin{equation*}
+\log(Z_{t+1}) = \rho_Z \log(Z_t) + \sigma_Z \epsilon_{t+1}
+\end{equation*}
+
+\vspace{0.2cm}
+
+\textbf{(b) Asset Holdings Evolution:}
+
+Asset holdings of generation $h$ at time $t+1$ are the savings of generation $h-1$ at time $t$:
+\begin{align*}
+k_{0,t+1} &= 0 \quad \text{(newborns enter with no assets)}\\
+k_{h,t+1} &= g^k_{h-1}(\mathbf{x}_t) \quad \text{for } h = 1, \ldots, H-1\\
+b_{0,t+1} &= 0 \quad \text{(newborns)}\\
+b_{h,t+1} &= g^b_{h-1}(\mathbf{x}_t) \quad \text{for } h = 1, \ldots, H-1
+\end{align*}
+\end{frame}
+
+\begin{frame}
+\frametitle{Recursive Competitive Equilibrium: Equilibrium Conditions}
+
+\textbf{Equilibrium Conditions (must hold for all states $\mathbf{x}_t$):}
+
+\vspace{0.3cm}
+
+\textbf{(i) Household Optimization:}
+
+Policy functions satisfy first-order conditions (Euler equations):
+\begin{align*}
+u'(c_t^h) &= \beta \mathbb{E}_t\left[\frac{1}{p_t^b} u'(c_{t+1}^{h+1})\right] \quad \text{(bonds)}\\
+u'(c_t^h) &= \beta \mathbb{E}_t\left[u'(c_{t+1}^{h+1})\frac{1 - \delta_{t+1} + r_{t+1} - 2\psi^k(k_{t+1}^{h+1} - k_t^h)}{1 + 2\psi^k(k_t^h - k_{t-1}^{h-1})}\right]
+\end{align*}
+
+plus complementarity conditions for constraints $b_t^h \geq \underline{b}$, $k_t^h \geq 0$
+
+\vspace{0.3cm}
+
+\textbf{(ii) Market Clearing:}
+\begin{align*}
+K_t &= \sum_{h=0}^{H-1} k_t^h = \sum_{h=0}^{H-1} g^k_h(\mathbf{x}_t) \quad \text{(capital market)}\\
+0 &= \sum_{h=0}^{H-1} b_t^h = \sum_{h=0}^{H-1} g^b_h(\mathbf{x}_t) \quad \text{(bond market, net supply = 0)}
+\end{align*}
+
+\vspace{0.3cm}
+
+\textbf{Key Point:} This describes how the \textcolor{red}{distribution of assets across generations} evolves over time based on optimal decisions and aging
+\end{frame}
+
+\begin{frame}
+\frametitle{Neural Network Approximation (Part 1)}
+
+\textbf{Approach:} Use a single neural network to approximate all functions
+
+\vspace{0.3cm}
+
+\textbf{Network Architecture:}
+\begin{itemize}
+\item Input: state vector $\mathbf{x}_t \in \mathbb{R}^{1+2H}$
+\item Hidden layers: 2 layers, $N$ neurons each (typically $N=64$ or $128$)
+\item Activation: SELU (Scaled Exponential Linear Unit)
+\item Output: $(2H-2)$ savings policies + 1 bond price
+  \begin{itemize}
+  \item $[g^k_0(\mathbf{x}_t), \ldots, g^k_{H-2}(\mathbf{x}_t), g^b_0(\mathbf{x}_t), \ldots, g^b_{H-2}(\mathbf{x}_t), p^b(\mathbf{x}_t)]$
+  \end{itemize}
+\item Total parameters: $\sim$10,000 for moderate size network
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why Single Network?}
+\begin{itemize}
+\item Share learned representations across all functions
+\item More efficient than separate networks for each age
+\item Hidden layers capture common economic relationships
+\item Reduces total parameters needed
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Neural Network Approximation (Part 2)}
+
+\textbf{Output Transformation (Market Clearing Layer):}
+
+Raw network outputs are transformed to satisfy economic constraints:
+
+\vspace{0.3cm}
+
+\textbf{1. Capital Policies (No Short Sales):}
+\begin{equation*}
+\hat{k}_h = 0.1 \cdot \text{softplus}(\text{network output}_h) \quad \Rightarrow \quad k_h \geq 0
+\end{equation*}
+
+Softplus ensures non-negativity smoothly: $\text{softplus}(x) = \log(1 + e^x)$
+
+\vspace{0.3cm}
+
+\textbf{2. Bond Policies (Market Clearing):}
+
+Enforce $\sum_h b_h = 0$ by construction:
+\begin{align*}
+\tilde{b}_h &= m_b \cdot (\text{network output}_{H-1+h}) \quad \text{(homotopy mask)}\\
+b_h &= \tilde{b}_h - \frac{1}{H-1}\sum_{h'=0}^{H-2} \tilde{b}_{h'} \quad \text{(center to zero)}
+\end{align*}
+
+where $m_b \in [0,1]$ is homotopy parameter
+
+\vspace{0.3cm}
+
+\textbf{3. Bond Price (Positivity):}
+\begin{equation*}
+\hat{p}^b = \text{softplus}(\text{network output}_{2H-1}) \quad \Rightarrow \quad p^b > 0
+\end{equation*}
+
+\vspace{0.3cm}
+
+\textbf{Key Innovation:} Market clearing automatically satisfied $\Rightarrow$ only need to check Euler equations in loss!
+\end{frame}
+
+\begin{frame}
+\frametitle{Loss Function: Equilibrium Residuals}
+
+\textbf{Goal:} Train network to minimize equilibrium condition errors
+
+\vspace{0.3cm}
+
+\textbf{Equilibrium Residuals} (for generation $h < H-1$):
+
+Fisher-Burmeister reformulation of complementarity conditions:
+\begin{align*}
+\epsilon^k_h &= \psi^{FB}\left(\frac{(u')^{-1}\left(\beta \mathbb{E}_t[u'(c_{t+1}^{h+1}) R^k_{t+1,h}]\right)}{c_t^h} - 1, \frac{k_t^h}{c_t^h}\right)\\
+\epsilon^b_h &= \psi^{FB}\left(\frac{(u')^{-1}\left(\beta \mathbb{E}_t[\frac{u'(c_{t+1}^{h+1})}{p_t^b}]\right)}{c_t^h} - 1, \frac{b_t^h - \underline{b}}{c_t^h}\right)
+\end{align*}
+
+where $\psi^{FB}(a,b) = a + b - \sqrt{a^2 + b^2}$ and $R^k_{t+1,h}$ includes adjustment costs
+
+\vspace{0.3cm}
+
+\textbf{Loss Function:}
+\begin{equation*}
+\mathcal{L}(\theta) = \frac{1}{2}\mathbb{E}_{\mathbf{x}}\left[\sum_{h=0}^{H-2} (\epsilon^k_h)^2 + w_b \sum_{h=0}^{H-2} (\epsilon^b_h)^2 + 100 \cdot (\max\{0, -c_t^h\})^2\right]
+\end{equation*}
+
+where $w_b$ is a homotopy weight (0 to 1), and expectation is over simulated states
+\end{frame}
+
+\begin{frame}
+\frametitle{Training Algorithm: Overview}
+
+\textbf{Key Idea:} Alternate between:
+\begin{enumerate}
+\item \textbf{Training:} Update neural network weights using gradient descent
+\item \textbf{Simulation:} Generate new training data by simulating economy forward
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Why This Works:}
+\begin{itemize}
+\item Cannot pre-specify training data (equilibrium unknown)
+\item Generate data on-the-fly using current policy approximation
+\item Gradually improve approximation through iteration
+\item Similar to fitted Q-iteration in reinforcement learning
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Main Loop Structure:}
+
+\begin{itemize}
+\item[\textbf{0.}] Initialize network parameters $\theta^{(0)}$, state cloud $\{\mathbf{x}_i^{(0)}\}_{i=1}^{N_{\text{cloud}}}$
+\item[\textbf{For}] episode $k = 1, \ldots, K$:
+\begin{itemize}
+    \item[\textbf{1.}] \textbf{Train:} Update $\theta^{(k-1)} \to \theta^{(k)}$ using gradient descent on loss
+    \item[\textbf{2.}] \textbf{Simulate:} Use policy $\theta^{(k)}$ to update state cloud
+\end{itemize}
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textcolor{red}{Details on next slides...}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 1: Generating Training Samples}
+
+\textbf{Goal:} Create diverse set of economic states to train on
+
+\vspace{0.3cm}
+
+\textbf{Initialization (Episode 0):}
+\begin{itemize}
+\item Start from deterministic steady state (no shocks)
+\item Add small perturbations: $\mathbf{x}_i^{(0)} = \mathbf{x}_{ss} + \mathcal{N}(0, \sigma_{\text{init}})$
+\item Number of clouds: $N_{\text{cloud}} \approx 10,000$ parallel trajectories
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Forward Simulation (Each Episode):}
+
+For each state $\mathbf{x}_i^{(k-1)}$ in cloud:
+\begin{enumerate}
+\item \textbf{Evaluate policy network:} 
+   \begin{itemize}
+   \item Obtain policies and prices: $(k_0, \ldots, k_{H-2}, b_0, \ldots, b_{H-2}, p^b) = \text{Network}(\mathbf{x}_i^{(k-1)}; \theta^{(k-1)})$
+   \item Terminal generation: $k_{H-1} = b_{H-1} = 0$ (no bequest)
+   \end{itemize}
+
+\item \textbf{Draw shock:} $\epsilon_i \sim \mathcal{N}(0, \sigma_Z^2)$ (can use shock multiplier $>1$ for more dispersion)
+
+\item \textbf{Compute next state:}
+   \begin{align*}
+   Z_{i,t+1} &= \exp(\rho_Z \log Z_{i,t} + \sigma_Z \epsilon_i)\\
+   k_{h,t+1} &= k_{h-1,t} \quad \text{for } h=1,\ldots,H-1 \quad \text{(aging)}\\
+   k_{0,t+1} &= 0 \quad \text{(newborns)}
+   \end{align*}
+   Similarly for bonds $b_{h,t+1}$
+
+\item \textbf{Update cloud:} $\mathbf{x}_i^{(k)} = (Z_{i,t+1}, k_{0,t+1}, \ldots, k_{H-1,t+1}, b_{0,t+1}, \ldots, b_{H-1,t+1})$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 2: Computing the Loss Function}
+
+\textbf{Goal:} Measure how well network satisfies equilibrium conditions
+
+\vspace{0.3cm}
+
+\textbf{For Each State $\mathbf{x}_i$ in Cloud:}
+
+\begin{enumerate}
+\item \textbf{Evaluate current period:}
+   \begin{itemize}
+   \item Run network: get policies $(k_{h,t}, b_{h,t})$ and price $p_t^b$
+   \item Compute aggregate capital: $K_t = \sum_h k_{h,t}$
+   \item Compute factor prices: $r_t = \alpha Z_t K_t^{\alpha-1} L_t^{1-\alpha}$, $w_t = (1-\alpha) Z_t K_t^\alpha L_t^{-\alpha}$
+   \item Compute consumption from budget: $c_t^h = l_t^h w_t + b_{t-1}^{h-1} + k_{t-1}^{h-1}(1-\delta_t+r_t) - p_t^b b_t^h - k_t^h - \psi^k(k_t^h - k_{t-1}^{h-1})^2$
+   \end{itemize}
+
+\item \textbf{Simulate next period states:}
+   \begin{itemize}
+   \item Draw multiple shocks: $\{\epsilon_j\}_{j=1}^{N_{\text{quad}}}$ from Gauss-Hermite quadrature (typically $N_{\text{quad}}=5-11$)
+   \item For each shock, compute next state $\mathbf{x}'_j$ and evaluate network
+   \item Get next period consumption: $c_{t+1,j}^{h+1}$, returns: $R^k_{t+1,j,h}$
+   \end{itemize}
+
+\item \textbf{Compute Euler equation errors:}
+   \begin{align*}
+   \epsilon_t^{k,h} &= \psi^{FB}\left(\frac{(u')^{-1}\left(\beta \sum_j w_j u'(c_{t+1,j}^{h+1}) R^k_{t+1,j,h}\right)}{c_t^h} - 1, \frac{k_t^h}{c_t^h}\right)\\
+   \epsilon_t^{b,h} &= \psi^{FB}\left(\frac{(u')^{-1}\left(\beta \sum_j w_j u'(c_{t+1,j}^{h+1})/p_t^b\right)}{c_t^h} - 1, \frac{b_t^h - \underline{b}}{c_t^h}\right)
+   \end{align*}
+   where $\psi^{FB}(a,b) = a + b - \sqrt{a^2+b^2}$ (Fisher-Burmeister function), $w_j$ are quadrature weights
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 2: Computing the Loss (continued)}
+
+\textbf{Aggregate Loss Over Cloud:}
+
+\begin{equation*}
+\mathcal{L}(\theta) = \frac{1}{N_{\text{cloud}}}\sum_{i=1}^{N_{\text{cloud}}} \left[\frac{1}{2}\sum_{h=0}^{H-2} (\epsilon_{i,t}^{k,h})^2 + \frac{w_b}{2}\sum_{h=0}^{H-2} (\epsilon_{i,t}^{b,h})^2 + 100 \cdot \sum_h (\max\{0, -c_{i,t}^h\})^2\right]
+\end{equation*}
+
+\vspace{0.3cm}
+
+\textbf{Components:}
+\begin{itemize}
+\item \textbf{Euler equation errors:} Penalize violations of optimality conditions
+\item \textbf{Homotopy weight $w_b$:} Gradually introduce bond market (0 $\to$ 1)
+\item \textbf{Consumption non-negativity:} Large penalty for negative consumption
+\item \textbf{Optional pretraining term:} $w_{\text{pre}} \cdot (p^b - p^b_{\text{target}})^2$ for bond price
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why This Loss Works:}
+\begin{itemize}
+\item Minimizing Euler errors $\Rightarrow$ households optimize
+\item Market clearing enforced by network architecture (market clearing layer)
+\item At $\mathcal{L}=0$, we have found an equilibrium
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 3: Updating the Network}
+
+\textbf{Gradient Computation:}
+\begin{itemize}
+\item Compute gradient: $\nabla_\theta \mathcal{L}(\theta^{(k-1)})$ using automatic differentiation
+\item JAX/PyTorch provide automatic differentiation through all operations
+\item Gradient flows through:
+  \begin{itemize}
+  \item Network evaluation
+  \item Budget constraint calculations
+  \item Euler equation computations
+  \item Market clearing layer
+  \end{itemize}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Optimization with ADAM:}
+
+ADAM update rule:
+\begin{align*}
+m_{k} &= \beta_1 m_{k-1} + (1-\beta_1) \nabla_\theta \mathcal{L}(\theta^{(k-1)}) \quad \text{(momentum)}\\
+v_{k} &= \beta_2 v_{k-1} + (1-\beta_2) [\nabla_\theta \mathcal{L}(\theta^{(k-1)})]^2 \quad \text{(second moment)}\\
+\theta^{(k)} &= \theta^{(k-1)} - \alpha \frac{\hat{m}_k}{\sqrt{\hat{v}_k} + \epsilon}
+\end{align*}
+where $\hat{m}_k = m_k/(1-\beta_1^k)$, $\hat{v}_k = v_k/(1-\beta_2^k)$ (bias correction)
+
+Typical parameters: $\beta_1=0.9$, $\beta_2=0.999$, $\alpha=10^{-3}$ to $10^{-4}$
+
+\vspace{0.3cm}
+
+\textbf{Mini-batch Training:}
+\begin{itemize}
+\item Don't use all $N_{\text{cloud}}$ samples at once
+\item Split into mini-batches of size $n_{\text{batch}} \approx 256-1024$
+\item Multiple gradient updates per cloud (e.g., 50-200 updates)
+\item Helps escape local minima, improves generalization
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Stabilizing Homotopy: Capital-Only Start}
+
+\textbf{Problem:} Training is unstable when starting from scratch with bonds
+
+\vspace{0.3cm}
+
+\textbf{Solution:} Use \textcolor{red}{homotopy method} to gradually introduce bonds
+
+\vspace{0.5cm}
+
+\textbf{Stage 1: Capital-Only Economy}
+\begin{itemize}
+\item Set $m_b = 0$ (mask bond policies)
+\item Set $w_b = 0$ (zero weight on bond Euler equation)
+\item Set $\underline{b} = 0$ (no borrowing allowed yet)
+\item Train network to solve capital accumulation only
+\item Bonds are shut down: $b_h = 0$ for all $h$
+\end{itemize}
+
+\vspace{0.3cm}
+
+Result: Network learns to approximate capital policies and equilibrium in simpler economy
+
+\vspace{0.5cm}
+
+\textbf{Why This Helps:}
+\begin{itemize}
+\item Capital-only economy is easier to solve (fewer dimensions)
+\item Provides good initialization for full model
+\item Network learns basic dynamics before bonds are introduced
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Stabilizing Homotopy: Bond Pretraining}
+
+\textbf{Stage 2: Bond Price Pretraining}
+\begin{itemize}
+\item Keep $m_b = 0$ (bonds still masked)
+\item Set $w_b = 1$ (turn on bond price training)
+\item Add pretraining term to loss: $w_{\text{pre}} \cdot (\hat{p}^b - p^b_{\text{target}})^2$
+\item Target price: $p^b_{\text{target}} = \mathbb{E}[1/(1 + r_{t+1})]$ (zero-liquidity limit)
+\end{itemize}
+
+\vspace{0.3cm}
+
+Result: Network learns correct bond pricing before bonds are actively traded
+
+\vspace{0.5cm}
+
+\textbf{Why This Helps:}
+\begin{itemize}
+\item Bond price must be consistent with capital returns when $\underline{b} = 0$
+\item Learning correct price first stabilizes subsequent introduction of bonds
+\item Avoids price explosions or crashes when bonds are introduced
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Zero-Liquidity Limit:} When borrowing constraint binds for all, bond and capital must have same return
+\end{frame}
+
+\begin{frame}
+\frametitle{Stabilizing Homotopy: Gradual Bond Introduction}
+
+\textbf{Stage 3: Homotopy on Borrowing Constraint}
+
+Gradually relax borrowing constraint: $\underline{b}^{(k)} = 0 \to \underline{b}_{\text{target}}$ (e.g., $-0.05$)
+
+\vspace{0.3cm}
+
+For each homotopy step $k = 1, \ldots, K_{\text{hom}}$:
+\begin{enumerate}
+\item Set $\underline{b}^{(k)} = k/K_{\text{hom}} \cdot \underline{b}_{\text{target}}$
+\item Set $m_b^{(k)} = k/K_{\text{hom}}$ (gradually unmask bond policies)
+\item Train network for a few episodes
+\item Continue to next homotopy step
+\end{enumerate}
+
+\vspace{0.3cm}
+
+Result: Network smoothly adapts to borrowing and bond trading
+
+\vspace{0.5cm}
+
+\textbf{Why This Helps:}
+\begin{itemize}
+\item Avoids large policy function changes
+\item Network adapts incrementally to new behavior
+\item Maintains stability throughout training
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Final Stage:} Train with full model ($m_b = 1$, $\underline{b} = \underline{b}_{\text{target}}$) until convergence
+\end{frame}
+
+\begin{frame}
+\frametitle{Algorithm Summary: Fixed Point Structure}
+
+\textbf{Conceptual View:} Similar nested fixed point as Part I, but implicit
+
+\vspace{0.5cm}
+
+\textbf{In Stationary Case (Part I):}
+\begin{itemize}
+\item Outer loop: iterate on prices $(r, w)$ until market clearing
+\item Inner loop: iterate on distribution $\lambda$ until stationary
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{In ML Approach (Part II):}
+\begin{itemize}
+\item \textcolor{red}{No explicit loops}, but same economic logic:
+  \begin{enumerate}
+  \item Network learns to output policies that satisfy household Euler equations
+  \item Market clearing layer enforces bond market clearing by construction
+  \item Training iteration implicitly finds equilibrium prices that clear capital market
+  \item Simulation ensures policies are consistent across different states
+  \end{enumerate}
+\item Loss function penalizes deviations from equilibrium conditions
+\item Gradient descent + automatic differentiation finds the fixed point
+\item Homotopy provides stability by gradually approaching full equilibrium
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key Insight:} ML approach solves same nested fixed point problem, but uses gradient-based optimization instead of explicit iteration
+\end{frame}
+
+\begin{frame}
+\frametitle{Results: Policy Functions}
+
+\textbf{Validation:}
+\begin{itemize}
+\item Check Bellman residuals: should be $< 10^{-4}$
+\item Verify budget constraints: $c_t^h \geq 0$ always
+\item Simulate economy: aggregate variables should be stable
+\item Market clearing: $\sum_h b_h = 0$ by construction, check $K_t$ consistent with production
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Policy Function Properties:}
+\begin{itemize}
+\item Capital savings $k_t^h$ increases with own assets, decreases with aggregate capital
+\item Life-cycle pattern: hump-shaped accumulation
+\item Bond holdings $b_t^h$ adjust to smooth consumption
+\item Higher TFP $\to$ more capital accumulation (precautionary savings)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Computational Cost:}
+\begin{itemize}
+\item Training time: 2-4 hours on GPU (with homotopy)
+\item Network size: $\sim$10,000 parameters
+\item Can handle 80+ dimensions (vs. infeasible for grid methods)
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Comparison: Traditional vs. ML Methods}
+
+\begin{center}
+\small
+\begin{tabular}{p{3cm}p{5cm}p{5cm}}
+\toprule
+\textbf{Aspect} & \textbf{Traditional (Part I)} & \textbf{ML (Part II)} \\
+\midrule
+Uncertainty & Idiosyncratic only & Aggregate only \\[0.3cm]
+State Space & $(i,a,b,e)$ per individual & $(Z_t, a_{1,t}, \ldots, a_{I,t})$ \\[0.3cm]
+Distribution & Stationary $\lambda^*$ & Time-varying, vector of assets by generation \\[0.3cm]
+Method & Grid + iteration & Neural networks \\[0.3cm]
+Equilibrium & Nested fixed point (explicit) & Nested fixed point (implicit via gradient descent) \\[0.3cm]
+Scalability & Up to $\sim$5 states & Up to $\sim$100 dimensions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{Next Frontier:} Combine both (DeepHAM for aggregate + idiosyncratic shocks)
+\end{frame}
+
+\section{Extensions: DeepHAM}
+
+\begin{frame}
+\frametitle{DeepHAM: Both Types of Shocks}
+
+\textbf{Goal:} Handle aggregate + idiosyncratic uncertainty simultaneously
+
+\vspace{0.5cm}
+
+\textbf{Challenge:}\smallskip
+\begin{itemize}
+\item State space: $(Z_t, \Gamma_t)$ where $\Gamma_t$ is the full cross-sectional distribution
+\item Each $\Gamma_i$ (distribution for generation $i$) is infinite-dimensional
+\item Cannot enumerate all households
+\item Traditional approximations (moments, histograms) may not capture enough information
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{DeepHAM Solution:}\smallskip
+
+\begin{enumerate}
+\item \textbf{Generalized moments:} Represent distribution via learned statistics
+\begin{equation*}
+\Gamma \approx \left\{\frac{1}{N}\sum_i Q_1(a_i, y_i), \ldots, \frac{1}{N}\sum_i Q_J(a_i, y_i)\right\}
+\end{equation*}
+where $Q_j(\cdot)$ are neural sub-networks that learn which moments matter
+
+\item \textbf{Fictitious play:} Iterate between individual optimization and aggregate consistency
+
+\item \textbf{Value function learning:} Supervised learning from simulated paths
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{DeepHAM: Key Ideas}
+
+\textbf{Representation of Distribution:}
+\begin{itemize}
+\item Instead of tracking full distribution $\Gamma_t(a, y)$, learn low-dimensional summary
+\item Use neural networks to define moment functions $Q_j(a, y)$
+\item State becomes: $(Z_t, m_1, \ldots, m_J)$ where $m_j = \mathbb{E}[Q_j(a, y)]$
+\item Network learns which moments are relevant for equilibrium
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Training Algorithm:}
+\begin{enumerate}
+\item Simulate panel of heterogeneous agents
+\item Each agent optimizes taking aggregate state as given (fictitious play)
+\item Update value function using supervised learning on realized utility
+\item Update moment networks to better predict aggregate outcomes
+\item Iterate until convergence
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Advantages:}
+\begin{itemize}
+\item Handles both types of uncertainty
+\item Scalable to realistic heterogeneity
+\item Learns relevant distributional features automatically
+\end{itemize}
+\end{frame}
+
+\section{Conclusions}
+
+\begin{frame}
+\frametitle{Summary}
+
+\textbf{Part I: Idiosyncratic Shocks Only}\smallskip
+\begin{itemize}
+\item Work with stationary distribution $\lambda^*$
+\item Nested fixed point: prices (outer) and distribution (inner)
+\item Traditional methods: grid + iteration
+\item Feasible for $\sim$300,000 nodes, $<$1 hour computation
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Part II: Aggregate Shocks Only}\smallskip
+\begin{itemize}
+\item Distribution $(a_{1,t}, \ldots, a_{I,t})$ becomes state variable
+\item High-dimensional: 80+ continuous states
+\item ML solution: Neural networks + market clearing layer + homotopy
+\item Handles much higher dimensions than traditional methods
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Extension: DeepHAM}\smallskip
+\begin{itemize}
+\item Combines both types of shocks
+\item Learned generalized moments for distribution representation
+\item Current frontier of computational methods
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Key Computational Insights}
+
+\begin{enumerate}
+\item \textbf{Distribution vs. State Variable:}
+\begin{itemize}
+\item No aggregate shocks $\to$ stationary distribution suffices
+\item Aggregate shocks + no idiosyncratic $\to$ track vector of assets by generation
+\item Both shocks $\to$ track full distribution (infinite-dimensional)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\item \textbf{Nested Fixed Points:}
+\begin{itemize}
+\item Equilibrium requires consistency at two levels: prices and distribution
+\item Traditional: explicit outer/inner loops
+\item ML: implicit via gradient descent on loss function
+\end{itemize}
+
+\vspace{0.3cm}
+
+\item \textbf{Dimensionality:}
+\begin{itemize}
+\item Idiosyncratic shocks: infinitely many agents, finite state space per agent
+\item Aggregate shocks: finite agents per generation, high-dimensional aggregate state
+\item Both: infinite agents and infinite-dimensional distribution
+\end{itemize}
+
+\vspace{0.3cm}
+
+\item \textbf{Machine Learning Benefits:}
+\begin{itemize}
+\item Universal function approximation without grids
+\item Automatic differentiation through equilibrium
+\item Scalable to high dimensions with proper initialization (homotopy)
+\end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Practical Advice}
+
+\textbf{For Traditional Methods:}\smallskip
+\begin{itemize}
+\item Start with coarse grid, refine gradually
+\item Monitor $K/L$ ratio (more stable than prices)
+\item Use damping ($\eta \approx 0.6$) in price updates
+\item Bilinear interpolation for distributions (preserves measure)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{For ML Methods:}\smallskip
+\begin{itemize}
+\item Start simple: fewer generations, fewer shock states
+\item Use homotopy: adjust one parameter at a time
+\item Validate: check Bellman residuals, budget constraints
+\item Monitor training: loss should decrease smoothly
+\item Experiment with network architecture (depth, width)
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Software:}\smallskip
+\begin{itemize}
+\item Traditional: MATLAB, Julia, Fortran
+\item ML: JAX (auto-diff + GPU), PyTorch, TensorFlow
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{References}
+
+\textbf{Traditional Methods:}\smallskip
+\begin{itemize}
+\item Nishiyama \& Smetters (2013): Handbook of Computational Economics, Vol. 3
+\item Auerbach \& Kotlikoff (1987): Dynamic Fiscal Policy
+\item Huggett (1993): Risk-free rate in incomplete markets
+\item Aiyagari (1994): Uninsured idiosyncratic risk and saving
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Machine Learning Approaches:}\smallskip
+\begin{itemize}
+\item Azinovic, Gaegauf \& Scheidegger (2022): Deep Equilibrium Nets, IERE
+\item Zemlicka \& Azinovic (2023): Economics-Inspired NNs with Homotopies
+\item Feng, Han, Liu \& Lu (2025): DeepHAM
+\item Maliar, Maliar \& Winant (2021): Deep learning for HA models
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Code:}\smallskip
+\begin{itemize}
+\item Homotopy notebook: \url{https://arxiv.org/abs/2303.14802}
+\item Nishiyama-Smetters replication: CBO website
+\end{itemize}
+\end{frame}
+
+\end{document}

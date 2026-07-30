@@ -1,0 +1,2544 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+% Use appropriate fonts and encoding
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+
+% Set section numbering and TOC depth
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Mathematics and graphics
+\usepackage{amsmath, amssymb, algorithm, algorithmicx, algpseudocode, graphicx}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+
+
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+
+% Added packages for code listings
+\usepackage{listings} % Provides the lstlisting environment
+\usepackage{xcolor}   % For syntax highlighting in listings
+
+% Hyperref setup (LyX style)
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}%
+  }
+\else
+  \hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}%
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% LyX specific LaTeX commands.
+\providecommand{\tabularnewline}{\\}
+
+%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}%
+}
+\makeatother
+
+% Beamer theme and font settings
+\usetheme{metropolis}  
+\usefonttheme{professionalfonts}
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{RedTitle}{RGB}{0,0,200}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+
+% Set the title color to blue
+\setbeamercolor{title}{fg=blue}
+
+% Title page and slide color settings
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Merged title information
+\title[Workshop on AI \& ML for Economists]{Workshop on AI, Machine Learning for Economists\\
+11: Large Language Models\\[0.5em]
+}
+\author{Zhigang Feng}
+\date{\today}
+
+\begin{document}
+\makebeamertitle
+
+
+
+\begin{frame}{Lecture Overview}
+\begin{itemize}
+
+\item Tokenization, word embeddings and encodings
+
+  \item \textbf{Introduction to Large Language Models (LLMs):}
+    \begin{itemize}
+      \item Key concepts: Transformer architecture, tokenization, embeddings, and attention
+      \item Practical relevance: Economic text analysis (policy documents, corporate filings)
+    \end{itemize}
+
+  \item \textbf{LLMs in Economics:}
+    \begin{itemize}
+      \item Text generation and domain-focused fine-tuning
+      \item Incorporating LLM outputs (e.g., sentiment, policy stance) into macroeconomic models
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 1: Introduction & Tokenization Slides
+% Example code in a beamer environment
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+
+%------------------------------------------------%
+\begin{frame}{What Are Large Language Models (LLMs)?}
+    \begin{itemize}
+        \item \textbf{Definition:} Neural networks (often Transformer-based) designed to process and generate human language.
+        \item \textbf{Key Architecture:} 
+            \begin{itemize}
+                \item Introduced by Vaswani et al. in 2017 in the paper 
+                \emph{``Attention Is All You Need.''}
+                \item Commonly referred to as ``The Transformer Architecture.''
+            \end{itemize}
+        \item \textbf{Historical Context:} 
+            \begin{itemize}
+                \item NLP shifted from RNNs/LSTMs to Transformers due to better handling of long-range dependencies.
+                \item GPT (originally described by Radford et al. in 2018 under the title 
+                \emph{``Improving Language Understanding by Generative Pre-Training''}), 
+                LLaMA, and others all utilize Transformers.
+            \end{itemize}
+        \item \textbf{Core Mechanism:} Autoregressive text generation, predicting each token based on preceding tokens.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Why Do Economists Care About LLMs?}
+    \begin{itemize}
+        \item \textbf{Text as Data:} Economic research increasingly leverages textual sources:
+            \begin{itemize}
+                \item Corporate filings (10-K, 10-Q)
+                \item Central bank speeches, meeting minutes
+                \item Social media, news articles
+            \end{itemize}
+        \item \textbf{Applications:}
+            \begin{itemize}
+                \item Sentiment analysis for financial forecasting
+                \item Policy stance detection (e.g., Federal Reserve communications)
+                \item Construction of new text-derived economic indicators
+            \end{itemize}
+        \item \textbf{Advantages of LLMs:}
+            \begin{itemize}
+                \item Capture nuanced language patterns, domain-specific jargon
+                \item Summarize long texts (e.g., entire corporate reports)
+                \item Generate scenario analyses or textual forecasts
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Autoregressive Generation}
+    \begin{itemize}
+        \item \textbf{The Autoregressive Principle:}
+            \[
+               p\bigl(t^{(n+1)} \mid t^{(1)},\ldots,t^{(n)}\bigr).
+            \]
+        \item \textbf{Interpretation:} 
+            The model predicts the next token based on all previously generated tokens.
+        \item \textbf{Economics Relevance:} 
+            \begin{itemize}
+                \item Summarizing large textual datasets (e.g., 10-K reports)
+                \item Generating narrative forecasts conditioned on prior statements
+                \item Providing scenario analyses in plain language, guided by preceding tokens/data
+            \end{itemize}
+        \item \textbf{Key Benefit:} 
+            Enables coherent, context-aware text outputs over large sequences.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+\section{Tokenization}
+
+%------------------------------------------------%
+\begin{frame}{Tokenization: The First Step}
+    \begin{itemize}
+        \item \textbf{Goal:} Convert raw text (character sequences) into discrete \emph{tokens}.
+        \item \textbf{Why Not Just Split by Spaces?}
+            \begin{itemize}
+                \item Economically relevant terms often combine words/numbers/symbols (e.g., \texttt{S\&P500}, \texttt{CO2}).
+                \item Subword approaches handle out-of-vocabulary and compound terms more flexibly.
+            \end{itemize}
+        \item \textbf{Typical Token Types:}
+            \begin{itemize}
+                \item Full words
+                \item Subwords (e.g., \texttt{quant} + \texttt{itative})
+                \item Special tokens (e.g., \texttt{<EOS>} (End of sequence), \texttt{<PAD>} (Padding))
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Definition and Domain of Tokenization}
+    \begin{itemize}
+        \item Let \(A\) represent an \emph{alphabet} (ASCII, Unicode, etc.).
+        \item Any finite sequence of characters over \(A\) can be considered a raw text string.
+        \item \textbf{Examples of text strings:}
+            \begin{itemize}
+                \item A short phrase like: ``GDP rose by 2\%''
+                \item A long 10-K filing or central bank transcript
+            \end{itemize}
+        \item \textbf{Practical Limitations:}
+            \begin{itemize}
+                \item LLMs have a maximum context length (e.g., 2K--8K tokens).
+                \item Text exceeding that length must be chunked or summarized.
+            \end{itemize}
+        \item \textbf{Economist’s Note:} 
+            \begin{itemize}
+                \item Central bank speeches or policy documents can be quite lengthy.
+                \item Chunking strategy may affect analysis coherence.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{What Is a Token? (Economics Examples)}
+    \begin{itemize}
+        \item \textbf{Flexible Definition:} 
+            \begin{itemize}
+                \item Could be subwords, single characters, or entire words, depending on the tokenizer design.
+            \end{itemize}
+        \item \textbf{Economic Text Specifics:}
+            \begin{itemize}
+                \item \texttt{Stagflation} might be a single token if frequently used.
+                \item \texttt{QuantitativeEasing} could break into multiple tokens like \texttt{Quantitative} + \texttt{Eas} + \texttt{ing}.
+            \end{itemize}
+        \item \textbf{Why This Matters:}
+            \begin{itemize}
+                \item Preserves domain-specific terms so the model can handle them effectively.
+                \item Even unusual or newly coined terms (like ``Nowcasting'') can be split into recognized pieces.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Vocabulary and the Tokenization Function}
+    \begin{itemize}
+        \item \textbf{Vocabulary:} A finite set \(\{1, 2, \dots, M\}\) of token IDs.
+        \item \textbf{Tokenization Map:} 
+            \[
+                \mathcal{K}: \text{(sequence of characters)} \;\to\; \text{(sequence of token IDs)}.
+            \]
+        \item \textbf{Why an Integer ID?}
+            \begin{itemize}
+                \item Neural networks require numeric inputs.
+                \item Each token ID will be mapped to a real-valued embedding vector in later steps.
+            \end{itemize}
+        \item \textbf{Practical Constraints:}
+            \begin{itemize}
+                \item LLMs have a maximum input size in tokens (e.g., 2048).
+                \item This affects how we process long economic documents (splitting them into chunks).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Illustrative Example of Tokenization}
+    \begin{itemize}
+        \item Consider the text: ``GDP rose by 2\%''
+        \item A tokenizer might produce: 
+            \[
+               (\texttt{GDP},\; \texttt{rose},\; \texttt{by},\; \texttt{2},\; \texttt{\%})
+            \]
+        \item Internally, these map to integer IDs (e.g., 541, 823, 71, 312, 49).
+        \item \textbf{Economics Angle:} 
+            \begin{itemize}
+                \item Small numeric changes (e.g., ``2\%'' vs. ``3\%'') become different tokens, vital for forecasting tasks.
+                \item Streamlines analysis of text-based numeric data.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Injectivity and Why It Matters}
+    \begin{itemize}
+        \item A \textbf{well-designed} tokenizer ensures that different text strings map to different token sequences.
+        \item \textbf{Importance for Economists:}
+            \begin{itemize}
+                \item Subtle textual differences (``rose'' vs. ``fell'') must remain distinct for accurate modeling.
+                \item In policy statements, a 0.1\% difference in interest rate is a separate token sequence.
+            \end{itemize}
+        \item \textbf{Example:} 
+            \begin{itemize}
+                \item ``The inflation rate is 3.5\%'' vs. ``The inflation rate is 3.6\%''
+                \item Injective tokenization keeps these separate to avoid confusion.
+            \end{itemize}
+        \item \textbf{Bottom Line:} 
+            \begin{itemize}
+                \item Preserves detail for downstream analysis.
+                \item Critical for time-series forecasting and subtle policy-tracking tasks.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+% End Part 1
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part: Embeddings and Positional Encodings
+% (Assuming you already have the proper preamble)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Embeddings and Positional Encodings}
+
+%------------------------------------------------%
+\begin{frame}{Motivation: Why Embed Tokens into Vectors?}
+    \begin{itemize}
+        \item \textbf{Need for Numeric Inputs:}
+            \begin{itemize}
+                \item Neural networks cannot directly process discrete symbols.
+                \item Transform each token \((t^{(1)}, t^{(2)}, \dots, t^{(n)})\) into continuous vectors.
+            \end{itemize}
+        \item \textbf{Semantic Space:}
+            \begin{itemize}
+                \item Similar words share nearby vectors; unrelated words have distant vectors.
+                \item Facilitates downstream tasks like classification, sentiment analysis, etc.
+            \end{itemize}
+        \item \textbf{Positional Encodings:}
+            \begin{itemize}
+                \item Transformers are order-invariant by default.
+                \item Must inject positional information to preserve sequence structure.
+            \end{itemize}
+        \item \textbf{Relevance for Economics:}
+            \begin{itemize}
+                \item Policy documents or financial statements often require domain-specific embeddings.
+                \item Specialized terms (``stagflation,'' ``cryptoassets'') need proper representation.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Embedding Function \(\mathcal{E}\)}
+    \begin{itemize}
+        \item \textbf{Vocabulary:} \(T = \{1,2,\dots,M\}\)
+        \item \textbf{Mapping:}
+            \[
+               \mathcal{E}: T \;\to\; \mathbb{R}^d,
+            \]
+            where each token \(t\) maps to a \(d\)-dimensional vector.
+        \item \textbf{Learned Representation:}
+            \begin{itemize}
+                \item Vectors are updated during training.
+                \item Similar tokens (in context) end up close together; dissimilar tokens move apart.
+            \end{itemize}
+        \item \textbf{Subword Units:}
+            \begin{itemize}
+                \item Byte-Pair Encoding or WordPiece can handle rare/compound terms.
+                \item Especially helpful in finance or macroeconomics with unusual jargon.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Word Embeddings: From Word2Vec to GloVe}
+
+    \begin{itemize}
+        \item \textbf{Main Challenge:} Computers cannot directly process raw text.
+        \item \textbf{Goal:} Transform words/phrases into numerical vectors.
+        \item \textbf{Use Cases in Economics \& Other Domains:}
+            \begin{itemize}
+                \item Sentiment analysis of news or policy documents
+                \item Topic modeling for central bank statements
+                \item Forecasting with textual indicators
+            \end{itemize}
+        \item \textbf{Three Approaches:}
+            \begin{enumerate}
+                \item TF-IDF (Term Frequency--Inverse Document Frequency)
+                \item Word2Vec (e.g., Skip-Gram model)
+                \item GloVe (Global Vectors)
+            \end{enumerate}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{TF-IDF: A Classic Sparse Vector Approach}
+    \begin{itemize}
+        \item \textbf{Term Frequency (TF):} 
+        \[
+            \text{TF}_{w,d} = \frac{\text{Count of word } w \text{ in document } d}{\text{Total words in } d}
+        \]
+        \item \textbf{Inverse Document Frequency (IDF):} 
+        \[
+            \text{IDF}_{w} = \log\left(\frac{N}{\text{Number of docs containing } w}\right)
+        \]
+        \item \textbf{TF-IDF Score:}
+        \[
+            \text{TF-IDF}_{w,d} = \text{TF}_{w,d} \times \text{IDF}_{w}
+        \]
+        \item \textbf{Properties:}
+            \begin{itemize}
+                \item High TF-IDF \(\implies\) word is both frequent in document and rare overall.
+                \item Resulting representation is very high-dimensional (one dimension per word).
+                \item \emph{No inherent similarity} among words: ``growth'' and ``expansion'' are separate axes.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec: Learning Dense Word Embeddings}
+    \begin{itemize}
+        \item Introduced by Mikolov et. al. (2013).
+        \item \textbf{Core Idea:}
+            \begin{itemize}
+                \item Represent each word as a \emph{dense} vector in a relatively low-dimensional space (e.g., 100--300 dimensions).
+                \item Words that appear in similar \emph{contexts} end up having similar embedding vectors.
+            \end{itemize}
+        \item \textbf{Two Main Architectures:}
+            \begin{itemize}
+                \item \textbf{Skip-Gram:} Given a \emph{target word}, predict the \emph{context words} around it.
+                \item \textbf{CBOW (Continuous Bag-of-Words):} Given the \emph{context words}, predict the \emph{target word}.
+            \end{itemize}
+        
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec: Core Goals and Notation}
+    \begin{itemize}
+        \item \textbf{Objective:} Learn two sets of vectors for each word \(w\):
+            \begin{itemize}
+                \item \(\mathbf{u}_w\): when \(w\) is treated as the \emph{target word}.
+                \item \(\mathbf{v}_w\): when \(w\) is treated as a \emph{context word}.
+            \end{itemize}
+        \item \textbf{Training Setup:}
+            \begin{itemize}
+                \item Given a large corpus, each token \(w_t\) is surrounded by context words (within a window).
+                \item \(\mathbf{u}_w\) and \(\mathbf{v}_c\) are learned so that frequent co-occurrences yield higher similarity \( (\mathbf{u}_w \cdot \mathbf{v}_c) \).
+            \end{itemize}
+        \item \textbf{Result:}
+            \begin{itemize}
+                \item After training, a single “word embedding” often taken as \( (\mathbf{u}_w + \mathbf{v}_w)/2 \) or just \(\mathbf{u}_w\).
+                \item Similar words end up close in the embedding space.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Deep Dive: Why Word2Vec Works}
+    \begin{itemize}
+        \item \textbf{Distributional Hypothesis:} 
+        \begin{itemize}
+            \item ``You shall know a word by the company it keeps'' (Firth, 1957).
+            \item Word2Vec implements this by looking at local context windows.
+        \end{itemize}
+        \item \textbf{Skip-Gram Optimization:}
+            \begin{itemize}
+                \item For each target word \( w \), predict its context words within a window of size \(k\).
+                \item Loss function encourages vectors of co-occurring words to be similar.
+            \end{itemize}
+        \item \textbf{Dimensionality Reduction:}
+            \begin{itemize}
+                \item Instead of a one-hot vector (of vocabulary size \(V\)), Word2Vec learns a more compact vector (e.g., 300D).
+                \item Captures latent features (e.g., \emph{gender}, \emph{royalty}, \emph{plurality}) in different dimensions.
+            \end{itemize}
+        \item \textbf{Result: Analogy Reasoning:}
+            \begin{itemize}
+                \item \(\mathbf{v}_{\text{king}} - \mathbf{v}_{\text{man}} \approx \mathbf{v}_{\text{queen}} - \mathbf{v}_{\text{woman}}\).
+                \item These linear relationships emerge from local context predictions alone.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec: Skip-Gram vs. CBOW (Simple Example)}
+    \begin{itemize}
+        \item \textbf{Example Sentence:} ``The \underline{cat} sat on the mat.''
+        \item \textbf{Skip-Gram} (\emph{Target} \(\to\) \emph{Context}):
+            \begin{itemize}
+                \item Target word: ``cat''
+                \item Context words might be: ``The'', ``sat'', ``on'' (if window=3)
+                \item The model updates \(\mathbf{u}_{\text{cat}}\) to better predict \(\mathbf{v}_{\text{The}}, \mathbf{v}_{\text{sat}}, \mathbf{v}_{\text{on}}\).
+            \end{itemize}
+        \item \textbf{CBOW} (\emph{Context} \(\to\) \emph{Target}):
+            \begin{itemize}
+                \item Context words: ``The'', ``sat'', ``on''
+                \item Target word: ``cat''
+                \item The model combines \(\mathbf{v}_{\text{The}}, \mathbf{v}_{\text{sat}}, \mathbf{v}_{\text{on}}\) (e.g., by summation) to predict \(\mathbf{u}_{\text{cat}}\).
+            \end{itemize}
+        \item \textbf{Practical Difference:}
+            \begin{itemize}
+                \item Skip-Gram: Good for infrequent words, focuses on each center word predicting many contexts.
+                \item CBOW: Often faster, uses context to predict the missing target.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec Implementation: A Tiny Example}
+    \begin{itemize}
+        \item \textbf{Toy Corpus:} 
+            \[
+                \text{``The cat sat on the mat''}
+            \]
+        \item \textbf{Vocabulary:} Suppose we only have these 6 words:
+            \[
+                V = \{\text{The}, \text{cat}, \text{sat}, \text{on}, \text{the}, \text{mat}\}.
+            \]
+        \item \textbf{Indexing:} Assign each word an ID (0--5), e.g.:
+            \[
+              \text{The}=0,\;\text{cat}=1,\;\text{sat}=2,\;\text{on}=3,\;\text{the}=4,\;\text{mat}=5.
+            \]
+        \item \textbf{Window Size:} Let’s pick \( \pm 2 \). For the center word ``cat,'' the context words are ``The'' and ``sat.'' 
+        \item \textbf{Embedding Dimension:} Set to \(d=2\) just for demonstration (real models often use 100--300).
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram: Target \(\to\) Context (Detailed Breakdown)}
+    \begin{itemize}
+        \item \textbf{Goal:} 
+            \begin{itemize}
+                \item We want to learn two matrices, \(\mathbf{W}\) and \(\mathbf{W}'\).
+                \item These correspond to the \(\mathbf{u}_w\) (input embedding) and \(\mathbf{v}_w\) (output embedding) for each word \(w\).
+                \item \(\mathbf{u}_w\) and \(\mathbf{v}_w\) both have dimension \((\text{embed dim}) \times 1\).
+            \end{itemize}
+
+        \item \textbf{Intuitive Meanings of \(\mathbf{u}_w\) vs. \(\mathbf{v}_w\):}
+            \begin{itemize}
+                \item \(\mathbf{u}_w\): captures how word \(w\) behaves when it is the \emph{center} (i.e., predicting context words).
+                \item \(\mathbf{v}_w\): captures how word \(w\) behaves when it is one of the \emph{context} words being predicted.
+                \item After training, many implementations merge these two embeddings (e.g., averaging) into a single final vector for each word.
+            \end{itemize}
+            
+            \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram: Target \(\to\) Context (Detailed Breakdown)}
+    \begin{itemize}
+
+
+        \item \textbf{Mathematical Setup:}
+            \begin{itemize}
+                \item \(\mathbf{W}\) is size \((\text{vocab size}) \times (\text{embed dim})\). 
+                    - Row \(w\) of \(\mathbf{W}\) = \(\mathbf{u}_w\).
+                \item \(\mathbf{W}'\) is size \((\text{embed dim}) \times (\text{vocab size})\).
+                    - Column \(w\) of \(\mathbf{W}'\) = \(\mathbf{v}_w\).
+            \end{itemize}
+
+        \item \textbf{Center Word Example:} ``cat'' (ID=1)
+            \begin{itemize}
+                \item One-hot vector of length 6 (vocab size = 6):
+                \[
+                    \mathbf{x}_{\text{cat}} = [0, 1, 0, 0, 0, 0]^T.
+                \]
+            \end{itemize}
+
+        \item \textbf{First Layer (Embedding Lookup):}
+            \begin{itemize}
+                \item We compute \(\mathbf{z} = \mathbf{W}^T \mathbf{x}_{\text{cat}}\).
+                \item In practice, this is just selecting the row \(\mathbf{W}_{1,:}\), which we call \(\mathbf{u}_\text{cat}\).
+                \item \(\mathbf{z} = \mathbf{u}_\text{cat}\) has shape \((\text{embed dim}) \times 1\).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram: Output Layer and Probabilities}
+    \begin{itemize}
+        \item \textbf{Output Layer (Logits):}
+            \begin{itemize}
+                \item We multiply \(\mathbf{z} = \mathbf{u}_\text{cat}\) by \(\mathbf{W}'\):
+                    \[
+                        \mathbf{h} = \mathbf{W}'^T \mathbf{z}.
+                    \]
+                \item \(\mathbf{h}\) is a 6-dimensional vector (one score per vocabulary word).
+                \item Each component \(h_k\) can be viewed as a dot product:
+                    \[
+                        h_k = \mathbf{u}_\text{cat} \cdot \mathbf{v}_k 
+                             = \mathbf{z} \cdot \mathbf{v}_k,
+                    \]
+                    where \(\mathbf{v}_k\) is the output embedding (column \(k\) of \(\mathbf{W}'\)).
+            \end{itemize}
+
+        \item \textbf{Interpreting \(\mathbf{h}\):}
+            \begin{itemize}
+                \item If \(h_k\) is large, it means the center word embedding \(\mathbf{z}\) (i.e., \(\mathbf{u}_\text{cat}\)) is \emph{similar} to \(\mathbf{v}_k\).
+                \item This model “scores” how likely each word \(w_k\) is to be a context word, given the center word “cat.”
+            \end{itemize}
+            
+             \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Why Do We Have Two Matrices, \(\mathbf{W}\) and \(\mathbf{W}'\)?}
+    \begin{itemize}
+        \item \textbf{\(\mathbf{W}\) (Input Embeddings):}
+            \begin{itemize}
+                \item Each row \(\mathbf{u}_w\) corresponds to a word \(w\) when it is the \emph{center word} (the “input” in Skip-Gram).
+                \item Intuitively, \(\mathbf{u}_w\) captures “\emph{What contexts does word \(w\) tend to predict?}”
+                \item Example: If “cat” frequently appears alongside words like “sat,” “pet,” etc., \(\mathbf{u}_{\text{cat}}\) is learned to reflect that.
+            \end{itemize}
+
+        \item \textbf{\(\mathbf{W}'\) (Output/Context Embeddings):}
+            \begin{itemize}
+                \item Each column \(\mathbf{v}_w\) corresponds to a word \(w\) when it is one of the \emph{context words} being predicted.
+                \item Intuitively, \(\mathbf{v}_w\) captures “\emph{How does word \(w\) appear as a neighbor?}”
+                \item Example: If “sat” is often the context for “cat,” \(\mathbf{v}_{\text{sat}}\) will align well with \(\mathbf{u}_{\text{cat}}\).
+            \end{itemize}
+
+        \item \textbf{Why Two Embeddings Per Word?}
+            \begin{itemize}
+                \item Skip-Gram treats the \emph{center} vs.\ \emph{context} roles slightly differently in training.
+                \item After training, people often \emph{merge} (e.g., average) \(\mathbf{u}_w\) and \(\mathbf{v}_w\) into a single vector if they want a single “final” embedding for word \(w\).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram: Output Layer and Probabilities}
+    \begin{itemize}
+
+        \item \textbf{Softmax to Get a Probability Distribution:}
+            \begin{itemize}
+                \item For each word \(w_k\), we exponentiate its logit \(h_k\):
+                    \[
+                        e^{h_k}.
+                    \]
+                \item Then normalize over all words to form a probability:
+                    \[
+                        \hat{P}(w_k \mid \text{cat}) = \frac{e^{h_k}}{\sum_{j=1}^{6} e^{h_j}}.
+                    \]
+                \item \textbf{Here, \(w_k\) is the \(k\)-th word in the vocabulary.} 
+                      \(\;e^{h_k}\) is just the standard exponential of the score \(h_k\).
+                \item We want to make \(\hat{P}(\text{The}|\text{cat})\) and \(\hat{P}(\text{sat}|\text{cat})\) large if “The” and “sat” are indeed the true context words.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram: How the Update Happens}
+    \begin{itemize}
+        \item \textbf{Goal:} Probability of ``The'' and ``sat'' should be high given the center = ``cat.'' 
+            \[
+              P(\text{The}|\text{cat}), \;P(\text{sat}|\text{cat}) \; \text{should be large}.
+            \]
+        \item \textbf{Loss Function:} Negative log-likelihood over context words:
+            \[
+              L = -\log P(\text{The}|\text{cat}) \;-\;\log P(\text{sat}|\text{cat}) .
+            \]
+        \item \textbf{Gradient Update:} 
+            \begin{enumerate}
+                \item Compute \(\nabla L\) w.r.t. \(\mathbf{W}_{1,:}\) (the embedding for ``cat'') and relevant rows of \(\mathbf{W}'\).
+                \item Update: 
+                \[
+                  \mathbf{W}_{1,:} \leftarrow \mathbf{W}_{1,:} - \eta \frac{\partial L}{\partial \mathbf{W}_{1,:}}, \quad 
+                  \mathbf{W}' \leftarrow \mathbf{W}' - \eta \frac{\partial L}{\partial \mathbf{W}'}
+                \]
+                \item \(\eta\) = learning rate.
+            \end{enumerate}
+        \item \textbf{Repeat:} Do this for every center word in the corpus, over multiple epochs.
+        \item \textbf{Result:} 
+            \begin{itemize}
+                \item Embeddings for ``cat'' become closer to those for ``The'' and ``sat'' if they co-occur often.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{An Intuitive Explanation of Skip-Gram}
+    \begin{itemize}
+        \item \textbf{Think of words as points on a map:} 
+            \begin{itemize}
+                \item Skip-Gram places each word in a lower-dimensional “embedding space.”
+                \item Words appearing in similar contexts end up close together (e.g., “cat” and “dog”).
+            \end{itemize}
+
+        \item \textbf{Softmax Probabilities and Windows:} 
+            \begin{itemize}
+                \item During training, Skip-Gram looks at a \emph{small window} of words around the center word to decide which contexts should be “probable.”
+                \item Mathematically, we produce a score (logit) for \emph{every} word in the vocabulary, but only the words in the local window are treated as the “actual context” (the positive targets in the loss).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram Overview: Putting It All Together}
+    \begin{itemize}
+        \item \textbf{Core Idea: Two Matrices, Two Roles}
+            \begin{itemize}
+                \item We maintain two parameter matrices:
+                    \[
+                        \mathbf{W} \quad (\text{vocab size} \times \text{embed dim}),
+                        \quad\quad
+                        \mathbf{W}' \quad (\text{embed dim} \times \text{vocab size}).
+                    \]
+                \item \(\mathbf{u}_w\) (sometimes just \(\mathbf{u}\)) is the row of \(\mathbf{W}\) for word \(w\). 
+                \item \(\mathbf{v}_w\) (sometimes just \(\mathbf{v}\)) is the column of \(\mathbf{W}'\) for word \(w\).
+            \end{itemize}
+
+        \item \textbf{For a Given Center Word:}
+            \begin{itemize}
+                \item Look up its embedding \(\mathbf{u}_{\text{center}}\) (the appropriate row in \(\mathbf{W}\)).
+                \item Multiply by \(\mathbf{W}'\) to produce a score vector \(\mathbf{h}\) (size = vocab).
+                    \[
+                      \mathbf{h} = {\mathbf{W}'}^T \,\mathbf{u}_{\text{center}}.
+                    \]
+                \item Apply a \(\mathrm{softmax}\) over \(\mathbf{h}\) to get probabilities for \emph{every} word in the vocabulary.
+            \end{itemize}
+  \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Skip-Gram Overview: Putting It All Together}
+    \begin{itemize}
+
+        \item \textbf{Window-based Training Objective:}
+            \begin{itemize}
+                \item In Skip-Gram, we focus on a \emph{small window} of context words around the center. 
+                \item During training, we want the model’s predicted probabilities to \emph{match the actual words} in that local window, pushing up those probabilities and pushing down everything else.
+            \end{itemize}
+
+        \item \textbf{Gradient Descent:}
+            \begin{itemize}
+                \item We update both \(\mathbf{W}\) and \(\mathbf{W}'\) so that words appearing in similar contexts end up with similar embeddings.
+                \item Over many training steps, \(\mathbf{u}_w\) and \(\mathbf{v}_w\) (the rows and columns) converge to semantically meaningful positions in the embedding space.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Why Skip-Gram vs.\ TF-IDF and a Nod to Transformers}
+    \begin{itemize}
+        \item \textbf{Why not just TF-IDF?}
+            \begin{itemize}
+                \item TF-IDF is a frequency-based statistic; it does not capture deeper semantic relationships like synonyms or nuanced context.
+                \item Skip-Gram embeddings learn a geometry where words co-occurring with the same neighbors cluster together.
+            \end{itemize}
+
+        \item \textbf{Limitation: Local Window}
+            \begin{itemize}
+                \item Skip-Gram relies on a \emph{small, fixed window}. It captures local co-occurrences but struggles with long-range dependencies.
+            \end{itemize}
+
+        \item \textbf{Moving to Transformers}
+            \begin{itemize}
+                \item Transformers go beyond the local window by using \emph{attention} over the entire sequence.
+                \item This lets them learn relationships between distant words (e.g., first and last word in a sentence).
+                \item Hence, Transformers can capture more complex patterns that Skip-Gram might miss.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{CBOW: Context \(\to\) Target}
+    \begin{itemize}
+        \item \textbf{Same Sentence,} but approach reversed:
+            \begin{itemize}
+                \item Context words: ``The'' (ID=0) and ``sat'' (ID=2).
+                \item Target word: ``cat'' (ID=1).
+            \end{itemize}
+        \item \textbf{Input Vector:} Sum (or average) of context embeddings.
+            \[
+              \mathbf{x}_{\text{context}} = \mathbf{v}_{\text{The}} + \mathbf{v}_{\text{sat}}
+            \]
+            where \(\mathbf{v}_{\text{The}} = \mathbf{W}_{0,:}\) and \(\mathbf{v}_{\text{sat}} = \mathbf{W}_{2,:}\).
+        \item \textbf{Output Probability:}
+            \begin{itemize}
+                \item Pass \(\mathbf{x}_{\text{context}}\) through output matrix \(\mathbf{W}'\) to predict \(\hat{P}(\text{cat}|\text{context})\).
+                \item \(\hat{P}(\text{cat}|\text{context})\) should be large compared to other words.
+            \end{itemize}
+        \item \textbf{Loss Function:} 
+            \[
+              L = -\log P(\text{cat}|\{\text{The},\text{sat}\}).
+            \]
+        \item \textbf{Updates:} Similar gradient-based approach. 
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+%------------------------------------------------%
+\begin{frame}{Key Takeaways}
+    \begin{itemize}
+        \item \textbf{Skip-Gram} learns to predict context words from a single target:
+            \begin{itemize}
+                \item More direct influence on \(\mathbf{u}_{\text{target}}\) from multiple context words.
+                \item Often better for capturing rare words.
+            \end{itemize}
+        \item \textbf{CBOW} learns to predict the target from multiple context words:
+            \begin{itemize}
+                \item Can be faster in practice because it merges context embeddings.
+                \item Works well in many tasks, particularly with abundant data.
+            \end{itemize}
+        \item \textbf{Shared Core:} 
+            \begin{itemize}
+                \item Both produce low-dimensional embeddings that capture semantic relationships.
+                \item Both rely on gradient descent with backprop to update \(\mathbf{W}\) and \(\mathbf{W}'\).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{GloVe: Goals and Objective Function}
+    \begin{itemize}
+    \item Developed by Pennington and collaborators (2014).
+
+        \item \textbf{Goal:} Also learn word vectors \(\mathbf{u}_i\) and \(\mathbf{v}_j\), but by capturing \emph{global} co-occurrence statistics.
+        \item \textbf{Co-occurrence Matrix:} 
+            \begin{itemize}
+                \item Build \(X_{ij}\) = count of how often word \(i\) appears near word \(j\) in the entire corpus.
+            \end{itemize}
+        \item \textbf{Objective Function:}
+            \[
+                \mathbf{u}_i \cdot \mathbf{v}_j + b_i + b_j \approx \log \bigl(X_{ij}\bigr).
+            \]
+            \begin{itemize}
+                \item \(\mathbf{u}_i\), \(\mathbf{v}_j\): embeddings for word \(i\) and word \(j\).
+                \item \(b_i\), \(b_j\): bias terms for each word.
+                \item Intuition: If \(X_{ij}\) is high, \(\mathbf{u}_i\) and \(\mathbf{v}_j\) should have a large dot product.
+            \end{itemize}
+        \item \textbf{Result:}
+            \begin{itemize}
+                \item Similar words have similar \(\log\)-co-occurrence patterns, thus close vectors.
+                \item Like Word2Vec, GloVe yields dense embeddings capturing semantic relationships.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+%------------------------------------------------%
+\begin{frame}{From Word2Vec to GloVe to Transformers}
+    \begin{itemize}
+        \item \textbf{Word2Vec (Skip-Gram/CBOW):}
+            \begin{itemize}
+                \item Learns local context patterns (small window).
+                \item Efficient, intuitive training via prediction.
+                \item Cannot directly capture global statistics or long-distance context.
+            \end{itemize}
+
+        \item \textbf{GloVe: Improving over Word2Vec:}
+            \begin{itemize}
+                \item Incorporates \emph{global co-occurrence counts}, not just local contexts.
+                \item Combines the predictive strengths of Word2Vec with the global statistics captured by traditional methods (like TF-IDF).
+                \item Often leads to embeddings that better encode broader semantic relationships.
+            \end{itemize}
+
+        \item \textbf{Transformers: A Further Leap:}
+            \begin{itemize}
+                \item Uses self-attention mechanisms to directly capture \textbf{long-range context} within sequences.
+                \item Produces \emph{contextualized} embeddings—each word's embedding varies depending on its sentence context, unlike fixed embeddings from Word2Vec and GloVe.
+                \item Often yields superior performance in complex tasks such as translation, summarization, and nuanced text understanding.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+%------------------------------------------------%
+\begin{frame}{A 3D Toy Example}
+    \begin{itemize}
+        \item \textbf{A Toy Example.}
+            \begin{itemize}
+                \item Real embeddings are often 100--300 dimensions or more.
+                \item Hard to visualize beyond 3D, so we use a simple, illustrative case.
+            \end{itemize}
+        \item \textbf{Setup:} Each word is mapped onto three "conceptual" axes:
+            \begin{enumerate}
+                \item \emph{Animal-ness} (x-axis)
+                \item \emph{Royalty} (y-axis)
+                \item \emph{Fruit-ness} (z-axis)
+            \end{enumerate}
+        \item \textbf{Result:} 
+            \begin{itemize}
+                \item We can see at a glance which words cluster on which axis.
+                \item e.g., \textit{dog} and \textit{cat} both have high \emph{Animal-ness}, near zero in \emph{Royalty} or \emph{Fruit-ness}.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+%------------------------------------------------%
+\begin{frame}{3D Word Embeddings Plot}
+    \begin{center}
+        % If you have the image, includegraphics
+        \includegraphics[width=0.7\textwidth]{word_examples.png}
+    \end{center}
+    \vspace{1em}
+    \begin{itemize}
+        \item \textbf{Observations:}
+            \begin{itemize}
+                \item \textbf{dog} and \textbf{cat} cluster on high Animal-ness.
+                \item \textbf{king} and \textbf{queen} group together in Royalty dimension.
+                \item \textbf{apple} and \textbf{banana} are high on Fruit-ness.
+                \item Intermediate points (\textbf{dragon}, \textbf{monkey\_king}, \textbf{tomato}) show mixed properties.
+            \end{itemize}
+        \item \textbf{Interpretation:}
+            \begin{itemize}
+                \item Even in a toy 3D setting, we see how embeddings capture a word’s “semantic” features.
+                \item Real embeddings have many more dimensions but follow the same principle.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Analogy: Arrow-Debreu Securities}
+    \begin{itemize}
+        \item \textbf{Embedding Vectors as Payoffs:}
+            \begin{itemize}
+                \item Each dimension \(\to\) a “semantic state.”
+                \item Coordinates of \(\mathbf{u}_t\) capture exposure to these states.
+            \end{itemize}
+        \item \textbf{Dot Products as Correlations:}
+            \begin{itemize}
+                \item Similar vectors \(\implies\) high dot product \(\implies\) shared “meaning.”
+                \item Analogous to correlated asset returns under shared economic drivers.
+            \end{itemize}
+        \item \textbf{Implications for Economists:}
+            \begin{itemize}
+                \item Can treat words like assets with certain “semantic payoffs.”
+                \item Useful for sentiment analysis, policy stance detection, etc.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Positional Encodings}
+    \begin{itemize}
+        \item \textbf{Why Needed?}
+            \begin{itemize}
+                \item Transformers themselves do not encode order.
+                \item Must add position info to each token embedding.
+            \end{itemize}
+        \item \textbf{Fixed (Sinusoidal) Approach:}
+            \begin{itemize}
+                \item Proposed by Vaswani and collaborators in 2017.
+                \item Uses sine/cosine with different frequencies for each position \(i\).
+                \item Generalizes beyond training sequence lengths.
+            \end{itemize}
+        \item \textbf{Learned Positional Encodings:}
+            \begin{itemize}
+                \item Introduced in some GPT versions by Radford and colleagues around 2018.
+                \item Each position \(i\) has a learned vector, updated via backprop.
+            \end{itemize}
+        \item \textbf{Integration:}
+            \[
+               e^{(i)} = \mathcal{E}(t^{(i)}) + p(i).
+            \]
+        \item \textbf{Economics Angle:}
+            \begin{itemize}
+                \item Early paragraphs in a central bank statement might signal a firmer policy stance.
+                \item Later paragraphs might hedge or qualify the statement.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+
+\section{TF-IDF Applications in Economics}
+
+%------------------------------------------------%
+\begin{frame}{Kogan et al. (2019): Technological Exposure of Jobs}
+\textbf{Title:} \emph{Technology, Vintage-Specific Human Capital, and Labor Displacement: Evidence from Linking Patents with Occupations} \\
+\vspace{0.2cm}
+\textbf{Research Questions:}
+\begin{itemize}
+    \item How does exposure to technological innovation affect workers' earnings and employment outcomes?
+    \item Can we quantify a worker's exposure to labor-displacing technologies using textual analysis?
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------%
+\begin{frame}{Kogan et al. (2019): Technological Exposure of Jobs}
+\textbf{Detailed Methodology:}
+\begin{itemize}
+    \item Collected detailed textual descriptions from U.S. patent data and occupational tasks (O*NET database).
+    \item Preprocessed texts (cleaning, tokenization, stemming) to prepare for analysis.
+    \item Applied TF-IDF weighting to emphasize terms distinctive to specific patents and occupations, down-weighting common terms.
+    \item Computed cosine similarity scores between TF-IDF vectors of occupation task descriptions and patent descriptions.
+    \item Occupations with higher similarity scores to influential patents identified as having greater technological exposure.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Kogan et al. (2019): Key Findings}
+\textbf{Findings and Insights:}
+\begin{itemize}
+    \item Occupations highly exposed to breakthrough technologies experienced significant earnings declines.
+    \item Negative impacts were pronounced for both low-wage and high-wage workers.
+    \item High exposure associated with greater job displacement and reduced employment stability.
+\end{itemize}
+
+\textbf{Policy Implications:}
+\begin{itemize}
+    \item Highlights need for targeted retraining and educational programs.
+    \item Suggests proactive policies to mitigate technological displacement effects.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Baker, Bloom \& Davis (2016): Economic Policy Uncertainty}
+\textbf{Title:} \emph{Measuring Economic Policy Uncertainty} \\
+
+\vspace{0.2cm}
+\textbf{Research Questions:}
+\begin{itemize}
+    \item Can we quantitatively measure economic policy uncertainty using newspaper coverage?
+    \item How does policy uncertainty affect economic variables like investment and employment?
+\end{itemize}
+
+\textbf{Detailed Methodology:}
+\begin{itemize}
+    \item Collected monthly data from ten major U.S. newspapers (1985 onward).
+    \item Searched and counted articles containing specific terms related to economy ("economic"), policy ("policy"), and uncertainty ("uncertainty" or "uncertain").
+    \item Adjusted article counts by total number of articles to account for newspaper volume changes.
+    \item Constructed monthly Economic Policy Uncertainty (EPU) index by normalizing counts.
+    \item Validated method via manual audits to ensure accuracy of automated keyword search.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Baker, Bloom \& Davis (2016): Key Findings}
+\textbf{Findings and Insights:}
+\begin{itemize}
+    \item EPU index spikes correlated with major political/economic events (e.g., 9/11, financial crises).
+    \item High uncertainty periods correlated with increased stock volatility, reduced investment and employment.
+    \item Policy-sensitive sectors (defense, healthcare) especially impacted.
+\end{itemize}
+
+\textbf{Policy Implications:}
+\begin{itemize}
+    \item Reducing policy uncertainty could stabilize economic conditions.
+    \item Provides a clear, quantifiable indicator for policymakers and researchers.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec: ECB Communications and Inflation Forecasting}
+\textbf{Title:} \emph{Word2Prices: Embedding Central Bank Communications for Inflation Prediction} \\
+\textbf{Authors:} Douglas Araujo, Nikola Bokan, Fabio Comazzi, Michele Lenza \\
+\textbf{Publication:} ECB Working Paper No. 3047 (April 2025)
+
+\vspace{0.2cm}
+\textbf{Research Questions:}
+\begin{itemize}
+    \item Can word embeddings derived from ECB press conference statements enhance the forecasting of euro area core inflation?
+    \item How does the predictive power of Word2Vec embeddings compare to traditional textual analysis methods and large language models (LLMs)?
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Data and Methodology}
+\textbf{Data:}
+\begin{itemize}
+    \item Corpus: Introductory statements from ECB monetary policy press conferences (2002Q1–2023Q4).
+    \item Target Variable: Harmonized Index of Consumer Prices excluding energy and food (HICPx) as a measure of core inflation.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Methodology:}
+\begin{itemize}
+    \item \textbf{Word Embeddings:} Utilized Word2Vec to generate word embeddings from ECB statements.
+    \item \textbf{Temporal Training:} Re-estimated Word2Vec model quarterly using only information available up to each point in time to ensure out-of-sample validity.
+    \item \textbf{Aggregation:} Computed average word embeddings for each statement, then averaged across statements within each quarter to obtain a quarterly text representation.
+    \item \textbf{Forecasting Model:} Incorporated these text-derived variables into a Bayesian Vector Autoregression (BVAR) framework to forecast core inflation.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+%------------------------------------------------%
+\begin{frame}[fragile]{Python Skeleton: Quarterly \texttt{Word2Vec} Training (Part 1)}
+\begin{lstlisting}[language=Python, basicstyle=\scriptsize]
+# Minimal pseudo-code: one pass per quarter
+for q in quarters:
+    corpus_q = load_statements(end=q)          # Texts up to quarter q
+    
+    # 1. Train Word2Vec from scratch
+    w2v = Word2Vec(
+        corpus_q,           # Tokenized sentences
+        vector_size=100,    # Embedding dimension d
+        window=5,           # Context window
+        sg=0,               # 0 = CBOW, 1 = skip-gram
+        min_count=2,        # Ignore rare tokens
+        epochs=20,
+        seed=42
+    )
+    
+    # 2. Statement- & quarter-level averages
+    stmt_vecs = [
+        np.mean([w2v.wv[w] for w in stmt if w in w2v.wv], axis=0)
+        for stmt in corpus_q_for_quarter(q)
+    ]
+    m_q = np.mean(stmt_vecs, axis=0)           # (100,)
+\end{lstlisting}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}[fragile]{Python Skeleton: Quarterly \texttt{Word2Vec} Training (Part 2)}
+\begin{lstlisting}[language=Python, basicstyle=\scriptsize, firstnumber=17]
+    # 3. Stack variables for the BVAR
+    M.append(m_q)
+    Y.append(HICPx_series[q])                   # Target variable
+    
+    # 4. Re-estimate BVAR(p) and forecast
+    bvar = estimate_bvar(np.column_stack([Y, M]))
+    forecasts[q] = bvar.forecast(horizons=[1,2,3,4])
+\end{lstlisting}
+
+\textbf{Key Steps:}
+\begin{itemize}
+    \item Iterative training: Fresh \texttt{Word2Vec} model each quarter
+    \item Document embeddings: Average word vectors → statement vectors
+    \item Temporal aggregation: Quarterly average vector \( \mathbf{m}_q \)
+    \item Dynamic modeling: Evolving BVAR with expanding window
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Key Findings and Comparative Analysis}
+\textbf{Forecasting Performance:}
+\begin{itemize}
+    \item BVAR models augmented with Word2Vec-derived text variables outperformed traditional autoregressive models in forecasting core inflation up to four quarters ahead.
+    \item The improvement was consistent across various forecast horizons, indicating the embeddings captured meaningful information relevant to inflation dynamics.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Comparison with Other Methods:}
+\begin{itemize}
+    \item \textbf{Sentiment Analysis:} Traditional sentiment metrics provided limited improvements over baseline models.
+    \item \textbf{Large Language Models (LLMs):} While LLMs like BERT showed potential, their application was constrained by computational demands and the risk of look-ahead bias due to infrequent retraining.
+    \item \textbf{Word2Vec Advantage:} Offered a balance between computational efficiency and predictive accuracy, making it suitable for real-time policy analysis.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Implications and Contributions}
+\textbf{Policy Implications:}
+\begin{itemize}
+    \item Demonstrates that central bank communications contain quantifiable information that can enhance macroeconomic forecasting.
+    \item Suggests that policymakers can utilize relatively simple NLP tools to extract valuable insights from textual data in real time.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Methodological Contributions:}
+\begin{itemize}
+    \item Introduces a replicable framework for integrating textual data into econometric models without relying on resource-intensive LLMs.
+    \item Highlights the importance of temporal alignment in training NLP models for economic forecasting to avoid look-ahead bias.
+\end{itemize}
+
+
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+\section{GloVe Applications in Economics}
+
+%------------------------------------------------%
+\begin{frame}{GloVe: Sentiment Analysis in Financial Text}
+\textbf{Research Application:} Financial market sentiment classification
+
+\textbf{Methodology:}
+\begin{itemize}
+    \item Utilize pre-trained GloVe embeddings.
+    \item Classify sentences from central bank statements, earnings calls, or financial news.
+\end{itemize}
+
+\textbf{Advantages of GloVe:}
+\begin{itemize}
+    \item Embeds financial language effectively.
+    \item Improves accuracy without custom large-scale training.
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{GloVe: Tracking Language Evolution}
+\textbf{Title:} \emph{Imagine Your Life at 25: Gender Conformity and Later-Life Outcomes} \\
+\textbf{Authors:} Sreevidya Ayyar, Uta Bolt, Eric French, Cormac O'Dea \\
+\textbf{Publication:} NBER Working Paper No. 32789 (2024)
+
+\vspace{0.2cm}
+\textbf{Research Questions:}
+\begin{itemize}
+    \item How does the language used by 11-year-old girls in 1969 reflect conformity to gender norms?
+    \item What is the relationship between early-life gender conformity and adult economic outcomes?
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Data and Methodology}
+\textbf{Data:}
+\begin{itemize}
+    \item Corpus: Essays written in 1969 by 11-year-old girls imagining their lives at age 25.
+    \item Sample Size: Thousands of essays digitized and pre-processed for analysis.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Methodology:}
+\begin{itemize}
+    \item \textbf{Word Embeddings:} Utilized pre-trained GloVe embeddings to represent words in a high-dimensional semantic space.
+    \item \textbf{Gender Dimension Construction:} Created a "gender dimension" by averaging vector differences of gendered word pairs (e.g., woman–man, girl–boy).
+    \item \textbf{Projection:} Projected each word in the essays onto the gender dimension to quantify its gender association.
+    \item \textbf{Index Formation:} Computed a gender conformity index for each essay by aggregating the gender associations of words, adjusted for essay length.
+    \item \textbf{Outcome Analysis:} Linked the gender conformity index to adult outcomes such as earnings, education, occupation, and family formation.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Key Findings and Implications}
+\textbf{Findings:}
+\begin{itemize}
+    \item A one standard deviation increase in the gender conformity index is associated with a 3.5\% decrease in lifetime earnings.
+    \item Half of the earnings decline is mediated by lower educational attainment, selection into lower-paid occupations, and earlier family formation.
+    \item Girls with lower gender conformity scores were more likely to live in regions with higher female employment and educational attainment.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Implications:}
+\begin{itemize}
+    \item Early-life language reflects internalized gender norms that have long-term economic consequences.
+    \item The broader environment plays a significant role in shaping gender conformity and subsequent economic outcomes.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Advantages of GloVe in This Context}
+\textbf{Why Use GloVe?}
+\begin{itemize}
+    \item \textbf{Global Context:} GloVe captures global co-occurrence statistics, providing a comprehensive view of word associations.
+    \item \textbf{Semantic Nuance:} Effectively identifies subtle semantic relationships, crucial for detecting gendered language patterns.
+    \item \textbf{Stability:} Offers consistent embeddings that are beneficial for longitudinal studies analyzing language evolution.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Comparison with Word2Vec:}
+\begin{itemize}
+    \item Word2Vec focuses on local context windows, which may miss broader semantic relationships.
+    \item GloVe's incorporation of global co-occurrence information makes it more suitable for capturing societal shifts in language usage over time.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec \,vs.\, GloVe (Both Static Embeddings)}
+\small
+\begin{tabular}{p{3cm} p{4.3cm} p{4.3cm}}
+\toprule
+\textbf{Aspect} & \textbf{Word2Vec} & \textbf{GloVe} \\
+\midrule
+\textit{Learning Signal} &
+Predict neighbouring words (local \emph{context} window). &
+Factorise global word–word \emph{co‑occurrence} matrix. \\[0.2em]
+
+\textit{Training Objective} &
+Skip‑Gram / CBOW with negative sampling. &
+Least‑squares fit: $\log(X_{ij}) \approx w_i^\top \tilde w_j + b_i + \tilde b_j$. \\[0.2em]
+
+\textit{Data Usage} &
+Online, stochastic; window slides over text. &
+Pre‑compute full co‑occurrence counts, then batch optimise. \\[0.2em]
+
+\textit{Speed \& Memory} &
+Light memory footprint; fast passes over corpus. &
+Heavier memory (stores large $X_{ij}$), but fewer epochs. \\[0.2em]
+
+\textit{Rare Words} &
+Ignored if below \texttt{min\_count}. &
+Also truncated; performance tied to corpus size. \\[0.2em]
+
+\textit{Empirical Performance} &
+Strong on analogy, similarity; slightly better on syntactic tasks. &
+Often better on semantic analogy; stable across corpora. \\[0.2em]
+
+\textit{Output} &
+Static $d$‑dim vector per word. &
+Same. (Embeddings compatible/interchangeable.) \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{Word2Vec \,vs.\, Transformer (Core Differences)}
+\small
+\begin{tabular}{p{3cm} p{4.3cm} p{4.3cm}}
+\toprule
+\textbf{Aspect} & \textbf{Word2Vec} & \textbf{Transformer} \\
+\midrule
+\textit{Representation} &
+\emph{Static} $1$ vector per word; no context. &
+\emph{Dynamic} vector per \textbf{token}; fully context‑dependent. \\[0.2em]
+
+\textit{Architecture} &
+Two‑layer CBOW / Skip‑Gram; shallow feed‑forward. &
+Multi‑head self‑attention $+$ FFN layers (deep stack). \\[0.2em]
+
+\textit{Context Scope} &
+Fixed local window (e.g.\ $\pm5$). &
+Global: every token attends to every other. \\[0.2em]
+
+\textit{Positional Info} &
+None. &
+Positional encodings enable order awareness. \\[0.2em]
+
+\textit{After Training} &
+Keep lookup table; model discarded. &
+Model \emph{is} the downstream network—fine‑tune or decode. \\[0.2em]
+
+\textit{Typical Size} &
+$\sim10^{7}$ params; CPU‑friendly. &
+$10^{8}$–$10^{11}$ params; GPU / TPU required. \\[0.2em]
+
+\textit{Use Cases} &
+Semantic similarity, feature inputs. &
+Any NLP task: classification, QA, generation. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 1: Overview of the Transformer \mathcal{T}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformer Overview}
+
+%------------------------------------------------%
+\begin{frame}{Transformer Overview: High-Level Function}
+    \begin{itemize}
+        \item \textbf{Core Idea:} A Transformer is a function
+        \[
+            \mathcal{T}: \bigl(\mathbb{R}^d\bigr)^n \;\to\; \bigl(\mathbb{R}^d\bigr)^n,
+        \]
+        where:
+        \begin{itemize}
+            \item \(n\) = number of tokens in the sequence (e.g., words, subwords).
+            \item \(d\) = embedding dimension (e.g., 512, 768, or larger).
+        \end{itemize}
+        \item \textbf{What Are These Input Vectors?}
+            \begin{itemize}
+                \item Each token (say, \(\texttt{interest}\)) is mapped to a \(d\)-dimensional embedding vector.
+                \item Positional encodings are added to preserve the order in which tokens appear.
+            \end{itemize}
+        \item \textbf{Output Vectors:}
+            \begin{itemize}
+                \item After passing through the Transformer, each token’s embedding is enriched with context from the entire sequence.
+                \item The output is again \(\bigl(\mathbb{R}^d\bigr)^n\) (one \(d\)-dim vector per token).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{From Output Embeddings to Next-Token Prediction}
+    \textbf{Where does next-token generation happen?}
+    \begin{itemize}
+        \item \textbf{Focus on the \emph{n-th} output:} 
+            \[
+              e'^{(n)} \in \mathbb{R}^d 
+            \]
+            is the final embedding for the last token in the sequence.
+        \item \textbf{Logits Function:}
+            \[
+              \text{logits} = W_{\mathrm{vocab}} \, e'^{(n)} + b_{\mathrm{vocab}}, 
+              \quad
+              W_{\mathrm{vocab}} \in \mathbb{R}^{M \times d},
+            \]
+            where \(M\) is the vocabulary size.
+            \begin{itemize}
+                \item This produces a vector of length \(M\), one “score” (logit) per possible next token.
+                \item Apply \(\mathrm{softmax}\) to get probabilities over the entire vocabulary.
+            \end{itemize}
+        \item \textbf{Sampling or Argmax:}
+            \begin{itemize}
+                \item You can then pick the highest-probability token (greedy) or sample from the distribution (top-\(k\), nucleus, etc.).
+                \item Append the chosen token, increase \(n\) by 1, and repeat.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{What Happens Inside Each Layer? (Preview)}
+    \begin{columns}
+    \begin{column}{0.60\textwidth}
+    \begin{itemize}
+        \item \textbf{Self-Attention:}  
+            \begin{itemize}
+                \item Each token decides how much to “look at” each of the other tokens.
+                \item Produces an \emph{attention output} for each token, still dimension \(d\).
+            \end{itemize}
+        \item \textbf{Feed-Forward (MLP):}  
+            \begin{itemize}
+                \item Usually two linear layers with a non-linear activation.
+                \item Intermediate dimension often \(4d\) (we’ll explain why next).
+            \end{itemize}
+        \item \textbf{Residual + Normalization:}
+            \begin{itemize}
+                \item Residual connections add the original input to the output.
+                \item Layer normalization stabilizes training across many layers.
+            \end{itemize}
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{transformer-diagram.png} % Example image
+    \end{column}
+    \end{columns}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Why Is the Feed-Forward Network Often \(4d\)?}
+    \begin{itemize}
+        \item \textbf{Typical Transformer Layer:}
+            \[
+                \mathrm{AttnOut} \in \mathbb{R}^d
+                \;\longrightarrow\;
+                \mathrm{MLP1}(\mathrm{AttnOut}) \in \mathbb{R}^{4d}
+                \;\longrightarrow\;
+                \mathrm{MLP2}(\cdot) \in \mathbb{R}^d.
+            \]
+        \item \textbf{Intuition:}
+            \begin{itemize}
+                \item Expanding to \(4d\) gives the model more capacity to capture complex features.
+                \item The first linear layer “projects up” to a higher dimension.
+                \item A non-linear activation (like ReLU or GELU) adds expressiveness.
+                \item The second linear layer “projects down” to dimension \(d\), ensuring consistency for the next layer.
+            \end{itemize}
+        \item \textbf{Comparison to Bottleneck in CNNs:}
+            \begin{itemize}
+                \item In ResNet or other deep CNNs, you might see expansions to higher channel sizes for better representational power.
+                \item Transformers similarly use “bottleneck expansions” in their feed-forward blocks.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{What Happens After \(L\) Layers?}
+    \begin{itemize}
+        \item \textbf{Stacking \(L\) Layers:}
+            \begin{itemize}
+                \item Each layer refines the sequence of embeddings in \(\mathbb{R}^d\).
+                \item By the time you reach layer \(L\), each token’s embedding has accumulated information from across the entire sequence multiple times.
+            \end{itemize}
+        \item \textbf{Final Output Sequence:}
+            \[
+              \bigl(e'^{(1)}, e'^{(2)}, \dots, e'^{(n)}\bigr),
+              \quad
+              e'^{(i)} \in \mathbb{R}^d.
+            \]
+            \begin{itemize}
+                \item Usually you’re most interested in \(e'^{(n)}\) for next-token prediction (in a \emph{decoder} setting).
+                \item For classification tasks, you might take the first token’s output or an added “CLS” token’s embedding.
+            \end{itemize}
+        \item \textbf{Final Projection:}
+            \begin{itemize}
+                \item The last embedding(s) get projected to \(\mathbb{R}^M\) (vocabulary size \(M\)) or some other dimension (if doing classification, regression, etc.).
+                \item In language modeling, a softmax over \(\mathbb{R}^M\) yields probabilities for the next token.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Real LLM Example: ChatGPT \& GPT-Like Models}
+    \begin{itemize}
+        \item \textbf{Number of Layers (\(L\)):}
+            \begin{itemize}
+                \item GPT-3.5 (ancestor of ChatGPT) has on the order of 96 Transformer blocks (varies by version).
+                \item Some smaller GPT models have 12 or 24 layers.
+            \end{itemize}
+        \item \textbf{Dimension \(d\):}
+            \begin{itemize}
+                \item GPT-3.5, GPT-4 (exact details undisclosed) rumored to have embedding sizes from 768 up to 16,384 for the largest variants.
+                \item Common smaller models use \(d=768\) or \(d=1024\).
+            \end{itemize}
+        \item \textbf{Number of Tokens (\(n\)):}
+            \begin{itemize}
+                \item This is the \emph{context window size} (e.g., 2,048; 4,096; 8,192 or more).
+                \item GPT-4 can handle up to 32k tokens in extended context versions.
+            \end{itemize}
+        \item \textbf{Vocabulary Size (\(M\)):}
+            \begin{itemize}
+                \item Typically around 50k tokens (Byte-Pair Encoding or similar).
+                \item Enough to cover subwords, punctuation, special symbols, etc.
+            \end{itemize}
+        \item \textbf{Resulting Parameters:}
+            \begin{itemize}
+                \item GPT-3.5: \(\sim\)175B parameters total.
+                \item Larger LLMs can exceed 200B parameters (GPT-4, rumored).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 2: Focusing on a Single Transformer Layer
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Single Transformer Layer}
+
+
+%------------------------------------------------%
+\begin{frame}{Structure of a Single Transformer Layer: Workflow}
+    \begin{center}
+    %\includegraphics[width=0.75\textwidth]{transformer-layer.png} 
+    % Replace with a relevant diagram if you have one
+    \end{center}
+    \vspace{1em}
+    \begin{itemize}
+        \item \textbf{Input:} Sequence of embeddings 
+            \(\bigl[e^{(1)}, e^{(2)}, \ldots, e^{(n)}\bigr]\), each \(\in \mathbb{R}^d\).
+        \item \textbf{Output:} Updated sequence 
+            \(\bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]\), each \(\in \mathbb{R}^d\).
+        \item \textbf{Major Steps in One Layer:}
+            \begin{enumerate}
+                \item \textbf{Self-Attention}
+                \item \textbf{Residual + Norm} (applied around self-attention block)
+                \item \textbf{MLP (Feed-Forward Network)}
+                \item \textbf{Residual + Norm} (applied around MLP block)
+            \end{enumerate}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Self-Attention: The Heart of the Transformer Layer}
+    \textbf{Key Idea:} Each token decides how relevant every other token is, then combines their information.
+
+    \vspace{1em}
+    \textbf{Step 1: Project to Queries, Keys, Values.}
+    \[
+        Q_i = W_Q\, e^{(i)}, \quad
+        K_i = W_K\, e^{(i)}, \quad
+        V_i = W_V\, e^{(i)},
+    \]
+    \begin{itemize}
+        \item \(W_Q, W_K, W_V\) are \textbf{learned} (trainable) matrices in \(\mathbb{R}^{k \times d}\).
+        \item Dimension \(k\) is often smaller than \(d\) for efficiency.
+       \item \(\mathbf{Q}_i\): What \emph{this} token wants to know — its \textbf{question}.
+   	 \item \(\mathbf{K}_j\): What \emph{each other} token offers — its \textbf{description}.
+    	\item \(\mathbf{V}_j\): The \textbf{actual information} this token provides.
+    \end{itemize}
+
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Self-Attention (continued): Weights and Output}
+
+    \vspace{0.5em}
+    \textbf{Step 2: Compute Attention Scores.}
+    \[
+        s_{j}^{(i)} 
+        = 
+        \frac{\langle Q_i,\, K_j \rangle}{\sqrt{k}},
+        \quad
+        \text{(dot product normalized by } \sqrt{k}\text{).}
+    \]
+    \begin{itemize}
+        \item \(\langle Q_i, K_j\rangle\) is the dot product, giving a \emph{raw} score of how relevant token \(j\) is to token \(i\).
+    \end{itemize}
+    
+    \vspace{0.5em}
+\textbf{Analogy:}
+\begin{itemize}
+    \item Think of Q as a search query, K as metadata, and V as full content. You search (Q), match it to document tags (K), and read the best-matched content (V).
+    \item Like asking: “I’m token \(i\), and here’s what I need (Q). Which tokens describe themselves (K) in a way that matches what I seek? Then I’ll borrow their insights (V).”
+
+ \end{itemize}   
+    
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Self-Attention (continued): Weights and Output}
+    \textbf{Step 3: Convert Scores to Weights (Softmax).}
+    \[
+        \alpha_j^{(i)} 
+        = 
+        \frac{\exp\bigl(s_j^{(i)}\bigr)}
+             {\sum_{r=1}^{n}\exp\bigl(s_r^{(i)}\bigr)},
+        \quad
+        \sum_{j=1}^{n}\alpha_j^{(i)} = 1.
+    \]
+    \begin{itemize}
+        \item \(\alpha_j^{(i)}\) tells us how much attention token \(i\) pays to token \(j\).
+        \item In an \emph{autoregressive} model, token \(i\) only attends to positions \(\le i\).
+    \end{itemize}
+
+    \vspace{0.5em}
+    
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Self-Attention (continued): Weights and Output}    
+    \textbf{Step 4: Weighted Sum of Values.}
+    \[
+        \mathrm{AttnVec}_i 
+        = 
+        \sum_{j=1}^{n} \alpha_j^{(i)} \, V_j.
+    \]
+    \begin{itemize}
+        \item Merges the content from all tokens \(j\) according to their relevance \(\alpha_j^{(i)}\).
+        \item This produces a single vector \(\mathrm{AttnVec}_i\) \(\in \mathbb{R}^k\).
+    \end{itemize}
+    
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Self-Attention (continued): Weights and Output}
+
+
+    \vspace{0.5em}
+    \textbf{Step 5: Projection Back to Dimension \(d\).}
+    \[
+        \tilde{e}^{(i)} 
+        = 
+        W_O \,\mathrm{AttnVec}_i,
+        \quad
+        W_O \in \mathbb{R}^{d \times k}.
+    \]
+    \begin{itemize}
+        \item Ensures the output of self-attention is again in \(\mathbb{R}^d\).
+        \item \(\tilde{e}^{(i)}\) is the final attention result for token \(i\).
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Simple Illustrative Examples: From Embeddings to Q, K, V}
+\textbf{Sentence:} “\emph{The central bank decided to raise interest rates amid rising inflation.}”
+
+\vspace{0.5em}
+\textbf{Focus Token: “interest”} (index = 6, Python-style indexing)
+
+\begin{itemize}
+    \item Each token is embedded: \(e^{(i)} \in \mathbb{R}^d\)
+    \item Then projected into:
+    \[
+        Q_i = W_Q e^{(i)}, \quad K_i = W_K e^{(i)}, \quad V_i = W_V e^{(i)} \in \mathbb{R}^k
+    \]
+    \item For token “interest”:
+    \begin{itemize}
+        \item \(Q_6\): what it wants to know
+        \item Other tokens contribute their:
+            \begin{itemize}
+                \item \(K_j\): “how they describe themselves”
+                \item \(V_j\): the actual information they carry
+            \end{itemize}
+    \end{itemize}
+    \item Goal: identify how relevant each other word is to “interest”
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------%
+\begin{frame}{Simple Illustrative Examples: Attention Scores (Relevance)}
+\textbf{How does “interest” choose which tokens to attend to?}
+
+\vspace{0.5em}
+\textbf{Step – Compute Attention Scores:}
+\[
+    s_j^{(6)} = \frac{\langle Q_6, K_j \rangle}{\sqrt{k}}
+\]
+\begin{itemize}
+    \item Measures similarity between “interest” and each token \(j\)
+    \item Examples:
+    \[
+        \langle Q_6, K_7 \rangle = 2.3 \quad \text{(“rates”)}, \quad 
+        \langle Q_6, K_{10} \rangle = 1.9 \quad \text{(“inflation”)}, \quad 
+        \langle Q_6, K_3 \rangle = 0.2 \quad \text{(“bank”)}
+    \]
+    \item Interpretation: "interest" is more related to “rates” and “inflation”
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{Simple Illustrative Examples: Attention Weights (Softmax)}
+\vspace{0.5em}
+\textbf{Step – Normalize Scores into Probabilities:}
+\[
+    \alpha_j^{(6)} = \frac{\exp(s_j^{(6)})}{\sum_r \exp(s_r^{(6)})}
+\]
+
+\begin{itemize}
+    \item Converts raw scores into attention weights
+    \item All weights sum to 1: \(\sum_j \alpha_j^{(6)} = 1\)
+    \item Example result:
+    \[
+        \alpha_7^{(6)} \approx 0.5, \quad \alpha_{10}^{(6)} \approx 0.4
+    \]
+    \item Now “interest” knows how much to attend to each other token
+\end{itemize}
+\end{frame}
+
+
+
+%------------------------------------------------%
+\begin{frame}{Simple Illustrative Examples: Weighted Sum of Values}
+\textbf{What does “interest” do with those attention weights?}
+
+\vspace{0.5em}
+\textbf{Step – Weighted Sum of All Values:}
+\[
+    \mathrm{AttnVec}_6 = \sum_{j=0}^{10} \alpha_j^{(6)} V_j
+\]
+
+\begin{itemize}
+    \item Combines the content from all tokens, weighted by relevance
+    \item Example:
+    \[
+        \mathrm{AttnVec}_6 = 0.5 \cdot V_7 + 0.4 \cdot V_{10} + \text{smaller terms}
+    \]
+    \item “rates” and “inflation” dominate what “interest” learns from context
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------%
+\begin{frame}{Simple Illustrative Examples: Final Output Representation}
+\vspace{0.5em}
+\textbf{Step – Project Back to Output Space:}
+\[
+    \tilde{e}^{(6)} = W_O \cdot \mathrm{AttnVec}_6 \in \mathbb{R}^d
+\]
+
+\begin{itemize}
+    \item \(\tilde{e}^{(6)}\) is a **contextualized** version of “interest”
+    \item It encodes both the token itself and relevant information from other tokens
+    \item This representation helps the model understand how “interest” connects to policy terms like “rates” and “inflation”
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{Every token} in the input gets its own \(\tilde{e}^{(i)}\) after self-attention — fully contextualized for downstream tasks
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{What Do We Do with Contextualized Representations?}
+\textbf{The output vectors \(\tilde{e}^{(i)}\) are used as inputs for downstream tasks.}
+
+\vspace{0.5em}
+\begin{itemize}
+    \item Each token’s \(\tilde{e}^{(i)}\) encodes its meaning in context
+    \item These are fed into output layers depending on the task:
+    \begin{itemize}
+        \item \textbf{Next-token prediction} (e.g., GPT): predict token \(i+1\)
+        \item \textbf{Classification tasks} (e.g., sentiment): classify the entire sentence
+        \item \textbf{Translation or summarization}: decoder uses \(\tilde{e}^{(i)}\) to generate new sequence
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.8em}
+\textbf{For sentence-level tasks (e.g., sentiment classification):}
+\begin{itemize}
+    \item Transformers often prepend a special token like \texttt{[CLS]}
+    \item The output \(\tilde{e}^{(\texttt{[CLS]})}\) serves as a summary of the sentence
+    \item Alternatively, some models use the average (mean-pooling) of all \(\tilde{e}^{(i)}\)
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{These contextualized vectors represent full sentence-level understanding.}
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{How Are Attention Weights Learned?}
+\textbf{The projection matrices \(W_Q, W_K, W_V, W_O\) are learned via training.}
+
+\vspace{0.5em}
+\textbf{Key idea:} All weights in a Transformer — including the attention weights — are trained by minimizing a task-specific loss function.
+
+\begin{itemize}
+    \item Each training example has an input (tokens) and a target (label or next token)
+    \item The model produces output vectors \(\tilde{e}^{(i)}\) and makes a prediction
+    \item Compare prediction with target → compute loss
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------%
+\begin{frame}{How Are Attention Weights Learned?}
+\vspace{0.5em}
+\textbf{Typical objective functions:}
+\begin{itemize}
+    \item \textbf{Language modeling (e.g., GPT):}  
+    \[
+        \mathcal{L} = -\sum_{t} \log P(x_{t+1} \mid x_{\le t})
+    \]
+    \item \textbf{Masked LM (e.g., BERT):}  
+    \[
+        \mathcal{L} = -\sum_{i \in \text{masked}} \log P(x_i \mid \text{context})
+    \]
+    \item \textbf{Classification:}  
+    \[
+        \mathcal{L} = -\sum_{c} y_c \log P(y = c \mid \tilde{e}^{(\texttt{[CLS]})})
+    \]
+\end{itemize}
+
+\vspace{0.5em}
+\textbf{Backpropagation updates all matrices}, including \(W_Q, W_K, W_V, W_O\), so the model learns to attend meaningfully over time.
+\end{frame}
+
+
+
+%------------------------------------------------%
+\begin{frame}{MLP, Residual Connections, and Normalization}
+    \textbf{MLP (Feed-Forward Network)}
+    \begin{itemize}
+        \item \emph{Function:} Provide additional non-linear transformation per token.
+        \item Often of the form: 
+            \[
+                \mathrm{MLP}(x) 
+                = 
+                W_2 \,\sigma\bigl(W_1 \, x + b_1\bigr) + b_2,
+            \]
+            with dimension expansion (e.g., from \(d\) to \(4d\) then back to \(d\)).
+        \item \emph{Why?} It gives the layer more representational capacity than attention alone.
+        \item All of \(W_1, W_2, b_1, b_2\) are \textbf{learned} parameters.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{MLP, Residual Connections, and Normalization}
+    \vspace{1em}
+    \textbf{Residual Connections (\(\mathrm{Id} +\cdots\)) and Normalization}
+    \begin{itemize}
+        \item \emph{Residual}: 
+            \[
+               \tilde{e}^{(i)} \;+\; e^{(i)} \quad(\text{around self-attn}), 
+               \quad
+               \mathrm{MLPOut} + \mathrm{AttnOut} \quad(\text{around MLP}).
+            \]
+            Prevents overwriting valuable info and helps gradient flow.
+        \item \emph{Layer Normalization}: 
+            \[
+               \mathrm{Norm}(x) = \gamma \cdot \frac{x - \mu}{\sigma} + \beta,
+            \]
+            ensures stable activations and faster convergence in deeper networks.
+        \item Both are essential for training deep Transformers effectively.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Putting It All Together: Single Layer Summary}
+    \begin{enumerate}
+        \item \textbf{Self-Attention:} 
+            \begin{itemize}
+                \item Convert \(\bigl(e^{(1)}, \ldots, e^{(n)}\bigr)\) into \(\bigl(\tilde{e}^{(1)}, \ldots, \tilde{e}^{(n)}\bigr)\).
+                \item Each \(\tilde{e}^{(i)}\) \(\in \mathbb{R}^d\) captures relevant info from the entire sequence.
+            \end{itemize}
+        \item \textbf{Residual + Norm (1):} 
+            \[
+                u^{(i)} = \mathrm{Norm}\Bigl(e^{(i)} + \tilde{e}^{(i)}\Bigr).
+            \]
+        \item \textbf{MLP (Feed-Forward):} 
+            \[
+                f^{(i)} = \mathrm{MLP}\bigl(u^{(i)}\bigr).
+            \]
+        \item \textbf{Residual + Norm (2):}
+            \[
+                e'^{(i)} = \mathrm{Norm}\Bigl(u^{(i)} + f^{(i)}\Bigr).
+            \]
+        \item \textbf{Output:} 
+            \(\bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]\), each \(\in \mathbb{R}^d\), ready for the next layer or final usage.
+    \end{enumerate}
+    \vspace{0.5em}
+    \textbf{Key Point:} All matrices (\(W_Q, W_K, W_V, W_O, W_1, W_2, \dots\)) are learned via gradient-based optimization. 
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{Multi-Head Attention: Overview}
+    \textbf{Motivation:} A single \((Q,K,V)\) projection might be too narrow, capturing only one “type” of relationship. Multi-head attention \emph{splits} the embedding into multiple heads, each learning different aspects or patterns.
+
+    \[
+        \underbrace{\mathrm{Head}_1(Q,K,V),\,
+                    \mathrm{Head}_2(Q,K,V),\,
+                    \ldots,\,
+                    \mathrm{Head}_H(Q,K,V)
+                   }_{\text{H parallel heads}}
+        \;\;\longrightarrow\;\;
+        \text{concatenate outputs} 
+        \;\;\longrightarrow\;\;
+        W_O^\star \,\in \mathbb{R}^{d \times (H\cdot k)}.
+    \]
+
+    \begin{itemize}
+        \item Each head has its own \(\bigl(W_Q^{(h)}, W_K^{(h)}, W_V^{(h)}\bigr)\).
+        \item The final output from all \(H\) heads is concatenated into a \(\mathbb{R}^{(H \cdot k)}\) vector, then projected back to \(\mathbb{R}^d\).
+        \item \textbf{Example:} 
+            \begin{itemize}
+                \item One head may learn financial relationships (linking “\emph{inflation}” to “\emph{interest}”).
+                \item Another head may track temporal phrases (e.g., “\emph{Q1},” “\emph{next month}”).
+                \item Another head might focus on policy stance words (e.g., “\emph{hawkish},” “\emph{dovish}”).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 4: Residual, Normalization, and MLP
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\section{Residual, Normalization, and MLP}
+
+%------------------------------------------------%
+\begin{frame}{Input from Self-Attention: \(\tilde{e}^{(i)}\)}
+    \textbf{Recap of the Previous Step (Self-Attention):}
+    \begin{itemize}
+        \item We started with token embeddings \(e^{(i)} \in \mathbb{R}^d\).
+        \item Self-attention produced updated vectors \(\tilde{e}^{(i)} \in \mathbb{R}^d\), 
+              which incorporate information from other tokens.
+        \item \(\tilde{e}^{(i)}\) is not our final output for the layer; 
+              we still apply \textbf{residual connections}, \textbf{normalization}, and an \textbf{MLP}.
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{Goal for This Section:}
+    \begin{itemize}
+        \item Show how \(\tilde{e}^{(i)}\) flows through:
+            \begin{enumerate}
+                \item \emph{Residual + Norm}
+                \item \emph{Feed-Forward (MLP)}
+                \item \emph{Another Residual + Norm}
+            \end{enumerate}
+        \item Produce the final output \(e'^{(i)}\) of \emph{one} Transformer layer.
+    \end{itemize}
+\end{frame}
+
+
+
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Residual + Norm Around Self-Attention}
+    \textbf{Step 1: First Residual Connection and LayerNorm}
+
+    \[
+      u^{(i)} 
+      = 
+      \mathrm{Norm}\Bigl(e^{(i)} + \tilde{e}^{(i)}\Bigr).
+    \]
+    \begin{itemize}
+        \item \(\displaystyle e^{(i)}\) is the \emph{original} embedding going into self-attention.
+        \item \(\displaystyle \tilde{e}^{(i)}\) is the \emph{attention output}.
+        \item Adding them (residual) helps preserve original token information and stabilizes gradients.
+        \item \(\mathrm{Norm}(\cdot)\) is a Layer Normalization step to keep activation scales stable.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Feed-Forward Network (MLP)}
+    \textbf{Step 2: MLP Transformation of \(u^{(i)}\)}
+    \[
+       f^{(i)} = \mathrm{MLP}\bigl(u^{(i)}\bigr) \in \mathbb{R}^d.
+    \]
+    \begin{itemize}
+        \item \(\mathrm{MLP}\) typically consists of two linear layers with a non-linear activation, e.g.:
+        \[
+          \mathrm{MLP}(x) 
+          = 
+          W_2 \,\sigma\bigl(W_1\, x + b_1\bigr) + b_2.
+        \]
+        \item Often we expand from dimension \(d\) to \(4d\) internally, then back to \(d\).
+        \item \textbf{Why?} This expansion gives the model richer capacity to learn complex transformations beyond what self-attention alone can capture.
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Second Residual + Norm}
+    \textbf{Step 3: Residual + Norm Around the MLP}
+    \[
+      e'^{(i)} 
+      = 
+      \mathrm{Norm}\Bigl(u^{(i)} + f^{(i)}\Bigr).
+    \]
+    \begin{itemize}
+        \item We take the output of the MLP, \(f^{(i)}\), and \emph{again} add back the input \(u^{(i)}\).
+        \item A second \(\mathrm{Norm}(\cdot)\) ensures stable scales.
+        \item \(\displaystyle e'^{(i)}\) is now the final output of \emph{this entire layer} for token \(i\).
+    \end{itemize}
+
+    \vspace{1em}
+    \textbf{Summary of the Layer’s Flow:}
+    \[
+      e^{(i)} 
+      \;\xrightarrow{\text{Self-Attn}}\; 
+      \tilde{e}^{(i)} 
+      \;\xrightarrow{\text{Res+Norm}}\; 
+      u^{(i)} 
+      \;\xrightarrow{\text{MLP}}\; 
+      f^{(i)}
+      \;\xrightarrow{\text{Res+Norm}}\;
+      e'^{(i)}.
+    \]
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Stacking \(L\) Layers: Input and Output}
+    \textbf{After One Layer:}
+    \begin{itemize}
+        \item We started with \(\bigl[e^{(1)}, \ldots, e^{(n)}\bigr]\).
+        \item We ended with \(\bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]\).
+        \item \textbf{Each token’s embedding is now context-enriched and processed through MLP.}
+    \end{itemize}  % <-- corrected closing brace
+
+    \vspace{0.5em}
+    \textbf{Input to the Next Layer:}
+    \begin{itemize}
+        \item For layer \(\ell+1\), we simply set 
+        \(\bigl[e^{(1)}, \ldots, e^{(n)}\bigr]_{\ell+1} 
+        = 
+        \bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]_{\ell}\).
+        \item We repeat self-attention + residual + MLP again at layer \(\ell+1\).
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{After \(L\) Layers:}
+    \begin{itemize}
+        \item Final output is \(\bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]_{\text{layer }L}\).
+        \item Could be used for classification (e.g., for “CLS” token) or for next-token generation 
+              in language modeling (often focusing on \(e'^{(n)}\)).
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Putting It All Together}
+    \[
+      \mathrm{Layer}_l(x)
+      =
+      \bigl(\mathrm{Id} + \mathrm{MLP}_l \circ \mathrm{Norm}\bigr)
+      \;\circ\;
+      \bigl(\mathrm{Id} + \mathrm{SelfAttn}_l \circ \mathrm{Norm}\bigr)(x).
+    \]
+    \begin{itemize}
+        \item \(\mathrm{Layer}_l\) takes a sequence of embeddings \(x \in (\mathbb{R}^d)^n\) and outputs a new sequence \(\in (\mathbb{R}^d)^n\).
+        \item \textbf{Stacking \(L\) layers:} We do \(\mathrm{Layer}_1\), \(\mathrm{Layer}_2\), …, \(\mathrm{Layer}_L\). 
+    \end{itemize}
+    \vspace{1em}
+    \textbf{What Happens at the Final Layer?}
+    \begin{itemize}
+        \item We end up with \(\bigl[e'^{(1)}, \ldots, e'^{(n)}\bigr]_{L}\).
+        \item In language modeling:
+            \begin{itemize}
+                \item Usually project the last token embedding \(e'^{(n)}\) to vocabulary logits for next-token prediction.
+            \end{itemize}
+        \item In classification:
+            \begin{itemize}
+                \item We might take the embedding of a special “[CLS]” token to decide class probabilities.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+%------------------------------------------------%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 5: From Transformer Embeddings to Text Generation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Transformer for Text Generation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformer for Text Generation}
+
+%------------------------------------------------%
+\begin{frame}{Generating the Next Token}
+    \begin{itemize}
+        \item \textbf{Using Only \(\boldsymbol{e'^{(n)}}\) from the Final Layer:}
+            \begin{itemize}
+                \item \(\bigl(e'^{(n)}\bigr)\) is the embedding for the \emph{last token} in the sequence 
+                      after passing through all \(L\) layers.
+                \item \textbf{Intuition (Autoregressive):}
+                    \begin{itemize}
+                        \item The Transformer has “seen” tokens \(1\) through \(n\).
+                        \item The final embedding \(\boldsymbol{e'^{(n)}}\) condenses the entire sequence’s context 
+                              at position \(n\).
+                        \item To predict the \((n+1)\)-th token, we focus on the final embedding of the \emph{current last} token.
+                    \end{itemize}
+            \end{itemize}
+        
+        \item \textbf{Projecting to Vocabulary (Size \(\boldsymbol{M}\)):}
+            \begin{itemize}
+                \item \(\text{logits} = W_{\mathrm{vocab}} \, e'^{(n)} + b_{\mathrm{vocab}}\).
+                \item \(\mathrm{softmax}(\text{logits})\) yields \(P(\text{next token} = x)\).
+            \end{itemize}
+
+        \item \textbf{Sampling Strategies:}
+            \begin{itemize}
+                \item \emph{Greedy}, \emph{Top-$k$}, \emph{Top-$p$ (nucleus)}, \emph{Temperature}, etc.
+                \item Append the sampled token, increment \(n\), and rerun the Transformer.
+            \end{itemize}
+        
+        \item \textbf{Economics Angle:}
+            \begin{itemize}
+                \item Generate coherent policy statements, hypothetical scenarios, or “news” text 
+                      (e.g., “\emph{Fed raises interest rates by 25bps}”).
+                \item Useful for simulating press releases, exploring “what-if” scenarios in policy context, 
+                      or drafting financial commentary conditioned on economic variables.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Comparison to LDA \& Topic Models}
+    \begin{itemize}
+        \item \textbf{Transformers (Key Strengths):}
+            \begin{itemize}
+                \item \textbf{Token-by-token generation} with learned self-attention:
+                    \begin{itemize}
+                        \item Captures \emph{word order} and \emph{long-range context} dynamically.
+                        \item At each step, the model’s next-token decision depends on the entire preceding sequence.
+                    \end{itemize}
+                \item \textbf{Context-Sensitive Embeddings}:
+                    \begin{itemize}
+                        \item “\emph{Inflation}” near “\emph{growth}” or “\emph{policy}” can shift meaning depending on context.
+                        \item This is crucial for detailed economic text (where meaning can change if preceded by 
+                              “\emph{strongly rising}” vs. “\emph{moderating}”).
+                    \end{itemize}
+                \item \textbf{Rich Generation Capabilities}:
+                    \begin{itemize}
+                        \item Can produce entire paragraphs of coherent text reflecting sophisticated relationships 
+                              (e.g., combining inflation with interest rate moves).
+                        \item Great for forecasting narratives or summarizing financial documents.
+                    \end{itemize}
+            \end{itemize}
+
+        \item \textbf{LDA (and Other Topic Models):}
+            \begin{itemize}
+                \item \textbf{Document-Level Mixtures of Topics}:
+                    \begin{itemize}
+                        \item Groups words into broad clusters (topics) but lacks a strong notion of sequence order.
+                        \item E.g., an LDA topic might be “inflation/unemployment/GDP,” 
+                              but it doesn’t handle the word-by-word generation with context.
+                    \end{itemize}
+                \item \textbf{Limits for Generation}:
+                    \begin{itemize}
+                        \item LDA can generate “bag-of-words” style documents but typically lacks fluent grammar 
+                              or fine-grained context transitions.
+                        \item Not as effective in producing coherent sentence-level or paragraph-level text.
+                    \end{itemize}
+            \end{itemize}
+        
+        \item \textbf{Bottom Line:} 
+            \begin{itemize}
+                \item \underline{Transformers}: sophisticated context modeling, fluid text generation, 
+                      dynamic capturing of relationships in economic text.
+                \item \underline{LDA}: reveals broad thematic structure, but can’t adapt token-by-token 
+                      to produce context-driven text (no sense of order or grammar).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+%------------------------------------------------%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part 6: Training & Fine-Tuning in Economics
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Training and Fine-Tuning}
+
+%------------------------------------------------%
+\begin{frame}{Pretraining with Language Modeling}
+    \begin{itemize}
+        \item \textbf{Large-Scale Data:}
+            \begin{itemize}
+                \item Corporate filings, central bank statements, financial news.
+                \item Hundreds of millions (or billions) of tokens.
+            \end{itemize}
+        \item \textbf{Objectives:}
+            \begin{itemize}
+                \item \emph{Autoregressive LM}: Predict next token \(t_{n+1}\) from \((t_1,\dots,t_n)\).
+                \item \emph{Masked LM}: Randomly mask some tokens and predict them (like BERT).
+            \end{itemize}
+        \item \textbf{Parameters Learned:}
+            \begin{itemize}
+                \item Embeddings (\(\mathbb{R}^d\) vectors per token).
+                \item Self-Attention weights (\(Q, K, V\) matrices).
+                \item Feed-Forward transformations.
+            \end{itemize}
+        \item \textbf{Optimization:}
+            \begin{itemize}
+                \item Gradient-based updates (e.g., Adam).
+                \item Minimize cross-entropy loss over large text corpora.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Fine-Tuning for Economics Tasks}
+    \begin{itemize}
+        \item \textbf{Motivation:} 
+            \begin{itemize}
+                \item Pretrained model has general linguistic knowledge.
+                \item We want domain-specific insights (e.g., policy stance classification).
+            \end{itemize}
+        \item \textbf{Approach:}
+            \begin{itemize}
+                \item Freeze some layers or use adapters for specialized tasks.
+                \item Lower learning rate to avoid destroying pretrained weights.
+            \end{itemize}
+        \item \textbf{Examples of Economic Tasks:}
+            \begin{itemize}
+                \item \emph{Sentiment Analysis} on central bank communications.
+                \item \emph{Named-Entity Recognition} for financial institutions, macro indicators.
+                \item \emph{Summarization} of large policy documents.
+            \end{itemize}
+        \item \textbf{Practical Considerations:}
+            \begin{itemize}
+                \item GPU/multi-GPU training for large models.
+                \item Publicly available large LLMs (e.g., GPT-3, LLaMA-2) can be fine-tuned on your data.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Key Takeaways}
+    \begin{itemize}
+        \item \textbf{Transformer Architecture:}
+            \begin{itemize}
+                \item Processes input tokens in parallel, using self-attention.
+                \item Residual connections + MLP + normalization refine embeddings.
+            \end{itemize}
+        \item \textbf{Text Generation:}
+            \begin{itemize}
+                \item Final embedding projected to vocab distribution.
+                \item Iterative sampling to produce coherent sequences (autoregressive).
+            \end{itemize}
+        \item \textbf{Training \& Fine-Tuning:}
+            \begin{itemize}
+                \item Pretrain on massive text corpora (language modeling objectives).
+                \item Fine-tune for domain-specific tasks (economics, finance, etc.).
+            \end{itemize}
+        \item \textbf{Comparison to LDA:}
+            \begin{itemize}
+                \item LDA: global topics, limited sense of word order.
+                \item Transformer: dynamic token-by-token predictions, contextual nuances.
+            \end{itemize}
+        \item \textbf{Relevance for Economic Research:}
+            \begin{itemize}
+                \item Captures subtle policy signals, domain-specific language.
+                \item Enables advanced text-based forecasting and scenario modeling.
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LLM-Driven Research Applications
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformer/BERT Applications in Economics}
+
+%------------------------------------------------%
+\begin{frame}{Transformer: Patent Innovation Analysis (1)}
+\textbf{Title:} \emph{Patent Text and Long-Run Innovation Dynamics: The Critical Role of Model Selection} \\
+\textbf{Authors:} Ina Ganguli, Jeffrey Lin, Vitaly Meursault, Nicholas Reynolds (2024), NBER Working Paper
+
+\vspace{0.2cm}
+\textbf{Research Questions:}
+\begin{itemize}
+    \item Can transformer-based NLP models effectively measure innovation dynamics using textual analysis of patent documents?
+    \item How do advanced transformer models compare to traditional NLP techniques (e.g., TF-IDF) in capturing the evolving nature of innovation?
+    \item What do semantic similarities among patents reveal about long-term innovation trajectories?
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Motivation:}
+\begin{itemize}
+    \item Innovation drives economic growth; patents are key indicators of technological advances.
+    \item Traditional text-analysis methods may inadequately capture nuanced relationships among complex technological descriptions in patents.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Transformer: Patent Innovation Analysis (2)}
+\textbf{Data and Preparation:}
+\begin{itemize}
+    \item Comprehensive dataset: U.S. patent filings over multiple decades (millions of patent abstracts and full-text documents).
+    \item Patent citation data: Indicators of influential patents used to inform training and evaluation.
+    \item Text preprocessing:
+        \begin{itemize}
+            \item Standard NLP pipeline (tokenization, normalization).
+            \item Special attention to technical terminology handling.
+        \end{itemize}
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Model and Technical Approach:}
+\begin{itemize}
+    \item Developed \textbf{PaECTER} (Patent Embeddings from Citation-Enhanced Transformer Representations):
+    \begin{itemize}
+        \item Transformer architecture (BERT variant) fine-tuned explicitly on patent text data.
+        \item Citation information integrated during fine-tuning to guide embedding vectors towards meaningful technological relationships.
+        \item Output: Contextual embeddings (vectors) representing semantic content of each patent.
+    \end{itemize}
+    \item Patent similarity quantified via cosine similarity between patent embeddings.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Transformer: Patent Innovation Analysis (3)}
+\textbf{Methodological Details (Continued):}
+\begin{itemize}
+    \item Training:
+        \begin{itemize}
+            \item Initialized model weights from general transformer model (e.g., BERT-base).
+            \item Fine-tuned on patent-specific corpus with supervised learning on citation pairs (patent and its cited patents).
+            \item Used masked-language modeling and contrastive learning objectives to enhance semantic precision.
+        \end{itemize}
+    \item Evaluation:
+        \begin{itemize}
+            \item Compared transformer performance against baseline NLP methods (TF-IDF, LDA).
+            \item Assessed using precision-recall, accuracy in identifying semantically similar patent pairs.
+        \end{itemize}
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Main Findings:}
+\begin{itemize}
+    \item Transformers significantly outperformed traditional NLP methods, correctly identifying nuanced similarities among patents.
+    \item Demonstrated capability in distinguishing incremental vs. radical innovations through semantic embeddings.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Transformer: Patent Innovation Analysis (4)}
+\textbf{Key Insights and Economic Implications:}
+\begin{itemize}
+    \item Clear long-run trend identified:
+        \begin{itemize}
+            \item Patents increasingly diverge in semantic space, suggesting broader diversification and technological exploration over time.
+        \end{itemize}
+    \item Transformer models provided richer, more granular understanding of technological evolution compared to simpler methods:
+        \begin{itemize}
+            \item Superior ability to detect subtle but economically meaningful shifts in patent content.
+            \item Valuable for economic policy: identifying emerging innovation clusters, predicting growth areas.
+        \end{itemize}
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Benefits of Using Transformer Models:}
+\begin{itemize}
+    \item Contextual embeddings effectively capture complex meanings in patent texts.
+    \item Enhanced accuracy in modeling and understanding innovation patterns.
+    \item Opens new methodological avenues for economists analyzing textual data.
+\end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+
+
+
+%------------------------------------------------%
+\begin{frame}{BERT: Central Bank Communication Analysis}
+\textbf{Title:} \emph{CentralBankRoBERTa: A Fine-Tuned Large Language Model for Central Bank Communications} \
+\textbf{Authors:} Moritz Pfeifer, Vincent P. Marohl (2023), \textit{Journal of Finance and Data Science}
+
+\textbf{Research Questions:}
+\begin{itemize}
+\item Can BERT-based models effectively extract nuanced sentiments from central bank communications?
+\item How well do these extracted sentiments predict economic indicators?
+\end{itemize}
+
+\textbf{Detailed Methodology:}
+\begin{itemize}
+\item Developed CentralBankRoBERTa model by fine-tuning RoBERTa architecture on labeled central bank statement data.
+\item Used transformer capabilities to classify text sentiments targeting various economic agents (households, firms, financial sector).
+\item Evaluated sentiment classifications against regional economic indicators such as inflation and employment.
+\end{itemize}
+
+
+\end{frame}
+%------------------------------------------------%
+
+%------------------------------------------------%
+\begin{frame}{Why LLMs Outperform Traditional Text Methods}
+    \begin{itemize}
+        \item \textbf{LDA \& BoW Models:}
+            \begin{itemize}
+                \item Good for broad topics or high-level text clustering.
+                \item Minimal sense of context or word order; can’t easily generate coherent text.
+            \end{itemize}
+        \item \textbf{LLMs:}
+            \begin{itemize}
+                \item Token-by-token contextual processing (e.g., hawkish vs. dovish statements).
+                \item Can produce or classify text with deeper semantic understanding (e.g., referencing real-world scenarios).
+                \item Highly adaptable to domain-specific tasks (fine-tuning, prompt engineering).
+            \end{itemize}
+        \item \textbf{Economics Angle:}
+            \begin{itemize}
+                \item Detailed policy tones, agent heterogeneity, paragraph-level analysis for 10-Ks, etc.
+                \item \emph{Generative capability}: scenario analysis or simulation in narrative form.
+            \end{itemize}
+        \item \textbf{Next Steps:} 
+            \begin{itemize}
+                \item Implementation details (API usage, fine-tuning) in upcoming sections.
+                \item Validation / interpretability (attention weights, ex-post correlation with markets).
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+%------------------------------------------------%
+
+
+
+\end{document}

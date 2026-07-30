@@ -1,0 +1,959 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[twoside,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{epstopdf}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{babel}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\setcounter{MaxMatrixCols}{10}
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+\newtheorem{proposition}{Proposition}
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+\makeatother
+
+\begin{document}
+\title{Quant Macro w/ Machine Learning\\
+16: Asset Pricing Foundations}
+\author{Zhigang Feng}
+\date{\today}
+
+\makebeamertitle
+
+% ==========================================
+% PART 1: FOUNDATIONS (Restored Full Content)
+% ==========================================
+
+\section{Introduction}
+
+\begin{frame}
+\frametitle{Asset Pricing: The Beginning}
+\begin{itemize}
+\item \textbf{Irving Fisher (1906): The Nature of Capital and Income}
+\begin{itemize}
+\item The price of a stock is the sum of expected discounted dividends multiplied by a "measure of caution".
+\item Fisher suggested a coefficient of caution around 0.9.
+\end{itemize}
+\item \textbf{The Core Idea:}
+\begin{itemize}
+\item Asset prices reflect not just the \textit{amount} of cash flow, but the \textit{state} in which it is received.
+\item A dollar in a recession is worth more than a dollar in a boom.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{An Illustrative Example}
+
+\begin{frame}
+\frametitle{Basic Setup}
+\begin{itemize}
+\item Suppose each period there are two possible realizations of the world: \textbf{Boom} or \textbf{Recession}.
+\item Probabilities are equal: $\text{Prob(Boom)} = 0.5$, $\text{Prob(Recession)} = 0.5$.
+\item Interest rate is $10\%$.
+\end{itemize}
+\vspace{0.5cm}
+\begin{center}
+\textbf{Future Cash Flows of Two Assets}
+\begin{tabular}{lccc}
+\toprule
+ & Boom & Recession & Expected Cash Flow \\
+\midrule
+Asset S & 16 & 6 & 11 \\
+Asset B & 11 & 11 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}
+\frametitle{Naive vs. Risk-Adjusted Pricing}
+\begin{itemize}
+\item \textbf{Naive Expected Present Value:}
+\[
+p_{s}=0.5 \cdot \frac{16}{1.1}+0.5 \cdot \frac{6}{1.1}=10 \quad ; \quad p_{b}=0.5 \cdot \frac{11}{1.1}+0.5 \cdot \frac{11}{1.1}=10
+\]
+\item \textbf{The Issue:}
+\begin{itemize}
+\item Everyone agrees Asset S is more "risky".
+\item If both sell for 10, no one buys Asset S.
+\item To compensate for risk, $p_s$ must be lower (implying a higher return).
+\end{itemize}
+\item \textbf{Stochastic Discounting} gives us this fairness.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Stochastic Discounting}
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+ & Boom & Recession &  \\
+\midrule
+Discount using interest rate & 0.9 & 0.9 &  \\
+\textbf{Stochastic discount factor ($m$)} & \textbf{0.8} & \textbf{1.0} & \begin{tabular}{l} \textit{Lower price} \\ \textit{means higher return} \end{tabular} \\
+\midrule
+$p_{s}=0.5 \cdot 16 \cdot 0.8+0.5 \cdot 6 \cdot 1=\mathbf{9.4}$ &  &  &  \\
+$p_{b}=0.5 \cdot 11 \cdot 0.8+0.5 \cdot 11 \cdot 1=\mathbf{10}$ &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.2cm}
+\begin{itemize}
+\item Expected gross return of S $= 11 / 9.4 = \mathbf{1.17}$.
+\item Expected gross return of B $= 11 / 10 = \mathbf{1.10}$.
+\item \textit{Interpretation:} The market penalizes the asset that pays off in the "Boom" (when you don't need money as much) by discounting those flows more heavily ($0.8$ vs $1.0$).
+\end{itemize}
+\end{frame}
+
+\section{Arrow-Debreu Securities}
+
+\begin{frame}
+\frametitle{Arrow-Debreu Securities}
+\begin{itemize}
+\item \textbf{Definition:} Also called \textit{State-Contingent Claims}.
+\item These are the fundamental building blocks of all assets.
+\item \textbf{Type H (High/Boom) Security:}
+\begin{itemize}
+\item Pays \textbf{1 unit} of consumption good at date 1 if state H is realized.
+\item Pays \textbf{0} otherwise.
+\end{itemize}
+\item \textbf{Type L (Low/Recession) Security:}
+\begin{itemize}
+\item Pays \textbf{1 unit} of consumption good at date 1 if state L is realized.
+\item Pays \textbf{0} otherwise.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Replicating Portfolio: The Intuition}
+\begin{itemize}
+\item Any complex asset is just a "bundle" of Arrow-Debreu (A-D) securities.
+\item \textbf{Stock of Company ABC:}
+\begin{itemize}
+\item Pays 2 in Boom, -1 in Recession.
+\item This payoff can be \textit{replicated} by holding:
+\begin{itemize}
+\item \textbf{2} units of Type H A-D security.
+\item \textbf{-1} unit of Type L A-D security.
+\end{itemize}
+\end{itemize}
+\item \textbf{Law of One Price:}
+\begin{itemize}
+\item If two assets have identical payoffs in all states, they must have the same price.
+\item Therefore:
+\[
+q^{\text{stock ABC}} = 2 \times q^{H} + (-1) \times q^{L}
+\]
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Pricing the Risk-Free Bond via A-D}
+\begin{itemize}
+\item \textbf{Risk-Free Bond:}
+\begin{itemize}
+\item Pays 1 in Boom, 1 in Recession.
+\end{itemize}
+\item \textbf{Replication:}
+\begin{itemize}
+\item Buy \textbf{1} unit of Type H security.
+\item Buy \textbf{1} unit of Type L security.
+\end{itemize}
+\item \textbf{Price:}
+\[
+q^{\text{bond}} = 1 \times q^{H} + 1 \times q^{L}
+\]
+\item \textit{Intuition:} If we know the prices of the "atomic" states ($q^H, q^L$), we can price \textit{any} asset by simply summing up the cost of its constituent parts.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{No-Arbitrage Pricing}
+\begin{itemize}
+\item \textbf{General Principle:}
+\begin{itemize}
+\item If the price of a complete set of A-D securities ($q^H, q^L$) is known, we can price any security.
+\item The weight on every type of A-D security equals the payoff at that state.
+\end{itemize}
+\item Let random variable $d$ denote the payoff:
+\[
+d\left(y_{1}\right)= \begin{cases}d_{H} & \text { if } y_{1}=H \\ d_{L} & \text { if } y_{1}=L\end{cases}
+\]
+\item \textbf{State Price Vector:} $(q^H, q^L)$.
+\item \textbf{Pricing Formula:}
+\[
+q = q^{H} d_{H} + q^{L} d_{L}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{From State Prices to Stochastic Discount Factors}
+\begin{itemize}
+\item We can rewrite the state prices in terms of probabilities $\alpha$ and $(1-\alpha)$:
+\[
+m_{H}=\frac{q^{H}}{\alpha} \quad m_{L}=\frac{q^{L}}{1-\alpha}
+\]
+\item This allows us to express price as an \textbf{expected value}:
+\[
+\begin{aligned}
+q &= q^{H} d_{H}+q^{L} d_{L} \\
+p &= \alpha \cdot m_{H} d_{H}+(1-\alpha) \cdot m_{L} d_{L} \\
+p &= E[m \cdot d]
+\end{aligned}
+\]
+\item Here, $m$ is the \textbf{Stochastic Discount Factor (SDF)}.
+\end{itemize}
+\end{frame}
+
+\section{Household Optimization}
+
+\begin{frame}
+\frametitle{Household's Problem}
+\begin{itemize}
+\item How are these state prices ($q^H, q^L$) determined in equilibrium?
+\item \textbf{Maximization Problem:}
+\[
+\max _{c_{0}, c_{1 H}, c_{1 L}} u\left(c_{0}\right)+\beta \alpha u\left(c_{1 H}\right)+\beta(1-\alpha) u\left(c_{1 L}\right)
+\]
+\item \textbf{Budget Constraint:}
+\[
+p_{0} c_{0}+p_{1 H} c_{1 H}+p_{1 L} c_{1 L}=p_{0} y_{0}+p_{1 H} H+p_{1 L} L
+\]
+\item Here, $p_{1H}$ and $p_{1L}$ correspond exactly to our A-D prices $q^H$ and $q^L$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{First Order Conditions}
+\begin{itemize}
+\item Taking FOCs with respect to consumption in each state:
+\[
+\text{(1)} \quad p_{1 H}=\frac{\alpha \beta u^{\prime}\left(c_{1 H}\right)}{u^{\prime}\left(c_{0}\right)}
+\]
+\[
+\text{(2)} \quad p_{1 L}=\frac{(1-\alpha) \beta u^{\prime}\left(c_{1 L}\right)}{u^{\prime}\left(c_{0}\right)}
+\]
+\item At equilibrium, consumption equals endowment ($c = y$).
+\item \textbf{Link to SDF:}
+\[
+m_H = \frac{p_{1H}}{\alpha} = \frac{\beta u'(c_{1H})}{u'(c_0)}
+\]
+\item The SDF is simply the \textbf{Marginal Rate of Substitution (MRS)} between today and the future state.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Kindergarten Version Summary}
+\begin{itemize}
+\item \textbf{Environment:}
+\begin{itemize}
+\item Two-period endowment economy.
+\item $y_1 \in \{H, L\}$ with probability $\alpha$ and $1-\alpha$.
+\item Preferences: $E_0[u(c_0) + \beta u(c_1)]$.
+\end{itemize}
+\item \textbf{Equilibrium:}
+\begin{itemize}
+\item Price of A-D securities ($q^H, q^L$) are determined by the scarcity of consumption in that state.
+\item If state $L$ is a recession (low $y_L$), then $u'(c_{1L})$ is high.
+\item This makes $q^L$ high $\rightarrow$ Insurance against recession is expensive.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{The Lucas Tree Model}
+
+\begin{frame}
+\frametitle{Asset-pricing model a la Lucas}
+
+\begin{itemize}
+\item Representative household with preference:
+\[
+E_{0} \sum_{t=0}^{\infty} \beta^{t} u(c_{t})
+\]
+\item \textbf{State of nature:} $s_t$ follows an $n$-state Markov chain with transition probability $\pi(s_{t+1} | s_t)$.
+\item \textbf{Endowment economy:} Output $y_t$ is non-storable and depends only on the current state: $y_t = y(s_t)$.
+\item The economy starts after the realization of the initial state, $s_0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Notation: Event History}
+\begin{itemize}
+\item \textbf{Event history:} $s^t = \{s_0, s_1, \dots, s_t\}$.
+\item This represents the specific path the economy has taken up to time $t$.
+\item The number of possible paths at time $t$ is $n^t$ (increases exponentially).
+\item \textbf{Probability of history $s^t$:}
+\[
+\mu_{\mathrm{t}}\left(\mathrm{s}^{\mathrm{t}} \mid \mathrm{s}_{0}\right)=\pi\left(\mathrm{s}_{\mathrm{t}} \mid \mathrm{s}_{\mathrm{t}-1}\right) \times \cdots \times \pi\left(\mathrm{s}_{1} \mid \mathrm{s}_{0}\right)
+\]
+\item Consumption is indexed by both time and history: $c_t(s^t)$.
+\end{itemize}
+\end{frame}
+
+\section{Time-0 Trading}
+
+\begin{frame}
+\frametitle{Time 0 Trading with Complete Markets}
+\begin{itemize}
+\item \textbf{Complete Markets:} A complete set of Arrow-Debreu (A-D) securities exists.
+\item A type $s^t$ A-D security pays 1 unit of consumption \textit{only} at date $t$ if history $s^t$ occurs. It pays 0 otherwise.
+\item Buying one unit of type $s^t$ security is equivalent to buying one unit of future consumption $c_t(s^t)$.
+\item \textbf{Result:} All trading happens at $t=0$. The household faces a \textit{single} budget constraint.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Household Problem (Time 0)}
+\begin{itemize}
+\item The household maximizes expected utility over all possible histories:
+\[
+\max _{c_{t}\left(s^{t}\right)} \sum_{t=0}^{\infty} \sum_{s^{t}} \beta^{t} u\left(c_{t}\left(s^{t}\right)\right) \mu\left(s^{t} \mid s_{0}\right)
+\]
+\item Subject to the time-0 budget constraint:
+\[
+\sum_{t=0}^{\infty} \sum_{s^{t}} q_{t}^{0}\left(s^{t}, s_{0}\right) c_{t}\left(s^{t}\right) \leq \sum_{t=0}^{\infty} \sum_{s^{t}} q_{t}^{0}\left(s^{t}, s_{0}\right) y\left(s_{t}\right)
+\]
+\item $q_t^0(s^t, s_0)$ is the price at time 0 of one unit of consumption at $(t, s^t)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Competitive Equilibrium}
+\begin{itemize}
+\item \textbf{Definition:} A competitive equilibrium is a sequence of prices $\{q_{t}^{0}\}$ and consumption $\{c_{t}\}$ such that:
+\begin{enumerate}
+    \item Given prices, the consumption sequence solves the household's problem.
+    \item Markets clear:
+    \[
+    c_{t}(s^{t}) = y(s_{t}) \quad \text{for all } s^t, \text{ for all } t
+    \]
+\end{enumerate}
+\item \textbf{Equilibrium Prices:} From the FOCs, we find the specific price for every state/date:
+\[
+q_{t}^{0}\left(s^{t}, s_{0}\right)=\frac{\beta^{t} u^{\prime}\left(y\left(s_{t}\right)\right) \mu\left(s^{t} \mid s_{0}\right)}{u^{\prime}\left(y\left(s_{0}\right)\right)}
+\]
+\end{itemize}
+\end{frame}
+
+\section{Asset Pricing Mechanics}
+
+\begin{frame}
+\frametitle{Pricing Arbitrary Securities}
+\begin{itemize}
+\item A security is defined as a claim to a stream of random cash flows: $\{d_t(s^t)\}_{t=0}^{\infty}$.
+\item \textbf{Replication:} The cash flows can be replicated by a portfolio of A-D securities.
+\item \textbf{Law of One Price:} The price of the security must equal the cost of the replicating portfolio.
+\item \textbf{Pricing Formula:}
+\[
+p_{0} = \sum_{t=1}^{\infty} \sum_{s^{t}} q_{t}^{0}(s^{t}, s_{0}) d_{t}(s^{t})
+\]
+\[
+p_{0} = E_{0} \sum_{t=1}^{\infty} \frac{\beta^{t} u^{\prime}\left(c_{t}\right)}{u^{\prime}\left(c_{0}\right)} d_{t}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Price at Arbitrary Date $t$}
+\begin{itemize}
+\item We can define the price of a consumption claim for date $t+j$ looking forward from date $t$:
+\[
+q_{t+j}^{t}\left(s^{t+j}, s^{t}\right) = \beta^{j} \frac{u^{\prime}\left(c_{t+j}\left(s^{t+j}\right)\right)}{u^{\prime}\left(c_{t}\left(s^{t}\right)\right)} \mu\left(s^{t+j} \mid s^{t}\right)
+\]
+\item \textbf{One period ahead price (Pricing Kernel):}
+\[
+q_{t+1}^{t}\left(s^{t+1}, s^{t}\right) = \beta \frac{u^{\prime}\left(c_{t+1}\right)}{u^{\prime}\left(c_{t}\right)} \mu\left(s^{t+1} \mid s^{t}\right)
+\]
+\item \textbf{Intuition:} The price of future consumption is high if:
+\begin{enumerate}
+    \item Households are impatient (high $\beta$ needed).
+    \item Future consumption is scarce relative to today ($u'(c_{t+1}) > u'(c_t)$).
+    \item The probability of that state $\mu$ is high.
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+\section{Recursive Formulation}
+
+\begin{frame}
+\frametitle{Time Invariant Asset Prices}
+\begin{itemize}
+\item In equilibrium, $c_t = y(s_t)$.
+\item Since $y(s_t)$ is Markovian, the Stochastic Discount Factor depends only on the current and next state:
+\[
+m_{t+1} = \frac{\beta u'(y(s_{t+1}))}{u'(y(s_t))} \implies m(s_t, s_{t+1})
+\]
+\item \textbf{Implication:} Asset prices are \textbf{time invariant}.
+\item The price depends only on the state $s$, not on the date $t$.
+\[
+p(s) = E \left[ m(s, s') (d(s') + p(s')) \mid s \right]
+\]
+\item This recursive structure is critical for computational solution methods.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Sequential Trading}
+\begin{itemize}
+\item \textbf{Alternative Market Structure:}
+\begin{itemize}
+\item Instead of trading everything at $t=0$, households trade \textit{sequentially} at each date.
+\item At each date/history, they trade a complete set of \textbf{one-period} Arrow securities.
+\end{itemize}
+\item \textbf{Arrow Security:} Pays 1 unit next period if state $s_{t+1}$ occurs, 0 otherwise.
+\item \textbf{Equivalence:}
+\begin{itemize}
+\item The "Sequential Trading" equilibrium with $\theta_0=0$ yields the \textbf{same} allocations and prices as the "Time-0" equilibrium.
+\item This allows us to solve the model recursively using Dynamic Programming (Bellman Equation).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{Economic Intuition}
+
+\begin{frame}
+\frametitle{The General Principle: Covariance is Key}
+
+\begin{itemize}
+\item Recall the general pricing formula:
+\[
+p_t = E_t [ m_{t+1} \cdot \text{Payoff}_{t+1} ]
+\]
+\item Using the definition of covariance ($E[XY] = E[X]E[Y] + \text{Cov}(X,Y)$):
+\[
+p_t = \underbrace{E_t[m_{t+1}]}_{\text{Price of Risk-Free Bond}} \cdot E_t[\text{Payoff}] + \underbrace{\text{Cov}_t(m_{t+1}, \text{Payoff})}_{\text{Risk Adjustment}}
+\]
+\item \textbf{Intuition:}
+\begin{itemize}
+    \item $m_{t+1} = \beta \frac{u'(c_{t+1})}{u'(c_t)}$ is \textbf{high} in bad times (Recession/Low $c$).
+    \item Assets that pay off well in bad times (positive covariance with $m$) are valuable $\rightarrow$ \textbf{Higher Price}.
+    \item Assets that pay off well in good times (negative covariance with $m$) are risky $\rightarrow$ \textbf{Lower Price} (Higher Return).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{1. Zero-Coupon Bonds (Risk-Free)}
+\begin{itemize}
+\item \textbf{Payoff:} 1 unit for sure.
+\item \textbf{Pricing:}
+\[
+p^{b1} = E_t \left[ \frac{\beta u'(c_{t+1})}{u'(c_t)} \cdot 1 \right] = E_t[m_{t+1}]
+\]
+\item \textbf{Intuition:}
+\begin{itemize}
+    \item There is no payoff uncertainty.
+    \item The price is purely determined by the expected marginal rate of substitution (intertemporal patience).
+    \item If households expect hard times ahead ($u'(c_{t+1})$ high), they want to save $\rightarrow$ Bond price rises $\rightarrow$ Interest rate falls.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{2. The Lucas Tree (Stocks)}
+\begin{itemize}
+\item \textbf{Payoff:} Endowment $y_{t+1}$. Note that in equilibrium $c_{t+1} = y_{t+1}$.
+\item \textbf{Correlation:} Payoff is perfectly \textbf{positively} correlated with consumption.
+\item \textbf{Pricing Mechanism:}
+\[
+\text{Cov}(m_{t+1}, y_{t+1}) < 0
+\]
+\begin{itemize}
+    \item When $y$ is high (Boom), $m$ is low (marginal utility is low).
+    \item When $y$ is low (Recession), $m$ is high.
+\end{itemize}
+\item \textbf{Intuition:}
+\begin{itemize}
+    \item The stock pays out the most when you least need it (marginal utility is low).
+    \item It provides no hedge against consumption risk.
+    \item \textbf{Result:} Price is discounted heavily $\rightarrow$ Low Price $\rightarrow$ High Expected Return (Equity Premium).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{3. Insurance}
+\begin{itemize}
+\item \textbf{Payoff:} 1 unit if $y_{t+1} < M$ (Recession), 0 otherwise.
+\item \textbf{Correlation:} Payoff is \textbf{negatively} correlated with consumption.
+\item \textbf{Pricing Mechanism:}
+\begin{itemize}
+    \item The asset pays exactly when consumption is scarce and marginal utility ($m$) is highest.
+    \item $\text{Cov}(m_{t+1}, \text{Payoff}) > 0$.
+\end{itemize}
+\item \textbf{Intuition:}
+\begin{itemize}
+    \item This asset acts as a hedge.
+    \item Investors are willing to pay a premium for it.
+    \item \textbf{Result:} Price is high relative to expected payoff $\rightarrow$ Expected return is \textit{lower} than the risk-free rate.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{4. The Gamble (Idiosyncratic Risk)}
+\begin{itemize}
+\item \textbf{Payoff:} 1 unit if Illini enters playoffs.
+\item \textbf{Independence:} The event is uncorrelated with the endowment process $y$.
+\[
+\text{Cov}_t(m_{t+1}, \text{Illini Success}) = 0
+\]
+\item \textbf{Pricing Mechanism:}
+\[
+p^g = E_t[m_{t+1}] \cdot E_t[1_{\text{Illini}}] = p^{b1} \cdot \epsilon
+\]
+\item \textbf{Intuition:}
+\begin{itemize}
+    \item The market does not reward risk that is uncorrelated with consumption (aggregate risk).
+    \item Diversifiable risk commands no risk premium.
+    \item \textbf{Result:} The expected return is equal to the risk-free rate.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Summary of Risk \& Return}
+\begin{itemize}
+\item \textbf{Excess Return formula:}
+\[
+E_{t}(R_{t+1}) - R_{t+1}^{f} = -\frac{\operatorname{Cov}_{t}\left[m_{t+1}, R_{t+1}\right]}{E_{t}\left[m_{t+1}\right]}
+\]
+\item \textbf{Ranking of Expected Returns:}
+\begin{enumerate}
+    \item \textbf{Stocks:} High positive correlation with $c$ $\rightarrow$ Highest Return.
+    \item \textbf{Gamble:} Zero correlation with $c$ $\rightarrow$ Risk-free Return.
+    \item \textbf{Bond:} Zero variance $\rightarrow$ Risk-free Return.
+    \item \textbf{Insurance:} Negative correlation with $c$ $\rightarrow$ Lowest Return (Negative Excess Return).
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+\section{Testing the C-CAPM Model}
+
+\begin{frame}
+\frametitle{Testing C-CAPM: The Setup}
+\begin{itemize}
+\item \textbf{Goal:} Evaluate if the Consumption-CAPM can quantitatively match historical asset returns.
+\item \textbf{Core Pricing Equation:}
+\[
+E_{t}[m_{t+1}R_{t+1}]=1
+\]
+where $m_{t+1} = \beta \frac{u'(c_{t+1})}{u'(c_t)}$.
+\item \textbf{Utility Function Specification:}
+\begin{itemize}
+    \item We typically assume Constant Relative Risk Aversion (CRRA) / Power Utility:
+    \[
+    u(c) = \frac{c^{1-\gamma}}{1-\gamma}, \quad \gamma > 0
+    \]
+    \item $\gamma$ is the coefficient of \textbf{Relative Risk Aversion (RRA)}.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+% ---------------------------------------------------------
+% Slide 1: Absolute Risk Aversion Definition
+% ---------------------------------------------------------
+\begin{frame}{Absolute Risk Aversion}
+    \begin{itemize}
+        \item \textbf{Definition:} Absolute Risk Aversion measures the specific dollar amount a consumer is willing to pay to avoid a fair bet.
+        \item Let $\pi(\epsilon, c)$ denote the \textbf{risk premium} (in dollars) a consumer pays to avoid a gamble of size $\epsilon$ when current consumption is $c$.
+        \item The \textbf{utility equivalence} condition is:
+        \begin{equation*}
+            u(c - \pi(\epsilon, c)) = 0.5 u(c + \epsilon) + 0.5 u(c - \epsilon)
+        \end{equation*}
+        \item This equation states that the utility of wealth minus the premium equals the expected utility of taking the gamble.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% Slide 2: CARA Utility Specification
+% ---------------------------------------------------------
+\begin{frame}{Constant Absolute Risk Aversion (CARA)}
+    \begin{itemize}
+        \item A utility function displays \textbf{CARA} if the measure of absolute risk aversion is constant:
+        \begin{equation*}
+            A(c) = -\frac{u''(c)}{u'(c)} = \gamma
+        \end{equation*}
+        \item This implies the specific utility form:
+        \begin{equation*}
+            u(c) = -e^{-\gamma c}
+        \end{equation*}
+        \item Under this specification, $\gamma$ represents the coefficient of absolute risk aversion.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% Slide 3: CARA Approximation and Intuition
+% ---------------------------------------------------------
+\begin{frame}{Quantifying the Price of Risk (CARA)}
+    \begin{itemize}
+        \item Using a second-order Taylor expansion (Arrow-Pratt approximation) around consumption $c$, the risk premium is:
+        \begin{equation*}
+            \pi(\epsilon, c) \approx \frac{1}{2} \epsilon^2 \gamma
+        \end{equation*}
+        \item \textbf{The Intuition:}
+        \begin{itemize}
+            \item $\epsilon^2$: Represents the variance (riskiness) of the gamble.
+            \item $\gamma$: The coefficient of Absolute Risk Aversion.
+        \end{itemize}
+        \item \textbf{Implication:} Notice that wealth $c$ is \textbf{absent} from the equation. A wealthy agent pays the exact same \textit{dollar amount} to avoid a risk as a poor agent.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% Slide 4: Constant Relative Risk Aversion (CRRA)
+% ---------------------------------------------------------
+\begin{frame}{Constant Relative Risk Aversion (CRRA)}
+    \begin{itemize}
+        \item The C-CAPM relies on Power Utility. Let $\rho(\epsilon, c)$ denote the \textbf{proportion} of consumption an agent pays to avoid a gamble of relative size $\epsilon$.
+        \item The utility equivalence is:
+        \begin{equation*}
+            u(c(1 - \rho)) = 0.5 u(c(1+\epsilon)) + 0.5 u(c(1-\epsilon))
+        \end{equation*}
+        \item \textbf{Power Utility Function:}
+        \begin{equation*}
+             u(c) = \begin{cases} \frac{c^{1-\gamma} - 1}{1-\gamma} & \text{if } \gamma > 0, \gamma \neq 1 \\ \ln(c) & \text{if } \gamma = 1 \end{cases}
+        \end{equation*}
+        \item Here, $\gamma$ is the coefficient of \textbf{relative} risk aversion.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% Slide 5: CRRA Approximation and Summary
+% ---------------------------------------------------------
+\begin{frame}{Quantifying the Price of Risk (CRRA)}
+    \begin{itemize}
+        \item Using the Taylor expansion for CRRA, the risk premium (as a fraction of wealth) is:
+        \begin{equation*}
+            \rho(\epsilon, c) \approx \frac{1}{2} \epsilon^2 \gamma
+        \end{equation*}
+        \item \textbf{Implication:} The agent pays a fixed \textit{percentage} of wealth to avoid risk. As wealth ($c$) grows, the dollar cost of safety increases proportionally.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    
+    \textbf{Summary Comparison:}
+    \begin{table}
+        \centering
+        \small
+        \begin{tabular}{lcc}
+            \toprule
+            & \textbf{CARA} & \textbf{CRRA} \\
+            \midrule
+            \textbf{Utility Form} & $-e^{-\gamma c}$ & $\frac{c^{1-\gamma}}{1-\gamma}$ \\
+            \textbf{Approximation} & $\pi \approx \frac{1}{2} \epsilon^2 \gamma$ & $\rho \approx \frac{1}{2} \epsilon^2 \gamma$ \\
+            \textbf{Interpretation} & Fixed Dollar Cost & Fixed \% Cost \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Historical Evidence: The Benchmark}
+\begin{table}
+\centering
+\caption{U.S. Equity Premium (Historical Data)}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Data Set} & \textbf{Stock Return} & \textbf{Risk-Free Rate} & \textbf{Equity Premium} \\
+ & (Real \%) & (Real \%) & (\%) \\
+\midrule
+1802-1998 (Siegel) & 7.0 & 2.9 & \textbf{4.1} \\
+1871-1999 (Shiller) & 6.99 & 1.74 & \textbf{5.75} \\
+1889-2000 (Mehra-Prescott) & 8.06 & 1.14 & \textbf{6.92} \\
+1926-2000 (Ibbotson) & 8.8 & 0.4 & \textbf{8.4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+\item \textbf{Key Fact:} The equity premium is consistently large (4\% - 8\%), while the risk-free rate is low ($\approx 1\%$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Calibration: The Strategy}
+\begin{itemize}
+\item \textbf{Calibration:} Pinning down model parameters using data moments.
+\item \textbf{Mehra and Prescott (1985):}
+\begin{itemize}
+    \item \textbf{Endowment process ($y_t = c_t$):} Calibrated to match US consumption growth.
+    \begin{itemize}
+        \item Mean growth $\mu = 0.018$ (1.8\%)
+        \item Standard deviation $\delta = 0.036$ (3.6\%)
+        \item Autocorrelation $\phi = -0.14$
+    \end{itemize}
+    \item \textbf{Preference parameters ($\beta, \gamma$):} "Free" parameters. We search for values that can reproduce the asset prices.
+\end{itemize}
+\item \textbf{Method:}
+\begin{enumerate}
+    \item Model consumption growth as a 2-state Markov chain.
+    \item Solve for equilibrium prices ($w_t = p_t/c_t$).
+    \item Compare model-implied returns to data.
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Calibration Results: The Puzzle}
+\begin{itemize}
+\item \textbf{Admissible Region:}
+\begin{itemize}
+    \item We assume reasonable parameters: $0 < \gamma < 10$ and $0.9 < \beta < 1$.
+\end{itemize}
+\item \textbf{The Findings:}
+\begin{enumerate}
+    \item \textbf{Equity Premium Puzzle:} The model generates a maximum equity premium of $\approx 0.35\%$ (using $\gamma=10$). The actual premium is $>6\%$.
+    \item \textbf{Risk-free Rate Puzzle:} To match the premium (by increasing $\gamma$), the model generates a risk-free rate that is far too high ($>4\%$).
+\end{enumerate}
+\item The standard C-CAPM cannot match both moments simultaneously with reasonable risk aversion.
+\end{itemize}
+\end{frame}
+
+% ==========================================
+% PART 2: THE TRANSITION (REFINED CONTENT BEGINS)
+% ==========================================
+\section{The Failure of Structural Models}
+
+\begin{frame}
+\frametitle{Analytical Insight (Hansen \& Singleton)}
+Assuming consumption growth and asset returns are jointly log-normal, the Euler equation yields:
+\begin{block}{The Equity Premium Puzzle}
+\[
+E[\ln R^e - \ln R^f] \approx \gamma \sigma_{ce}
+\]
+\end{block}
+\begin{itemize}
+\item \textbf{Data (1889-1978):} Premium $\approx 6\%$, Covariance $\sigma_{ce} \approx 0.0024$.
+\item \textbf{Implied Risk Aversion:} $\gamma \approx 25$.
+\item \textbf{Conclusion:} Consumption is too smooth to explain stock volatility. We cannot find a utility function $u(c)$ that fits the data plausibly.
+\end{itemize}
+\end{frame}
+
+% ==========================================
+% PART 3: THE EMPIRICAL PIVOT
+% ==========================================
+\section{The Empirical Pivot: From Factors to ML}
+
+\begin{frame}
+\frametitle{1. The First Response: Fama-French (1993)}
+If we cannot find the true utility function, can we find \textbf{proxy variables} that capture risk?
+\begin{itemize}
+    \item \textbf{The Model:} Linear Factor Model.
+    \[
+    E[r_{i,t+1}] = \beta_{i,MKT}\lambda_M + \beta_{i,SMB}\lambda_S + \beta_{i,HML}\lambda_V
+    \]
+    \item \textbf{The Shift:}
+    \begin{itemize}
+        \item \textit{From:} Macroeconomic data (Consumption).
+        \item \textit{To:} Firm Characteristics (Size, Book-to-Market).
+    \end{itemize}
+    \item \textbf{Assumption:} The relationship is \textbf{Linear} and \textbf{Sparse} (only 3 factors matter).
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{2. The Problem: The "Factor Zoo" (Cochrane, 2011)}
+\begin{itemize}
+    \item Since 1993, researchers have discovered hundreds of characteristics that predict returns (Momentum, Accruals, Investment, Volatility, etc.).
+    \item \textbf{The New Challenge:}
+    \begin{itemize}
+        \item We have $P > 300$ potential predictors.
+        \item Standard OLS regression fails when predictors ($P$) approach sample size ($T$).
+        \item \textit{Question:} How do we select the best variables? Are they independent? Do they interact?
+    \end{itemize}
+    \item \textbf{Enter Machine Learning:} A set of tools specifically designed to handle high-dimensional ($P$ is large) and non-linear data.
+\end{itemize}
+\end{frame}
+
+% ==========================================
+% PART 4: THE GKX FRAMEWORK
+% ==========================================
+\section{The General Prediction Model (Gu et al., 2020)}
+
+\begin{frame}
+\frametitle{Defining the Target: Excess Returns}
+In the GKX framework, we focus on predicting:
+\[
+r_{i,t+1} = R_{i,t+1} - R^f_t
+\]
+\begin{block}{Why Excess Returns? (The Intuition)}
+\begin{enumerate}
+    \item \textbf{Isolating Risk Compensation:} $R^f_t$ is the compensation for \textit{time} (patience). $r_{i,t+1}$ is the compensation for \textit{risk} (fear).
+    \item \textbf{The Zero Baseline:} If markets are perfectly efficient and risk-neutral, $E_t[r_{i,t+1}] = 0$.
+    \item \textbf{The Goal:} A non-zero prediction implies we have identified either a \textbf{Risk Premium} (rational) or a \textbf{Mispricing} (behavioral).
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Information Set (Gu et al., 2020)}
+
+\begin{itemize}
+    \item Unlike Fama-French (which used just 3 variables), GKX construct a massive information set $I_t$.
+    \item \textbf{The Predictor Vector ($z_{i,t}$):}
+    \[
+    z_{i,t} = \underbrace{c_{i,t}}_{\text{Stock Chars}} \otimes \underbrace{x_t}_{\text{Macro State}}
+    \]
+    \item \textbf{Components:}
+    \begin{itemize}
+        \item $c_{i,t}$ (94 variables): Momentum, Value, Liquidity...
+        \item $x_t$ (8 variables): Inflation, T-Bill rates...
+    \end{itemize}
+    \item \textbf{Interaction Logic:} This structure ($94 \times 8 \approx 900$ predictors) allows the model to learn context (e.g., Value anomaly vs. Inflation).
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Statistical Model: Neural Networks}
+
+\begin{itemize}
+    \item We treat asset pricing as a non-parametric prediction problem:
+    \[
+    r_{i,t+1} = g^*(z_{i,t}) + \epsilon_{i,t+1}
+    \]
+    \item \textbf{Hypothesis:} The true pricing kernel is highly non-linear.
+    \item \textbf{Method:} Neural Networks serve as "Universal Approximators" to find $g(\cdot)$ without assuming linearity.
+\end{itemize}
+\end{frame}
+
+% ==========================================
+% PART 5: THE EVIDENCE
+% ==========================================
+\section{Empirical Evidence: The Value of Complexity}
+
+\begin{frame}
+\frametitle{1. Predictive Accuracy ($R^2$)}
+Does non-linearity actually help predict returns?
+\begin{itemize}
+\item \textbf{Metric:} Out-of-Sample $R^2$ (monthly).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+Method & Out-of-Sample $R^2$ (\%) \\
+\midrule
+OLS-3 (Linear Baseline) & 0.16 \\
+Elastic Net (Linear + Selection) & 0.11 \\
+Random Forest (Non-linear) & 0.33 \\
+\textbf{Neural Network (NN3)} & \textbf{0.40} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item \textbf{Result:} Neural Networks more than double the predictive accuracy of linear models.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{2. Economic Magnitude (Sharpe Ratios)}
+
+
+[Image of efficient frontier and capital market line]
+
+\begin{itemize}
+\item \textbf{Strategy:} Long top decile / Short bottom decile.
+\end{itemize}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+    \begin{itemize}
+        \item Market (Buy-and-Hold): \textbf{0.51}
+        \item Fama-French Style (OLS-3): \textbf{0.83}
+        \item \textbf{Neural Network:} \textbf{2.45}
+    \end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+    \begin{alertblock}{Insight}
+    The "Efficient Market" boundary is much further out than linear models suggest. Investors using linear models are leaving significant alpha on the table.
+    \end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{3. Opening the Black Box: What Matters?}
+Which characteristics drive the Neural Network's predictions?
+\begin{enumerate}
+    \item \textbf{Price Trends (Dominant):}
+    \begin{itemize}
+        \item Short-term Reversal (1-month) \& Momentum (12-month).
+    \end{itemize}
+    \item \textbf{Liquidity \& Volatility:}
+    \begin{itemize}
+        \item Dollar Trading Volume, Idiosyncratic Volatility.
+    \end{itemize}
+    \item \textbf{Fundamentals (Surprising):}
+    \begin{itemize}
+        \item Accounting ratios (P/E, Dividends) are \textbf{less important} for monthly predictions.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+% ==========================================
+% PART 6: CONCLUSION
+% ==========================================
+\section{Summary: Progress and Open Questions}
+
+\begin{frame}
+\frametitle{Summary: Where do we stand?}
+\begin{itemize}
+    \item \textbf{Fundamental Questions:}
+    \begin{enumerate}
+        \item Is the asset pricing equation linear or non-linear?
+        \item Which of the 300+ factors are actually redundant?
+    \end{enumerate}
+
+    \item \textbf{Progress Made:}
+    \begin{enumerate}
+        \item \textbf{Non-linearity is king:} Returns are complex functions of characteristics.
+        \item \textbf{Consolidation:} ML compresses the "Factor Zoo" into a single efficient signal.
+    \end{enumerate}
+
+    \item \textbf{What is Left Unanswered?}
+    \begin{enumerate}
+        \item \textbf{The "Why":} Is this high Sharpe ratio due to hidden \textbf{Risk} (crash risk?) or \textbf{Mispricing}?
+        \item \textbf{Regime Change:} Will a Neural Net trained on 1980-2010 data work in a 2025 inflation regime?
+    \end{enumerate}
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,205 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\title{Word Embeddings \& Word2Vec}
+\subtitle{From Intuition to Mathematics}
+\author{Your Name}
+\institute{Your Institution}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% Slide 2: Overview
+\begin{frame}{Overview}
+\begin{itemize}
+    \item \textbf{Goal}: Represent words as dense vectors that capture semantic meaning
+    \item \textbf{Core Idea}: "You shall know a word by the company it keeps" (Distributional Hypothesis)
+    \item \textbf{Key Innovation}: Word2Vec's efficient training via negative sampling
+    \item \textbf{Applications}: Machine translation, search engines, chatbots
+\end{itemize}
+\end{frame}
+
+% Slide 3: Intuition
+\begin{frame}{Intuition Behind Word Embeddings}
+\begin{columns}
+    \column{0.6\textwidth}
+    \begin{itemize}
+        \item Words as points in space:
+        \begin{itemize}
+            \item Similar words cluster together
+            \item Relationships become vector arithmetic
+        \end{itemize}
+        \item Example analogy:
+        \begin{align*}
+            \text{king} - \text{man} + \text{woman} \approx \text{queen}
+        \end{align*}
+    \end{itemize}
+    
+    \column{0.4\textwidth}
+    \includegraphics[width=\textwidth]{word_vectors.png}
+\end{columns}
+\end{frame}
+
+% Slide 4: Skip-Gram Model (Revised)
+\begin{frame}{Skip-Gram Model Mathematics}
+\textbf{Objective}: Maximize probability of context words given target
+
+For target word $t$ and context $c$:
+\begin{align*}
+    P(c|t) &= \frac{\exp(\mathbf{v}_c^\top \mathbf{u}_t)}{\sum_{w\in V} \exp(\mathbf{v}_w^\top \mathbf{u}_t)}
+\end{align*}
+
+\begin{itemize}
+    \item $\mathbf{u}_t$: Target word's embedding vector
+    \item $\mathbf{v}_c$: Context word's embedding vector
+    \item $V$: Vocabulary (all words)
+    \item \textbf{Purpose}: Measures how likely context $c$ appears near target $t$
+\end{itemize}
+
+\textbf{Example}: For sentence "The quick brown fox jumps":
+\begin{itemize}
+    \item Target: "brown", Context: ["quick", "fox", "jumps"]
+    \item Maximize $P(\text{quick}|\text{brown})$, $P(\text{fox}|\text{brown})$, etc.
+\end{itemize}
+\end{frame}
+
+% Slide 5: Negative Sampling
+\begin{frame}{Negative Sampling: Making it Practical}
+\textbf{Problem}: Full softmax is computationally expensive
+
+\textbf{Solution}: Approximate with binary classification:
+\begin{align*}
+    J(\theta) = \log\sigma(\mathbf{v}_c^\top \mathbf{u}_t) + \sum_{k=1}^K \mathbb{E}_{n_k\sim P(w)}[\log\sigma(-\mathbf{v}_{n_k}^\top \mathbf{u}_t)]
+\end{align*}
+
+\begin{itemize}
+    \item $\sigma$: Sigmoid function $(1/(1+e^{-x}))$
+    \item First term: Maximize real context similarity
+    \item Second term: Minimize similarity to $K$ negative samples
+    \item Typical $K$: 5-25 negative samples
+\end{itemize}
+
+\textbf{Example}: For target "brown":
+\begin{itemize}
+    \item Positive: "quick", "fox", "jumps"
+    \item Negative: "pizza", "car", "government"
+\end{itemize}
+\end{frame}
+
+% Slide 6: Training Process
+\begin{frame}{Training Process}
+\begin{enumerate}
+    \item Initialize all vectors randomly
+    \item Slide window over corpus:
+    \begin{itemize}
+        \item Window size = 5: 2 words left + 2 right + target
+    \end{itemize}
+    \item For each (target, context) pair:
+    \begin{itemize}
+        \item Update $\mathbf{u}_t$, $\mathbf{v}_c$, and $\mathbf{v}_{n_k}$
+    \end{itemize}
+    \item Repeat for multiple epochs
+\end{enumerate}
+
+\textbf{Update Rule} (for single pair):
+\begin{align*}
+    \mathbf{u}_t &:= \mathbf{u}_t + \alpha(\sigma(-\mathbf{v}_c^\top \mathbf{u}_t)\mathbf{v}_c) \\
+    \mathbf{v}_c &:= \mathbf{v}_c + \alpha(\sigma(-\mathbf{v}_c^\top \mathbf{u}_t)\mathbf{u}_t)
+\end{align*}
+$\alpha$ = learning rate
+\end{frame}
+
+% Slide 7: Key Properties
+\begin{frame}{Learned Properties}
+\begin{itemize}
+    \item \textbf{Semantic Relationships}:
+    \begin{itemize}
+        \item vec("dog") - vec("puppy") $\approx$ vec("cat") - vec("kitten")
+    \end{itemize}
+    
+    \item \textbf{Syntactic Patterns}:
+    \begin{itemize}
+        \item vec("quick") - vec("quickly") $\approx$ vec("slow") - vec("slowly")
+    \end{itemize}
+    
+    \item \textbf{Cross-Lingual Patterns}:
+    \begin{itemize}
+        \item vec("dog") in English $\approx$ vec("perro") in Spanish
+    \end{itemize}
+\end{itemize}
+
+\textbf{Emergent Property}: Vector directions encode relationships:
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Relationship} & \textbf{Example} \\
+\hline
+Gender & king - man + woman = queen \\
+Plurality & apple - apples + oranges = orange \\
+Tense & walk - walked + ran = run \\
+\hline
+\end{tabular}
+\end{center}
+\end{frame}
+
+% Slide 8: Limitations
+\begin{frame}{Limitations \& Considerations}
+\begin{itemize}
+    \item \textbf{Static Representations}:
+    \begin{itemize}
+        \item Cannot handle polysemy ("bank" as river vs financial)
+    \end{itemize}
+    
+    \item \textbf{Bias Amplification}:
+    \begin{itemize}
+        \item vec("doctor") - vec("nurse") $\approx$ vec("man") - vec("woman")
+    \end{itemize}
+    
+    \item \textbf{Rare Words}:
+    \begin{itemize}
+        \item Poor representations for low-frequency words
+    \end{itemize}
+    
+    \item \textbf{Context Insensitivity}:
+    \begin{itemize}
+        \item Same vector used for all contexts of a word
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Slide 9: Applications
+\begin{frame}{Practical Applications}
+\begin{itemize}
+    \item \textbf{Semantic Search}:
+    \begin{itemize}
+        \item Find "canine" documents when searching for "dog"
+    \end{itemize}
+    
+    \item \textbf{Recommendation Systems}:
+    \begin{itemize}
+        \item "Users who liked Hamlet might enjoy Macbeth"
+    \end{itemize}
+    
+    \item \textbf{Text Classification}:
+    \begin{itemize}
+        \item Average word vectors as document representations
+    \end{itemize}
+    
+    \item \textbf{Machine Translation}:
+    \begin{itemize}
+        \item Cross-lingual vector space alignment
+    \end{itemize}
+\end{itemize}
+
+\begin{block}{Modern Evolution}
+Transformer models (BERT, GPT) build on these ideas with dynamic contextual embeddings
+\end{block}
+\end{frame}
+
+\end{document}

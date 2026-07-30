@@ -1,0 +1,2263 @@
+%% Quantitative Macroeconomics w/ AI and ML - Lecture: Programming Basics for Economists
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{ae,aecompl}
+\usepackage{amssymb,amsmath,amstext}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% --------------------------------------------------
+% Listings: Python syntax highlighting
+% --------------------------------------------------
+\definecolor{codegray}{RGB}{230,230,230}
+\definecolor{codeblue}{RGB}{0,0,160}
+\definecolor{codegreen}{RGB}{0,120,0}
+\definecolor{codered}{RGB}{160,0,0}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codered},
+    frame=single,
+    framerule=0.3pt,
+    rulecolor=\color{codegray},
+    backgroundcolor=\color{codegray!15},
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+% --------------------------------------------------
+% Beamer theme & colors
+% --------------------------------------------------
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+\definecolor{RedTitle}{RGB}{0,0,200}
+
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamercolor{title}{fg=RedTitle}
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Footer with slide numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+\title{Quantitative Macroeconomics w/ AI and ML\\
+Lec. 3: Programming Basics for Economists}
+\author{Zhigang Feng}
+\date{Dec., 2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+%===========================================================
+% SECTION 0: OVERVIEW
+%===========================================================
+\section{Overview}
+
+\begin{frame}
+\frametitle{Today's Goal}
+
+By the end of this lecture, you should be able to:
+\begin{itemize}
+    \item Understand the \textbf{Research Architect approach}: directing AI tools to implement economic models
+    \item Master \textbf{AI-assisted coding workflow}:
+    \begin{itemize}
+        \item start with stripped-down versions,
+        \item iteratively add complexity,
+        \item validate at each step.
+    \end{itemize}
+    \item Understand the \textbf{economist's tech stack}: OS, Python, IDEs, libraries, and AI assistants (Cursor/Claude).
+    \item Read and write basic \textbf{Python} code:
+    \begin{itemize}
+        \item data types, lists, dictionaries, loops, functions, classes.
+    \end{itemize}
+    \item Follow a typical \textbf{data science workflow}:
+    \begin{itemize}
+        \item download, clean, save, and visualize data (e.g., FRED GDP series).
+    \end{itemize}
+    \item Get a \textbf{first flavor} of \textbf{PyTorch} and the ML workflow:
+    \begin{itemize}
+        \item tiny neural net: predict next-quarter GDP growth from last 4 quarters.
+        \item ML theory is next lecture; today is about \emph{how the code fits together}.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%===========================================================
+% SECTION 1: AI-ASSISTED CODING FOR QUANT MACRO
+%===========================================================
+\section{AI-Assisted Coding: The Research Architect Approach}
+
+\begin{frame}
+\frametitle{Rethinking the Economist's Role in the AI Era}
+
+\textbf{From Coder to Research Architect}
+
+\begin{itemize}
+    \item \textbf{Traditional approach}:
+    \begin{itemize}
+        \item Economist writes every line of code
+        \item Focus: syntax, debugging, implementation details
+        \item Bottleneck: coding speed and expertise
+    \end{itemize}
+    \item \textbf{AI-era approach}:
+    \begin{itemize}
+        \item AI handles code implementation
+        \item Economist focuses on: \textbf{design}, \textbf{validation}, \textbf{economic safeguarding}
+        \item Competitive advantage: critical thinking, not syntax mastery
+    \end{itemize}
+\end{itemize}
+
+\begin{block}{Core Philosophy}
+Your value lies in understanding \textbf{what} to build and \textbf{why}, directing AI tools strategically, and rigorously auditing outputs for both technical correctness and economic sensibility.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Research Architect's Skill Set}
+
+As a Research Architect, you need three core capabilities:
+
+\begin{enumerate}
+    \item \textbf{Algorithm Design}:
+    \begin{itemize}
+        \item Translate economic theory into computational steps
+        \item Understand convergence, stability, computational complexity
+        \item Know when to use DP vs. perturbation vs. projection vs. deep learning
+    \end{itemize}
+    
+    \item \textbf{Strategic AI Direction}:
+    \begin{itemize}
+        \item Formulate clear prompts and problem specifications
+        \item Guide AI iteratively from simple to complex
+        \item Recognize when AI output is on/off track
+    \end{itemize}
+    
+    \item \textbf{Critical Validation}:
+    \begin{itemize}
+        \item \textbf{Technical audit}: Does the code do what it claims?
+        \item \textbf{Economic audit}: Are results sensible given theory?
+        \item Spot numerical instabilities, convergence failures, nonsensical equilibria
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{AI Coding Assistants: The Landscape}
+
+\textbf{Modern AI tools fall into three categories:}
+
+\begin{columns}
+\begin{column}{0.32\textwidth}
+\textbf{1. Chatbox Interfaces}
+\begin{itemize}
+    \item ChatGPT
+    \item Claude
+    \item Perplexity
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Use for:}
+\begin{itemize}
+    \item Conceptual questions
+    \item Algorithm design
+    \item Debugging help
+    \item Code explanations
+\end{itemize}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\textbf{2. IDE-Integrated}
+\begin{itemize}
+    \item \textbf{GitHub Copilot}
+    \item \textbf{Cursor}
+    \item Codeium
+    \item Tabnine
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Use for:}
+\begin{itemize}
+    \item Real-time code completion
+    \item In-context suggestions
+    \item Inline refactoring
+    \item Local file awareness
+\end{itemize}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\textbf{3. Autonomous Agents}
+\begin{itemize}
+    \item \textbf{Claude Code}
+    \item Aider
+    \item Devin
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Use for:}
+\begin{itemize}
+    \item Multi-file refactoring
+    \item Complex implementations
+    \item Testing \& debugging
+    \item Project scaffolding
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{block}{Recommendation for this course}
+\textbf{Primary}: Cursor (IDE integration) + Claude (chatbox)\\
+\textbf{Advanced}: Claude Code (autonomous coding)
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool Deep Dive 1: Cursor}
+
+\textbf{Cursor = VS Code + Deep AI Integration}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Key Features:}
+\begin{enumerate}
+    \item \textbf{Inline completions}:
+    \begin{itemize}
+        \item Tab to accept suggestions
+        \item Learns from your codebase
+    \end{itemize}
+    
+    \item \textbf{Chat panel} (\texttt{Cmd/Ctrl+L}):
+    \begin{itemize}
+        \item Ask questions with full context
+        \item Reference specific files: \texttt{@filename}
+        \item Multi-turn conversations
+    \end{itemize}
+    
+    \item \textbf{Composer} (\texttt{Cmd/Ctrl+I}):
+    \begin{itemize}
+        \item Edit across multiple files
+        \item Apply changes with preview
+    \end{itemize}
+    
+    \item \textbf{Cmd+K}: Quick inline edits
+\end{enumerate}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Workflow Example:}
+
+\small
+\textbf{Step 1}: Open chat, describe model\\
+\texttt{> I'm solving a consumption-savings problem\\
+> with CRRA utility. Help me structure the code.}
+
+\textbf{Step 2}: Iterate on algorithm\\
+\texttt{> The value function iteration isn't converging.\\
+> Check the Bellman operator implementation.}
+
+\textbf{Step 3}: Reference files\\
+\texttt{> Look at @model.py and @solver.py.\\
+> Why is the policy function non-monotonic?}
+
+\textbf{Step 4}: Apply fixes\\
+\texttt{> Update the interpolation to use cubic splines\\
+> instead of linear.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool Deep Dive 2: Claude (Chatbox)}
+
+\textbf{Claude.ai: Conversational AI for Research}
+
+\begin{itemize}
+    \item \textbf{Strengths}:
+    \begin{itemize}
+        \item Long context window ($\sim$200k tokens) --- entire papers + code
+        \item Strong reasoning about economic theory
+        \item Can analyze complex algorithms step-by-step
+        \item Artifacts feature: interactive code/visualizations
+    \end{itemize}
+    
+    \item \textbf{Ideal use cases}:
+    \begin{enumerate}
+        \item \textbf{Algorithm design}: ``How should I discretize the state space for a heterogeneous agent model?''
+        \item \textbf{Debugging}: Paste error + full code, get detailed diagnosis
+        \item \textbf{Literature connection}: ``How does this relate to Krusell-Smith (1998)?''
+        \item \textbf{Code review}: ``Check this VFI implementation for numerical issues''
+    \end{enumerate}
+    
+    \item \textbf{Best practices}:
+    \begin{itemize}
+        \item Upload related papers as PDFs
+        \item Provide economic context, not just code
+        \item Ask for explanations in economic terms
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool Deep Dive 3: Claude Code (Autonomous Agent)}
+
+\textbf{Claude Code: Terminal-Based Agentic Coding}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{What it does:}
+\begin{itemize}
+    \item Operates from command line
+    \item Can:
+    \begin{itemize}
+        \item Read/write multiple files
+        \item Run code and observe errors
+        \item Search documentation
+        \item Install packages
+        \item Debug iteratively
+    \end{itemize}
+    \item Works across entire projects
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{When to use:}
+\begin{itemize}
+    \item Complex refactoring
+    \item Converting MATLAB → Python
+    \item Implementing algorithms from papers
+    \item Setting up project structure
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Example session:}
+
+\small
+\texttt{\$ claude-code}\\
+\texttt{> Implement the Krusell-Smith (1998) algorithm\\
+> with the following specs: [paste details]}
+
+\vspace{0.2cm}
+Claude Code will:
+\begin{enumerate}
+    \item Create file structure
+    \item Implement state-space discretization
+    \item Code VFI loops
+    \item Add forecasting rules
+    \item Test convergence
+    \item Debug errors autonomously
+\end{enumerate}
+
+\vspace{0.2cm}
+You review and validate at each stage.
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+\begin{block}{Key difference from Cursor}
+Cursor assists \emph{you} writing code. Claude Code \emph{writes code autonomously} based on your specifications.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Iterative Development Method: Overview}
+
+\textbf{Core Principle}: Start simple, grow complexity systematically
+
+\begin{enumerate}
+    \item \textbf{Stripped-down version}:
+    \begin{itemize}
+        \item Simplest possible model that captures core mechanism
+        \item Example: deterministic, finite horizon, few grid points
+    \end{itemize}
+    
+    \item \textbf{Algorithm design}:
+    \begin{itemize}
+        \item Write pseudocode with AI
+        \item Map economic problem → computational steps
+        \item Identify convergence criteria, tolerance levels
+    \end{itemize}
+    
+    \item \textbf{Initial implementation}:
+    \begin{itemize}
+        \item Code the simple version, test thoroughly
+        \item Verify: analytical solutions, limiting cases
+    \end{itemize}
+    
+    \item \textbf{Iterative expansion}:
+    \begin{itemize}
+        \item Add one feature at a time
+        \item Update algorithm → update code → test → refine
+        \item Each step builds on validated foundation
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Step 1: Start with Stripped-Down Version}
+
+\textbf{Example: Optimal Consumption-Savings}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Full problem} (what you want):
+\begin{itemize}
+    \item Infinite horizon
+    \item Stochastic income
+    \item Borrowing constraints
+    \item Multiple asset types
+    \item Aggregate shocks
+\end{itemize}
+
+\vspace{0.3cm}
+\textcolor{red}{Too complex to start!}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Stripped version} (where you start):
+\begin{itemize}
+    \item \textbf{2 periods} (t=0, t=1)
+    \item \textbf{Deterministic} income
+    \item \textbf{No constraints}
+    \item \textbf{One asset}
+    \item \textbf{No uncertainty}
+\end{itemize}
+
+\vspace{0.3cm}
+\textcolor{blue}{Can solve analytically!}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{block}{Why this works}
+\begin{itemize}
+    \item Analytical solution provides validation benchmark
+    \item Isolates core mechanism: consumption smoothing
+    \item AI can implement correctly on first try
+    \item Builds your confidence in the setup
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Step 2: Design Algorithm with AI}
+
+\textbf{Prompt to AI (Cursor/Claude):}
+
+\small
+\begin{lstlisting}[style=pythonstyle, numbers=none]
+I want to solve a 2-period consumption-savings problem:
+- Period 0: Agent has income y0, chooses c0, saves a1 = y0 - c0
+- Period 1: Consumes everything: c1 = (1+r)*a1 + y1
+- Utility: u(c0) + beta * u(c1), where u(c) = c^(1-gamma)/(1-gamma)
+- Parameters: beta=0.96, r=0.04, gamma=2, y0=1, y1=1
+
+Help me write pseudocode for:
+1. Grid search over feasible c0 values
+2. Compute implied c1 for each c0
+3. Evaluate total utility
+4. Find c0 that maximizes utility
+\end{lstlisting}
+
+\vspace{0.3cm}
+\textbf{AI responds with algorithm:}
+\begin{enumerate}
+    \item Define parameter dictionary
+    \item Create grid: \texttt{c0\_grid = linspace(0.01, y0, 100)}
+    \item For each \texttt{c0}: compute \texttt{a1 = y0 - c0}, then \texttt{c1 = (1+r)*a1 + y1}
+    \item Compute \texttt{U = u(c0) + beta*u(c1)}
+    \item Return \texttt{c0\_optimal = argmax(U)}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Step 3: Implement and Test}
+
+\textbf{AI generates initial code:}
+
+\begin{lstlisting}[style=pythonstyle]
+import numpy as np
+
+def crra_utility(c, gamma):
+    return c**(1-gamma) / (1-gamma)
+
+def solve_two_period(beta=0.96, r=0.04, gamma=2, 
+                     y0=1, y1=1, n_grid=100):
+    c0_grid = np.linspace(0.01, y0, n_grid)
+    utility = np.zeros(n_grid)
+    
+    for i, c0 in enumerate(c0_grid):
+        a1 = y0 - c0
+        c1 = (1 + r) * a1 + y1
+        utility[i] = (crra_utility(c0, gamma) + 
+                      beta * crra_utility(c1, gamma))
+    
+    idx_max = np.argmax(utility)
+    return c0_grid[idx_max], utility[idx_max]
+
+c0_opt, U_max = solve_two_period()
+print(f"Optimal c0: {c0_opt:.4f}")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 3: Validate Against Theory}
+
+\textbf{You (Research Architect) verify:}
+
+\begin{enumerate}
+    \item \textbf{Analytical solution}:
+    \begin{itemize}
+        \item Euler equation: $c_0^{-\gamma} = \beta(1+r) \cdot c_1^{-\gamma}$
+        \item Budget: $c_0 + \frac{c_1}{1+r} = y_0 + \frac{y_1}{1+r}$
+        \item Solve by hand or symbolically
+    \end{itemize}
+    
+    \item \textbf{Compare numerical vs analytical}:
+    \begin{itemize}
+        \item If close ($<0.1\%$ difference) → code works
+        \item If far off → debugging needed
+    \end{itemize}
+    
+    \item \textbf{Economic checks}:
+    \begin{itemize}
+        \item Is $c_0 < y_0$? (Should save if $\beta(1+r) < 1$)
+        \item Does $c_0$ increase with $\beta$? (More patient → save more)
+        \item Does $c_0$ decrease with $\gamma$? (More risk-averse → smooth more)
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{This simple case becomes your ``seed'' for the full model.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Step 4: Iterative Expansion (The Growth Path)}
+
+\textbf{Progression from stripped-down to full model:}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Iteration} & \textbf{Add Feature} & \textbf{Validation Strategy} \\ \hline
+0 & 2-period deterministic & Analytical solution \\ \hline
+1 & Extend to T=10 periods & Backward induction by hand (T=3) \\ \hline
+2 & Infinite horizon (VFI) & Check convergence, compare to T=100 \\ \hline
+3 & Add income uncertainty & Verify E[income] = deterministic case \\ \hline
+4 & Borrowing constraint $a \geq 0$ & Check constraint binds for low income \\ \hline
+5 & Heterogeneous agents & Aggregate stats, wealth distribution \\ \hline
+6 & Aggregate shocks & Impulse responses, Krusell-Smith \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{At each step:}
+\begin{enumerate}
+    \item Update algorithm with AI
+    \item Modify code incrementally
+    \item Test new feature in isolation
+    \item Compare to previous iteration (turn off new feature, should match)
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Example Iteration: Adding Income Uncertainty}
+
+\textbf{Prompt to AI:}
+
+\small
+``We've validated the infinite-horizon deterministic model. Now add stochastic income:
+\begin{itemize}
+    \item Income takes 2 values: $y_L = 0.8$, $y_H = 1.2$
+    \item Transition matrix: $\Pi = \begin{bmatrix} 0.9 & 0.1 \\ 0.1 & 0.9 \end{bmatrix}$
+    \item Update Bellman: $V(a, y) = \max_c u(c) + \beta \sum_{y'} \Pi(y'|y) V(a', y')$
+\end{itemize}
+Help me:
+\begin{enumerate}
+    \item Expand state space to $(a, y)$ grid
+    \item Update VFI loop to handle expectation
+    \item Verify: if I set $\Pi = I$ (no transition), should match deterministic case
+\end{enumerate}''
+
+\vspace{0.3cm}
+\textbf{Your role}: 
+\begin{itemize}
+    \item Check AI doesn't break existing code
+    \item Verify $E[y] = 1$ (consistent with before)
+    \item Test limiting case: $\Pi = I \Rightarrow$ 2 separate deterministic problems
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Critical Validation: The Research Architect's Checklist}
+
+\textbf{For every iteration, verify:}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Technical Checks:}
+\begin{enumerate}
+    \item \textbf{Convergence}:
+    \begin{itemize}
+        \item VFI converges? What's the sup-norm?
+        \item Policy functions stabilize?
+    \end{itemize}
+    
+    \item \textbf{Numerical stability}:
+    \begin{itemize}
+        \item Check for NaNs, infinities
+        \item Grid fineness adequate?
+        \item Interpolation smooth?
+    \end{itemize}
+    
+    \item \textbf{Performance}:
+    \begin{itemize}
+        \item Runtime reasonable?
+        \item Can you afford finer grids?
+    \end{itemize}
+\end{enumerate}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Economic Checks:}
+\begin{enumerate}
+    \item \textbf{Sensibility}:
+    \begin{itemize}
+        \item Consumption $\in (0, \text{cash-on-hand})$?
+        \item Savings non-negative (if constrained)?
+    \end{itemize}
+    
+    \item \textbf{Comparative statics}:
+    \begin{itemize}
+        \item Higher $\beta \Rightarrow$ more savings?
+        \item Higher $\gamma \Rightarrow$ smoother consumption?
+    \end{itemize}
+    
+    \item \textbf{Limiting cases}:
+    \begin{itemize}
+        \item No uncertainty $\Rightarrow$ matches deterministic?
+        \item Zero borrowing limit $\Rightarrow$ matches natural debt limit?
+    \end{itemize}
+\end{enumerate}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{block}{Golden Rule}
+\textbf{AI writes the code. YOU validate the economics.}
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Advanced Technique: AI-Assisted Debugging}
+
+\textbf{When things go wrong (and they will):}
+
+\begin{enumerate}
+    \item \textbf{Provide full context to AI}:
+    \begin{itemize}
+        \item Entire code (or use \texttt{@file} in Cursor)
+        \item Full error traceback
+        \item What you expected vs. what happened
+        \item Recent changes you made
+    \end{itemize}
+    
+    \item \textbf{AI debugging workflow}:
+    \begin{itemize}
+        \item AI identifies likely bug location
+        \item Suggests diagnostic prints/plots
+        \item You run diagnostics, report back
+        \item Iterate until resolved
+    \end{itemize}
+    
+    \item \textbf{Common macro-specific bugs AI catches}:
+    \begin{itemize}
+        \item Index off-by-one in Bellman operator
+        \item Incorrect broadcasting in expectations
+        \item Mixing $(a, y)$ vs. $(y, a)$ grid ordering
+        \item Forgetting to update policy after VFI convergence
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Real Example: Debugging a VFI Loop}
+
+\textbf{Problem}: Policy function has strange discontinuities
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Your prompt to AI:}
+
+\small
+``My consumption policy function has weird jumps (see attached plot). The VFI converges (sup-norm $< 10^{-6}$), but $c(a)$ is non-monotonic. Here's the code [paste]. What's wrong?''
+
+\vspace{0.3cm}
+\textbf{AI response:}
+
+``I see the issue. In line 47, you're using \texttt{np.interp} which is linear interpolation. For CRRA utility with high curvature, this can cause kinks. Try:
+\begin{enumerate}
+    \item \texttt{scipy.interpolate.interp1d} with \texttt{kind='cubic'}
+    \item Or increase grid density near borrowing constraint
+\end{enumerate}
+Also, your grid spacing is uniform, but most action is near $a=0$. Use exponential spacing.''
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Your follow-up:}
+
+\small
+``Thanks! I switched to cubic. Now monotonic, but still a small kink at $a=0$. Expected?''
+
+\vspace{0.3cm}
+\textbf{AI:}
+
+``Yes, that's the borrowing constraint binding. The Euler equation has a discontinuous derivative there. You can verify: plot $c'(a)$ — it should jump at $a=0$. This is correct economics, not a bug.''
+
+\vspace{0.3cm}
+\textbf{Outcome:}
+
+You learned:
+\begin{itemize}
+    \item Interpolation matters
+    \item Grid design matters
+    \item How to distinguish numerical artifact from economic feature
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Best Practices for AI-Assisted Macro Coding}
+
+\begin{enumerate}
+    \item \textbf{Always start simple}:
+    \begin{itemize}
+        \item Don't ask AI to implement Krusell-Smith from scratch
+        \item Build up from deterministic, finite-horizon case
+    \end{itemize}
+    
+    \item \textbf{Specify economics clearly}:
+    \begin{itemize}
+        \item ``Bellman equation with CRRA utility'' $>$ ``value function''
+        \item Provide notation: $c_t, a_t, y_t$, not ambiguous variable names
+    \end{itemize}
+    
+    \item \textbf{Validate incrementally}:
+    \begin{itemize}
+        \item Test each new feature in isolation
+        \item Maintain a suite of analytical/limiting cases
+    \end{itemize}
+    
+    \item \textbf{Use AI for boilerplate, not black boxes}:
+    \begin{itemize}
+        \item Grid creation, plotting, file I/O: let AI handle
+        \item Core economic logic: understand every line
+    \end{itemize}
+    
+    \item \textbf{Document your assumptions}:
+    \begin{itemize}
+        \item Write docstrings explaining economic interpretation
+        \item AI can help: ``Add docstring explaining this function's economic purpose''
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Research Architect Mindset: A Summary}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Traditional Coder} & \textbf{Research Architect} \\ \hline
+Writes every line & Designs algorithm, AI implements \\ \hline
+Debugs syntax errors & Validates economic logic \\ \hline
+Focuses on ``how to code X'' & Focuses on ``does X make sense'' \\ \hline
+Bottleneck: coding speed & Bottleneck: theoretical understanding \\ \hline
+Values: clean code & Values: correct economics \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\textbf{Your competitive advantage:}
+\begin{itemize}
+    \item Deep understanding of economic theory
+    \item Ability to spot nonsensical equilibria
+    \item Knowing which simplifications preserve key mechanisms
+    \item Critical thinking about AI outputs
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{block}{Key Insight}
+AI democratizes \emph{implementation}. But \emph{knowing what to implement} and \emph{validating it's correct} remains your unique value as an economist.
+\end{block}
+\end{frame}
+
+%===========================================================
+% SECTION 2: ECONOMIST'S TECH STACK
+%===========================================================
+\section{The Economist's Tech Stack}
+
+\begin{frame}
+\frametitle{How the Pieces Fit Together}
+
+\begin{itemize}
+    \item \textbf{1. Operating System (OS)}
+    \begin{itemize}
+        \item Windows, macOS, Linux.
+        \item Manages hardware (CPU, RAM, file system).
+        \item Python and all tools run \textit{on top} of this.
+    \end{itemize}
+    \item \textbf{2. Python}
+    \begin{itemize}
+        \item High-level programming language for data analysis, simulations, and ML.
+        \item You install it (e.g., via \textbf{Anaconda} or \texttt{python.org}).
+    \end{itemize}
+    \item \textbf{3. IDE / Notebook}
+    \begin{itemize}
+        \item Where you edit and run code:
+        \item \textbf{Jupyter}, \textbf{VS Code/Cursor}, or \textbf{PyCharm}.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Jupyter, VS Code/Cursor, and PyCharm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Jupyter (Notebooks)}
+\begin{itemize}
+    \item Run code \textbf{cell-by-cell}.
+    \item Great for:
+    \begin{itemize}
+        \item exploration,
+        \item data cleaning,
+        \item plotting.
+    \end{itemize}
+    \item Immediate feedback: results appear under each cell.
+    \item Comes with Anaconda as \textbf{JupyterLab}.
+    \item Recommended for:
+    \begin{itemize}
+        \item homework,
+        \item small experiments,
+        \item demonstrations in this course.
+    \end{itemize}
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{VS Code/Cursor and PyCharm}
+\begin{itemize}
+    \item \textbf{VS Code/Cursor}:
+    \begin{itemize}
+        \item general-purpose editor/IDE,
+        \item becomes a full Python IDE with the Python extension,
+        \item excellent for both \textbf{small} and \textbf{large} projects.
+    \end{itemize}
+    \item \textbf{PyCharm}:
+    \begin{itemize}
+        \item dedicated \textbf{Python IDE},
+        \item more Python-specific tools out of the box (refactoring, inspections),
+        \item great for bigger research codebases.
+    \end{itemize}
+    \item Both can handle complex projects. Choice is about personal taste and features.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{Python, PyTorch, and AI: How They Relate}
+
+\begin{itemize}
+    \item \textbf{Python}:
+    \begin{itemize}
+        \item General-purpose language.
+        \item You use it for \textbf{data cleaning, regression, simulations, plotting}.
+    \end{itemize}
+    \item \textbf{PyTorch}:
+    \begin{itemize}
+        \item A \textbf{Python library} specialized for:
+        \begin{itemize}
+            \item tensors (multi-dimensional arrays),
+            \item automatic differentiation (autograd),
+            \item neural networks (deep learning).
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{AI / ML Models}:
+    \begin{itemize}
+        \item Built \textbf{in PyTorch using Python}.
+        \item Examples:
+        \begin{itemize}
+            \item time series forecasters,
+            \item macro-finance deep learning models,
+            \item text models for central bank communications.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\begin{block}{Takeaway}
+Python is the language. PyTorch is the toolbox. AI / ML models are what you \emph{build} with that toolbox.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{AI Assistants in Your Stack (Cursor, Copilot, \ldots)}
+
+\begin{itemize}
+    \item \textbf{AI Coding Tools}:
+    \begin{itemize}
+        \item Cursor, GitHub Copilot, ChatGPT-style tools.
+        \item Think of them as \textbf{supercharged TAs}:
+        \begin{itemize}
+            \item complete boilerplate code,
+            \item explain error messages,
+            \item suggest better structure,
+            \item translate math into code.
+        \end{itemize}
+    \end{itemize}
+    \item Use them especially when:
+    \begin{itemize}
+        \item installation / environment is broken,
+        \item you see a mysterious error,
+        \item you are implementing a new algorithm from a paper.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Using Cursor Effectively for This Class}
+
+\begin{itemize}
+    \item \textbf{Cursor} = VS Code-like editor with AI deeply integrated.
+    \item Helpful modes:
+    \begin{itemize}
+        \item \textbf{Inline suggestions}: completes loops, function definitions.
+        \item \textbf{Chat panel}: ask questions with your code context.
+        \item \textbf{Explain / Fix}: highlight code $\rightarrow$ ask ``Explain this'' or ``Fix this error''.
+    \end{itemize}
+\end{itemize}
+
+\begin{block}{Example Prompts in Cursor}
+\small
+\textbf{Debugging:}\\
+\texttt{I'm trying to run this PyTorch training loop, but I get a shape mismatch error.\\
+Here is the full code and error. Explain what's wrong and show a fixed version.}\\[0.2cm]
+\textbf{Code comprehension:}\\
+\texttt{Explain this class in simple terms as if I were an economics student.\\
+What are the inputs, outputs, and what does forward() do?}\\[0.2cm]
+\textbf{Environment help:}\\
+\texttt{My Python environment has both conda and pip. How should I install pandas and torch correctly on macOS?}
+\end{block}
+\end{frame}
+
+%===========================================================
+% SECTION 3: INSTALLATION & ENVIRONMENT
+%===========================================================
+\section{Installing Python and Tools}
+
+\begin{frame}[fragile]
+\frametitle{Anaconda, Python, and Editors: Who Does What?}
+
+\begin{itemize}
+    \item \textbf{Anaconda}:
+    \begin{itemize}
+        \item Distribution that installs:
+        \begin{itemize}
+            \item Python interpreter,
+            \item many scientific packages (NumPy, pandas, etc.),
+            \item environment manager (\texttt{conda}),
+            \item \textbf{JupyterLab} as a notebook interface.
+        \end{itemize}
+        \item It does \emph{not} replace an editor: you still need a place to write code.
+    \end{itemize}
+    \item \textbf{Editors/IDEs}:
+    \begin{itemize}
+        \item \textbf{JupyterLab} (browser) --- comes with Anaconda.
+        \item \textbf{VS Code/Cursor} --- external editor; can use Anaconda's Python.
+        \item \textbf{PyCharm} --- external Python IDE; can also use Anaconda envs.
+    \end{itemize}
+\end{itemize}
+
+\begin{block}{Mental model}
+Anaconda = \textbf{Python + packages + env manager}.\\
+VS Code/Cursor/PyCharm = \textbf{where you write, run, and debug your code}.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Installing Python (Practical Version)}
+
+\begin{itemize}
+    \item \textbf{Easiest path (recommended): Anaconda}
+    \begin{itemize}
+        \item Download from \url{https://www.anaconda.com/download}
+        \item Includes Python + many scientific packages (NumPy, pandas, etc.).
+    \end{itemize}
+    \item \textbf{Alternative: python.org}
+    \begin{itemize}
+        \item Download from \url{https://www.python.org/downloads/}
+        \item On Windows: check ``\texttt{Add Python to PATH}''.
+    \end{itemize}
+    \item \textbf{Verify installation} in terminal / command prompt:
+\begin{lstlisting}[style=pythonstyle]
+python --version     # or python3 --version
+\end{lstlisting}
+    \item If this fails: \textbf{ask AI (Cursor / ChatGPT) for help} using a clear prompt and include the full error.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Managing Packages}
+
+\begin{itemize}
+    \item Use \texttt{pip} (or \texttt{conda} if using Anaconda) to install libraries:
+\begin{lstlisting}[style=pythonstyle]
+# Using pip
+pip install pandas pandas-datareader matplotlib seaborn torch
+
+# Using conda (Anaconda)
+conda install pandas matplotlib seaborn
+conda install -c pytorch pytorch
+\end{lstlisting}
+    \item You install each package \textbf{once per environment}, not every time you run the code.
+    \item If installation errors appear, copy the error text and ask:
+    \begin{itemize}
+        \item a classmate,
+        \item AI (with full error),
+        \item or the instructor.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%===========================================================
+% SECTION 4: PYTHON BASICS - DATA TYPES & STRUCTURES
+%===========================================================
+\section{Python Basics: Data Types \& Structures}
+
+\begin{frame}[fragile]
+\frametitle{Atomic Data Types}
+
+Smallest units of data in Python:
+\begin{itemize}
+    \item \textbf{Integers (\texttt{int})}: whole numbers.
+\begin{lstlisting}[style=pythonstyle]
+year = 2025
+\end{lstlisting}
+    \item \textbf{Floats (\texttt{float})}: real numbers (decimals).
+\begin{lstlisting}[style=pythonstyle]
+inflation_rate = 0.035
+\end{lstlisting}
+    \item \textbf{Strings (\texttt{str})}: text.
+\begin{lstlisting}[style=pythonstyle]
+country = "United States"
+\end{lstlisting}
+    \item \textbf{Booleans (\texttt{bool})}: logical truth values.
+\begin{lstlisting}[style=pythonstyle]
+is_recession = False
+\end{lstlisting}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Working with Text (Strings)}
+
+Economists often clean country names, tickers, etc.
+\begin{lstlisting}[style=pythonstyle]
+country_raw = "  united states  "
+gdp = 23.5
+
+# f-strings: modern way to format text
+print(f"The GDP of {country_raw} is {gdp} trillion.")
+# Output: "The GDP of   united states   is 23.5 trillion."
+
+# Cleaning methods
+country_clean = country_raw.strip().title()
+print(country_clean)
+# Output: "United States"
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Lists: Ordered Collections}
+
+Lists behave like columns of numbers in Excel.
+
+\begin{lstlisting}[style=pythonstyle]
+# Quarterly GDP growth (%)
+gdp_growth = [1.2, 2.5, 3.1, -0.5]
+
+# Indexing (starts at 0)
+first = gdp_growth[0]      # 1.2
+
+# Slicing
+subset = gdp_growth[1:3]   # [2.5, 3.1]
+
+# Modifying
+gdp_growth[3] = 0.1        # replace -0.5 with 0.1
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Warning: Reference vs Copy}
+
+\textbf{Important}: variable names are just \textit{labels}, not boxes.
+
+\begin{lstlisting}[style=pythonstyle]
+a = [1, 2, 3]
+b = a          # b points to the SAME list
+b[0] = 99
+
+print(a)       # [99, 2, 3]
+\end{lstlisting}
+
+To make an independent copy:
+\begin{lstlisting}[style=pythonstyle]
+c = a.copy()   # now c is separate
+\end{lstlisting}
+
+This idea (sharing vs copying) also appears with \textbf{NumPy arrays} and \textbf{PyTorch tensors}.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Dictionaries: Key-Value Data}
+
+Dictionaries map \textbf{keys} to \textbf{values}, like labeled columns.
+
+\begin{lstlisting}[style=pythonstyle]
+country_data = {
+    "name": "Japan",
+    "gdp": 4.2,           # trillion USD
+    "population": 125,    # million
+    "currency": "Yen"
+}
+
+print(country_data["gdp"])        # 4.2
+country_data["income_per_cap"] = (
+    country_data["gdp"] * 1e12 / (125e6)
+)
+\end{lstlisting}
+
+Think of this as a tiny JSON object. Pandas DataFrames are like \textbf{tables of dictionaries}.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Tuples and Sets}
+
+\begin{itemize}
+    \item \textbf{Tuples \texttt{()}}: like lists, but \textbf{immutable}.
+\begin{lstlisting}[style=pythonstyle]
+coords = (41.25, -95.93)   # (lat, lon)
+\end{lstlisting}
+    Useful for fixed data (e.g., parameters, coordinates, (year, quarter)).
+
+    \item \textbf{Sets \texttt{\{\}}}: unordered collection of \textbf{unique} items.
+\begin{lstlisting}[style=pythonstyle]
+industry_codes = ["A", "B", "A", "C"]
+unique_codes = set(industry_codes)   # {"A", "B", "C"}
+\end{lstlisting}
+    Great for removing duplicates or checking membership.
+\end{itemize}
+\end{frame}
+
+%===========================================================
+% SECTION 5: PYTHON BASICS - LOGIC, FUNCTIONS, MODULES
+%===========================================================
+\section{Python Basics: Logic, Functions, Modules}
+
+\begin{frame}
+\frametitle{Operators}
+
+\begin{itemize}
+    \item \textbf{Arithmetic}: \texttt{+}, \texttt{-}, \texttt{*}, \texttt{/}
+    \item Power: \texttt{**} (e.g., \texttt{2**3 = 8})
+    \item Modulo: \texttt{\%} (remainder, e.g., \texttt{17\%4 = 1})
+    \item \textbf{Comparison}: \texttt{==}, \texttt{!=}, \texttt{>}, \texttt{<}, \texttt{>=}, \texttt{<=}
+    \item \textbf{Logical}: \texttt{and}, \texttt{or}, \texttt{not}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Conditionals and Loops}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{If / Elif / Else}
+\begin{lstlisting}[style=pythonstyle]
+x = -1
+
+if x > 0:
+    print("Positive")
+elif x < 0:
+    print("Negative")
+else:
+    print("Zero")
+\end{lstlisting}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{For Loop}
+\begin{lstlisting}[style=pythonstyle]
+gdp_growth = [1.2, 2.5, -0.5]
+
+for g in gdp_growth:
+    if g < 0:
+        print("Recession quarter!")
+\end{lstlisting}
+
+\textbf{While Loop}
+\begin{lstlisting}[style=pythonstyle]
+count = 0
+while count < 3:
+    print(count)
+    count += 1
+\end{lstlisting}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{List Comprehensions}
+
+Compact way to create lists. Like set-builder notation.
+
+\begin{itemize}
+    \item Math: $S = \{x^2 \mid x \in \mathbb{N}, x > 0\}$
+    \item Python:
+\end{itemize}
+
+\begin{lstlisting}[style=pythonstyle]
+data = [1, 2, 3, 4, 5]
+
+# Old way
+squares = []
+for x in data:
+    squares.append(x**2)
+
+# Pythonic way
+squares = [x**2 for x in data]
+
+# Filter + transform
+gdp_growth = [1.2, 2.5, -0.5, 0.3]
+positive_growth = [g for g in gdp_growth if g > 0]
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Error Handling: try / except}
+
+Economic data is messy. Use \texttt{try/except} to avoid crashes.
+
+\begin{lstlisting}[style=pythonstyle]
+values = [100, 200, 0, 300]
+
+for v in values:
+    try:
+        ratio = 10 / v
+        print(f"Ratio: {ratio}")
+    except ZeroDivisionError:
+        print("Error: Division by zero, skipping...")
+\end{lstlisting}
+
+You can also catch \texttt{ValueError} when parsing strings from CSV files.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Functions: Reusable Blocks of Logic}
+
+\begin{lstlisting}[style=pythonstyle]
+def cobb_douglas(k, l, alpha=0.3):
+    """Output Y = K^alpha * L^(1-alpha)"""
+    y = k**alpha * l**(1 - alpha)
+    return y
+
+# Usage
+output = cobb_douglas(k=100, l=50)
+print(output)
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{Inputs} are arguments (\texttt{k, l, alpha}).
+    \item \textbf{Outputs} come from \texttt{return}.
+    \item Docstring \texttt{"""..."""} explains the function.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Modules and Imports}
+
+\begin{itemize}
+    \item \textbf{Module}: a \texttt{.py} file containing Python code.
+    \item \textbf{Package}: collection of modules (e.g., \texttt{pandas}, \texttt{torch}).
+\end{itemize}
+
+\begin{lstlisting}[style=pythonstyle]
+import math
+print(math.sqrt(16))    # 4.0
+
+import numpy as np
+import pandas as pd
+\end{lstlisting}
+
+\textbf{Custom module example}:
+
+\begin{lstlisting}[style=pythonstyle]
+# my_module.py
+def square(x):
+    return x * x
+
+# main.py
+import my_module
+print(my_module.square(5))  # 25
+\end{lstlisting}
+\end{frame}
+
+%===========================================================
+% SECTION 6: ORGANIZATION & OOP
+%===========================================================
+\section{Organization: Classes and Objects}
+
+\begin{frame}
+\frametitle{Why Economists Need OOP}
+
+\begin{itemize}
+    \item \textbf{State management}:
+    \begin{itemize}
+        \item An agent has wealth, age, employment status, expectations.
+        \item A class bundles these attributes together.
+    \end{itemize}
+    \item \textbf{Behavior}:
+    \begin{itemize}
+        \item Agent can consume, work, update beliefs, etc.
+        \item Methods define these behaviors.
+    \end{itemize}
+    \item \textbf{PyTorch models are classes}:
+    \begin{itemize}
+        \item A neural network is a class with:
+        \begin{itemize}
+            \item attributes: layers (parameters),
+            \item methods: \texttt{forward} (how to compute outputs).
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Anatomy of a Class}
+
+\begin{lstlisting}[style=pythonstyle]
+class Agent:
+    def __init__(self, wealth, age):
+        # self = "this instance"
+        self.wealth = wealth   # attribute
+        self.age    = age      # attribute
+
+    def consume(self, amount):
+        # method (behavior)
+        self.wealth -= amount
+
+    def birthday(self):
+        self.age += 1
+
+# Instantiate (create objects)
+a1 = Agent(wealth=1000, age=30)
+a2 = Agent(wealth=500,  age=25)
+
+# Call methods
+a1.consume(100)
+a1.birthday()
+\end{lstlisting}
+
+\begin{itemize}
+    \item \textbf{Attributes}: data stored on \texttt{self} (e.g., \texttt{self.wealth}).
+    \item \textbf{Methods}: functions defined inside the class that act on \texttt{self}.
+    \item \textbf{\texttt{self}}: the instance the method is operating on; passed implicitly when you call \texttt{a1.consume(100)}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Without Classes vs With Classes}
+
+\textbf{Without classes} (state scattered):
+
+\begin{lstlisting}[style=pythonstyle]
+# Separate variables
+wealth_1 = 1000
+age_1    = 30
+
+wealth_2 = 500
+age_2    = 25
+
+def consume(wealth, amount):
+    return wealth - amount
+
+wealth_1 = consume(wealth_1, 100)
+age_1    = age_1 + 1
+\end{lstlisting}
+
+\textbf{With classes} (state + behavior bundled):
+
+\begin{lstlisting}[style=pythonstyle]
+class Agent:
+    def __init__(self, wealth, age):
+        self.wealth = wealth
+        self.age    = age
+
+    def consume(self, amount):
+        self.wealth -= amount
+
+    def birthday(self):
+        self.age += 1
+
+a1 = Agent(1000, 30)
+a1.consume(100)
+a1.birthday()
+\end{lstlisting}
+
+Easier to:
+\begin{itemize}
+    \item manage many agents (\texttt{agents = [Agent(...), ...]}),
+    \item extend with new methods,
+    \item integrate with PyTorch (models are just classes).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inheritance and Why PyTorch Uses It}
+
+\begin{lstlisting}[style=pythonstyle]
+# Parent class
+class GenericModel:
+    def predict(self, x):
+        print("Predicting...")
+
+# Child class inherits from parent
+class MyModel(GenericModel):
+    pass
+
+m = MyModel()
+m.predict()  # "Predicting..."
+\end{lstlisting}
+
+\begin{itemize}
+    \item In PyTorch, your model will inherit from \texttt{nn.Module}:
+    \begin{itemize}
+        \item registers parameters automatically,
+        \item integrates with optimizers and device management,
+        \item provides \texttt{model.parameters()}, \texttt{model.to(device)}, etc.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%===========================================================
+% SECTION 7: DATA SCIENCE WORKFLOW
+%===========================================================
+\section{Data Science for Economists}
+
+\begin{frame}
+\frametitle{The Data Workflow}
+
+Typical pipeline in an empirical macro project:
+\begin{enumerate}
+    \item \textbf{Acquire} data (FRED, World Bank, CSVs).
+    \item \textbf{Clean}:
+    \begin{itemize}
+        \item handle missing values, correct types, adjust dates.
+    \end{itemize}
+    \item \textbf{Persist}:
+    \begin{itemize}
+        \item save clean data (CSV / pickle) so you do not redo steps 1--2.
+    \end{itemize}
+    \item \textbf{Analyze / Visualize}:
+    \begin{itemize}
+        \item regressions, summary statistics, plots.
+    \end{itemize}
+    \item \textbf{Export}:
+    \begin{itemize}
+        \item figures and tables for your LaTeX paper.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Acquire: FRED GDP Data}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas_datareader.data as web
+import datetime
+
+start = datetime.datetime(1990, 1, 1)
+end   = datetime.datetime(2025, 1, 1)
+
+# 'GDP' is the FRED series ID for real GDP (quarterly)
+gdp_data = web.DataReader('GDP', 'fred', start, end)
+
+print(gdp_data.head())
+\end{lstlisting}
+
+\begin{itemize}
+    \item \texttt{pandas\_datareader} sends a web request to the FRED API.
+    \item FRED identifies each series by its \textbf{series ID} (here: \texttt{'GDP'}).
+    \item The response (dates + values) is converted into a \textbf{pandas DataFrame}.
+    \item Requires an internet connection. For heavy use, you can obtain an API key from FRED, but many simple calls work without.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Clean: Compute Growth and Filter}
+
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import numpy as np
+
+# Compute quarterly growth rate
+gdp_data['growth'] = gdp_data['GDP'].pct_change()
+
+# Drop missing values from the first difference
+clean = gdp_data.dropna()
+
+# Example: post-2000
+post_2000 = clean[clean.index >= '2000-01-01']
+
+print(post_2000[['GDP', 'growth']].head())
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Example: HP Filter (Trend and Cycle)}
+
+\begin{lstlisting}[style=pythonstyle]
+import numpy as np
+from statsmodels.tsa.filters.hp_filter import hpfilter
+
+# Log GDP
+gdp_log = np.log(df['GDP'])
+
+# HP filter with lambda=1600 for quarterly data
+cycle, trend = hpfilter(gdp_log, lamb=1600)
+
+df['gdp_trend'] = trend
+df['gdp_cycle'] = cycle
+\end{lstlisting}
+
+\begin{lstlisting}[style=pythonstyle]
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 5))
+plt.plot(df.index, gdp_log, label="log GDP", alpha=0.5)
+plt.plot(df.index, df['gdp_trend'], label="HP trend", linewidth=2)
+plt.title("HP Filter: log GDP and Trend")
+plt.xlabel("Year")
+plt.legend()
+plt.tight_layout()
+\end{lstlisting}
+
+HP filter is widely used in macro to separate \textbf{trend} and \textbf{cycle}. In Python, it is just a few lines.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Persist: Saving Clean Data}
+
+\begin{lstlisting}[style=pythonstyle]
+# Save to CSV for sharing or inspection
+post_2000.to_csv("gdp_post2000.csv")
+
+# Save to pickle (Python-specific, preserves types)
+post_2000.to_pickle("gdp_post2000.pkl")
+
+# Later: load from CSV
+df = pd.read_csv("gdp_post2000.csv",
+                 index_col='DATE', parse_dates=True)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Visualize: GDP Growth}
+
+\begin{lstlisting}[style=pythonstyle]
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+
+x = df.index
+y = df['growth'] * 100  # to percent
+
+plt.figure(figsize=(10, 5))
+plt.plot(x, y, label="Quarterly growth (%)")
+plt.axhline(0, linestyle='--')
+plt.title("US Real GDP Growth")
+plt.xlabel("Year")
+plt.ylabel("Growth (%)")
+plt.legend()
+plt.tight_layout()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Export: High-Quality Figures}
+
+\begin{lstlisting}[style=pythonstyle]
+# Save for your paper
+plt.savefig("gdp_growth.png", dpi=300,
+            bbox_inches='tight')
+
+# Vector graphics (good for LaTeX)
+plt.savefig("gdp_growth.pdf", bbox_inches='tight')
+
+plt.show()
+\end{lstlisting}
+\end{frame}
+
+%===========================================================
+% SECTION 8: PYTORCH BASICS
+%===========================================================
+\section{PyTorch Basics}
+
+\begin{frame}
+\frametitle{What is PyTorch?}
+
+\begin{itemize}
+    \item \textbf{Open-source deep learning library} in Python.
+    \item Key components:
+    \begin{itemize}
+        \item \textbf{Tensors}: multi-dimensional arrays (like NumPy arrays).
+        \item \textbf{Autograd}: automatic differentiation.
+        \item \textbf{nn.Module}: building neural networks.
+        \item \textbf{optim}: optimizers (SGD, Adam, etc.).
+    \end{itemize}
+    \item Widely used for:
+    \begin{itemize}
+        \item time series forecasting,
+        \item macro / finance ML,
+        \item text and image models.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{PyTorch: Applications and Advantages}
+
+\begin{itemize}
+    \item \textbf{Applications}:
+    \begin{itemize}
+        \item Computer vision: image classification, object detection.
+        \item NLP: text classification, language models, machine translation.
+        \item Reinforcement learning: training agents to interact with environments.
+        \item Economics: forecasting, structural models with neural nets, text analysis of policy statements.
+    \end{itemize}
+    \item \textbf{Advantages}:
+    \begin{itemize}
+        \item \textbf{Dynamic computation graph}:
+        \begin{itemize}
+            \item Graph is built at runtime, easy to debug and modify.
+        \end{itemize}
+        \item \textbf{GPU acceleration}:
+        \begin{itemize}
+            \item seamless move between CPU and GPU for speed.
+        \end{itemize}
+        \item \textbf{Active community}:
+        \begin{itemize}
+            \item many tutorials, extensions, and research codebases.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Tensors: Like NumPy, but GPU-Ready}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch
+
+# 1D tensor (vector)
+t1 = torch.tensor([1, 2, 3, 4, 5])
+print(t1)
+
+# 2D tensor (matrix)
+t2 = torch.tensor([[1, 2, 3],
+                   [4, 5, 6]])
+print(t2)
+
+# Specify dtype
+t_float = torch.tensor([1.0, 2.0, 3.0],
+                       dtype=torch.float32)
+
+# Zeros
+t_zeros = torch.zeros((3, 4))
+\end{lstlisting}
+
+Tensors and NumPy arrays can be converted back and forth.
+\end{frame}
+
+\begin{frame}
+\frametitle{Tensors (Visual)}
+
+\centering
+\includegraphics[width=0.8\textwidth]{tensor}
+
+\medskip
+\textit{Tensors are generalizations of scalars, vectors, and matrices to higher dimensions.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tensors: Summary}
+
+\begin{itemize}
+    \item Multi-dimensional arrays with a uniform data type:
+    \begin{itemize}
+        \item e.g., all \texttt{float32} or all \texttt{int64}.
+    \end{itemize}
+    \item Similar to NumPy arrays:
+    \begin{itemize}
+        \item support element-wise operations, reshaping, indexing, slicing.
+        \item can be moved between CPU and GPU memory.
+    \end{itemize}
+    \item Designed for efficient numerical computation:
+    \begin{itemize}
+        \item can handle large matrices and high-dimensional data.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Basic Tensor Operations}
+
+\begin{lstlisting}[style=pythonstyle]
+x = torch.tensor([1, 2, 3])
+y = torch.tensor([4, 5, 6])
+
+sum_result     = x + y   # [5, 7, 9]
+product_result = x * y   # [4, 10, 18]
+
+# Matrix-style operations
+A = torch.tensor([[1.0, 2.0],
+                  [3.0, 4.0]])
+B = torch.tensor([[5.0, 6.0],
+                  [7.0, 8.0]])
+
+C = A @ B  # matrix multiplication
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Reshaping: view() vs reshape()}
+
+\begin{lstlisting}[style=pythonstyle]
+x = torch.arange(1, 10)    # [1, 2, ..., 9]
+
+# Want 3x3
+y = x.view(3, 3)           # requires x to be contiguous
+z = x.reshape(3, 3)        # more flexible
+
+print(y)
+# tensor([[1, 2, 3],
+#         [4, 5, 6],
+#         [7, 8, 9]])
+\end{lstlisting}
+
+\begin{itemize}
+    \item \texttt{view}: returns a new tensor that shares memory, but only works if memory layout is contiguous (otherwise you may need \texttt{x = x.contiguous().view(...)}).
+    \item \texttt{reshape}: tries to return a view; if that fails, it creates a copy.
+    \item In most beginner code, \texttt{reshape} is a safe default.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Concatenation and Transpose}
+
+\begin{lstlisting}[style=pythonstyle]
+x = torch.tensor([[1, 2],
+                  [3, 4]])
+y = torch.tensor([[5, 6],
+                  [7, 8]])
+
+# Concatenate vertically (rows)
+cat_rows = torch.cat((x, y), dim=0)
+
+# Concatenate horizontally (cols)
+cat_cols = torch.cat((x, y), dim=1)
+
+# Transpose
+xt = x.T   # or torch.transpose(x, 0, 1)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}
+\frametitle{Autograd: Conceptual View}
+
+\begin{itemize}
+    \item PyTorch has an \textbf{automatic differentiation} engine: \texttt{autograd}.
+    \item When you operate on tensors with \texttt{requires\_grad=True}:
+    \begin{itemize}
+        \item PyTorch builds a \textbf{computation graph} where:
+        \begin{itemize}
+            \item nodes = tensors,
+            \item edges = operations.
+        \end{itemize}
+    \end{itemize}
+    \item When you call \texttt{backward()} on a scalar output (typically a loss):
+    \begin{itemize}
+        \item PyTorch traverses the graph backward,
+        \item applies the chain rule,
+        \item computes gradients for all tensors that require them.
+    \end{itemize}
+    \item These gradients are stored in the \texttt{.grad} attribute of tensors (e.g., model parameters).
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Autograd: Simple Example}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch
+
+x = torch.tensor(2.0, requires_grad=True)
+y = x * x             # y = x^2
+
+y.backward()          # dy/dx at x=2
+print(x.grad)         # tensor(4.)
+\end{lstlisting}
+
+\begin{itemize}
+    \item Here, \texttt{y} is the \textbf{loss} (a scalar).
+    \item \texttt{backward()} computes $\frac{d y}{d x}$.
+    \item In neural nets, parameters (weights, biases) play the role of \texttt{x}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Neural Networks and Gradient Descent (Visual)}
+
+\centering
+\includegraphics[width=0.9\textwidth]{gradient_descent}
+
+\medskip
+\textit{Autograd + optimizer implement gradient descent: follow the slope of the loss function to find better parameters.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Autograd: Steps for Optimization}
+
+\begin{enumerate}
+    \item \textbf{Enable gradient tracking}: create tensors with \texttt{requires\_grad=True} (PyTorch does this for parameters in \texttt{nn.Module}).
+    \item \textbf{Forward pass}: compute model output and loss.
+    \item \textbf{Backward pass}: call \texttt{loss.backward()} to compute gradients.
+    \item \textbf{Update parameters}: use optimizer (e.g., \texttt{optimizer.step()}).
+    \item \textbf{Zero gradients}: call \texttt{optimizer.zero\_grad()} before the next iteration.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Optimizers and Training Loop Template}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch.nn as nn
+import torch.optim as optim
+
+model = nn.Linear(4, 1)        # simple linear model
+optimizer = optim.SGD(model.parameters(), lr=0.01)
+loss_fn = nn.MSELoss()
+
+num_epochs = 10
+for epoch in range(num_epochs):
+    # x_batch, y_batch = ...
+    optimizer.zero_grad()      # 1. clear old gradients
+    preds = model(x_batch)     # 2. forward
+    loss = loss_fn(preds, y_batch)  # 3. loss
+    loss.backward()            # 4. backprop
+    optimizer.step()           # 5. update params
+
+    print(f"Epoch {epoch+1}, loss = {loss.item():.4f}")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}
+\frametitle{Steps of a DNN Training Workflow (Reference)}
+
+\begin{enumerate}
+    \item Import libraries: \texttt{torch}, \texttt{torch.nn}, \texttt{torch.optim}, datasets.
+    \item Prepare data:
+    \begin{itemize}
+        \item load or generate \texttt{x} and \texttt{y},
+        \item convert to PyTorch tensors.
+    \end{itemize}
+    \item Build a dataset class (optional) and wrap with \texttt{DataLoader}.
+    \item Define the neural network as a class inheriting from \texttt{nn.Module}.
+    \item Choose loss function (e.g., MSE) and optimizer (e.g., Adam).
+    \item Train:
+    \begin{itemize}
+        \item loop over epochs and batches,
+        \item forward $\rightarrow$ loss $\rightarrow$ backward $\rightarrow$ step.
+    \end{itemize}
+    \item Evaluate on validation/test data and visualize results.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Mini-batches and DataLoader (Visual)}
+
+\centering
+\includegraphics[width=0.9\textwidth]{batches}
+
+\medskip
+\textit{DataLoader handles batching, shuffling, and iteration over the dataset.}
+\end{frame}
+
+\begin{frame}
+\frametitle{DataLoader: Mini-batches (Concept)}
+
+\begin{itemize}
+    \item \texttt{torch.utils.data.DataLoader}:
+    \begin{itemize}
+        \item splits data into mini-batches,
+        \item can shuffle each epoch,
+        \item can load data in parallel (via \texttt{num\_workers}).
+    \end{itemize}
+    \item Properties:
+    \begin{itemize}
+        \item Each epoch: all data points used once (unless \texttt{drop\_last=True}).
+        \item \texttt{batch\_size}: trade-off between speed and stability.
+        \item \texttt{shuffle=True}: helpful for training neural nets.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{DataLoader Example}
+
+\begin{lstlisting}[style=pythonstyle]
+from torch.utils.data import Dataset, DataLoader
+import torch
+
+class CustomDataset(Dataset):
+    def __init__(self, data, labels):
+        self.data   = data
+        self.labels = labels
+
+    def __len__(self):
+        return len(self.data)
+
+    def __getitem__(self, idx):
+        return self.data[idx], self.labels[idx]
+
+dataset = CustomDataset(torch.randn(1000, 10),
+                        torch.randint(0, 2, (1000,)))
+loader = DataLoader(dataset, batch_size=32,
+                    shuffle=True)
+
+for batch_x, batch_y in loader:
+    print(batch_x.shape, batch_y.shape)
+    break
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Monitoring Progress with tqdm}
+
+\begin{lstlisting}[style=pythonstyle]
+from tqdm import tqdm
+
+for epoch in range(num_epochs):
+    progress = tqdm(loader,
+                    desc=f"Epoch {epoch+1}/{num_epochs}")
+    for batch_x, batch_y in progress:
+        optimizer.zero_grad()
+        preds = model(batch_x)
+        loss = loss_fn(preds, batch_y)
+        loss.backward()
+        optimizer.step()
+        progress.set_postfix({"loss": loss.item()})
+\end{lstlisting}
+
+\texttt{tqdm} provides a progress bar and live loss updates.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{GPU Acceleration (Optional for This Class)}
+
+\begin{lstlisting}[style=pythonstyle]
+device = torch.device("cuda" if torch.cuda.is_available()
+                      else "cpu")
+
+model = model.to(device)
+
+for batch_x, batch_y in loader:
+    batch_x = batch_x.to(device)
+    batch_y = batch_y.to(device)
+    # training steps...
+\end{lstlisting}
+
+\begin{itemize}
+    \item For this course, \textbf{CPU is fine} for small examples.
+    \item GPU becomes important for:
+    \begin{itemize}
+        \item large datasets,
+        \item big neural networks.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Reference: A Deeper MLP with Dropout}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch.nn as nn
+
+class EqumNN(nn.Module):
+    def __init__(self, n1, n2, dropout_prob=0.0):
+        super().__init__()
+        self.fc1 = nn.Linear(n1, 64)
+        self.dropout1 = nn.Dropout(p=dropout_prob)
+        self.fc2 = nn.Linear(64, 32)
+        self.dropout2 = nn.Dropout(p=dropout_prob)
+        self.fc3 = nn.Linear(32, n2)
+
+    def forward(self, x):
+        x = nn.functional.relu(self.fc1(x))
+        x = self.dropout1(x)
+        x = nn.functional.relu(self.fc2(x))
+        x = self.dropout2(x)
+        x = self.fc3(x)
+        return x
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}
+\frametitle{EqumNN: Mathematical Representation}
+
+Let $x \in \mathbb{R}^{n_1}$ be the input and $y_3 \in \mathbb{R}^{n_2}$ the output.
+
+\begin{itemize}
+    \item First layer:
+    \[
+        y_1 = \mathrm{ReLU}(W_1 x + b_1), \quad W_1 \in \mathbb{R}^{64 \times n_1},\ b_1 \in \mathbb{R}^{64}.
+    \]
+    \item Second layer:
+    \[
+        y_2 = \mathrm{ReLU}(W_2 y_1 + b_2), \quad W_2 \in \mathbb{R}^{32 \times 64},\ b_2 \in \mathbb{R}^{32}.
+    \]
+    \item Third layer:
+    \[
+        y_3 = W_3 y_2 + b_3, \quad W_3 \in \mathbb{R}^{n_2 \times 32},\ b_3 \in \mathbb{R}^{n_2}.
+    \]
+    \item Dropout is used during training between layers as a regularization technique (randomly zeroes some components of $y_1$ and $y_2$).
+\end{itemize}
+
+In summary:
+\[
+    y_3 = W_3 \,\mathrm{ReLU}\!\left(W_2 \,\mathrm{ReLU}(W_1 x + b_1) + b_2\right) + b_3.
+\]
+\end{frame}
+
+%===========================================================
+% SECTION 9: MINI EXAMPLE - GDP GROWTH WITH MLP
+%===========================================================
+\section{Mini Example: Predict GDP Growth with a Tiny MLP}
+
+\begin{frame}
+\frametitle{Problem Setup}
+
+\textbf{Goal}: Use a small neural network to predict \textbf{next-quarter GDP growth} from the \textbf{last 4 quarters}.
+
+\begin{itemize}
+    \item Input features at time $t$:
+    \[
+        x_t = (\text{growth}_{t-4}, \text{growth}_{t-3},
+               \text{growth}_{t-2}, \text{growth}_{t-1})
+    \]
+    \item Target:
+    \[
+        y_t = \text{growth}_t.
+    \]
+    \item Model:
+    \begin{itemize}
+        \item small MLP with 1 hidden layer,
+        \item trained with MSE loss and Adam optimizer.
+    \end{itemize}
+    \item This is \textbf{not} a sophisticated macro model --- just a \textbf{simple demo} of the ML \textbf{workflow}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Building Features from Cleaned Data}
+
+Assume we already have \texttt{df} with a \texttt{growth} column (from earlier).
+
+\begin{lstlisting}[style=pythonstyle]
+import numpy as np
+import torch
+from torch.utils.data import TensorDataset, DataLoader
+
+# 1. Get growth as NumPy array
+g = df['growth'].values.astype(np.float32)
+
+# 2. Build (X, y) where each X has last 4 quarters
+X_list = []
+y_list = []
+
+for t in range(4, len(g)):
+    X_list.append(g[t-4:t])  # last 4 quarters
+    y_list.append(g[t])      # next quarter
+
+X = np.stack(X_list)           # shape: [N, 4]
+y = np.array(y_list)[:, None]  # shape: [N, 1]
+
+# 3. Convert to tensors
+X_tensor = torch.from_numpy(X)
+y_tensor = torch.from_numpy(y)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Train / Test Split and DataLoader}
+
+\begin{lstlisting}[style=pythonstyle]
+N = X_tensor.shape[0]
+train_size = int(0.8 * N)
+
+X_train = X_tensor[:train_size]
+y_train = y_tensor[:train_size]
+X_test  = X_tensor[train_size:]
+y_test  = y_tensor[train_size:]
+
+train_ds = TensorDataset(X_train, y_train)
+test_ds  = TensorDataset(X_test, y_test)
+
+train_loader = DataLoader(train_ds, batch_size=32,
+                          shuffle=True)
+test_loader  = DataLoader(test_ds, batch_size=32,
+                          shuffle=False)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Defining a Tiny MLP in PyTorch}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch.nn as nn
+import torch.optim as optim
+
+class GrowthMLP(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(4, 16),
+            nn.ReLU(),
+            nn.Linear(16, 1)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+model = GrowthMLP()
+optimizer = optim.Adam(model.parameters(), lr=0.01)
+loss_fn = nn.MSELoss()
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Training Loop}
+
+\begin{lstlisting}[style=pythonstyle]
+num_epochs = 50
+
+for epoch in range(num_epochs):
+    model.train()
+    epoch_loss = 0.0
+
+    for batch_X, batch_y in train_loader:
+        optimizer.zero_grad()
+        preds = model(batch_X)
+        loss = loss_fn(preds, batch_y)
+        loss.backward()
+        optimizer.step()
+
+        epoch_loss += loss.item() * batch_X.size(0)
+
+    epoch_loss /= len(train_loader.dataset)
+    print(f"Epoch {epoch+1:03d} | Train MSE: {epoch_loss:.6f}")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Evaluating and Plotting Predictions}
+
+\begin{lstlisting}[style=pythonstyle]
+model.eval()
+with torch.no_grad():
+    y_pred_list = []
+    y_true_list = []
+    for batch_X, batch_y in test_loader:
+        preds = model(batch_X)
+        y_pred_list.append(preds.numpy())
+        y_true_list.append(batch_y.numpy())
+
+y_pred = np.vstack(y_pred_list).flatten()
+y_true = np.vstack(y_true_list).flatten()
+
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(10, 4))
+plt.plot(y_true, label="True growth")
+plt.plot(y_pred, label="Predicted growth")
+plt.title("Next-quarter GDP growth: true vs predicted")
+plt.xlabel("Test observation index")
+plt.ylabel("Growth")
+plt.legend()
+plt.tight_layout()
+\end{lstlisting}
+\end{frame}
+
+%===========================================================
+% SECTION 10: WRAP-UP
+%===========================================================
+\section{Wrap-Up}
+
+\begin{frame}
+\frametitle{What You Should Take Away}
+
+\begin{itemize}
+    \item \textbf{Research Architect mindset}: Design algorithms, direct AI, validate economics
+    \item \textbf{AI-assisted workflow}: Start simple, iterate, validate at each step
+    \item \textbf{Tool proficiency}: Cursor for IDE integration, Claude for deep reasoning, Claude Code for autonomous implementation
+    \item \textbf{Tech stack}: OS $\rightarrow$ Python $\rightarrow$ Jupyter/VS Code/Cursor/PyCharm $\rightarrow$ libraries $\rightarrow$ AI assistants
+    \item \textbf{Python basics}: data types, lists, dictionaries, loops, functions, classes (attributes, methods, \texttt{self})
+    \item \textbf{Data workflow}: acquire, clean, HP-filter, persist, visualize
+    \item \textbf{PyTorch flavor}:
+    \begin{itemize}
+        \item tensors, autograd, models as classes, optimizers, DataLoader
+        \item tiny MLP predicting GDP growth from past values
+    \end{itemize}
+    \item Next lecture: \textbf{AI and ML theory for economists}:
+    \begin{itemize}
+        \item loss functions, overfitting, regularization, evaluation, etc.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

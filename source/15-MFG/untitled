@@ -1,0 +1,12 @@
+
+
+1. Poisson process, the A matrix is not necessary triangle
+
+2. boundary condition, the value of delta (change). 
+explicit scheme is more sensitive to the choice delta.
+
+3. non convex, viscosity solution, instead of upwind, 
+
+4. master equation can be solved via a linear expansion around the stationary distribution.
+
+5. master equation, V should take derivative  

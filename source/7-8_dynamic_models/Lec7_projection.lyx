@@ -1,0 +1,3519 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Quant Macro w/ Machine Learning
+\begin_inset Newline newline
+\end_inset
+
+8: Projection Methods
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+University of Nebraska
+\begin_inset Newline newline
+\end_inset
+
+Zhongnan University of Economics and Law
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection Method
+\end_layout
+
+\begin_layout Itemize
+The idea behind the projection method is to approximate the solution to
+ the dynamic problem by projecting it onto a space spanned by a set of basis
+ functions.
+ This is done by minimizing the residual of the dynamic equations over the
+ space spanned by these basis functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The key feature of the projection method is that it doesn't rely on any
+ assumptions about the proximity to a particular point (like a steady state).
+ This method provides a global solution that is valid across the entire
+ state space.
+ However, these methods are usually computationally intensive, especially
+ for high-dimensional problems due to the "curse of dimensionality".
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Perturbation
+\end_layout
+
+\begin_layout Itemize
+The projection method provides a global solution that is valid across the
+ entire state space, whereas the perturbation method provides a local solution
+ that is valid near the point of expansion.
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method doesn't rely on any assumptions about the proximity
+ to a particular point, whereas the perturbation method involves expanding
+ the system around a particular point (usually the steady state).
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method tends to be more computationally intensive and is
+ subject to the "curse of dimensionality".
+ In contrast, perturbation methods are typically faster and less computationally
+ demanding.
+ 
+\end_layout
+
+\begin_layout Itemize
+The projection method often requires more sophisticated numerical techniques,
+ whereas the perturbation method can often be carried out with more standard
+ analytical tools (e.g., linearization).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+From the household problem+firms’s problem+aggregate conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\left(1+\alpha k_{t+1}^{\alpha-1}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}-\delta\right)\right\} \\
+\psi\frac{c_{t}}{1-l_{t}} & =(1-\alpha)k_{t+1}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{-\alpha}\frac{1}{l_{t}}\\
+c_{t}+k_{t+1} & =k_{t}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}+(1-\delta)k_{t}\\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Remember that we want to solve a functional equations of the form: 
+\begin_inset Formula 
+\[
+H(d)=0
+\]
+
+\end_inset
+
+ for an unknown decision rule 
+\begin_inset Formula $d$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Projection methods solve the problem by specifying:
+\begin_inset Formula 
+\[
+d^{n}(x;\theta)=\sum_{i=0}^{n}\theta_{i}\psi_{i}(x)
+\]
+
+\end_inset
+
+We pick a basis 
+\begin_inset Formula $\left\{ \psi_{i}(x)\right\} _{i=0}^{\infty}$
+\end_inset
+
+ and “project” 
+\begin_inset Formula $H(·)$
+\end_inset
+
+ against that basis to find the 
+\begin_inset Formula $θ_{i}$
+\end_inset
+
+’s.
+\end_layout
+
+\begin_layout Itemize
+We work with linear combinations of basis functions because theory of nonlinear
+ approximations is not as developed as the linear case.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Algorithm
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $n+1$
+\end_inset
+
+ known linearly independent functions 
+\begin_inset Formula $\psi_{i}:\Psi\rightarrow\mathbb{R}^{m}$
+\end_inset
+
+, where 
+\begin_inset Formula $n<\infty$
+\end_inset
+
+, where 
+\begin_inset Formula $\psi_{0}(\cdot)$
+\end_inset
+
+,..., 
+\begin_inset Formula $\psi_{n}(\cdot)$
+\end_inset
+
+ are the basis functions .
+\end_layout
+
+\begin_layout Itemize
+Define a vector of coefficients 
+\begin_inset Formula $\theta=[\theta_{0},\theta_{1},...,\theta_{n}]$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Define a combiniation of the basis functions and the 
+\begin_inset Formula $\theta$
+\end_inset
+
+'s
+\begin_inset Formula 
+\[
+d^{n}(\cdot;\theta)=\sum_{i=0}^{n}\theta_{i}\psi_{i}(\cdot)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plug 
+\begin_inset Formula $d^{n}(\cdot;\theta)$
+\end_inset
+
+ into 
+\begin_inset Formula $H()$
+\end_inset
+
+ to find the residual equation:
+\begin_inset Formula 
+\[
+R(\cdot;\theta)=H\left(d^{n}(\cdot;\theta)\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Find 
+\begin_inset Formula $\hat{\theta}$
+\end_inset
+
+ that minimize the residual equation under some metrics:
+\begin_inset Formula 
+\[
+\hat{\theta}=\arg\max_{\theta}\rho\left[R(\cdot;\theta)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename projection_1.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Two issues
+\end_layout
+
+\begin_layout Itemize
+We need to decide: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Which basis we use? 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Pick a global basis ⇒ spectral methods.
+ 
+\end_layout
+
+\begin_layout Itemize
+Pick a local basis ⇒ finite elements methods.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+How do we “project”? 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Different choices in 1 and 2 will result in slightly different projection
+ methods.
+ 
+\end_layout
+
+\begin_layout Itemize
+We can mix projection and perturbation methods in mixed approaches.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Spectral methods
+\end_layout
+
+\begin_layout Itemize
+Main reference: Judd (1992).
+ 
+\end_layout
+
+\begin_layout Itemize
+Spectral techniques use basis functions that are nonzero and smooth almost
+ everywhere in 
+\begin_inset Formula $\Psi$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Advantages: simplicity.
+ 
+\end_layout
+
+\begin_layout Itemize
+Disadvantages: difficult to capture local behavior
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Gibbs phenomenon: the oscillatory behavior of the Fourier series of a piecewise
+ continuously differentiable periodic function around a jump discontinuity.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Let us start first with unidimensional problems (trick with discretization).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon: Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave.gif
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon: Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave2.png
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon: Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave3.png
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gibbs phenomenon: Square Wave Function
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename SquareWave4.png
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Polynomials
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $1,x,x^{2},x^{3},...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Simple and intuitive.
+ 
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ is the space of bounded measurable functions on a compact set, the Stone-Weiers
+trass theorem assures completeness in the 
+\begin_inset Formula $L^{1}$
+\end_inset
+
+ norm.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+every continuous function defined on a closed interval 
+\begin_inset Formula $[a,b]$
+\end_inset
+
+ can be uniformly approximated as closely as desired by a polynomial function.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Problems: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+(Nearly) multicollinearity.
+ Compare the graph of x10 with x11.
+ The LS problem of fitting a polynomial of degree 6 to a function (the Hilbert
+ Matrix) is a popular test of numerical accuracy since it maximizes rounding
+ errors! 
+\end_layout
+
+\begin_layout Itemize
+Monomials vary considerably in size, leading to scaling problems and accumulatio
+n of numerical errors.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+We want an orthogonal basis.
+ Why?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal basis
+\end_layout
+
+\begin_layout Itemize
+In a function space, two functions are considered orthogonal if their inner
+ product equals zero.
+\end_layout
+
+\begin_layout Itemize
+An orthogonal basis for a projection method in linear algebra and related
+ fields such as signal processing and data analysis is desirable for several
+ reasons:
+\end_layout
+
+\begin_layout Itemize
+Simplicity: Orthogonal vectors simplify the mathematics greatly.
+ In an orthogonal basis, the coordinates of a vector are simply the projections
+ of that vector onto the basis vectors.
+ There is no need to solve a system of equations to find these coordinates.
+\end_layout
+
+\begin_layout Itemize
+Independence: Orthogonal vectors are linearly independent.
+ This means that no vector in the set can be represented as a combination
+ of the others.
+ It ensures that each dimension in the space defined by the basis vectors
+ captures a unique aspect of the data.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal basis
+\end_layout
+
+\begin_layout Itemize
+Numerical Stability: Calculations involving orthogonal vectors tend to be
+ more numerically stable.
+ That is, they are less likely to produce large errors in the face of small
+ changes in input.
+\end_layout
+
+\begin_layout Itemize
+Normalization: If the orthogonal basis is also normalized (i.e., each basis
+ vector has length 1), then the basis is orthonormal.
+ In this case, the dot product of a vector with a basis vector not only
+ gives the coordinate of the vector in that direction, but also measures
+ the length of the projection.
+\end_layout
+
+\begin_layout Itemize
+Interpretability: In some applications, orthogonal bases can be more interpretab
+le.
+ For example, in principal component analysis (PCA), an orthogonal basis
+ is used to transform the data to a new coordinate system.
+ The new basis vectors, or principal components, represent directions in
+ feature space along which the original data varies the most, with each
+ component being orthogonal (uncorrelated) to the others.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Polynomials
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename polynominal.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Trigonometric series
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\frac{1}{\sqrt{2\pi}},\frac{\cos x}{\sqrt{2\pi}},\frac{\sin x}{\sqrt{2\pi}},...\frac{\cos kx}{\sqrt{2\pi}},\frac{\sin kx}{\sqrt{2\pi}},...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Periodic functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+However economic problems are generally not periodic.
+ 
+\end_layout
+
+\begin_layout Itemize
+Periodic approximations to nonperiodic functions suffer from the Gibbs phenomeno
+n.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the rate of convergence to the true solution as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+ is only 
+\begin_inset Formula $O(n)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Orthogonal polynomials
+\end_layout
+
+\begin_layout Itemize
+Flexible class of orthogonal polynomials of Jacobi (or hypergeometric) type.
+\end_layout
+
+\begin_layout Itemize
+The Jacobi polynomial of degree 
+\begin_inset Formula $n$
+\end_inset
+
+, 
+\begin_inset Formula $P_{n}^{α,β}(x)$
+\end_inset
+
+ for 
+\begin_inset Formula $α,β>−1$
+\end_inset
+
+, is defined by the orthogonality condition:
+\begin_inset Formula 
+\[
+\int_{-1}^{1}(1-x)^{\alpha}(1+x)^{\beta}P_{n}^{\alpha+\beta}(x)P_{m}^{\alpha+\beta}(x)dx=0,\text{ for}m\neq n.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The two most important cases of Jacobi polynomials:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Chebyshev: 
+\begin_inset Formula $α=β=−\frac{1}{2}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Legendre: 
+\begin_inset Formula $α=β=0$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+One of the most common tools of applied mathematics: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Chebyshev and Fourier Spectral Methods, John P.
+ Boyd (2001).
+\end_layout
+
+\begin_layout Itemize
+A Practical Guide to Pseudospectral Methods, Bengt Fornberg (1998).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Advantages of Chebyshev Polynomials: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Numerous simple close-form expressions are available.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are more robust than their alternatives for interpolation.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are bounded between 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+They are smooth functions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The move between the coefficients of a Chebyshev expansion of a function
+ and the values of the function at the Chebyshev nodes quickly performed
+ by the cosine transform.
+ 
+\end_layout
+
+\begin_layout Itemize
+Several theorems bound the errors for Chebyshev polynomials interpolations.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+Recursive definition:
+\begin_inset Formula 
+\begin{align*}
+T_{0}(x) & =1\\
+T_{1}(x) & =x\\
+...\\
+T_{n+1}(x) & =2xT_{n}(x)-T_{n-1}(x)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The first few polynomials are then 
+\begin_inset Formula $1,x,2x^{2}−1,4x^{3}−3x,8x^{4}−8x^{2}+1$
+\end_inset
+
+, etc...
+\end_layout
+
+\begin_layout Itemize
+The 
+\begin_inset Formula $n$
+\end_inset
+
+ zeros of the polynominal 
+\begin_inset Formula $T_{n}(x_{k})=0$
+\end_inset
+
+ are given by 
+\begin_inset Formula 
+\[
+x_{k}=\cos\frac{2k-1}{2n}\pi,k=1,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Notice that this zeros are clustered quadratically towards ±1.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename cheby_1.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+T_{n}(x) & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{|x|\leq}1}\\
+\frac{\left(x-\sqrt{x^{2}-1}\right)^{n}+\left(x+\sqrt{x^{2}-1}\right)^{n}}{2} & \text{for \ensuremath{|x|}}\geq1
+\end{cases}\\
+ & =\begin{cases}
+\cos\left(n\arccos x\right) & \text{for \ensuremath{-1}}\leq x\leq1\\
+\cosh\left(n\text{arcosh}x\right) & \text{for \ensuremath{1\leq}}x\\
+(-1)^{n}\cosh\left(n\text{arcosh}(-x)\right) & \text{for }x\leq-1
+\end{cases}
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+T_{n}(x)=n\sum_{k=0}^{n}(-2)^{k}\frac{(n+k-1)!}{(n-k)!(2k)!}(1-x)^{k},\text{for }n>0
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Chebyshev polynomials
+\end_layout
+
+\begin_layout Itemize
+The domain of the Chebyshev polynomials is 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ Since our state space is, in general, different, we use a linear translation
+ from 
+\begin_inset Formula $[a,b]$
+\end_inset
+
+ into 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+2\frac{x-a}{b-a}-1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chebyshev polynomials are orthogonal with respect to the weight function:
+ 
+\begin_inset Formula 
+\[
+\frac{1}{\sqrt{1-x^{2}}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chebyshev Interpolation Theorem: If an approximating function is exact at
+ the roots of the nth order Chebyshev polynomial then, as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+, the approximation error becomes arbitrarily small.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Multidimensional problems
+\end_layout
+
+\begin_layout Itemize
+Chebyshev polynomials are defined on 
+\begin_inset Formula $[−1,1]$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+However, most problems in economics are multidimensional.
+ 
+\end_layout
+
+\begin_layout Itemize
+How do we generalize the basis? 
+\end_layout
+
+\begin_layout Itemize
+Curse of dimensionality.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Tensors
+\end_layout
+
+\begin_layout Itemize
+Assume we want to approximate 
+\begin_inset Formula $F:[−1,1]^{d}\rightarrow\mathbb{R}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $T_{j}$
+\end_inset
+
+ denote the Chebyshev polynomial of degree 
+\begin_inset Formula $j=0,1,..,κ$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+We can approximate 
+\begin_inset Formula $F$
+\end_inset
+
+ with tensor product of Chebyshev polynomials of degree 
+\begin_inset Formula $κ$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+\hat{F}(x)=\sum_{n_{1}=0}^{k}...\sum_{n_{d}=0}^{k}\theta_{n_{1},...,n_{d}}T_{n_{1}}(x_{1})...T_{n_{d}}(x_{d})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+If the one-dimensional basis is orthogonal in a norm, the tensor basis is
+ orthogonal in the product norm.
+\end_layout
+
+\begin_layout Itemize
+Curse of dimensionality: Number of elements increases exponentially.
+ We end up having terms 
+\begin_inset Formula $x_{1}^{κ}x_{2}^{κ}···x_{d}^{κ}$
+\end_inset
+
+, total number of 
+\begin_inset Formula $(κ+1)^{d}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Complete homogeneous symmetric polynomials
+\end_layout
+
+\begin_layout Itemize
+Solution: eliminate some elements of the tensor in such a way that there
+ is no much numerical degradation.
+\end_layout
+
+\begin_layout Itemize
+Judd and Gaspar (1997): Use complete homogeneous symmetric polynomials
+\begin_inset Formula 
+\[
+P_{k}^{d}\equiv\left\{ x_{1}^{i_{1}}...x_{d}^{i_{d}}\text{ with \ensuremath{\sum_{j=1}^{d}i_{j}\leq k}, \ensuremath{0\leq i_{1},...,i_{d}}}\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Advantage: much smaller number of terms, no terms of order 
+\begin_inset Formula $dk$
+\end_inset
+
+ to evaluate.
+ 
+\end_layout
+
+\begin_layout Itemize
+Disadvantage: still too many elements.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Smolyak's algorithm is a method used for the approximation of multivariate
+ functions.
+ It is an adaptive sparse grid interpolation method.
+ The main goal of the algorithm is to approximate a function of multiple
+ variables with a manageable amount of computational resources.
+\end_layout
+
+\begin_layout Itemize
+The standard method of approximating a function of d variables would be
+ to create a grid with 
+\begin_inset Formula $N$
+\end_inset
+
+ points in each dimension, resulting in 
+\begin_inset Formula $N^{d}$
+\end_inset
+
+ total points.
+ As the dimensionality (
+\begin_inset Formula $d$
+\end_inset
+
+) increases, the number of grid points increases exponentially, leading
+ to a "curse of dimensionality".
+\end_layout
+
+\begin_layout Itemize
+Smolyak's algorithm alleviates this problem by creating a sparse grid, which
+ reduces the number of points required for the approximation.
+ The idea is to select a subset of the full grid that balances accuracy
+ and computational tractability.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Here are the main steps of the Smolyak algorithm:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Choose univariate basis functions and associated quadrature nodes and weights.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Define the level of approximation.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Compute the so-called Smolyak grid, which is a subset of the full tensor
+ product grid.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Compute the function values at the points of the Smolyak grid.
+ 
+\end_layout
+
+\begin_layout Enumerate
+Based on these function values, compute the coefficients for the basis functions
+ using the Smolyak formula.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+The final approximating function is then a linear combination of the basis
+ functions, where the coefficients are determined by the Smolyak algorithm.
+ By intelligently choosing which points to include in the approximation,
+ the Smolyak algorithm can significantly reduce the computational burden
+ of high-dimensional problems, while still maintaining a reasonable level
+ of accuracy.
+\end_layout
+
+\begin_layout Itemize
+The choice of the level of approximation, the basis functions, and their
+ associated quadrature nodes and weights can significantly affect the accuracy
+ and efficiency of the Smolyak algorithm.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Malin, B., Krueger, D., Kubler, F., 2011.
+ 
+\begin_inset Quotes eld
+\end_inset
+
+Solving the multi-country real business cycle model using a Smolyak-collocation
+ method.
+\begin_inset Quotes erd
+\end_inset
+
+ J.
+ Econ.
+ Dyn.
+ Control 35, 229–239.
+ 
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $m_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $m_{i}=2^{i-1}+1$
+\end_inset
+
+, 
+\begin_inset Formula $i=2,...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula $G^{i}=\left\{ x_{1}^{i},...,x_{m_{i}}^{i}\right\} \subset[-1,1]$
+\end_inset
+
+ as the set of the extrema of the Chebyshev polynomials
+\begin_inset Formula 
+\[
+x_{j}^{i}=-\cos\left(\frac{\pi(j-1)}{m_{i}-1}\right),\text{ \ensuremath{j=1,...,m_{i}}}
+\]
+
+\end_inset
+
+with 
+\begin_inset Formula $G^{1}=\{0\}$
+\end_inset
+
+, and 
+\begin_inset Formula $G^{i}\subset G^{i+1}$
+\end_inset
+
+,
+\begin_inset Formula $\forall i=1,2,...$
+\end_inset
+
+.
+ Note the extrema is defined as 
+\begin_inset Formula $\frac{dT_{n}(x)}{dx}=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Example:
+\begin_inset Formula 
+\begin{align*}
+i & =1,m_{1}=1,G^{1}=\{0\}\\
+i & =2,m_{2}=3,G^{2}=\{-1,0,1\}\\
+i & =3,m_{3}=5,G^{3}=\{-1,-\cos\left(\frac{\pi}{4}\right),0,-\cos\left(\frac{3\pi}{4}\right),1\}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $q>d$
+\end_inset
+
+, where 
+\begin_inset Formula $d$
+\end_inset
+
+ is the dimention of the problem.
+ Define a sparse grid 
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\underset{q-d+1\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $|i|=i_{1}+...+i_{d}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The number 
+\begin_inset Formula $q$
+\end_inset
+
+ defines the size of the grid and thus the precision of the approximation.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+Example: 
+\begin_inset Formula $d=3$
+\end_inset
+
+, 
+\begin_inset Formula $\mu=2$
+\end_inset
+
+, and 
+\begin_inset Formula $q=d+\mu$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\varPhi(5,2)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+G^{1}\times G^{1}\times G^{1},G^{1}\times G^{2}\times G^{1},G^{1}\times G^{1}\times G^{2}\\
+G^{1}\times G^{3}\times G^{1},G^{1}\times G^{1}\times G^{3},G^{1}\times G^{2}\times G^{2}\\
+G^{2}\times G^{1}\times G^{1},G^{2}\times G^{2}\times G^{1},G^{2}\times G^{1}\times G^{2}\\
+G^{3}\times G^{1}\times G^{1}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $q>d$
+\end_inset
+
+, we can approximate the smooth functions 
+\begin_inset Formula $f\in C^{k}([0,1]^{d})$
+\end_inset
+
+ as follows
+\begin_inset Formula 
+\[
+\hat{f}(q,d)(x)=\sum_{d\leq|i|\leq q}(-1)^{q-|i|}\left(\begin{array}{c}
+d-1\\
+q-|i|
+\end{array}\right)\left(U^{i_{1}}\bigotimes...\bigotimes U^{i_{d}}\right)(x)
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $U^{i}=\sum_{j=1}^{m_{i}}\theta_{j}^{i}T_{j}(x^{i})$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename smoyak_2.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\mu=0$
+\end_inset
+
+, then 
+\begin_inset Formula $2\leq i_{1}+i_{2}\leq2$
+\end_inset
+
+.
+ The only cell that satisfies this restriction is 
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+, so that the Smolyak grid has just one grid point.
+\begin_inset Formula 
+\[
+\varPhi(2,2)=\left\{ (0,0)\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\mu=1$
+\end_inset
+
+, then 
+\begin_inset Formula $2\leq i_{1}+i_{2}\leq3$
+\end_inset
+
+.
+ There are three cell that satisfies this restriction:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=2$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $i_{1}=2$
+\end_inset
+
+ and 
+\begin_inset Formula $i_{2}=1$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+so that the Smolyak grid has five grid points.
+\begin_inset Formula 
+\[
+\varPhi(3,2)=\left\{ (0,0),(-1,0),(1,0),(0,-1),(0,1)\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename smoyak_1.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Size of the grid for 
+\begin_inset Formula $q=d+2$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $d$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $2^{q-d}+1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+points in 
+\begin_inset Formula $\varPhi(q,d)$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\left(2^{q-d}+1\right)^{d}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+13
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+25
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+41
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+625
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+61
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3125
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+313
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+244,140,625
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Smolyak’s algorithm
+\end_layout
+
+\begin_layout Itemize
+To compute 
+\begin_inset Formula $\hat{f}(q,d)(x)$
+\end_inset
+
+ one only needs to know function values at the "sparse grid"
+\begin_inset Formula 
+\[
+\varPhi(q,d)=\underset{d\leq|i|\leq q}{\cup}\left(G^{i_{1}}\times...\times G^{i_{d}}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For the tensor product norm
+\begin_inset Formula 
+\[
+||h||_{k}=\max\left\{ ||D^{\alpha}h||_{L_{\infty}}:\alpha\in\mathbb{N}_{0}^{d},\alpha_{i}\leq k\right\} 
+\]
+
+\end_inset
+
+the numerical error of 
+\begin_inset Formula $\hat{f}(q,d)(x)$
+\end_inset
+
+ is bounded by
+\begin_inset Formula 
+\[
+C_{d}n^{-k}\left(\log n\right)^{(d-1)(k+1)}||f||_{k}
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $n$
+\end_inset
+
+ is the number of points in 
+\begin_inset Formula $\varPhi(q,d)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements Method
+\end_layout
+
+\begin_layout Itemize
+FEM is particularly useful when the model involves state variables that
+ follow complex geometries or boundaries.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Discretization: In FEM, the domain of the problem (in this context, the
+ state space of the economic model) is discretized into a set of smaller
+ sub-domains, usually called elements.
+ These elements are often (but not always) shaped as simple geometric figures
+ like triangles or rectangles for 2D problems, and tetrahedrons or cubes
+ for 3D problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Selection of Basis Functions: For each of these elements, a set of basis
+ functions is chosen.
+ These basis functions are typically piecewise polynomials that take the
+ value of one at a specific node (a corner or an edge of an element) and
+ zero at all other nodes.
+ Collectively, these basis functions form a partition of unity over each
+ element.
+ 
+\end_layout
+
+\begin_layout Itemize
+Formulation of the System of Equations: Using these basis functions, the
+ original PDE is reformulated as a system of algebraic equations.
+ This is often done by replacing the derivatives in the PDE with their finite
+ difference approximations, and then integrating the resulting equation
+ over each element.
+ The use of integration by parts can significantly simplify this process.
+ 
+\end_layout
+
+\begin_layout Itemize
+Solution of the System of Equations: The system of algebraic equations is
+ then solved to obtain the values of the unknown function at the nodes.
+ This yields a piecewise polynomial approximation to the solution of the
+ original PDE.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements vs Smolyak
+\end_layout
+
+\begin_layout Itemize
+Basis functions and Interpolation: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+FEM uses piecewise polynomial basis functions defined over local sub-domains
+ (elements).
+ This means that the approximation of the solution is given by different
+ functions (polynomials) over different regions of the domain.
+ 
+\end_layout
+
+\begin_layout Itemize
+In contrast, Smolyak's algorithm generally uses global basis functions that
+ span the entire domain, such as Chebyshev polynomials or splines.
+ This means the approximation is given by a single function over the whole
+ domain.
+ Moreover, Smolyak's algorithm uses sparse grid interpolation, which can
+ provide an efficient and accurate approximation with fewer grid points
+ than traditional methods.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Discretization and Grid: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In FEM, the domain is divided into a mesh of small elements, and the solution
+ is approximated separately on each element.
+ The elements can be of different shapes and sizes, which provides a lot
+ of flexibility when dealing with complex geometries or irregular boundaries.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand, Smolyak's algorithm builds a multi-dimensional grid using
+ a tensor product of one-dimensional grids, and applies sparse grid interpolatio
+n to reduce the number of grid points.
+ This makes Smolyak's algorithm more efficient for high-dimensional problems,
+ but it may not handle irregular boundaries as well as FEM.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Finite Elements vs Smolyak
+\end_layout
+
+\begin_layout Itemize
+Computation and Accuracy: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Both FEM and Smolyak's algorithm can deliver accurate results, but their
+ computational efficiency can depend on the nature of the problem.
+ 
+\end_layout
+
+\begin_layout Itemize
+FEM can be very efficient for problems with complex geometries or irregular
+ boundaries, and it is widely used in fields like engineering for this reason.
+ However, it can become computationally intensive for high-dimensional problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand, Smolyak's algorithm is specifically designed to deal
+ with the "curse of dimensionality", and can provide a highly efficient
+ and accurate solution for high-dimensional problems.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Itemize
+Choose a basis for the policy functions in each element.
+ 
+\end_layout
+
+\begin_layout Itemize
+Since the elements are small, a linear basis is often good enough:
+\begin_inset Formula 
+\[
+g_{i}(k)=\begin{cases}
+\frac{x-x_{i-1}}{x_{i}-x_{i-1}} & \text{if \ensuremath{x\in[x_{i-1},x_{i}]}}\\
+\frac{x_{i-1}-x}{x_{i}-x_{i-1}} & if\ensuremath{x\in[x_{i},x_{i+1}]}\\
+0 & elsewhere
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plug the policy function in the Equilibrium Conditions and find the unknown
+ coefficients.
+ 
+\end_layout
+
+\begin_layout Itemize
+Paste it together to ensure continuity.
+ 
+\end_layout
+
+\begin_layout Itemize
+Advantages: we will need to invert an sparse matrix.
+ 
+\end_layout
+
+\begin_layout Itemize
+When should be choose this strategy? speed of computation versus accuracy.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename Triangular_function.png
+	lyxscale 20
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Structure
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename Triangular_function2.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Three different refinements
+\end_layout
+
+\begin_layout Itemize
+h-refinement: subdivide each element into smaller elements to improve resolution
+ uniformly over the domain.
+\end_layout
+
+\begin_layout Itemize
+r-refinement: subdivide each element only in those regions where there are
+ high nonlinearities.
+ 
+\end_layout
+
+\begin_layout Itemize
+p-refinement: increase the order of the approximation in each element.
+ If the order of the expansion is high enough, we will generate in that
+ way an hybrid of finite and spectral methods knows as spectral elements.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Objective function
+\end_layout
+
+\begin_layout Itemize
+Two issues:
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Which basis we use? 
+\end_layout
+
+\begin_layout Enumerate
+How do we “project”? 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The most common answer to the second question is given by a weighted residual.
+\end_layout
+
+\begin_layout Itemize
+That is why often projection methods are also called weighted residual methods.
+\end_layout
+
+\begin_layout Itemize
+This set of techniques propose to get the residual close to 
+\begin_inset Formula $0$
+\end_inset
+
+ in the weighted integral sense.
+ 
+\end_layout
+
+\begin_layout Itemize
+Given some weight functions 
+\begin_inset Formula $f_{i}:\Omega\rightarrow\mathbb{R}^{m}$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\rho\left(R(\cdot|\theta),0\right)=\begin{cases}
+0 & \text{ if \ensuremath{\int_{\Omega}f_{i}(x)}R(\cdot|\theta)dx}=0,i=0,...,n\\
+1 & \text{ otherwise}
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Then the problem is to choose the 
+\begin_inset Formula $\theta$
+\end_inset
+
+ that solve the system of equations
+\begin_inset Formula 
+\[
+\int_{\Omega}f_{i}(x)R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Objective function
+\end_layout
+
+\begin_layout Itemize
+With the approximation of 
+\begin_inset Formula $d$
+\end_inset
+
+, that solves 
+\begin_inset Formula $H(d)=0$
+\end_inset
+
+, by some functions 
+\begin_inset Formula $g_{i}$
+\end_inset
+
+ and the definition of some weight functions 
+\begin_inset Formula $f_{i}$
+\end_inset
+
+, we have transform a rather intractable functional equation problem into
+ the standard nonlinear equations system! 
+\end_layout
+
+\begin_layout Itemize
+The solution of this system can be found using standard methods, as a Newton
+ for relatively small problems or a conjugate gradient for bigger ones.
+ 
+\end_layout
+
+\begin_layout Itemize
+Issue: we have different choices for a weight function.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function
+\end_layout
+
+\begin_layout Itemize
+The intuition behind including a weight function in the projection method
+ is to address the issues that may arise due to the irregular behavior of
+ the function you are approximating over the domain of interest.
+ 
+\end_layout
+
+\begin_layout Itemize
+For instance, the function could be changing rapidly in one part of the
+ domain and slowly in other parts.
+ 
+\end_layout
+
+\begin_layout Itemize
+By including a weight function, you can give more emphasis to the parts
+ of the domain where the function is changing rapidly (or has higher variation).
+ This makes the approximation more accurate in these regions.
+ 
+\end_layout
+
+\begin_layout Itemize
+The weight function helps to handle heteroskedasticity in the function that
+ you are approximating.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function
+\end_layout
+
+\begin_layout Itemize
+Basis Function as the Weight: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+When you use the basis function as the weight, the idea is to make the weight
+ variable depending on the point of the function you are approximating.
+ 
+\end_layout
+
+\begin_layout Itemize
+The benefit of using the basis functions themselves as the weights is that
+ these basis functions are likely to capture the variations in the function
+ over the domain, especially if the basis functions are chosen wisely based
+ on the characteristics of the function being approximated.
+\end_layout
+
+\begin_layout Itemize
+Choosing the basis functions as weights ensures that the regions where the
+ function changes rapidly get more weight and hence the approximation error
+ in these regions is minimized.
+ This choice can be particularly useful when the function has some local
+ features that are best captured by the basis functions.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function I: Least Squares
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $f_{i}(x)=\frac{\partial R(x|\theta)}{\partial\theta_{i}}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+This choice is motivated by the solution of the variational problem:
+\begin_inset Formula 
+\[
+\min_{\theta}\int_{\Omega}R^{2}(\cdot|\theta)dx
+\]
+
+\end_inset
+
+with first-order condition:
+\begin_inset Formula 
+\[
+\int_{\Omega}\frac{\partial R(x|\theta)}{\partial\theta_{i}}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Variational problem is mathematically equivalent to a standard regression
+ problem in econometrics.
+\end_layout
+
+\begin_layout Itemize
+Least Squares always generates symmetric matrices, which are convenient
+ theoretically (they simplify the proofs) and computationally (there are
+ algorithms that exploit their structure to increase speed and decrease
+ memory requirements).
+ 
+\end_layout
+
+\begin_layout Itemize
+However, least squares may lead to ill-conditioning and systems of equations
+ complicated to solve numerically.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function II: Subdomain
+\end_layout
+
+\begin_layout Itemize
+We divide the domain 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ in n subdomains 
+\begin_inset Formula $\Omega_{i}$
+\end_inset
+
+ and define the 
+\begin_inset Formula $n$
+\end_inset
+
+ step functions:
+\begin_inset Formula 
+\[
+f_{i}(x)\begin{cases}
+1 & \text{ if \ensuremath{x\in\Omega_{i}}}\\
+0 & \text{ otherwise}
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This choice is then equivalent to solve the system:
+\begin_inset Formula 
+\[
+\int_{\Omega_{i}}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function III: Moments
+\end_layout
+
+\begin_layout Itemize
+Take 
+\begin_inset Formula $\left\{ 0,x,x^{2},...,x^{n-1}\right\} $
+\end_inset
+
+ and compute the first 
+\begin_inset Formula $n$
+\end_inset
+
+ periods of the residual function:
+\begin_inset Formula 
+\[
+\int_{\Omega_{i}}x^{i}R(\cdot|\theta)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This approach, widely used in engineering works well for a low 
+\begin_inset Formula $n$
+\end_inset
+
+ (2 or 3).
+ 
+\end_layout
+
+\begin_layout Itemize
+However, for higher orders, its numerical performance is very low: high
+ orders of 
+\begin_inset Formula $x$
+\end_inset
+
+ are highly collinear and arise serious rounding error problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Hence, moments are to be avoided as weight functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function IV: Collocation or pseudospectral
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $f_{i}(x)=\delta(x-x_{i})$
+\end_inset
+
+, where 
+\begin_inset Formula $\delta$
+\end_inset
+
+ is the dirac delta function and 
+\begin_inset Formula $x_{i}$
+\end_inset
+
+ are the collocation points.
+\end_layout
+
+\begin_layout Itemize
+This method implies that the residual function is zero at the 
+\begin_inset Formula $n$
+\end_inset
+
+ collocation points.
+ 
+\end_layout
+
+\begin_layout Itemize
+Simple to compute since the integral only needs to be evaluated in one point.
+ Specially attractive when dealing with strong nonlinearities.
+ 
+\end_layout
+
+\begin_layout Itemize
+A systematic way to pick collocation points is to use a density function:
+\begin_inset Formula 
+\[
+\mu_{\gamma}(x)=\frac{\Gamma(\frac{3}{2}-\gamma)\gamma}{(1-x^{2})^{\gamma}\sqrt{\pi}\Gamma(1-\gamma)}
+\]
+
+\end_inset
+
+and find the collocation points 
+\begin_inset Formula $x_{j}$
+\end_inset
+
+ as the solution to 
+\begin_inset Formula 
+\[
+\int_{-1}^{x_{j}}\mu_{\gamma}(x)dx=\frac{j}{n}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $\gamma=0$
+\end_inset
+
+, the density function implies equi-spaced points.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function V: Orthogonal collocation
+\end_layout
+
+\begin_layout Itemize
+Variation of the collocation method: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Basis functions are a set of orthogonal polynomials.
+ 
+\end_layout
+
+\begin_layout Itemize
+Collocation points given by the roots of the 
+\begin_inset Formula $n-th$
+\end_inset
+
+ polynomial.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Surprisingly good performance of orthogonal collocation methods.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Weight function VI: Galerkin or Rayleigh-Ritz
+\end_layout
+
+\begin_layout Itemize
+Define the weight function such that the residual is orthogonal to each
+ of the basis functions.
+\begin_inset Formula 
+\[
+\int_{\Omega}\phi_{i}(x)H\left(\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)\right)dx=0,i=0,...,n
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Galerkin is a highly accurate and robust but difficult to code.
+ 
+\end_layout
+
+\begin_layout Itemize
+If the basis functions are complete over 
+\shape italic
+the space of bounded measurable functions on a compact set
+\shape default
+, then the Galerkin solution will converge pointwise to the true solution
+ as 
+\begin_inset Formula $n\rightarrow\infty$
+\end_inset
+
+:
+\begin_inset Formula 
+\[
+\lim_{n\rightarrow\infty}\sum_{i=0}^{n}\theta_{i}\phi_{i}(x)=d(x)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Experience suggests that a Galerkin approximation of order 
+\begin_inset Formula $n$
+\end_inset
+
+ is as accurate as a Pseudospectral 
+\begin_inset Formula $n+1$
+\end_inset
+
+ or 
+\begin_inset Formula $n+2$
+\end_inset
+
+ expansion.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Standard
+The relationship between Projection Methods such as the Finite Element Method
+ (FEM) and Neural Networks lies primarily in the general area of approximation
+ theory.
+ Both techniques are fundamentally ways of approximating complex functions
+ or systems with simpler, more tractable representations.
+\end_layout
+
+\begin_layout Itemize
+Function Approximation: Both neural networks and FEM aim to approximate
+ complex functions.
+ In FEM, the complex function (often a PDE) is approximated by piecewise
+ polynomials.
+ In contrast, a neural network approximates a function through multiple
+ layers of nonlinear transformations.
+ The fundamental idea is to capture the underlying pattern or mapping in
+ the data.
+ 
+\end_layout
+
+\begin_layout Itemize
+Optimization: Both approaches involve some form of optimization.
+ In FEM, the coefficients of the polynomial basis functions are chosen to
+ minimize the residual error in the equations.
+ In neural networks, the weights and biases are updated iteratively to minimize
+ a loss function that represents the discrepancy between the network's outputs
+ and the true values.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Itemize
+Representation Learning: Both methods can be seen as forms of representation
+ learning.
+ The objective of FEM is to represent a complex system (usually a continuous
+ physical system) in terms of simpler elements (finite elements).
+ Neural networks, especially deep learning, are also about representation
+ learning, as they transform the raw input data through multiple layers
+ of computation, thereby creating a hierarchy of learned features.
+ 
+\end_layout
+
+\begin_layout Itemize
+Nonlinearity: Both methods are capable of dealing with nonlinearities.
+ FEM can handle nonlinear PDEs by using nonlinear basis functions or by
+ linearizing the equations through methods like the Newton-Raphson method.
+ Neural networks inherently handle nonlinearities through the use of activation
+ functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Standard
+While both neural networks and projection methods like FEM aim to approximate
+ complex functions, there are several important differences between the
+ two, and in some cases, neural networks can offer distinct advantages:
+\end_layout
+
+\begin_layout Itemize
+Learning from Data: The biggest advantage of neural networks is their ability
+ to learn from data.
+ This is particularly valuable in situations where the underlying mathematical
+ model is unknown or very complex.
+ In contrast, projection methods like FEM typically require a known mathematical
+ model of the system under study.
+ 
+\end_layout
+
+\begin_layout Itemize
+High-Dimensional & Complex Data: Neural networks excel at handling high-dimensio
+nal and complex data, such as images, audio, text, or large datasets with
+ many features.
+ This is a result of their hierarchical structure, where each layer of the
+ network can learn increasingly complex features of the input data.
+ FEM, on the other hand, can struggle with high-dimensional problems due
+ to the so-called "curse of dimensionality".
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Projection vs Neural Networks
+\end_layout
+
+\begin_layout Itemize
+Nonlinearity: Both FEM and neural networks can handle nonlinearity, but
+ neural networks do it more naturally via activation functions.
+ FEM requires special treatment like the use of nonlinear basis functions
+ or iterative linearization methods to handle nonlinear problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Adaptive Learning: Neural networks can continually learn and update their
+ parameters as new data is received.
+ This makes them particularly useful in situations where the data changes
+ over time, or where continual learning is needed.
+ In contrast, FEM does not inherently have this adaptability; once the system
+ is modeled and solved, changes require a new solution of the system.
+ 
+\end_layout
+
+\begin_layout Itemize
+Universal Approximation: Neural networks have the property of being "universal
+ approximators", meaning they can approximate any function given enough
+ capacity (number of layers and neurons) and the right configuration.
+ FEM approximations are tied to the specific choice of basis functions.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Basis Function vs Activation Function
+\end_layout
+
+\begin_layout Itemize
+Basis Functions: In projection methods, basis functions are used to project
+ a complex problem onto a simpler space where it can be solved more easily.
+ These basis functions are usually fixed, well-defined mathematical functions
+ like polynomials, and they are chosen beforehand based on the specific
+ characteristics of the problem at hand (e.g., continuity requirements, boundary
+ conditions).
+ Basis functions are combined in a weighted sum to approximate the solution,
+ with the weights often determined by solving a system of equations.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Basis Function vs Activation Function
+\end_layout
+
+\begin_layout Itemize
+Activation Functions: In neural networks, activation functions are applied
+ to the linear transformation of the input data at each neuron in the network.
+ They introduce nonlinearity into the model, allowing the neural network
+ to capture complex patterns in the data.
+ Unlike basis functions, activation functions are not chosen to satisfy
+ any particular physical criteria or boundary conditions, but rather are
+ chosen based on their mathematical properties (like differentiability)
+ and how well they work in practice for machine learning tasks.
+ Common examples include the sigmoid, hyperbolic tangent, and ReLU functions.
+\end_layout
+
+\begin_layout Itemize
+The connection between these two concepts lies in the fact that both are
+ forms of basis functions in a broad sense: they transform the input space
+ to potentially make a problem easier to solve.
+ In neural networks, the layers of transformations can be thought of as
+ learning an appropriate basis for representing the data.
+ However, these are learned from the data during the training process and
+ are not fixed beforehand.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\end_body
+\end_document

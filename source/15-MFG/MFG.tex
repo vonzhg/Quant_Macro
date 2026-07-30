@@ -1,0 +1,1367 @@
+
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+% Use appropriate fonts and encoding
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{tikz} % Added for diagrams
+
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+
+% Set section numbering and TOC depth
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Mathematics and graphics
+\usepackage{amsmath, amssymb, algorithm, algorithmicx, algpseudocode, graphicx}
+\usepackage{multirow}
+\usetikzlibrary{automata, positioning} % Added for state diagrams
+
+% Added packages for code listings
+\usepackage{listings} % Provides the lstlisting environment
+\usepackage{xcolor}
+
+% Hyperref setup (LyX style)
+\usepackage{hyperref}
+\hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% LyX specific LaTeX commands.
+\providecommand{\tabularnewline}{\\}
+
+%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}%
+}
+\makeatother
+
+% Beamer theme and font settings
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{RedTitle}{RGB}{0,0,200}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+
+% Set the title color to blue
+\setbeamercolor{title}{fg=blue}
+
+% Title page and slide color settings
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Merged title information
+\title[Workshop on AI \& ML for Economists]{Workshop on AI, Machine Learning for Economists\\
+12: Mean Field Games\\[0.5em]
+}
+\author{Zhigang Feng}
+\date{\today}
+
+
+\begin{document}
+
+% --- Title Slide ---
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% --- Part 1: Motivation & The Big Idea ---
+\section{Motivation \& The Big Idea}
+
+\begin{frame}{The Challenge: Beyond the Representative Agent}
+  \begin{alertblock}{The Problem}
+    Representative agent models are the bedrock of macro theory, but they cannot address first-order questions about inequality, wealth distribution, and policy impacts on different households.
+  \end{alertblock}
+
+  \begin{itemize}
+    \item \textbf{Heterogeneous Agent (HA) Models} are the answer.
+      \begin{itemize}
+        \item Canonical "workhorse" models: Aiyagari (1994), Bewley (1986), Huggett (1993).
+        \item These models feature precautionary savings and incomplete markets.
+      \end{itemize}
+    \item \textbf{The Key Question:} But how to solve \textit{stationary state} (long-run equilibrium) quickly and analyze \textbf{transition dynamics} efficiently. Furthermore, how to solve the \textit{global solution}? 
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What is a Mean Field Game? The Core Idea}
+  \begin{itemize}
+    \item \textbf{An Intuitive Definition:} A framework for analyzing games with a vast (formally, a "continuum") of small, rational agents.
+    \item \textbf{The Simplifying Assumption:} Each agent is individually negligible. Their actions do not affect the aggregate state. However, they are influenced by the aggregate behavior of the entire population—the \textbf{Mean Field}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{What is a Mean Field Game? The Core Idea}
+\textbf{The Core Feedback Loop:}
+
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,                     % modern arrow heads
+  thick,
+  every node/.style={
+    align=center,
+    font=\normalsize
+  },
+  agent/.style={
+    draw,
+    rounded corners,
+    minimum width=3.8cm,
+    minimum height=1.5cm
+  },
+  labelRect/.style={
+    draw,
+    rounded corners=2pt,
+    fill=white,
+    inner sep=2pt
+  },
+  labelDiamond/.style={
+    draw,
+    shape=diamond,
+    aspect=2,
+    fill=white,
+    inner sep=1.5pt
+  },
+  node distance = 4.5cm and 2cm
+]
+
+  % --- main entities ------------------------------------------------
+  \node[agent] (agent) {Individual\\Agent};
+  \node[agent, right=of agent] (field) {Mean Field\\[2pt]\footnotesize(Distribution, Prices)};
+
+  % --- arrows + boxed labels ---------------------------------------
+  \path[->]
+    (agent) edge[bend left=15] 
+      node[labelRect, above, pos=0.5] {Aggregate\\actions create}
+      (field)
+    (field) edge[bend left=15]
+      node[labelDiamond, below, pos=0.5] {Influences\\decisions}
+      (agent);
+\end{tikzpicture}
+\end{center}
+
+\vspace{1cm}
+Agents optimize given the mean field, and the mean field evolves based on the agents' collective actions.
+\end{frame}
+
+
+\begin{frame}{A Brief History: From Engineering to Economics}
+  \begin{itemize}
+    \item \textbf{A Surprising Origin:} Mean Field Game (MFG) theory was \textbf{not} invented for economics.
+    % <<< FIX: Removed blank line with stray character
+    \item \textbf{Independent Development (mid-2000s):}
+      \begin{itemize}
+        \item In \textbf{Mathematics} by Jean-Michel Lasry and Pierre-Louis Lions.
+        \item In \textbf{Engineering \& Control Theory} by Peter Caines, Minyi Huang, and Roland Malhamé.
+      \end{itemize}
+    % <<< FIX: Removed blank line with stray character
+    \item \textbf{Later Adoption by Economists:}
+      \begin{itemize}
+        \item Macroeconomists realized this was the perfect tool to analyze their pre-existing heterogeneous agent models in a more powerful way.
+        \item It provided the mathematical language they were missing.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% --- Part 2: The Engine Room: HJB and KFE ---
+\section{The Engine Room: HJB \& KFE}
+
+\begin{frame}{The Anatomy of an MFG: A Tale of Two Equations}
+  The core of every MFG is a coupled system of two partial differential equations.
+
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \begin{alertblock}{1. The Individual (Backward)}
+        The \textbf{Hamilton-Jacobi-Bellman (HJB)} Equation.
+        \vspace{0.5cm}
+        \begin{itemize}
+          \item \textbf{Question:} "What is my best strategy, given what the crowd is doing?"
+          \item Represents the \textit{individual optimization} problem.
+          \item Solved \textbf{backward} in time.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{.5\textwidth}
+      \begin{alertblock}{2. The Crowd (Forward)}
+        The \textbf{Kolmogorov Forward Equation (KFE)}.
+        \vspace{0.5cm}
+        \begin{itemize}
+          \item \textbf{Question:} "How does the crowd evolve, given everyone's strategy?"
+          \item Represents the \textit{aggregation} of actions.
+          \item Solved \textbf{forward} in time.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+
+  \begin{center}
+  \Huge
+    $\circlearrowleft$
+    \vspace{0.2cm}
+    \normalsize
+    These two equations must be solved simultaneously; they form a fixed point.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Why You've Only Seen Half the Picture}
+  \begin{itemize}
+    \item Your graduate textbooks are full of the \textbf{HJB equation} (or its discrete-time cousin, the Bellman equation).
+      \begin{itemize}
+        \item Why? It's fundamental to \textit{any} dynamic optimization problem, even with a representative agent.
+      \end{itemize}
+    % <<< FIX: Removed blank line with stray character
+    \item They likely do \textbf{not} contain the \textbf{KFE}.
+      \begin{itemize}
+        \item Why? It's only needed when you track a \textit{distribution} of heterogeneous agents.
+        \item Its derivation is also less familiar to economists, stemming from probability theory and physics.
+        \item \textbf{Fokker-Planck (1910s), Kolmogorov (1930s)}.
+      \end{itemize}
+    % <<< FIX: Removed blank line with stray character
+    \item \begin{alertblock}{The MFG Breakthrough}
+      The key innovation was \textbf{uniting} these two equations into a single, coherent framework for economic equilibrium.
+    \end{alertblock}
+  \end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A Review: Solving the HJB Equation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{The HJB for Deterministic Control Problems}
+  \begin{block}{The Generic Problem}
+    Most deterministic optimal control problems involve maximizing a stream of returns subject to a law of motion.
+    \begin{equation*}
+      v(x_0) = \max_{\{\alpha(t)\}_{t \ge 0}} \int_0^\infty e^{-\rho t} r(x(t), \alpha(t))  dt \quad \text{s.t.} \quad \dot{x}(t) = f(x(t), \alpha(t))
+    \end{equation*}
+  \end{block}
+  
+
+  \begin{exampleblock}{Examples}
+    \begin{itemize}
+      \item \textbf{Neoclassical Growth Model:} A social planner chooses consumption and investment to maximize household welfare.
+      \item \textbf{Firm Investment:} A firm chooses investment to maximize the discounted stream of future profits, where its capital stock is the state variable.
+      \item \textbf{Natural Resources:} A regulator chooses the rate of extraction of a natural resource to maximize social value, where the stock of the resource is the state.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{The HJB Equation: Intuition}
+  \begin{block}{The Generic HJB Equation}
+    \begin{equation*}
+      \rho v(x) = \max_{\alpha \in A} \left\{ r(x, \alpha) + v'(x) \cdot f(x, \alpha) \right\}
+    \end{equation*}
+  \end{block}
+  
+
+  \begin{alertblock}{An Intuitive Explanation}
+    This equation is the continuous-time version of the familiar Bellman equation. It represents an asset-pricing relationship for the value function $v(x)$:
+    \begin{itemize}
+      \item The left side, $\rho v(x)$, is the required return or "interest" on the asset $v(x)$.
+      \item The right side is the total return, composed of a "dividend" and a "capital gain".
+      \begin{itemize}
+        \item \textbf{Dividend:} The flow return from the current state and action, $r(x, \alpha)$.
+        \item \textbf{Capital Gain:} The change in value from moving the state, $v'(x) \cdot \dot{x} = v'(x) \cdot f(x, \alpha)$.
+      \end{itemize}
+      \item The maximization says that an agent chooses the control $\alpha$ to maximize the total return at every instant. This is the continuous-time analog of the Euler equation.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+
+
+\begin{frame}{Core Economic Problem}
+  \begin{block}{Representative Agent's Optimization}
+    \begin{itemize}
+      \item Maximizes discounted lifetime utility:
+      \begin{equation*}
+        \max_{c(t)} \int_0^\infty e^{-\rho t} u(c(t)) dt
+      \end{equation*}
+      \item Subject to capital accumulation:
+      \begin{equation*}
+        \dot{k} = f(k) - \delta k - c
+      \end{equation*}
+      \item Where: $k$ = capital, $c$ = consumption, $\rho$ = discount rate
+    \end{itemize}
+  \end{block}
+  
+  \begin{alertblock}{What We Solve For}
+    \begin{enumerate}
+      \item Value function $v(k)$: Maximum attainable utility
+      \item Policy function $c(k)$: Optimal consumption rule
+      \item Steady state capital $k^*$ where $\dot{k} = 0$
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{From Discrete to Continuous Time}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \begin{block}{Discrete Time Bellman}
+      \footnotesize
+      \vspace{-0.2cm}
+      \begin{equation*}
+        V_t(k) = \max_c \left\{ u(c)\Delta t + e^{-\rho\Delta t} V_{t+\Delta t}(k') \right\}
+      \end{equation*}
+      Where:
+      \begin{align*}
+        k' &= k + [f(k) - \delta k - c]\Delta t
+      \end{align*}
+    \end{block}
+    
+    \column{0.5\textwidth}
+    \begin{alertblock}{Continuous Time Limit ($\Delta t \to 0$)}
+      Taylor expansion:
+      \footnotesize
+      \vspace{-0.2cm}
+      \begin{align*}
+        V_t(k) &= \max_c \left\{ u(c)\Delta t + (1-\rho\Delta t) \left[ V_t + \frac{\partial V}{\partial t}\Delta t \right. \right. \\
+        & \left. \left. + \frac{\partial V}{\partial k} \dot{k} \Delta t \right] \right\} \\
+        \rho V &= \max_c \left\{ u(c) + \frac{\partial V}{\partial k}(f(k) - \delta k - c) \right\} - \frac{\partial V}{\partial t}
+      \end{align*}
+      Stationary solution: $\frac{\partial V}{\partial t} = 0$
+    \end{alertblock}
+  \end{columns}
+  
+  \begin{center}
+    \begin{tikzpicture}[scale=0.7]
+      \draw[->] (0,-0.5) -- (10,-0.5) node[right] {$\Delta t \to 0$};
+      \node[align=center] at (2,0.5) {Discrete\\Bellman};
+      \node[align=center] at (8,0.5) {Continuous\\HJB};
+      \draw[->] (3,0.2) -- (7,0.2);
+    \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Hamilton-Jacobi-Bellman Equation}
+  \begin{block}{Stationary HJB}
+    \begin{equation*}
+      \rho v(k) = \max_{c} \left\{ u(c) + v'(k) \cdot [f(k) - \delta k - c] \right\}
+    \end{equation*}
+  \end{block}
+  
+  \begin{columns}[T]
+    \column{0.6\textwidth}
+    \begin{alertblock}{Key Economic Interpretation}
+      \begin{itemize}
+        \item $\rho v(k)$: Required return on value
+        \item $u(c)$: Utility "dividend"
+        \item $v'(k) \cdot \dot{k}$: Capital gains from wealth changes
+        \item Maximization: Optimal consumption choice
+      \end{itemize}
+    \end{alertblock}
+    
+    \column{0.4\textwidth}
+    \begin{block}{First-Order Condition}
+      \begin{equation*}
+        u'(c) = v'(k)
+      \end{equation*}
+      Marginal utility = Marginal value of capital
+    \end{block}
+  \end{columns}
+\end{frame}
+
+
+
+% ---------------------------------------------------------------
+\section{Deriving the HJB with Poisson Shocks}
+% ---------------------------------------------------------------
+
+
+
+% ---------------------------------------------------------------
+\begin{frame}{Introducing Uncertainty: Poisson Processes}
+  \begin{itemize}
+    \item In this context, the Poisson process models shocks to \textbf{exogenous individual states}, such as an agent's labor income skill level or a firm's productivity level (TFP).
+    \item It is the continuous-time analog of a discrete-time Markov chain. An event (a shock) arrives with an "intensity" or "arrival rate" $\lambda$.
+    \item The probability of a state switch in a small time interval $\Delta$ is approximately $\lambda \Delta$.
+    
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Introducing a Poisson Productivity Shock}
+\begin{itemize}
+  \item Output now equals $Z_t f(k)$; productivity jumps $Z_L\;\longleftrightarrow\;Z_H$ with common \emph{intensity}~$\lambda$.
+  \item Capital‐law‐of‐motion becomes
+  \[
+    \dot{k}=Z_t f(k)-\delta k-c.
+  \]
+  \item State space is \textbf{two‐dimensional}: continuous $k\ge0$ and discrete $Z_t\in\{Z_H, Z_L\}$.  We therefore need \emph{two} value functions: $v_H(k)$ and $v_L(k)$.
+  \item 
+Capital $V_i(\cdot)$ denotes the \emph{discrete‐time} value function for interval length~$\Delta$.  Lowercase $v_i(\cdot)$ is the \emph{continuous‐time} value function obtained in the limit $\Delta\!\to\!0$.  The subscript $i\!\in\!\{H,L\}$ indexes the current productivity state.
+
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step‐by‐Step Derivation}
+Start from the discrete‐time Bellman equation over a short interval $\Delta$ for productivity state~$i$ ($i\neq j$):
+\[
+  V_i(k)=\max_{c}\Bigl\{u(c)\,\Delta+e^{-\rho\Delta}\bigl[(1-\lambda\Delta)\,V_i(k')+\lambda\Delta\,V_j(k')\bigr]\Bigr\},
+\]
+where $k'=k+\bigl[Z_i f(k)-\delta k-c\bigr]\Delta$ and $V_i$ is the discrete‐time value function over $\Delta$.
+
+\textbf{First‐order expansions (to $\mathcal O(\Delta)$):}
+\[
+  e^{-\rho\Delta}=1-\rho\Delta,\qquad
+  V_i(k')=V_i(k)+V_i'(k)\dot{k}\,\Delta,\qquad
+  \dot{k}=Z_i f(k)-\delta k-c.
+\]
+
+Moreover,
+\[
+  (1-\lambda\Delta)V_i(k')+\lambda\Delta V_j(k')
+  =V_i(k')+\lambda\Delta\bigl[V_j(k)-V_i(k)\bigr]+\mathcal O(\Delta^2).
+\]
+
+
+\small
+\begin{align*}
+V_i(k)&=\max_{c}\Bigl\{u(c)\Delta+(1-\rho\Delta)\bigl[V_i(k)+V_i'(k)\dot{k}\,\Delta+\lambda\Delta\bigl(V_j(k)-V_i(k)\bigr)\bigr]\Bigr\}+o(\Delta)\\[4pt]
+&=V_i(k)+\Delta\Bigl[u(c)+V_i'(k)\dot{k}+\lambda\bigl(V_j(k)-V_i(k)\bigr)-\rho V_i(k)\Bigr]+o(\Delta).
+\end{align*}
+
+\end{frame}
+
+\begin{frame}{Step‐by‐Step Derivation}
+
+\normalsize
+Subtract $V_i(k)$ from both sides, divide by $\Delta$, and let $\Delta\to0$:
+\[
+0=u(c)+V_i'(k)\dot{k}+\lambda\bigl[V_j(k)-V_i(k)\bigr]-\rho V_i(k).
+\]
+
+Finally, writing $v_i=V_i$ (continuous‐time limit) and substituting $\dot{k}=Z_i f(k)-\delta k-c$ yields the \emph{Hamilton–Jacobi–Bellman} equation:
+\[
+\boxed{\rho v_i(k)=\max_{c}\Bigl\{u(c)+v_i'(k)[Z_i f(k)-\delta k-c]+\lambda\,[v_j(k)-v_i(k)]\Bigr\}}.
+\]
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Economic Intuition of the Jump Term}
+\begin{itemize}
+  \item $\lambda\,[v_j(k)-v_i(k)]$ is the \textbf{expected capital gain (or loss)} from a productivity jump in the next instant.
+  \item In the low‐productivity state ($i=L$) the term is \emph{positive}—an upside option.  In the high state ($i=H$) it is \emph{negative}—capturing downside risk.
+  \item The arrival rate~$\lambda$ governs how strongly these future jumps influence the household’s \emph{current} consumption–saving trade‑off.
+  \item Compare with a diffusion shock: there the precautionary effect arises from curvature ($\sigma^2 v''$).  Here it comes from the \emph{level difference} between $v_H$ and $v_L$.
+\end{itemize}
+\end{frame}
+
+
+% ---------------------------------------------------------------
+\begin{frame}{Definition of Equilibrium}
+An \emph{equilibrium} is a collection $\{c_i(k),v_i(k)\}_{i\in\{H,L\}}$ such that
+\begin{enumerate}
+  \item \textbf{HJBs hold} for each productivity state~$i$:
+  \[
+    \rho v_i(k)=u\bigl(c_i(k)\bigr)+v_i'(k)\,[Z_i f(k)-\delta k-c_i(k)]+\lambda\,[v_j(k)-v_i(k)].
+  \]
+  \item \textbf{First‐order condition}: $u'\bigl(c_i(k)\bigr)=v_i'(k)$.
+  \item \textbf{Feasibility}: $\dot{k}=Z_i f(k)-\delta k-c_i(k)$ given $Z_i$.
+  \item \textbf{Transversality}: $\displaystyle\lim_{t\to\infty}e^{-\rho t}v_{Z_t}(k_t)=0$.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Steady State and Comparative Statics}
+\begin{itemize}
+  \item Under a stationary distribution $(\pi_H,\pi_L)$ of the Markov chain, the \emph{expected} steady‑state capital~$k^*$ solves
+  \[
+    0=\pi_H\,[Z_H f(k^*)-\delta k^*-c_H(k^*)]+\pi_L\,[Z_L f(k^*)-\delta k^*-c_L(k^*)].
+  \]
+  \item \textbf{Higher intensity~$\lambda$} (more frequent jumps)
+    \begin{itemize}
+      \item lowers optimal investment in the high state $H$ (greater downside risk),
+      \item increases precautionary saving in the low state $L$ (greater upside option).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Numerical Solution Strategy}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{State Space Discretization}
+    \begin{block}{Capital Grid Construction}
+      \begin{itemize}
+        \item $k_{\min}$ to $k_{\max}$ (compact set)
+        \item $N$ grid points: $k_1 < k_2 < \cdots < k_N$
+        \item Uniform spacing: $\Delta k = k_i - k_{i-1}$
+        \item Value vector: $\mathbf{v} = [v_1,\dots,v_N]^T$
+      \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Derivative Approximation}
+
+There are three standard ways to approximate the derivative $v'(k_i)$ at grid point.  Let $\Delta k$ be the distance between grid points.
+
+  \begin{block}{Finite Difference Schemes}
+    \begin{itemize}
+      \item \textbf{Forward}: $v'_i \approx \dfrac{v_{i+1} - v_i}{\Delta k}$
+      \item \textbf{Backward}: $v'_i \approx \dfrac{v_i - v_{i-1}}{\Delta k}$
+      \item \textbf{Central}: $v'_i \approx \dfrac{v_{i+1} - v_{i-1}}{2\Delta k}$
+    \end{itemize}
+  \end{block}
+
+\end{frame}
+
+\begin{frame}{Derivative Approximation}
+  
+  \begin{alertblock}{Upwind Scheme - Stabilizing Choice}
+    Savings rate $s_i = f(k_i) - \delta k_i - c_i$ determines direction:
+    \begin{align*}
+      \text{If } s_i \geq 0: &\quad v'_i \leftarrow \text{Backward difference} \\
+      \text{If } s_i < 0: &\quad v'_i \leftarrow \text{Forward difference}
+    \end{align*}
+    \textbf{Why?} Respects information flow: always "looking upstream"
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Approximating the Derivative $v'(k_i)$}
+  \begin{center}
+    \includegraphics[width=0.7\textwidth]{vp.png}
+  \end{center}
+\end{frame}
+
+
+\begin{frame}{The Upwind Scheme: A Stable Approximation}
+  \begin{alertblock}{The Problem}
+    Which finite difference approximation (forward, backward, central) should we use? A naive choice can lead to unstable, nonsensical solutions.
+  \end{alertblock}
+  
+
+  \begin{block}{The Upwind Scheme: Intuition and History}
+    \begin{itemize}
+      \item \textbf{Intuition:} The scheme's logic is to "look upwind"—always use information from the direction the system is \textit{coming from}. This respects the natural flow of information in the dynamic system and prevents instabilities.
+      \begin{itemize}
+        \item If savings are positive ($\dot{k} > 0$), wealth is flowing \textit{from} the left (lower wealth). We use a \textbf{backward difference} to approximate the derivative.
+        \item If savings are negative ($\dot{k} < 0$), wealth is flowing \textit{from} the right (higher wealth). We use a \textbf{forward difference}.
+      \end{itemize}
+      \item \textbf{History:} This method was developed in computational fluid dynamics to solve transport equations. Its importance for solving HJBs in economics was recognized as crucial for obtaining stable solutions. The convergence of such schemes was formally established in mathematics by papers like Barles and Souganidis (1991).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+
+
+
+\begin{frame}{Constructing the Matrix System}
+    \begin{block}{Discretized HJB at Grid Point $i$}
+        \begin{equation*}
+            \rho v_i = u(c_i) + \underbrace{\frac{v_{i+1}-v_i}{\Delta k} s_{i,F}^{+} + \frac{v_i-v_{i-1}}{\Delta k} s_{i,B}^{-}}_{\text{Upwind approximation}}
+        \end{equation*}
+        Where:
+        \begin{itemize}
+            \item $s_{i,F}$: Savings using the forward derivative approximation.
+            \item $s_{i,B}$: Savings using the backward derivative approximation.
+            \item $x^+ = \max(x,0)$, $x^- = \min(x,0)$.
+        \end{itemize}
+    \end{block}
+
+    \begin{alertblock}{Matrix Representation}
+        The entire system of $I$ equations can be written compactly as:
+        \begin{equation*}
+            \rho \mathbf{v} = \mathbf{u}(\mathbf{c}) + A(\mathbf{v})\mathbf{v}
+        \end{equation*}
+        The matrix $A(\mathbf{v})$ encodes all the derivative coefficients from the upwind scheme.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrix A: Structure and Computation}
+    \begin{columns}[T]
+        \column{0.6\textwidth}
+        \begin{alertblock}{Tridiagonal Structure}
+            The matrix $A$ is \textbf{tridiagonal} because the state $k_i$ can only transition to its immediate neighbors, $k_{i-1}$ and $k_{i+1}$.
+            \begin{itemize}
+                \item Element $A_{i,i-1}$: Coefficient on $v_{i-1}$
+                \item Element $A_{i,i}$: Coefficient on $v_i$
+                \item Element $A_{i,i+1}$: Coefficient on $v_{i+1}$
+            \end{itemize}
+        \end{alertblock}
+
+        \begin{block}{Element Calculation}
+            For a typical interior row $i$:
+            \begin{align*}
+                A_{i,i-1} &= \frac{s_{i,B}^{-}}{\Delta k} \quad (\text{inflow from left}) \\
+                A_{i,i+1} &= \frac{s_{i,F}^{+}}{\Delta k} \quad (\text{inflow from right}) \\
+                A_{i,i} &= - (A_{i,i-1} + A_{i,i+1}) \quad (\text{outflow})
+            \end{align*}
+            The first and last rows are adjusted as they only have one neighbor.
+        \end{block}
+
+        \column{0.4\textwidth}
+        \begin{center}
+            % This TikZ picture draws the sparsity pattern of the matrix A
+            \begin{tikzpicture}[scale=0.4]
+                \def\N{10} % Matrix size (N x N)
+                % Draw the border of the matrix
+                \draw[gray] (0.5, -0.5) rectangle (\N.5, -\N.5);
+
+                % Loop through rows to place dots for non-zero elements
+                \foreach \i in {1,...,\N} {
+                    \ifnum\i=1 % First row
+                        \filldraw (\i, -\i) circle (4pt);
+                        \filldraw (\i+1, -\i) circle (4pt);
+                    \else
+                        \ifnum\i=\N % Last row
+                            \filldraw (\i-1, -\i) circle (4pt);
+                            \filldraw (\i, -\i) circle (4pt);
+                        \else % Middle rows
+                            \filldraw (\i-1, -\i) circle (4pt);
+                            \filldraw (\i, -\i) circle (4pt);
+                            \filldraw (\i+1, -\i) circle (4pt);
+                        \fi
+                    \fi
+                }
+            \end{tikzpicture}
+            \\
+            \footnotesize\textit{Sparsity pattern of the tridiagonal matrix A}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{The Explicit Method: A Time-Stepping Approach}
+    The explicit method solves the system by re-interpreting it as the steady state of a time-dependent problem.
+    \begin{block}{The Update Rule}
+        The iterative algorithm is defined by the following equation:
+        \begin{equation*}
+            \frac{\mathbf{v}^{n+1} - \mathbf{v}^n}{\Delta} + \rho \mathbf{v}^n = \mathbf{u}(\mathbf{v}^n) + A(\mathbf{v}^n)\mathbf{v}^n
+        \end{equation*}
+    \end{block}
+
+\end{frame}
+
+\begin{frame}{The Explicit Method: A Time-Stepping Approach}   
+    \begin{alertblock}{The Extra Term: $\frac{\mathbf{v}^{n+1} - \mathbf{v}^n}{\Delta}$}
+        \begin{itemize}
+            \item \textbf{What is it?} This term is a finite difference approximation of a time derivative, $\frac{\partial \mathbf{v}}{\partial t}$. The original HJB, $\rho \mathbf{v} = \dots$, is for a stationary problem where $\frac{\partial \mathbf{v}}{\partial t} = 0$.
+           
+            \item \textbf{What is its purpose?} Its computational purpose is to transform the static fixed-point problem into a simple, iterative update rule.
+                \begin{itemize}
+                    \item It introduces an \textbf{artificial time dimension}, where the iteration number `n` represents a step in this artificial time.
+                    \item Rearranging the equation allows us to solve for $\mathbf{v}^{n+1}$ directly from the known $\mathbf{v}^n$, providing a clear path from an initial guess to the solution.
+                    \item The parameter $\Delta$ is the \textbf{iteration step size} that controls how much we update our guess at each step.. For the explicit method, $\Delta$ must be chosen to be very small to ensure stability (this is known as the CFL condition).
+                \end{itemize}
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Solution Algorithm: Explicit Method}
+    \begin{alertblock}{Iteration Step}
+        \textbf{Given}: $\mathbf{v}^n$ (current guess for the value function)
+        
+        \textbf{Compute}: This "policy" step is the same as in the implicit method.
+        \begin{enumerate}
+            \item Derivatives $v'^n_i$ via upwind scheme
+            \item Consumption $c^n_i = (u')^{-1}(v'^n_i)$
+            \item Savings $s^n_i = F(k_i) - \delta k_i - c^n_i$
+            \item Construct matrix $A^n$ using current savings
+        \end{enumerate}
+        
+        \textbf{Solve}: We solve for $\mathbf{v}^{n+1}$ directly, without a matrix inversion.
+        \begin{equation*}
+             \frac{\mathbf{v}^{n+1} - \mathbf{v}^n}{\Delta} = -\rho \mathbf{v}^n + \mathbf{u}(\mathbf{c}^n) + A^n \mathbf{v}^{n}
+        \end{equation*}
+        This can be rearranged into a simple update step:
+        \begin{equation*}
+            \mathbf{v}^{n+1} = \mathbf{v}^n + \Delta \left( \mathbf{u}(\mathbf{c}^n) + (A^n - \rho I)\mathbf{v}^n \right)
+        \end{equation*}
+        
+        \textbf{Check}: $\|\mathbf{v}^{n+1} - \mathbf{v}^n\| < \epsilon$? If not, $n \leftarrow n+1$ and repeat.
+    \end{alertblock}
+    This method is simple but often inefficient, as the step size $\Delta$ must be kept very small to ensure stability.
+\end{frame}
+
+\begin{frame}{Solution Algorithm: Implicit Method}
+  \begin{block}{Initialization}
+    \begin{enumerate}
+      \item Set capital grid $\{k_i\}_{i=1}^N$
+      \item Guess initial $\mathbf{v}^0$ (e.g., $v_i = u(f(k_i))/\rho$)
+      \item Choose convergence tolerance $\epsilon > 0$
+      \item Set iteration counter $n=0$
+    \end{enumerate}
+  \end{block}
+  
+ \end{frame}
+
+
+\begin{frame}{Solution Algorithm: Implicit Method}
+ 
+  \begin{alertblock}{Iteration Step}
+    \textbf{Given}: $\mathbf{v}^n$ \\
+    \textbf{Compute}:
+    \begin{enumerate}
+      \item Derivatives $v'^n_i$ via upwind scheme
+      \item Consumption $c^n_i = (u')^{-1}(v'^n_i)$
+      \item Savings $s^n_i = f(k_i) - \delta k_i - c^n_i$
+      \item Construct matrix $A^n$ using current savings
+    \end{enumerate}
+    \textbf{Solve}:
+    \begin{equation*}
+      \left[ \left(\rho + \frac{1}{\Delta}\right) I - A^n \right] \mathbf{v}^{n+1} = \mathbf{u}(\mathbf{c}^n) + \frac{1}{\Delta}\mathbf{v}^n
+    \end{equation*}
+    \textbf{Check}: $\|\mathbf{v}^{n+1} - \mathbf{v}^n\| < \epsilon$? If not, $n \leftarrow n+1$ repeat
+  \end{alertblock}
+\end{frame}
+
+
+\begin{frame}{Solving the System: The Implicit Method}
+    
+
+  \begin{alertblock}{Why is the Implicit Method Better?}
+    \begin{itemize}
+      \item \textbf{Stability:} It is stable regardless of the time step size $\Delta$, unlike the explicit method.
+      \item \textbf{Speed:} It converges in far fewer iterations. Solving the linear system is computationally cheap because the matrix $A$ is extremely sparse (tridiagonal).
+      \item \textbf{Relation to Howard's Algorithm:} This iterative process, where one alternates between updating a policy for a given value and updating a value for a given policy, is a form of \textbf{Policy Iteration}. Howard's algorithm is a classic example of policy iteration from reinforcement learning. The implicit method can be seen as a continuous-time analog of these powerful ideas.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --- Part 3: Application: The Continuous-Time Aiyagari Model ---
+\section{The Continuous-Time Aiyagari Model}
+
+% ------------------------------------------------------------------
+% Slide 1: Households, Firm, and Shocks
+% ------------------------------------------------------------------
+
+\begin{frame}{Households, Firm, and Shocks}
+  \small
+  \begin{block}{Heterogeneous Households}
+    \begin{itemize}
+      \item \textbf{States:} asset holdings $a_t\ge \underline a$; idiosyncratic income $y_t\in\{y_1,y_2\}$.
+      \item \textbf{Income dynamics (Poisson jumps):}
+        \[
+          \Pr\big(y_t\text{ switches }i\to -i\text{ in }[t,t+\Delta]\big)
+          = \lambda_i\,\Delta + o(\Delta),\qquad i\in\{1,2\}.
+        \]
+        Here $\lambda_i$ is the \emph{hazard rate} per unit time.
+      \item Each household takes the \emph{interest rate} $r_t$ (and wage $w_t$) as given—these will be determined in equilibrium.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Representative Firm}
+    Cobb–Douglas technology $F(K,L)=K^\alpha L^{1-\alpha}$ with depreciation $\delta$.  Free entry yields
+    \[
+      r_t = \alpha K_t^{\alpha-1}L^{1-\alpha}-\delta,\qquad
+      w_t = (1-\alpha)K_t^\alpha L^{-\alpha}.
+    \]
+    We normalise labour supply to $L=1$ for simplicity.
+  \end{block}
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 2: Discrete vs. Continuous Value Functions
+% ------------------------------------------------------------------
+
+\begin{frame}{Discrete vs. Continuous Value Functions}
+  \small
+  \begin{itemize}
+    \item $V_i^{\Delta}(a)$ — \emph{discrete‑time} value if the decision interval is $\Delta$ and current income state is $y_i$.
+    \item $v_i(a)=\lim_{\Delta\to0}V_i^{\Delta}(a)$ — \emph{continuous‑time} value.
+  \end{itemize}
+  \medskip
+  The mapping is
+  \[
+    V_i^{\Delta}(a)=\max_{c}\Big\{u(c)\,\Delta + e^{-\rho\Delta}\,\mathbb E\big[V_i^{\Delta}(a')\big]\Big\},
+    \quad \rho=-\frac{\log\beta}{\Delta} \longrightarrow \rho\text{ as }\Delta\to0.
+  \]
+  \textbf{Procedure:}
+  \begin{enumerate}
+    \item Expand the Bellman recursion to $\mathcal O(\Delta)$.
+    \item Divide by $\Delta$ and let $\Delta\to0$.
+    \item Obtain the continuous‑time HJB (next slides).
+  \end{enumerate}
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 3: Household Objective
+% ------------------------------------------------------------------
+
+\begin{frame}{The Household's Optimisation Problem}
+  \small
+  \begin{block}{Objective}
+    \[
+      \max_{\{c_t\}_{t\ge0}} \; \mathbb E_0 \int_0^{\infty} e^{-\rho t}\,u(c_t)\,dt
+      \quad\text{s.t.}\quad
+      \dot a_t = y_t + r_t a_t - c_t,\qquad a_t\ge \underline a.
+    \]
+    $u$ is typically CRRA: $u(c)=\frac{c^{1-\gamma}}{1-\gamma}$.
+  \end{block}
+  \medskip
+  Households choose a \emph{measurable} consumption path $c_t$ taking $r_t$ and income shocks as given.
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 4: Continuous‑Time HJB
+% ------------------------------------------------------------------
+
+\begin{frame}{Continuous‑Time HJB Equation}
+  \small
+  For each income state $i$, the value function $v_i(a)$ satisfies
+  \[
+    \rho v_i(a)
+    = \max_{c}\Big\{u(c) + (y_i + r a - c)\,v_i'(a)
+    + \lambda_i\big[v_{-i}(a)-v_i(a)\big]\Big\}.
+  \]
+  \medskip
+  \textbf{First‑order condition (FOC):}
+  \[
+    u'(c_i^{\ast}(a)) = v_i'(a) \;\Longrightarrow\;
+    c_i^{\ast}(a)=\big(u'\big)^{-1}\big(v_i'(a)\big).
+  \]
+  Economic reading: \emph{marginal utility today equals marginal continuation value of an extra unit of assets}.  The jump term captures discrete income risk.
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 5: Step‑by‑Step Derivation of the HJB
+% ------------------------------------------------------------------
+
+\begin{frame}{Deriving the HJB: Three Steps}
+  \small
+  Discrete‑time Bellman at horizon $\Delta$:
+  \[
+    V_i^{\Delta}(a)=\max_c\Big\{u(c)\,\Delta + e^{-\rho\Delta}\,[\,(1-\lambda_i\Delta)V_i^{\Delta}(a') + \lambda_i\Delta V_{-i}^{\Delta}(a')\,]\Big\},
+  \]
+  where $a'=a+(y_i+ra-c)\,\Delta$.
+
+  \medskip
+  \textbf{(1) Expand to first order}
+  \begin{align*}
+    e^{-\rho\Delta} &= 1-\rho\Delta+o(\Delta),\\
+    V_i^{\Delta}(a') &= V_i^{\Delta}(a) + V_i^{\Delta\prime}(a)\,(y_i+ra-c)\,\Delta + o(\Delta).
+  \end{align*}
+
+  \medskip
+  \textbf{(2) Collect $\mathcal O(\Delta)$ terms}
+  \[
+    0 = \max_c\Big\{u(c) + V_i^{\prime}(a)(y_i+ra-c) + \lambda_i[V_{-i}(a)-V_i(a)] - \rho V_i(a)\Big\}\,\Delta + o(\Delta).
+  \]
+
+  \medskip
+  \textbf{(3) Divide by $\Delta$ and let $\Delta\to0$}
+  \[
+    \rho v_i(a)=\max_c\Big\{u(c)+v_i'(a)(y_i+ra-c)+\lambda_i[v_{-i}(a)-v_i(a)]\Big\}.\quad\square
+  \]
+\end{frame}
+
+% ==============================================================
+
+% ==================================================================
+% Slide 1: Why Track the Density?  From HJB to Equilibrium Prices
+% ==================================================================
+
+\begin{frame}{Why Track the Density?  From HJB to Equilibrium Prices}
+  \small
+  So far we have derived the \emph{continuous‑time HJB} for each household, taking the interest rate $r_t$ as exogenous.  To \emph{endogenise} that price we must know how the whole population behaves.  The link is:
+  \[
+    \underbrace{g_i(a,t)}_{\text{distribution}} \;\longrightarrow\;
+    \underbrace{K(t)=\sum_i\int a\,g_i(a,t)\,da}_{\text{aggregate capital}} \;\longrightarrow\;
+    \underbrace{r_t = F_K\big(K(t),L\big)-\delta}_{\text{interest rate}} \;\longrightarrow\; \text{HJB policies } c_i(a,t).
+  \]
+  Tracking the \emph{time path} of $g$ is therefore essential:
+  \begin{itemize}
+    \item It closes the fixed‑point problem between individual decisions and market prices.
+    \item It lets us compute both \emph{steady states} ($\partial_t g=0$) and \emph{transition dynamics} ($\partial_t g\neq0$).
+  \end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{The Mean Field Game System}
+    \begin{alertblock}{How Mean Field Games Enter Here}
+        The economic environment described is a perfect example of a Mean Field Game. The coupled HJB and KFE equations are precisely the formal representation of this MFG.
+    \end{alertblock}
+    
+    \begin{itemize}
+        \item \textbf{The HJB Equation} represents the optimal control problem for a single, "representative" agent who is anonymous and takes the aggregate \textbf{Mean Field} (the interest rate $r$ and wage) as given.
+        
+        \item \textbf{The KFE Equation} describes the law of motion for the Mean Field itself—that is, how the distribution of all agents evolves as a result of their collective optimal decisions.
+        
+        \item \textbf{The MFG Equilibrium} is a fixed point of this system, where the prices and distribution that agents take as given are the same ones that emerge from their collective behavior.
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 2: Formal Kolmogorov Forward Equation
+% ------------------------------------------------------------------
+
+\begin{frame}{Kolmogorov Forward (Fokker--Planck) Equation}
+  \small
+  \textbf{Goal.} Given optimal policies from the HJB, evolve the density $g_i(a,t)$ of households with assets $a$ and income state $y_i$.
+
+  \medskip
+  \begin{block}{Time‑dependent KFE}
+    Net saving rate:
+    \[
+      s_i(a,t)=y_i+r_t a-c_i(a,t).
+    \]
+    Density law of motion:
+    \[
+      \color{blue}{\partial_t g_i(a,t)}
+      = \color{red}{-\partial_a\big[s_i(a,t)g_i(a,t)\big]}
+      \;\color{darkgreen}{-\lambda_i g_i(a,t)}
+      \;\color{purple}{+\lambda_{-i} g_{-i}(a,t)}.
+      \tag{KFE}
+    \]
+  \end{block}
+
+  \begin{block}{Well‑posedness}
+    \begin{itemize}
+      \item \emph{Domain:} $a\in[\underline a,\infty)$.
+      \item \emph{Boundary (no‑flux):} $s_i(\underline a,t)\,g_i(\underline a,t)=0$.
+      \item \emph{Initial condition:} densities $g_{i0}(a)$ with $\sum_i\int g_{i0}=1$.
+      \item \emph{Mass conservation:} $\sum_i\int g_i(a,t)\,da=1$ for all $t$.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ==================================================================
+% Slide 3: Intuition & Economic Meaning
+% ==================================================================
+
+\begin{frame}{Reading the KFE: Economic Intuition}
+
+  The KFE is an \emph{accounting identity}: change in population mass = inflow $-$ outflow.
+
+  \begin{enumerate}
+    \item \textbf{Horizontal drift – saving behaviour}
+      \begin{itemize}
+        \item $\color{red}{-\partial_a[s_i g_i]}$: mass moves along the asset axis.
+        \item $s_i>0$ pushes density toward higher $a$; $s_i<0$ toward lower $a$.
+      \end{itemize}
+
+    \item \textbf{Vertical jumps – income shocks}
+      \begin{itemize}
+        \item $\color{darkgreen}{-\lambda_i g_i}$: exits from state $i$.
+        \item $\color{purple}{+\lambda_{-i} g_{-i}}$: entries from the other state.
+      \end{itemize}
+
+    \item \textbf{Boundary condition}
+      \begin{itemize}
+        \item At $\underline a$, no mass leaves the domain: either density is zero or drift is zero.
+      \end{itemize}
+
+    \item \textbf{Stationary vs. transition}
+      \begin{itemize}
+        \item $\partial_t g_i=0$ $\Rightarrow$ steady‑state distribution.
+        \item For policy experiments: solve HJB \emph{backwards} from a terminal value, KFE \emph{forwards} from an initial $g$.
+      \end{itemize}
+  \end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}{Reading the KFE: Economic Intuition}
+
+ \begin{itemize}
+        \item  Solving the KFE provides the distribution $g$ that feeds into $K(t)$ and closes the interest‑rate loop \emph{every period}.  Without it, the HJB would remain a partial‑equilibrium exercise.
+\medskip
+  
+ \item   \textit{Analogy.} Two water tanks connected by vertical pipes (income shocks) and horizontal pumps (saving).  To know water pressure (prices) we must know the water levels (densities) over time.
+  \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------------
+% Slide 9: Stationary Kolmogorov Forward Equation
+% ------------------------------------------------------------------
+
+\begin{frame}{Stationary KFE (Steady State)}
+  \small
+  \begin{block}{No‑motion condition}
+    For $\partial_t g_j=0$ the KFE collapses to
+    \[
+      0 = -\frac{\partial}{\partial a}\big[s_j(a)\,g_j(a)\big]
+          - \lambda_j g_j(a)
+          + \lambda_{-j} g_{-j}(a),
+      \qquad s_j(a)=y_j+ra-c_j^{\ast}(a).
+    \]
+  \end{block}
+
+  \begin{alertblock}{Economic flow balance}
+    \begin{itemize}
+      \item $-\partial_a[s_j g_j]$: asset drift — saving moves mass right, dissaving left.
+      \item $\lambda$ terms: income shocks swap agents between states.
+      \item Stationarity requires every outflow to be matched by an equal inflow.
+    \end{itemize}
+  \end{alertblock}
+
+  Boundary / normalisation: $s_j(\underline a)g_j(\underline a)=0$, $\lim_{a\to\infty}g_j(a)=0$, $\sum_j\int g_j(a)\,da=1$.
+\end{frame}
+
+
+
+
+
+
+% ==============================================================
+\section{Numerical Solution Algorithm}
+
+\begin{frame}{The Computational Connection: Duality of HJB and KFE}
+    \begin{block}{The Discretized System for Stationary Equilibrium}
+        After discretization, the two core equations have a remarkable connection:
+        \begin{itemize}
+            \item \textbf{HJB Equation:} $\rho \mathbf{v} = \mathbf{u}(\mathbf{c}) + A(\mathbf{v})\mathbf{v}$
+            \item \textbf{KFE Equation:} $\mathbf{0} = A(\mathbf{v})^T \mathbf{g}$
+        \end{itemize}
+        where $\mathbf{v}$ is the vector of values and $\mathbf{g}$ is the vector representing the distribution.
+    \end{block}
+    
+    \begin{alertblock}{The Key Insight: A Duality}
+        The matrix governing the evolution of the distribution ($\mathbf{g}$) is the \textbf{transpose} (more formally, the adjoint) of the generator matrix $A$ from the individual's optimization problem.
+        \begin{itemize}
+            \item This is a deep mathematical property reflecting the duality between the value function and the distribution.
+            \item It provides immense computational efficiency: you only need to construct one matrix, $A$, and then you can use its transpose to solve the KFE.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+
+\begin{frame}{Visualizing the Matrix Structure: A vs. A\textsuperscript{T}}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+            \begin{center}
+            \textbf{Generator Matrix A (from HJB)}
+            \begin{tikzpicture}[scale=0.3]
+                \def\N{10}
+                \draw[gray] (0.5, -0.5) rectangle (\N.5, -\N.5);
+                \foreach \i in {1,...,\N} {
+                    \ifnum\i=1
+                        \filldraw (\i, -\i) circle (5pt); \filldraw (\i+1, -\i) circle (5pt);
+                    \else\ifnum\i=\N
+                        \filldraw (\i-1, -\i) circle (5pt); \filldraw (\i, -\i) circle (5pt);
+                    \else
+                        \filldraw (\i-1, -\i) circle (5pt); \filldraw (\i, -\i) circle (5pt); \filldraw (\i+1, -\i) circle (5pt);
+                    \fi\fi
+                }
+            \end{tikzpicture}
+            \end{center}
+            The matrix A is tridiagonal. The non-zero elements in row $i$ determine how $v_i$ is affected by its neighbors.
+
+        \column{0.5\textwidth}
+            \begin{center}
+            \textbf{Transpose Matrix A\textsuperscript{T} (for KFE)}
+            \begin{tikzpicture}[scale=0.3]
+                \def\N{10}
+                \draw[gray] (0.5, -0.5) rectangle (\N.5, -\N.5);
+                \foreach \i in {1,...,\N} {
+                    \ifnum\i=1
+                        \filldraw (\i, -\i) circle (5pt); \filldraw (\i, -\i-1) circle (5pt);
+                    \else\ifnum\i=\N
+                        \filldraw (\i, -\i) circle (5pt); \filldraw (\i, -\i+1) circle (5pt);
+                    \else
+                        \filldraw (\i, -\i+1) circle (5pt); \filldraw (\i, -\i) circle (5pt); \filldraw (\i, -\i-1) circle (5pt);
+                    \fi\fi
+                }
+            \end{tikzpicture}
+            \end{center}
+            $A^T$ is also tridiagonal. The non-zero elements in column $i$ determine how the density at state $i$ is affected by its neighbors.
+    \end{columns}
+\end{frame}
+
+
+
+\begin{frame}{Discretising the HJB}
+  \begin{itemize}
+    \item Grid the asset space $\{a_k\}_{k=1}^N$; use \textbf{upwind} finite differences to respect flow direction.
+    \item At each grid point, first‑order condition $u'(c)=v_i'(a)$ pins down optimal $c$.
+    \item The resulting discrete HJB is a linear complementarity problem $\rho\mathbf v = \mathbf u + A(\mathbf v)\,\mathbf v$.
+    \item Solve using policy‐iteration (Howard improvement) or monotone implicit scheme.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solving the KFE}
+  \begin{itemize}
+    \item Same grid; generator matrix $A(\mathbf v)$ already built for HJB.
+    \item Stationary density solves $A(\mathbf v)^T \mathbf g = 0$ subject to $\sum g=1$.
+    \item Time‑dependent case: forward Euler or exponential integrator for $\partial_t \mathbf g = A(\mathbf v)^T\mathbf g$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Putting It Together}
+  \begin{enumerate}
+    \item Guess $r^{(0)}$.
+    \item \textbf{HJB step}: solve for $\mathbf v$ and policy $c$.
+    \item \textbf{KFE step}: compute density $\mathbf g$ (stationary) or simulate forward (transition).
+    \item Aggregate $K=\sum a_k g_k$ and update $r^{(n+1)}=F_K(K,L)-\delta$.
+    \item Iterate until $|r^{(n+1)}-r^{(n)}|<\varepsilon$.
+  \end{enumerate}
+\end{frame}
+
+
+
+\section{Transition Dynamics}
+% ------------------------------------------------------------------
+% Slide 10: Stationary vs. Transition Dynamics
+% ------------------------------------------------------------------
+
+\begin{frame}{Stationary Equilibrium vs. Transition Path}
+  \small
+  \begin{block}{Stationary equilibrium}
+    \begin{itemize}
+      \item Time derivatives vanish: $\partial_t v_i=\partial_t g_i=0$.
+      \item Solve HJB–KFE fixed point with an outer loop on $r$ (or $K$).
+    \end{itemize}
+  \end{block}
+
+  \begin{alertblock}{Transition dynamics}
+    \begin{itemize}
+      \item After a shock, we need the full path $(v_i(a,t),g_i(a,t),r_t)$.
+      \item Numerically: solve HJB \emph{backward} from a terminal condition, KFE \emph{forward} from an initial density, iterating until markets clear at every $t$.
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+
+\begin{frame}{The Challenge of Transition Dynamics}
+    \begin{block}{The Time-Dependent System}
+        When analyzing the path \textit{between} steady states, the problem becomes more complex:
+        \begin{itemize}
+            \item The HJB becomes fully time-dependent: $\frac{\partial v}{\partial t} + \rho v = \max_c \{\dots\}$
+            \item The KFE also becomes fully time-dependent: $\frac{\partial g}{\partial t} = -\frac{\partial}{\partial a}[sg] + \dots$
+        \end{itemize}
+    \end{block}
+    
+    \begin{alertblock}{The Core Difficulty: Opposite Time Directions}
+        Solving this system is a major computational challenge because the two equations run in opposite directions in time.
+        \begin{itemize}
+            \item \textbf{The HJB} is a backward-looking equation. It requires a \textbf{terminal condition} (e.g., the value function in the new, future steady state) and is solved backward to the present.
+            \item \textbf{The KFE} is a forward-looking equation. It requires an \textbf{initial condition} (e.g., the distribution in the old steady state) and is solved forward into the future.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+
+
+
+% ------------------------------------------------------------------
+% Slide 11: Transition Dynamics – Forward–Backward PDE System
+% ------------------------------------------------------------------
+
+\begin{frame}{Transition Dynamics: Forward–Backward System}
+  \small
+  For $t\in[0,T]$ with initial density $g_{i,0}(a)$ and terminal value $v_{i,T}(a)$ (usually the new steady state):
+  \[
+    \color{blue}{\underbrace{\partial_t v_i + \rho v_i}_{\text{backward}}} = \max_c\{u(c)+(y_i+r_t a-c)v_i'(a)+\lambda_i[v_{-i}-v_i]\},
+  \]
+  \[
+    \color{purple}{\underbrace{\partial_t g_i}_{\text{forward}}} = -\partial_a[s_i g_i]-\lambda_i g_i+\lambda_{-i}g_{-i}, \quad s_i=y_i+r_t a-c_i(a,t).
+  \]
+  Market‑clearing: $K(t)=\sum_i\int a g_i\,da$, $r_t=F_K(K(t),1)-\delta$.
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 12: Time Discretisation & Iteration
+% ------------------------------------------------------------------
+
+\begin{frame}{Numerical Scheme for the Path}
+  \small
+  \textbf{1. Discretise time}: $t_n=n\,\Delta t$, $n=0,\dots,N$ with $T=N\Delta t$.
+  \begin{itemize}
+    \item Stack values $v_i^n$ and densities $g_i^n$ on the asset grid.
+    \item Implicit Euler for stability:
+      \[
+        \rho v^{n}=u(v^{n+1})+A(v^{n+1})v^{n}+\tfrac{1}{\Delta t}(v^{n+1}-v^{n}),
+      \]
+      \[
+        \tfrac{g^{n+1}-g^{n}}{\Delta t}=A(v^{n})^{\!T} g^{n+1}.
+      \]
+  \end{itemize}
+  \textbf{2. Boundary conditions}: $v^N=v^{\infty}$ (new steady state), $g^{0}=g_0$ (old steady state).
+\end{frame}
+
+% ------------------------------------------------------------------
+% Slide 13: Fixed‑Point Algorithm for the Path
+% ------------------------------------------------------------------
+
+\begin{frame}{Fixed‑Point Algorithm (Backward–Forward Shooting)}
+  \small
+  \begin{enumerate}
+    \item \textbf{Initial guess}: path of aggregate capital $K^{(0)}(t)$ (or prices $r^{(0)}(t)$).
+    \item For each iterate $\ell=0,1,\dots$:
+      \begin{enumerate}
+        \item Solve HJB \emph{backwards} for $v^{(\ell)}$ given $r^{(\ell)}(t)$.
+        \item Recover policies $c^{(\ell)}$, hence drifts $s^{(\ell)}$.
+        \item Solve KFE \emph{forwards} for $g^{(\ell)}$ from initial density.
+        \item Aggregate $S^{(\ell)}(t)=\sum_i\int a g_i^{(\ell)}\,da$.
+        \item Update capital path: $K^{(\ell+1)}=(1-\xi)K^{(\ell)}+\xi S^{(\ell)}$ with relaxation $\xi\in(0,1]$.
+      \end{enumerate}
+    \item Repeat until $\|K^{(\ell+1)}-K^{(\ell)}\|<\varepsilon$.
+  \end{enumerate}
+  This “backward–forward shooting” converges quickly with a good initial guess or Anderson acceleration.
+\end{frame}
+
+
+
+
+
+% --- NEW SECTION: The Master Equation ---
+\section{The Master Equation}
+
+\begin{frame}{Beyond HJB: The Master Equation's Global View}
+    So far, we have solved for an equilibrium path. What if we want a "global" solution that holds for any state of the economy?
+    
+    \begin{block}{HJB vs. Master Equation}
+        \begin{itemize}
+            \item \textbf{The HJB Equation} gives the value for an agent with a private state $(a,z)$, taking the aggregate price $r$ as given:
+            $$ v(a,z) $$
+            \item \textbf{The Master Equation} describes a much more complex object: the value for an agent with private state $(a,z)$ when the \textit{entire distribution of all other agents} is a given state variable, $g$:
+            $$ V(a, z, g) $$
+        \end{itemize}
+    \end{block}
+    
+    \begin{alertblock}{The Key Difference}
+        The Master Equation elevates the entire distribution $g$ to the status of a state variable. This turns the problem into a PDE on an infinite-dimensional space (the space of all possible probability distributions), making it incredibly powerful but also incredibly complex.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{What is the Master Equation Used For?}
+    If it's so complex, why do we care about it?
+    
+    \begin{block}{1. The Unified Theoretical Foundation}
+        The Master Equation is the single, fundamental equation from which the coupled HJB-KFE system can be derived. It provides the ultimate theoretical justification for the methods we've discussed.
+    \end{block}
+    
+    \begin{alertblock}{2. Analyzing Aggregate Shocks (Common Noise)}
+        This is its most important practical application.
+        \begin{itemize}
+            \item In models with aggregate shocks (e.g., to TFP), the future interest rate $r(t)$ is random because it depends on the future distribution $g(t)$, which is itself random.
+            \item The standard HJB is insufficient because the agent's value depends not just on their own state, but on the entire (stochastic) distribution of others.
+            \item The Master Equation provides the framework to analyze how an agent's value and decisions depend on this random evolution of the distribution.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{The Master Equation for the Aiyagari Model}
+    Let $\mathcal{L}$ be the operator for the KFE, i.e., $\frac{\partial g}{\partial t} = \mathcal{L}g$. The Master Equation for $V(a,z,g)$ is:
+    
+    \begin{align*}
+        \frac{\partial V}{\partial t} + \int \mathcal{L}g(a',z') \frac{\delta V}{\delta g(a',z')} da'dz' & \\
+        + \max_c \left\{ u(c) + (y_j + r(g)a - c)\frac{\partial V}{\partial a} \right\} & \\
+        + Q V & = \rho V
+    \end{align*}
+    
+    \begin{itemize}
+        \item \textbf{First line:} The new, crucial term. It describes how the value function changes as the distribution $g$ evolves according to the KFE. $\frac{\delta V}{\delta g}$ is a derivative with respect to a function.
+        \item \textbf{Second line:} The standard HJB terms, but now the interest rate $r(g)$ is explicitly a function of the distribution $g$.
+        \item \textbf{Third line:} The terms for idiosyncratic shocks and discounting.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Solving the Master Equation: The Challenge}
+    \begin{block}{The Computational Hurdle}
+        The Master Equation is generally \textbf{not solved directly} for realistic economic models. A PDE on an infinite-dimensional space is computationally intractable with current methods.
+    \end{block}
+    
+    \begin{alertblock}{The Practical "Algorithm": Linearization}
+        Instead of solving the full equation, researchers use it as a powerful theoretical tool. The main computational strategy is to:
+        \begin{enumerate}
+            \item First, solve for the stationary equilibrium $(v^*, g^*, r^*)$ using the standard HJB-KFE system, as we have discussed.
+            \item Then, \textbf{linearize} the Master Equation around this stationary distribution $g^*$.
+            \item This linearized equation describes how the economy (value functions, policies, and the distribution itself) responds to \textbf{small aggregate shocks} that perturb the distribution away from its steady state.
+        \end{enumerate}
+        This approach is the foundation for the modern methods used to analyze heterogeneous agent models with aggregate shocks (e.g., Krusell-Smith in continuous time).
+    \end{alertblock}
+\end{frame}
+
+
+
+\section{Deep Learning}
+
+
+
+% --- Part 4: Implementation, Theory, & The Frontier ---
+\section{Appendix}
+
+\begin{frame}{Implementation: Challenges \& Breakthroughs}
+  \begin{columns}[T]
+    \begin{column}{.5\textwidth}
+      \textbf{Challenges}
+      \begin{itemize}
+        \item \textbf{Curse of Dimensionality:} Standard grid-based methods fail as the number of state variables increases.
+        \item \textbf{Numerical Stability:} PDE solvers are sensitive and can "explode" if not implemented carefully.
+      \end{itemize}
+    \end{column}
+    
+    \begin{column}{.5\textwidth}
+      \textbf{Breakthroughs}
+      \begin{itemize}
+        \item \textbf{Foundational:} Stable finite difference methods.
+          \begin{itemize}
+            \item The \textbf{Upwind Scheme} is crucial for handling drift terms in both the HJB and KFE.
+          \end{itemize}
+        \item \textbf{The Modern Frontier:}
+          \begin{itemize}
+            \item Using \textbf{Deep Neural Networks} to approximate the value and distribution functions, bypassing the grid entirely.
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Discrete vs. Continuous Time: A Practical Trade-off}
+  \scriptsize
+  \begin{tabular}{|l|p{4.5cm}|p{4.5cm}|}
+    \hline
+    \textbf{Feature} & \textbf{Continuous Time} & \textbf{Discrete Time} \\
+    \hline \hline
+    \textbf{Optimization} & HJB Equation (PDE) & Bellman Equation (Recursion) \\
+    \hline
+    \textbf{Distribution} & KFE (PDE) & Transition Matrix (Simulation) \\
+    \hline
+    \textbf{Math} & More complex theory (PDEs, stochastic calculus) & More intuitive (loops, summation) \\
+    \hline
+    \textbf{Implementation Hurdles} & PDE solver stability conditions & Grid design \& interpolation errors \\
+    \hline
+  \end{tabular}
+  \normalsize
+\end{frame}
+
+\begin{frame}{The Big Picture: MFG as Rational Expectations Equilibrium}
+  \begin{alertblock}{Key Insight}
+    An MFG equilibrium \textbf{is} a specific, powerful implementation of a Rational Expectations Equilibrium (REE).
+  \end{alertblock}
+
+  \begin{itemize}
+    \item \textbf{Individual Optimization?} \textit{Check.} The HJB equation ensures this.
+    % <<< FIX: Removed blank line with stray character
+    \item \textbf{Model Consistency?} \textit{Check.} The KFE + market clearing ensures that the "mean field" (prices, distribution) that agents based their decisions on is precisely the one generated by their collective actions.
+    % <<< FIX: Removed blank line with stray character
+    \item \textbf{What MFG adds:} It provides the machinery to find the REE in a world with a \textit{continuum of heterogeneous agents}, allowing us to study dynamics and distribution in a theoretically coherent way.
+  \end{itemize}
+\end{frame}
+
+
+
+\end{document}

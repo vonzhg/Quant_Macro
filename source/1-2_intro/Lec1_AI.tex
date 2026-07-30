@@ -1,0 +1,2061 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{mathtools}
+\usepackage{varwidth}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% Variable width box for table cells
+\newenvironment{cellvarwidth}[1][t]
+    {\begin{varwidth}[#1]{\linewidth}}
+    {\@finalstrut\@arstrutbox\end{varwidth}}
+%% A simple dot to overcome graphicx limitations
+\newcommand{\lyxdot}{.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+
+\makeatother
+
+\begin{document}
+\title{Workshop on AI, Machine Learning for Economists\\
+1: Introduction of AI and ML }
+\author{Zhigang Feng\\
+}
+\date{\today}
+
+\makebeamertitle
+%
+\begin{frame}
+
+\frametitle{Introduction}
+
+\includegraphics[scale=0.2]{figures/web_ml.png}\includegraphics[scale=0.3]{figures/article_ai.png}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{center}
+\includegraphics[scale=0.2]{figures/book_ai.png}\includegraphics[scale=0.2]{figures/book_ai_toc.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item Module 1:
+\begin{itemize}
+\item Topic 1: Artificial Intelligence for Economics Research
+\item Topic 2: Introduction to Computation for Macroeconomists
+\end{itemize}
+\item Module 2:
+\begin{itemize}
+\item Topic 3: Numerical Methods for Macroeconomists
+\item Topic 4: Programming Basics for Economists
+\item Topic 5: Numerical Solution Methods for Dynamic Models
+\item Topic 6: Advanced Numerical Methods
+\item Topic 7: Perturbation and Projection Methods
+\end{itemize}
+\item Module 3:
+\begin{itemize}
+\item Topic 8: Introduction to Machine Learning for Economists
+\item Topic 9: Solving Macroeconomic Models Using Machine Learning
+\item Topic 10: Heterogeneous Agents Models with Machine Learning
+\item Topic 11: Reinforcement Learning and Non-Optimal Economies
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item Pioneers like Alan Turing introduced foundational concepts such as
+the \textquotedbl universal machine\textquotedbl{} and the famous
+\textquotedbl Turing test,\textquotedbl{} laying the theoretical
+groundwork for AI, Turing (1950). \medskip{}
+\item In 1956, John McCarthy coined the term \textquotedbl Artificial Intelligence\textquotedbl{}
+at the Dartmouth Conference, marking the official birth of AI as an
+independent academic field, Mccarthy (2006).
+
+\medskip{}
+
+\item The widespread adoption of deep learning, large language models (LLMs),
+and advanced algorithms has enabled AI to process vast amounts of
+information, achieving unprecedented levels of sophistication, Lecun
+(2015).
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Recent \href{https://www.ft.com/content/32853b94-c210-421f-9c90-1d7eda6895d8}{FT Article}}
+\begin{itemize}
+\item Mental Health:
+\begin{itemize}
+\item Tracks word choices in therapy sessions for better diagnosis and treatment.
+\item Enhances accuracy beyond therapist memory and perception.
+\end{itemize}
+\item Law Enforcement:
+\begin{itemize}
+\item Tools like Axon’s Draft One automate incident report creation.
+\item Saves time, boosting efficiency despite challenges like bias.
+\item Market interest reflected in Axon’s 730\% stock growth over five years.
+\end{itemize}
+\item Creative Empowerment:
+\begin{itemize}
+\item AI tools like ChatGPT enable non-experts to produce high-quality writing.
+\item Lower barriers to entry in creative industries, amplifying diverse
+perspectives.
+\item Example: A high school dropout co-authored a compelling book proposal
+using AI.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item Artificial intelligence (AI) has become increasingly significant in
+the social sciences.
+\begin{itemize}
+\item Psychologists utilize machine learning algorithms to predict individual
+behavioral outcomes, such as mental health risks, academic performance,
+and consumer habits, Yarkoni (2017). 
+\item Sociologists increasingly apply AI and machine learning to social
+network analysis, gaining insights into how social relationships form
+and shape behavior. For instance, Bail et al. (2018) used machine
+learning to analyze large-scale social media data, exploring how exposure
+to opposing political views influences political polarization. 
+\item Anthropologists employ data mining to identify cultural patterns and
+investigate cultural transmission and change, Acerbi (2019). In political
+science, predictive models help forecast election outcomes and assess
+policy impacts, Chatsiou \& Mikhaylov (2024). 
+\item AI is also widely applied to large social datasets to identify crime
+patterns Perry (2013) and health trends Miotto (2018).
+\end{itemize}
+\medskip{}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item China’s Low-Cost LLMs:
+\begin{itemize}
+\item DeepSeek trained on \textasciitilde 2,000 second-rate chips, costing
+under \$6M
+\item American LLMs often cost tens of millions to train
+\end{itemize}
+\item Implications:
+\begin{itemize}
+\item Lower barrier to entry and faster catching-up for new players
+\item Open-source approaches allow others (including US firms) to replicate
+cost-saving techniques
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item “Reasoning” Models
+\begin{itemize}
+\item Models talk to themselves (chain-of-thought) before answering, improved
+accuracy and relevance
+\item Better-quality responses but higher per-query costs
+\end{itemize}
+\item Economic Shift
+\begin{itemize}
+\item Traditional tech: high fixed costs, near-zero marginal costs (winner-takes-all)
+\item Emerging trend: lower fixed costs, higher usage costs → more fragmented
+competition
+\item Efficiency in query processing becomes a critical advantage
+\item How will tech giants adapt as training becomes cheaper but inference
+gets pricier?
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item AI as a Powerful Tool Complementing Existing Methods:
+\begin{itemize}
+\item how AI enhances the effectiveness of traditional research methods,
+provides new perspectives, and raises new research questions.\medskip{}
+\end{itemize}
+\item The Impact of AI Integration into Socioeconomic Life:
+\begin{itemize}
+\item the significant effects of AI on automation, data control, and cultural
+change, exploring how these developments challenge existing social
+structures and introduce new research questions.\medskip{}
+\end{itemize}
+\item Information, truth, power, wisdom, etc. see \textit{\textcolor{blue}{``Nexus
+A Brief History of Information Networks from the Stone Age to AI'',
+by Yuval Noah Harari.}}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{What is intelligence}
+\begin{itemize}
+\item \textbf{Problem-Solving}: The capacity to identify problems and devise
+effective solutions. \medskip{}
+\item \textbf{Adaptability}: The ability to adjust behavior in response
+to changes in the environment. \medskip{}
+\item \textbf{Learning}: Acquiring new knowledge or skills through experience
+and education. \medskip{}
+\item \textbf{Reasoning}: Drawing conclusions based on available information,
+including logical reasoning and inference. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classification and Categorization in Human Cognition}
+\begin{itemize}
+\item Let's focus on the abilities to \textbf{categorize}, \textbf{find
+patterns}, and \textbf{generalize.}\medskip{}
+\item ``\textit{The first step in wisdom is to know the things themselves;
+this notion consists in having a true idea of the objects; objects
+are distinguished and known by classifying them methodically and giving
+them appropriate names. Therefore, classification and name-giving
+will be the foundation of our science.}'' -- Linnaeus (1758)\medskip{}
+\item Rosch (1975): people categorize objects and ideas not by rigid definitions
+but by comparing them to an idealized example within a category.\medskip{}
+\item Chomsky (1965): all human languages share a common underlying structure
+rooted in our biological makeup.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{itemize}
+\item Sargent (2023): the methodologies employed by scientists like \textbf{Galileo
+Galilei} and \textbf{Charles Darwin} can be viewed as early examples
+of what we now refer to as classical machine learning: 
+\begin{itemize}
+\item collecting data, 
+\item identifying patterns, 
+\item generalizing findings into theories.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{center}
+\includegraphics[width=15cm]{figures/Galilei.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence Processes to AI}
+\begin{itemize}
+\item In AI, machine learning algorithms categorize data, recognize patterns
+within large datasets, and make predictions based on learned models.
+This parallels how humans naturally classify information and derive
+insights from their surroundings.
+\item Fei-Fei Li’s work on the ImageNet project, which developed a large-scale
+structured dataset with over 14 million images spanning approximately
+22,000 categories, Deng et al. (2009).
+\begin{itemize}
+\item inspired by Irving Biederman (1987) estimate that humans can recognize
+around 30,000 basic object categories.\medskip{}
+\end{itemize}
+\item A key distinction between human intelligence and AI
+\begin{itemize}
+\item Humans excel at \textbf{abductive reasoning}
+\item AI excels in \textbf{inductive reasoning}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Contrasting Human and AI Reasoning}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline 
+Aspect & Human Abductive Reasoning & AI Inductive Reasoning\tabularnewline
+\hline 
+Approach & \begin{cellvarwidth}[t]
+\centering
+Seeks plausible explanations for \\
+observed phenomena.
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+Generalizes patterns \\
+and trends from data.
+\end{cellvarwidth}\tabularnewline
+\hline 
+Information Handling & \begin{cellvarwidth}[t]
+\centering
+Works well with incomplete, \\
+ambiguous, or noisy data.
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+Requires structured \\
+and often large datasets.
+\end{cellvarwidth}\tabularnewline
+\hline 
+Context Sensitivity & \begin{cellvarwidth}[t]
+\centering
+Incorporates cultural, emotional, \\
+and situational factors.
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+Lacks intrinsic understanding \\
+of context.
+\end{cellvarwidth}\tabularnewline
+\hline 
+Creativity & \begin{cellvarwidth}[t]
+\centering
+Generates novel ideas and hypotheses \\
+beyond observed data.
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+Limited to patterns \\
+within the training data.
+\end{cellvarwidth}\tabularnewline
+\hline 
+Strengths & Innovation, intuition, adaptability. & \begin{cellvarwidth}[t]
+\centering
+Efficiency, precision, \\
+and scalability.
+\end{cellvarwidth}\tabularnewline
+\hline 
+Weaknesses & \begin{cellvarwidth}[t]
+\centering
+Prone to cognitive biases \\
+and errors in judgment.
+\end{cellvarwidth} & \begin{cellvarwidth}[t]
+\centering
+Susceptible to overfitting \\
+and lacks interpretability.
+\end{cellvarwidth}\tabularnewline
+\hline 
+\end{tabular}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Origins of Human Abductive Reasoning}
+\begin{itemize}
+\item Evolutionary Necessity: Developed as a survival mechanism to generate
+quick, plausible explanations in uncertain environments with incomplete
+information.\medskip{}
+\item Neural and Cognitive Creativity: Driven by the prefrontal cortex and
+imagination, humans integrate sensory input, memory, and intuition
+to hypothesize creatively.\medskip{}
+\item Cultural and Social Collaboration: Language and shared cultural narratives
+enhance collective reasoning, allowing humans to refine hypotheses
+and adapt to complex contexts.\medskip{}
+\item Contextual and Emotional Integration: Abductive reasoning incorporates
+emotions and situational awareness, enriching the relevance and plausibility
+of explanations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Impact of AI and Decentralized Information Production}
+\begin{itemize}
+\item Erosion of Trust and Increased Noise: The proliferation of AI-generated
+misinformation reduces trust in data and complicates the process of
+identifying reliable inputs for hypothesis generation.\medskip{}
+\item Reinforcement of Biases and Fragmentation: Personalized fabricated
+content amplifies cognitive biases and creates siloed realities, limiting
+diverse perspectives essential for robust abductive reasoning.\medskip{}
+\item Overload and Outsourcing: The overwhelming volume of information and
+reliance on AI for filtering may impair humans' innate capacity for
+creative and context-sensitive hypothesis generation.\medskip{}
+\item Undermining Expertise: The mimicry of authoritative sources by AI
+dilutes trust in expertise, challenging the foundation of informed
+abductive reasoning.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Artificial Intelligence}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/machine_learning.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Machine Learning}
+\begin{itemize}
+\item Supervised learning is one of the most widely used approaches in machine
+learning, where algorithms are trained on \textit{labeled data}. \medskip{}
+\item Unsupervised learning operates on unlabeled data, aiming to uncover
+latent patterns or structures without predefined outputs.\medskip{}
+\item Reinforcement Learning (RL) differs from supervised and unsupervised
+learning by focusing on how agents learn to make sequential decisions
+through interactions with their environment.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Supervised Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7.5cm]{figures/supervised.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Supervised Learning}
+\begin{itemize}
+\item Athey et al. (2021) emphasizes how these models improve forecast accuracy,
+particularly in high-dimensional settings and when integrating real-time
+data sources with traditional economic indicators. \medskip{}
+\item Bussmann et al. (2021) demonstrate that gradient boosting models not
+only outperform traditional credit scoring models in accuracy but
+also provide valuable insights into key predictors of creditworthiness.\medskip{}
+\item Azinovic et al. {[}2022{]}, Maliar et al. {[}2021{]}, Gu et al. {[}2024{]},
+and Han et al. {[}2024{]} show how leveraging neural networks to represent
+the policy functions of economic agents substantially reduces computational
+time while maintaining accuracy.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7.5cm]{figures/unsupervised.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning--Latent Dirichlet Allocation}
+\begin{center}
+\includegraphics[width=15cm,totalheight=8cm]{figures/lda.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning}
+\begin{itemize}
+\item Currie et al. (2020) employ LDA to analyze large corpora of academic
+texts, extracting latent topics and trends in methodological developments
+over time.\medskip{}
+\item Khachiyan et al. (2022) examine the use of machine learning to predict
+economic growth at a granular, microspatial level using satellite
+imagery. The study highlights the role of unsupervised learning, including
+clustering and feature extraction, in preprocessing unstructured image
+data. \medskip{}
+\item Dell, M. (Forthcoming) introduce deep learning methods for imputing
+structured information from large-scale, unstructured text and image
+datasets in economic research.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning}
+
+\textbf{LDA (Latent Dirichlet Allocation)} is a generative probabilistic
+model used for \textbf{topic modeling}. It assumes that documents
+are mixtures of topics, and topics are mixtures of words.
+\begin{itemize}
+\item Let: 
+\begin{itemize}
+\item $D$ be a corpus of documents: $D=\{d_{1},d_{2},\dots,d_{N}\}$. 
+\item $V$ be a vocabulary of words: $V=\{w_{1},w_{2},\dots,w_{M}\}$. 
+\item $K$ be the number of topics: $K=\{t_{1},t_{2},\dots,t_{K}\}$. 
+\end{itemize}
+\item LDA aims to discover: 
+\begin{itemize}
+\item The \textbf{topic distribution} for each document: $\theta_{d}\sim\mathrm{Dirichlet}(\alpha)$. 
+\item The \textbf{word distribution} for each topic: $\phi_{t}\sim\mathrm{Dirichlet}(\beta)$. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LDA--Generative Process}
+
+How LDA assumes documents are produced. It is a probabilistic “recipe”
+for generating documents from latent topics and words.
+\begin{enumerate}
+\item \textbf{For each topic $k$:} 
+\begin{itemize}
+\item Draw a \textbf{topic-word distribution}: $\phi_{k}\sim\mathrm{Dirichlet}(\beta)$.
+\\
+ (This determines the probability of each word in the vocabulary appearing
+in topic $k$.) 
+\end{itemize}
+\item \textbf{For each document $d$:} 
+\begin{itemize}
+\item Draw a \textbf{document-topic distribution}: $\theta_{d}\sim\mathrm{Dirichlet}(\alpha)$.
+\\
+ (This determines the probability of each topic appearing in document
+$d$.) 
+\item \textbf{For each word $w$ in document $d$:} 
+\begin{itemize}
+\item Draw a \textbf{topic assignment}: $z_{d,w}\sim\mathrm{Multinomial}(\theta_{d})$.
+\\
+ (This assigns a topic to the word $w$ in document $d$.) 
+\item Draw the \textbf{word}: $w\sim\mathrm{Multinomial}(\phi_{z_{d,w}})$.
+\\
+ (This generates the word $w$ based on the topic-word distribution
+for the assigned topic $z_{d,w}$.) 
+\end{itemize}
+\end{itemize}
+\end{enumerate}
+\textbf{Bayesian Aspect:} This process is \emph{Bayesian} because
+it uses priors ($\alpha$ and $\beta$) to generate latent variables
+($\theta_{d}$, $\phi_{k}$, and $z_{d,w}$) that produce the observed
+data (words in documents).
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Dirichlet Distribution}
+\begin{itemize}
+\item It is a family of continuous multivariate probability distributions
+parameterized by a vector $\alpha$. 
+\item Used as a prior for: 
+\[
+\theta_{d}\sim\mathrm{Dirichlet}(\alpha)\quad(\text{document-topic distributions}),
+\]
+\[
+\phi_{t}\sim\mathrm{Dirichlet}(\beta)\quad(\text{topic-word distributions}).
+\]
+\item \textbf{Properties}: 
+\begin{itemize}
+\item $\theta_{d}$ and $\phi_{t}$ are probability vectors (they sum to
+1). 
+\item The Dirichlet prior encourages \emph{sparse} distributions, meaning
+documents are likely to focus on a few topics, and topics are likely
+to focus on a few words. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Inference}
+
+\textbf{Given a corpus} $D$, LDA infers:
+\begin{itemize}
+\item The \textbf{posterior distribution} of topics for each document: $P(\theta_{d}\mid D,\alpha,\beta)$. 
+\item The \textbf{posterior distribution} of words for each topic: $P(\phi_{t}\mid D,\alpha,\beta)$. 
+\end{itemize}
+\textbf{Inference Methods}:
+\begin{itemize}
+\item \textbf{Gibbs Sampling}: A Markov Chain Monte Carlo (MCMC) method
+to approximate the posterior by iteratively sampling topic assignments
+$z_{d,w}$. 
+\item \textbf{Variational Inference}: An optimization-based method to approximate
+the posterior using a simpler distribution. 
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Inference (Detailed)}
+
+\textbf{Inference} is the reverse of the generative process.
+\begin{itemize}
+\item \textbf{Observed Data}: A corpus of documents $D$ with words $w$. 
+\item \textbf{Goal of Inference}: Estimate 
+\begin{itemize}
+\item The \emph{document-topic distributions} $\theta_{d}$. 
+\item The \emph{topic-word distributions} $\phi_{k}$. 
+\item The \emph{topic assignments} $z_{d,w}$. 
+\end{itemize}
+\item \textbf{Bayesian Connection}: 
+\begin{itemize}
+\item The generative process assumes priors ($\alpha$ and $\beta$) and
+generates data. 
+\item Inference uses the observed data to compute the \emph{posterior distributions}
+of the latent variables, effectively “reversing” the generative process. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Gibbs Sampling}
+
+\textbf{Gibbs Sampling} is an inference algorithm that iteratively
+updates topic assignments $z_{d,w}$.
+\begin{enumerate}
+\item \textbf{Initialize}: Randomly assign topics $z_{d,w}$ to each word
+in each document. 
+\item \textbf{Iterate}: For each word $w$ in each document $d$: 
+\begin{itemize}
+\item Compute the probability of assigning each topic $k$: 
+\[
+P(z_{d,w}=k\mid z_{-d,w},w,\alpha,\beta)\;\propto\;\frac{n_{d,k}+\alpha}{n_{d}+K\alpha}\;\cdot\;\frac{n_{k,w}+\beta}{n_{k}+V\beta}.
+\]
+\item Sample a new topic $z_{d,w}$ from this distribution. 
+\item Update counts $n_{d,k}$, $n_{k,w}$, and $n_{k}$ accordingly. 
+\end{itemize}
+\item \textbf{Convergence}: After many iterations, the topic assignments
+stabilize. We estimate: 
+\[
+\theta_{d,k}=\frac{n_{d,k}+\alpha}{n_{d}+K\alpha}\quad(\text{document-topic distribution}),
+\]
+\[
+\phi_{k,w}=\frac{n_{k,w}+\beta}{n_{k}+V\beta}\quad(\text{topic-word distribution}).
+\]
+\end{enumerate}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Bayesian Flavor}
+
+\textbf{Bayesian Nature of LDA}:
+\begin{itemize}
+\item LDA is inherently \emph{Bayesian}: 
+\begin{itemize}
+\item Uses \textbf{priors} ($\alpha$ and $\beta$) to encode assumptions
+about distributions. 
+\item Computes \textbf{posteriors} ($\theta_{d}$, $\phi_{k}$, $z_{d,w}$)
+given observed data. 
+\end{itemize}
+\item The \emph{generative process} describes how data is produced from
+priors. 
+\item The \emph{inference} step reverses this to uncover hidden structures. 
+\item This approach: 
+\begin{itemize}
+\item Allows incorporating prior knowledge (e.g., sparsity). 
+\item Handles uncertainty in the estimation of latent variables. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Output}
+
+\textbf{After Inference, LDA Produces}:
+\begin{itemize}
+\item \textbf{Document-Topic Matrix}: Each row $\theta_{d}$ is the topic
+distribution for document $d$. 
+\item \textbf{Topic-Word Matrix}: Each row $\phi_{t}$ is the word distribution
+for topic $t$. 
+\end{itemize}
+\textbf{Applications}:
+\begin{itemize}
+\item \emph{Document Clustering}: Group documents by their dominant topics. 
+\item \emph{Topic Visualization}: Identify and interpret key topics in a
+corpus. 
+\item \emph{Feature Reduction}: Represent documents in a lower-dimensional
+topic space. 
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Example}
+
+\textbf{Example Setup}:
+\begin{itemize}
+\item Suppose we have: 
+\begin{itemize}
+\item A corpus of 1000 documents ($N=1000$). 
+\item A vocabulary of 10,000 words ($M=10{,}000$). 
+\item 10 topics ($K=10$). 
+\end{itemize}
+\item LDA might discover: 
+\begin{itemize}
+\item Topic 1: $\phi_{1}=\{\text{computer: 0.1},\text{algorithm: 0.08},\text{data: 0.07},\dots\}$. 
+\item Topic 2: $\phi_{2}=\{\text{health: 0.12},\text{patient: 0.09},\text{medical: 0.08},\dots\}$. 
+\end{itemize}
+\item A document $d$ might have: 
+\[
+\theta_{d}=\{\text{Topic 1: 0.6},\text{Topic 2: 0.3},\dots\},
+\]
+indicating it is mostly about computers/algorithms with some health-related
+content. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reinforcement Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/rl.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Timing }
+\begin{itemize}
+\item Given the state of the economy: $\left(A,\Gamma\right)$, the current
+government moves first, and announces taxes, and public spending:
+$\hat{\varLambda}=\left\{ \tau^{k},\tau^{l},G\right\} $.\medskip{}
+ 
+\item The private sector follow upon these policies: 
+\begin{itemize}
+\item guess the actions of all future governments: $\tilde{\varLambda}_{+}=\left\{ \tau_{+}^{k}\left(A_{+},\Gamma_{+}\right),\tau_{+}^{l}\left(A_{+},\Gamma_{+}\right),G_{+}\left(A_{+},\Gamma_{+}\right)\right\} $; 
+\item guess the law of motion of state variables: $\left(A_{+},\Gamma_{+},z_{+}^{j},a_{+}^{j}\right)=\tilde{\Phi}\left(A,\Gamma,z^{j},a^{j};\hat{\Lambda},\tilde{\varLambda}\right)$; 
+\item optimal choices are given by{\footnotesize{} $\left\{ \hat{c}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right),\hat{l}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right),\hat{a}_{+}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right)\right\} $.}{\footnotesize\par}
+\end{itemize}
+\item \bigskip{}
+ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Recursive Representation: MPE}
+
+{\footnotesize Given private sector's optimal responses $\left\{ \hat{c}^{j},\hat{l}^{j},\hat{a}_{+}^{j}\right\} $
+to any policy choice $\hat{\varLambda}$ (current) and $\tilde{\varLambda}$
+(perceived future), the government's problem can be recursively represented
+by the following problem 
+\begin{equation}
+\hat{W}(A,\Gamma;\tilde{W},\tilde{\varLambda})=\max_{\left\{ \tau_{k},\tau_{l},G\right\} }\left\{ \int\left[U\left(c^{j},G\right)-h(l^{j})\right]\mathbf{d}\Gamma\left(z,a|A\right)+\beta\cdot\mathbb{E}\tilde{W}\left(A_{+},\Gamma_{+};\tilde{\varLambda}_{+}\right)\right\} \label{P-2}
+\end{equation}
+subject to feasibility and budget balance constraints: 
+\begin{align}
+\int\left(\hat{c}^{j}+\hat{a}_{+}^{j}-(1-\delta)a^{j}\right)\mathbf{d}\Gamma(z,a|A)+G\leq A\cdot F(K,\hat{L})\label{eq:agg_bdg1}\\
+G\leq\tau^{k}\cdot\left(r-\delta\right)\cdot K+\tau^{l}\cdot w\cdot\hat{L}\label{govt_bdg}\\
+U_{\hat{c}^{j}}=\beta\cdot\mathbb{E}\left\{ [1+(1-\tau_{+}^{k})\cdot(r_{+}-\delta)]\cdot U_{\hat{c}_{+}^{j}}\right\} \label{eq:foc_hhd_1}\\
+(1-\tau^{l})\cdot w\cdot z^{j}\cdot U_{\hat{c}^{j}}=h_{\hat{l}^{j}}\label{eq:foc_hhd_2}\\
+\left(z_{+}^{j},a_{+}^{j},A_{+},\Gamma_{+}\right)=\hat{\Phi}\left(z,a,A,\Gamma\right)\label{gotv_8}
+\end{align}
+where $r=A\cdot F_{k}(K,\hat{L})$, and $w=A\cdot F_{l}(K,\hat{L})$.
+Aggregate capital and labor supply are given by the market clearing
+conditions }{\footnotesize\par}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Characterization of the MPE}
+
+\noindent{\small
+\begin{equation}
+W(A,\Gamma;\varLambda)=\max_{\left\{ \tau^{k},\tau^{l},G,c^{j},l^{j},a_{+}^{j}\right\} }\left\{ \int\left[\begin{array}{c}
+U\left(c^{j},G\right)-h(l^{j})\end{array}\right]d\Gamma(z,a)+\beta\cdot\mathbb{E}W(A_{+},\Gamma_{+};\varLambda_{+})\right\} \label{eq:value_hhd}
+\end{equation}
+}{\small\par}
+
+\noindent{\small subject to }{\small\par}
+
+{\small
+\begin{align}
+\int\left(c^{j}+a_{+}^{j}-(1-\delta)a^{j}\right)\mathbf{d}\Gamma(z,a|A)+G\leq A\cdot F(K,L)\label{eq:rce_bg1}\\
+G\leq\tau^{k}\cdot\left(r-\delta\right)\cdot\int a^{j}\mathbf{d}\Gamma(z,a|A)+\tau^{l}\cdot w\cdot\int\left(z^{j}\cdot l^{j}\right)\mathbf{d}\Gamma(z,a|A)\label{eq:rce_bg2}\\{}
+[(1-\tau^{k})\cdot(r-\delta)+\delta]\cdot a^{j}+(1-\tau^{l})\cdot w\cdot z^{j}\cdot l^{j}=c^{j}+a_{+}^{j}\label{eq:rce_bg3}\\
+U_{c^{j}}=\beta\cdot\mathbb{E}\left\{ [1+(1-\tau_{+}^{k})\cdot(r_{+}-\delta)]\cdot U_{c_{+}^{j}}\right\} \label{eq:rce_foc1}\\
+(1-\tau^{l})\cdot w\cdot z^{j}\cdot U_{c^{j}}=h_{l^{j}}\label{eq:rce_foc2}\\
+\left(z_{+}^{j},a_{+}^{j},A_{+},\Gamma_{+}\right)=\Phi\left(z,a,A,\Gamma\right)\label{eq:rce_lom}
+\end{align}
+where $\varLambda_{+}=\left(\tau_{+}^{k},\tau_{+}^{l},G_{+}\right)\equiv\varLambda\left(A_{+},\Gamma_{+}\right)$.}{\small\par}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Consistency in MPE}
+\begin{itemize}
+\item Household's optimal choices are optimal response to government policy:
+\[
+\left\{ c\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right),l\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right),a_{+}\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right)\right\} .
+\]
+\item The perceived policy and actual one are consistency: 
+\[
+\tilde{\varLambda}\left(A,\Gamma\right)=\hat{\varLambda}\left(A,\Gamma\right)=\Lambda\left(A,\Gamma\right)
+\]
+\item The perceived transition function and the one implied by household's
+collective action are identical: 
+\[
+\tilde{\Phi}\left(A,\Gamma,\Lambda\right)=\Phi\left(A,\Gamma,\Lambda\right)
+\]
+\item \textcolor{red}{Aggregate approximation {[}Krusell \& Smith (1998){]}
+requires an additional consistency:} 
+\[
+\tilde{\Phi}\left(A,\Gamma,\Lambda\right)\approx\tilde{\Phi}\left(A,m(\Gamma),\Lambda\right)=g\left(A,m(\Gamma),\Lambda\right)\approx\Phi\left(A,\Gamma,\Lambda\right)
+\]
+\textcolor{red}{for all possible $\Lambda$,feasible only when assuming
+a particularly functional form of $\Lambda(A,m)$.}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Deep Learning}
+\begin{itemize}
+\item Deep Learning is a subset of machine learning that uses neural networks
+with multiple layers (deep neural networks) to model complex patterns
+in data.\medskip{}
+\item A neural network consists of layers of interconnected nodes (neurons),
+where each neuron computes a weighted sum of its inputs and applies
+a non-linear activation function. The basic operation of a neuron
+is given by:
+
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+where $x_{i}$ are the inputs, $w_{i}$ are the weights, $b$ is the
+bias, and $\sigma$ is the activation function (e.g., sigmoid, ReLU).\medskip{}
+
+\item Deep neural networks stack multiple such layers to capture complex
+relationships.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Network}
+\begin{center}
+\includegraphics[width=15cm]{figures/dnn.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Network}
+
+Consider a simple two-layer neural network with an input layer, one
+hidden layer, and an output layer. Let the input be $\mathbf{x}=[1.0,\,2.0]$
+and the target output be $\mathbf{y}=[1.0]$. Suppose the network
+has the following initial weights and biases:
+
+\[
+\mathbf{W}^{(1)}=\begin{bmatrix}0.1 & -0.2\\
+0.3 & 0.4
+\end{bmatrix},\quad\mathbf{b}^{(1)}=[-0.3,\,0.1],\quad\mathbf{W}^{(2)}=\begin{bmatrix}0.2\\[6pt]
+-0.5
+\end{bmatrix},\quad\mathbf{b}^{(2)}=[\,0.4\,].
+\]
+
+Forward Propagation.
+
+The network first computes the linear combination in the hidden layer,
+\[
+\mathbf{z}^{(1)}\;=\;\mathbf{x}\,\mathbf{W}^{(1)}\;+\;\mathbf{b}^{(1)},
+\]
+where $\mathbf{x}=[1.0,\,2.0]$. Substituting the values, 
+\[
+\mathbf{z}^{(1)}=[\,1.0,\,2.0\,]\begin{bmatrix}0.1 & -0.2\\
+0.3 & 0.4
+\end{bmatrix}\;+\;[-0.3,\,0.1]=[\,0.7,\,0.6\,]\;+\;[-0.3,\,0.1]=[\,0.4,\,0.7].
+\]
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Network}
+
+A sigmoid activation function $\sigma(z)=\frac{1}{1+e^{-z}}$ is then
+applied element-wise to produce the hidden-layer output $\mathbf{a}^{(1)}$:
+\[
+\mathbf{a}^{(1)}=\sigma(\mathbf{z}^{(1)})=[\,\sigma(0.4),\,\sigma(0.7)\,]\approx[\,0.5987,\,0.6682].
+\]
+
+The network then computes the output-layer linear combination, 
+\[
+\mathbf{z}^{(2)}\;=\;\mathbf{a}^{(1)}\,\mathbf{W}^{(2)}\;+\;\mathbf{b}^{(2)}.
+\]
+Using $\mathbf{W}^{(2)}=\begin{bmatrix}0.2\\
+-0.5
+\end{bmatrix}$ and $\mathbf{b}^{(2)}=[\,0.4\,]$, 
+\[
+\mathbf{z}^{(2)}=[\,0.5987,\,0.6682\,]\begin{bmatrix}0.2\\[3pt]
+-0.5
+\end{bmatrix}\;+\;[\,0.4\,]=(0.5987\times0.2+0.6682\times-0.5)\;+\;0.4=0.1856.
+\]
+A sigmoid activation is again applied to obtain the final network
+prediction: 
+\[
+\mathbf{y}_{\text{pred}}=\sigma(\mathbf{z}^{(2)})=\frac{1}{1+e^{-0.1856}}\approx0.5463.
+\]
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Network}
+\begin{center}
+\includegraphics[width=14cm]{figures/dnn_2.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Natural Language Processing (NLP)}
+\begin{itemize}
+\item Natural Language Processing focuses on enabling computers to understand,
+interpret, and generate human language. 
+\begin{itemize}
+\item The Bag-of-Words model: represents text as a vector of word counts,
+disregarding grammar and word order but capturing word frequency;
+\item Term Frequency-Inverse Document Frequency: weights words by their
+frequency in a document relative to their frequency across all documents;
+\item Word embeddings: map words to continuous vectors in a high-dimensional
+space, capturing semantic relationships. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Bag-of-Words}
+\begin{center}
+\includegraphics[width=15cm]{figures/bag_of_words.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Term Frequency-Inverse Document Frequency}
+\begin{center}
+\includegraphics[width=15cm]{figures/tf-idf-eq.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Term Frequency-Inverse Document Frequency}
+\begin{center}
+\includegraphics[width=15cm]{figures/tf-idf.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Word Embedding}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7.5cm]{figures/word-embedding.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Word Embedding}
+\begin{itemize}
+\item \textbf{Goal}: Represent words as dense vectors that capture semantic
+meaning\medskip{}
+\item Semantic Proximity: Words with similar meanings (e.g., \textquotedbl king\textquotedbl{}
+and \textquotedbl queen\textquotedbl ) or shared contexts (e.g.,
+\textquotedbl cat\textquotedbl{} and \textquotedbl dog\textquotedbl )
+are mapped to nearby points in a high-dimensional vector space.\medskip{}
+\item Distributional Hypothesis: 
+\begin{itemize}
+\item Words appearing in similar contexts statistically (e.g., \textquotedbl coffee\textquotedbl{}
+and \textquotedbl tea\textquotedbl{} both near \textquotedbl drink\textquotedbl )
+are embedded closer together.
+\item Word2Vec translates this idea into geometry: similar words cluster
+in a high-dimensional vector space.\medskip{}
+\end{itemize}
+\item Dense Representation: Words are encoded as dense vectors (e.g., 300
+dimensions) instead of sparse one-hot vectors, capturing latent features
+like gender, tense, or sentiment.\medskip{}
+\item Analogies as Vector Arithmetic: Relationships like king\textminus man+woman\ensuremath{\approx}queenking\textminus man+woman\ensuremath{\approx}queen
+emerge because embeddings encode semantic/grammatical offsets.
+\end{itemize}
+\end{frame}
+% Slide 3: Intuition
+
+\begin{frame}
+
+\frametitle{Word Embedding}
+\begin{itemize}
+\item Visual: A 2D \textquotedbl word map\textquotedbl{} with clusters:
+\begin{itemize}
+\item Animals: \textquotedbl dog,\textquotedbl{} \textquotedbl cat,\textquotedbl{}
+\textquotedbl puppy\textquotedbl{} close together.
+\item Royalty: \textquotedbl king,\textquotedbl{} \textquotedbl queen,\textquotedbl{}
+\textquotedbl prince\textquotedbl{} in another cluster.
+\item Arrows: \textquotedbl king → queen \ensuremath{\approx} man → woman.\textquotedbl{}
+\end{itemize}
+\item Key Analogies:
+\begin{itemize}
+\item Words are like cities on a map (closer = more similar).
+\item Relationships are like compass directions (e.g., \textquotedbl gender\textquotedbl{}
+or \textquotedbl plurality\textquotedbl ).
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Word Embedding}
+\begin{itemize}
+\item \textbf{Objective}: Train a model to predict context words (e.g.,
+surrounding words) from a target word (e.g., center word). Maximize
+the probability of predicting context words $c$ given target $t$.
+\begin{align*}
+\max\prod_{(t,c)}P(c|t) & =\frac{\exp(\mathbf{v}_{c}^{\top}\mathbf{u}_{t})}{\sum_{w\in V}\exp(\mathbf{v}_{w}^{\top}\mathbf{u}_{t})}
+\end{align*}
+
+\begin{itemize}
+\item $\mathbf{u}_{t}$: Target word's embedding vector 
+\item $\mathbf{v}_{c}$: Context word's embedding vector 
+\item $V$: Vocabulary (all words) 
+\end{itemize}
+\item \textbf{Purpose}: Measures how likely context $c$ appears near target
+$t$ 
+\item \textbf{Example}: For the sentence \textquotedbl The cat sits on
+the mat\textquotedbl , if the target word is \textquotedbl sits\textquotedbl ,
+the model tries to predict nearby words like \textquotedbl cat\textquotedbl ,
+\textquotedbl on\textquotedbl , \textquotedbl the\textquotedbl ,
+and \textquotedbl mat\textquotedbl{} (depending on the window size).
+\item Result: Words that appear in similar contexts get similar vector representations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Negative Sampling}
+\begin{itemize}
+\item \textbf{Problem}: The denominator is computationally expensive for
+large vocabularies (e.g., 1 million words).
+\item \textbf{Solution}: Use negative sampling to approximate this without
+calculating the full sum.
+\begin{align*}
+J(\theta)=\log\sigma(\mathbf{v}_{c}^{\top}\mathbf{u}_{t})+\sum_{k=1}^{K}\mathbb{E}_{n_{k}\sim P(w)}[\log\sigma(-\mathbf{v}_{n_{k}}^{\top}\mathbf{u}_{t})]
+\end{align*}
+
+\begin{itemize}
+\item $\sigma$: Sigmoid function $(1/(1+e^{-x}))$ 
+\item First term: Maximize real context similarity 
+\item Second term: Minimize similarity to $K$ negative samples 
+\item Typical $K$: 5-25 negative samples 
+\end{itemize}
+\item Target Word: \textquotedbl inflation\textquotedbl{}
+\begin{itemize}
+\item Positive Context Words: \textquotedbl prices\textquotedbl , \textquotedbl CPI\textquotedbl ,
+\textquotedbl central bank\textquotedbl{}
+\item Negative Samples: \textquotedbl agriculture\textquotedbl , \textquotedbl tourism\textquotedbl ,
+\textquotedbl mining\textquotedbl{}
+\end{itemize}
+\end{itemize}
+\end{frame}
+% Slide 6: Training Process
+
+\begin{frame}
+
+\frametitle{Training Process}
+\begin{enumerate}
+\item Initialize all vectors randomly 
+\item Slide window over corpus: 
+\begin{itemize}
+\item Window size = 5: 2 words left + 2 right + target 
+\end{itemize}
+\item For each (target, context) pair: 
+\begin{itemize}
+\item Update $\mathbf{u}_{t}$, $\mathbf{v}_{c}$, and $\mathbf{v}_{n_{k}}$ 
+\end{itemize}
+\item Repeat for multiple epochs 
+\end{enumerate}
+\textbf{Update Rule} (for single pair): 
+\begin{align*}
+\mathbf{u}_{t} & :=\mathbf{u}_{t}+\alpha(\sigma(-\mathbf{v}_{c}^{\top}\mathbf{u}_{t})\mathbf{v}_{c})\\
+\mathbf{v}_{c} & :=\mathbf{v}_{c}+\alpha(\sigma(-\mathbf{v}_{c}^{\top}\mathbf{u}_{t})\mathbf{u}_{t})
+\end{align*}
+$\alpha$ = learning rate
+\end{frame}
+% Slide 7: Key Properties
+
+\begin{frame}
+
+\frametitle{Learned Properties}
+\begin{itemize}
+\item \textbf{Semantic Relationships}: 
+\begin{itemize}
+\item vec("dog") - vec("puppy") $\approx$ vec("cat") - vec("kitten") 
+\end{itemize}
+\item \textbf{Syntactic Patterns}: 
+\begin{itemize}
+\item vec("quick") - vec("quickly") $\approx$ vec("slow") - vec("slowly") 
+\end{itemize}
+\item \textbf{Cross-Lingual Patterns}: 
+\begin{itemize}
+\item vec("dog") in English $\approx$ vec("perro") in Spanish 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Emergent Property}
+\begin{itemize}
+\item \textbf{Emergent Property}: a pattern or behavior that arises from
+the system’s training process but is not explicitly programmed
+\end{itemize}
+\begin{tabular}{|l|l|}
+\hline 
+\textbf{Relationship} & \textbf{Example}\tabularnewline
+\hline 
+Gender & king - man + woman = queen\tabularnewline
+Plurality & apple - apples + oranges = orange\tabularnewline
+Tense & walk - walked + ran = run\tabularnewline
+Economic Relationships & inflation\textminus deflation = boom\textminus recession\tabularnewline
+\hline 
+\end{tabular}
+\begin{itemize}
+\item Policy Analysis: Detecting shifts in how terms like \textquotedbl austerity\textquotedbl{}
+or \textquotedbl stimulus\textquotedbl{} are semantically linked
+over time.
+\item Cross-Domain Comparison: Measuring how closely terms like \textquotedbl carbon
+tax\textquotedbl{} align with \textquotedbl climate change\textquotedbl{}
+vs. \textquotedbl economic growth\textquotedbl{} in legislative texts.
+\item Bias Detection: Identifying unintended associations (e.g., vec(\textquotedbl CEO\textquotedbl )vec(\textquotedbl CEO\textquotedbl )
+closer to vec(\textquotedbl man\textquotedbl )vec(\textquotedbl man\textquotedbl )
+than vec(\textquotedbl woman\textquotedbl )vec(\textquotedbl woman\textquotedbl )).
+\end{itemize}
+\end{frame}
+% Slide 8: Limitations
+
+\begin{frame}
+
+\frametitle{Limitations \& Considerations}
+\begin{itemize}
+\item \textbf{Static Representations}: 
+\begin{itemize}
+\item Cannot handle polysemy ("bank" as river vs financial) 
+\end{itemize}
+\item \textbf{Bias Amplification}: 
+\begin{itemize}
+\item vec("doctor") - vec("nurse") $\approx$ vec("man") - vec("woman") 
+\end{itemize}
+\item \textbf{Rare Words}: 
+\begin{itemize}
+\item Poor representations for low-frequency words 
+\end{itemize}
+\item \textbf{Context Insensitivity}: 
+\begin{itemize}
+\item Same vector used for all contexts of a word 
+\end{itemize}
+\end{itemize}
+\end{frame}
+% Slide 9: Applications
+
+\begin{frame}
+
+\frametitle{Applications}
+\begin{itemize}
+\item \textbf{Semantic Search}: 
+\item Find "canine" documents when searching for "dog" 
+\item \textbf{Recommendation Systems}: 
+\begin{itemize}
+\item "Users who liked Hamlet might enjoy Macbeth" 
+\end{itemize}
+\item \textbf{Text Classification}: 
+\begin{itemize}
+\item Average word vectors as document representations 
+\end{itemize}
+\item \textbf{Machine Translation}: 
+\begin{itemize}
+\item Cross-lingual vector space alignment 
+\end{itemize}
+\item Transformer models (BERT, GPT) build on these ideas with dynamic contextual
+embeddings 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Large Language Models (LLMs)}
+\begin{itemize}
+\item Large Language Models are advanced NLP models that utilize deep learning
+architectures, particularly Transformers Vaswani et al. (2017), to
+understand and generate human-like text. \medskip{}
+\item Mathematically, an LLM models the probability distribution of word
+sequences.
+\begin{itemize}
+\item embeddings: Each word or token $w_{i}$ is mapped to an embedding
+vector $\mathbf{e}_{i}$ in a continuous vector space, capturing semantic
+meaning.
+\item positional encoding: added to embeddings to retain information about
+the position of words in a sequence, essential for understanding context. 
+\item the Transformer architecture: employs self-attention mechanisms to
+weigh the relevance of different words in a sequence, allowing the
+model to capture long-range dependencies.
+\item decoding, the model generates text by predicting the next word based
+on the previous context.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Tokenization}
+\begin{itemize}
+\item Let $A$ be an \emph{alphabet} of characters (e.g., ASCII, Unicode).
+We write 
+\[
+\mathbb{A}\coloneqq\bigcup_{n\in\mathbb{N}}A^{n},
+\]
+to denote the set of all possible finite sequences of characters from
+$A$.
+\item The \emph{vocabulary}, denoted by 
+\[
+T=\{1,2,\dots,M\},
+\]
+is a finite set of all possible tokens the model recognizes. A \emph{token}
+is a discrete unit of text as recognized by the model’s vocabulary. 
+\item Tokenization is a mapping from raw text to tokens:
+\[
+\mathcal{K}:\mathbb{A}\to\mathbb{T},
+\]
+where 
+\[
+\mathbb{T}\coloneqq\bigcup_{m\in\mathbb{N}}T^{m}.
+\]
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Embedding}
+\begin{itemize}
+\item An \emph{embedding function} 
+\[
+\mathcal{E}:T\to\mathbb{R}^{d},
+\]
+assigns a $d$-dimensional real-valued vector, $\mathcal{E}(t)$,
+to each token $t\in T$. The geometry of these vectors captures semantic
+relationships b/t input words.
+\item Given a token $t^{(i)}$, we first compute $e^{(i)}=\mathcal{E}(t^{(i)})$,
+then add the positional encoding: 
+\[
+e^{(i)}+p(i).
+\]
+where 
+\[
+p:\mathbb{N}\to\mathbb{R}^{d}
+\]
+with $p(i)$ denoting a positional encoding vector for the $i$-th
+token. This sum is what the Transformer ultimately sees, so that the
+model knows both \emph{which} token is present and \emph{where} it
+occurs in the sequence.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Transformer }
+\begin{itemize}
+\item A Transformer can be viewed as a function 
+\[
+\mathcal{T}:\Bigl(\mathbb{R}^{d}\Bigr)^{n}\;\to\;\Bigl(\mathbb{R}^{d}\Bigr)^{n},
+\]
+where: $n$ is the number of tokens in the input sequence, and $d$
+is the embedding dimension (e.g., 512, 768, or 1024). 
+\item The Transformer usually stacks $L$ layers (e.g., 6, 12, 24), each
+transforming its input $\bigl(\mathbb{R}^{d}\bigr)^{n}$ to an output
+$\bigl(\mathbb{R}^{d}\bigr)^{n}$. Stacking them repeatedly refines
+the token representations, accumulating deeper contextual understanding.
+One layer typically consists of:
+\begin{itemize}
+\item \textbf{Self-Attention Sub-Layer:} Learns how each token “attends”
+to other tokens. 
+\item \textbf{Normalization:} Stabilizes and scales the activations to ease
+training. 
+\item \textbf{Feed-Forward (MLP) Sub-Layer:} Adds non-linear transformations
+that allow the model to capture more complex relationships. 
+\item \textbf{Residual Connections:} Add the layer’s input back to its output
+to preserve information and help train deep models. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Transformer }
+
+Within the \emph{self-attention} sub-layer, each $e^{(i)}$ is mapped
+to three different vectors: 
+\[
+Q_{i}\;=\;W_{Q}\,e^{(i)},\quad K_{i}\;=\;W_{K}\,e^{(i)},\quad V_{i}\;=\;W_{V}\,e^{(i)},
+\]
+where $W_{Q},W_{K},W_{V}$ are learned parameters (matrices) of size
+$k\times d$. Typically, $k\leq d$. Intuitively: 
+\begin{itemize}
+\item $Q_{i}$ (the \emph{query}) represents what the $i$-th token \textbf{wants}
+to attend to. 
+\item $K_{i}$ (the \emph{key}) represents what the $i$-th token \textbf{offers}
+or how it might be “matched”. 
+\item $V_{i}$ (the \emph{value}) holds the \textbf{content} (information)
+that can be passed along if another token attends to it. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Transformer }
+\begin{enumerate}
+\item Compute Attention Scores: For each token $i$, we compare its query
+$Q_{i}$ against the keys $\{K_{j}\}$ of all tokens $j$ that it
+is allowed to “see.”
+\[
+s_{j}^{(i)}\;=\;\frac{\langle Q_{i},K_{j}\rangle}{\sqrt{k}},
+\]
+where $\langle\cdot,\cdot\rangle$ denotes the dot product, and $k$
+is the dimensionality of $Q_{i}$ and $K_{j}$.
+\item Normalize these scores via a softmax function, ensuring that all $\alpha_{j}^{(i)}$
+sum to 1: 
+\[
+\alpha_{j}^{(i)}\;=\;\frac{\exp\!\bigl(s_{j}^{(i)}\bigr)}{\sum_{r\,\leq\,i}\exp\!\bigl(s_{r}^{(i)}\bigr)}.
+\]
+\item Using the attention weights $\{\alpha_{j}^{(i)}\}$, we take a weighted
+sum of the $\{V_{j}\}$ vectors: 
+\[
+\text{AttnVec}_{i}\;=\;\sum_{j\,\leq\,i}\alpha_{j}^{(i)}\,V_{j}.
+\]
+This step produces a single vector in $\mathbb{R}^{k}$ for each token
+$i$, summarizing the information it “pulls” from the relevant tokens.
+\item Finally, we map $\text{AttnVec}_{i}\in\mathbb{R}^{k}$ back to $\mathbb{R}^{d}$
+via a learned linear transformation: 
+\[
+\tilde{e}^{(i)}\;=\;W_{O}\,\text{AttnVec}_{i}\quad\in\;\mathbb{R}^{d},
+\]
+where $W_{O}$ is a $(d\times k)$ matrix.
+\end{enumerate}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Transformer }
+\begin{itemize}
+\item Putting it together in functional form, for the $l$-th layer: 
+\[
+\text{Layer}_{l}(x)\;=\;\bigl(\mathrm{Id}+\mathrm{MLP}_{l}\circ\mathrm{Norm}\bigr)\;\circ\;\bigl(\mathrm{Id}+\mathrm{SelfAttn}_{l}\circ\mathrm{Norm}\bigr)(x),
+\]
+where $x$ is the input (size $n\times d$) and the output has the
+same shape $n\times d$.
+\begin{itemize}
+\item the input $\bigl(e^{(1)},e^{(2)},\dots,e^{(n)}\bigr)$ is an ordered
+list of $n$ vectors, each in $\mathbb{R}^{d}$;
+\item the output is another list $\bigl(e'{}^{(1)},e'{}^{(2)},\dots,e'{}^{(n)}\bigr)$,
+also in $\mathbb{R}^{d}$ per token, but enriched with the \emph{context}
+from the entire sequence.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs--Decoding}
+\begin{itemize}
+\item Obtain a Probability Distribution Over the Vocabulary:
+\begin{itemize}
+\item a linear transformation projects the embedding $e'{}^{(n)}\in\mathbb{R}^{d}$
+to a vector of logits: 
+\[
+\text{logits}=W_{\text{vocab}}\,e'{}^{(n)}+b_{\text{vocab}},
+\]
+where $W_{\text{vocab}}\in\mathbb{R}^{M\times d}$ is a weight matrix
+and $b_{\text{vocab}}\in\mathbb{R}^{M}$ is a bias vector. $M$ is
+the size of the vocabulary.
+\item A softmax function is then applied to these logits to obtain a probability
+distribution over the vocabulary: 
+\[
+P(\text{next token}=x)=\frac{\exp(\text{logits}_{x})}{\sum_{y=1}^{M}\exp(\text{logits}_{y})}.
+\]
+\end{itemize}
+\item The self-attention mechanism ensures that $e'{}^{(n)}$ incorporates
+relevant information from all preceding tokens $\{e^{(1)},e^{(2)},\dots,e^{(n)}\}$.
+Thus, $e'{}^{(n)}$ serves as a compressed representation of the entire
+sequence's relevant information. 
+\item Projecting $e'{}^{(n)}$ to the vocabulary dimension $M$ and applying
+the softmax yields a probability distribution for the $(n+1)$-th
+token.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision}
+\begin{itemize}
+\item Computer Vision enables machines to interpret and understand visual
+information from images or videos, emulating the human visual system.\medskip{}
+\item Mathematically, an image is represented as a matrix $I\in\mathbb{R}^{H\times W\times C}$,
+where $H$ is the height, $W$ is the width, and $C$ is the number
+of channels (e.g., RGB color channels).\medskip{}
+\item Convolutional Neural Networks (CNNs) process this input through layers
+that apply convolution operations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision--AlexNet}
+\begin{center}
+\includegraphics[width=15cm]{figures/alexnet.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Data Analysis and Big Data Integration}
+\begin{itemize}
+\item AI's ability to process and integrate big data has significantly advanced
+economic research by enabling the analysis of large, complex datasets
+that often include high-dimensional and unstructured information.\medskip{}
+\item Khandani et al. (2010) used ML algorithms to improve credit risk modeling
+by analyzing extensive consumer credit data.\medskip{}
+\item Einav and Levin (2014) highlight the transformative impact of big
+data on economic research, emphasizing how large-scale datasets from
+online markets provide granular views of consumer behavior, pricing
+strategies, and market dynamics.\medskip{}
+\item Athey and Imbens (2017) discuss how machine learning is reshaping
+the field of economics by enabling the integration of diverse datasets---including
+traditional numerical data, as well as text, images, and network data.
+\medskip{}
+\item Dell (2024) introduces deep learning techniques to economists, providing
+practical guidance on the use of classifiers, regression models, generative
+AI, and embedding models.
+\end{itemize}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Forecasting and Predictive Analytics}
+\begin{itemize}
+\item AI, particularly machine learning (ML) and deep learning models, reshapes
+predictive analytics by offering more flexible, data-driven approaches
+that can capture intricate patterns and dependencies without heavily
+relying on these assumptions.\medskip{}
+\item Machine learning models have also greatly enhanced nowcasting---the
+prediction of the present or very near future state of key economic
+indicators like GDP, inflation, or unemployment rates.\medskip{}
+\item AI is expanding the types of data that can be used for economic forecasts.
+While traditional models typically rely on structured, time-series
+data, AI methods can integrate unstructured data sources such as text,
+images, and social media activity.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Causal Inference with AI Tools}
+\begin{itemize}
+\item A significant contribution in this area is the development of causal
+forests, an extension of random forests designed for estimating heterogeneous
+treatment effects (HTEs).\medskip{}
+\item Athey et al. (2019) developed generalized random forests, extending
+causal forests to estimate a wider range of quantities, such as quantile
+treatment effects and instrumental variable estimates.\medskip{}
+\item Double machine learning (DML), Chernozhukov (2018), integrates machine
+learning algorithms into the estimation of causal parameters while
+controlling for high-dimensional confounders. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Solving DSGE Models}
+\begin{itemize}
+\item AI techniques, especially deep learning, offer promising solutions
+by representing complex functions and solving optimization problems
+within these abstract economic spaces, making it feasible to analyze
+more nuanced and detailed models.\medskip{}
+\item AI also shows potential in simulating economic agents' behavior directly.
+For instance, Horton (2022) explore large language models (LLMs) as
+simulated economic agents, presenting an innovative framework for
+understanding decision-making processes within economic environments.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Text Analysis and LLMs}
+\begin{itemize}
+\item NLP techniques allow economists to systematically process and quantify
+these text sources, uncovering patterns, sentiments, and relationships
+that were previously difficult to measure.
+\item Korinek (2023) show that LLMs have demonstrated remarkable potential
+not only in analyzing text data but also in assisting with various
+stages of the research process.
+\begin{itemize}
+\item idea generation
+\item writing and editing
+\item retrieve and synthesize relevant literature
+\item data analysis and cleaning
+\item solving equations
+\item enhance teaching
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Agent Bank}
+\begin{itemize}
+\item In ``Generative Agent Simulations of 1,000 People'', Park et al
+(2024) present a novel agent architecture that simulates the attitudes
+and behaviors of 1,052 real individuals
+\begin{itemize}
+\item applying large language models to qualitative interviews about their
+lives;
+\item the generative agents replicate participants' responses on the General
+Social Survey w/ 85\% accuracy;
+\item provides a foundation for new tools that can help investigate individual
+and collective behavior.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Social Economic Landscape}
+\begin{itemize}
+\item Labor market\medskip{}
+\item Concentration of economic power\medskip{}
+\item Altering power dynamics
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reflections on AI Technologies}
+\begin{itemize}
+\item Sensitivity to Hyperparameters and Initial Conditions.\medskip{}
+\item Local Minima and Saddle Points.\medskip{}
+\item Algorithmic Monoculture and Systemic Errors.\medskip{}
+\item Data Leakage and Overestimation of Performance.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Creative Collaboration and Hypothesis Generation}
+\begin{itemize}
+\item AI as a Creative Collaborator: AI enhances human potential by generating
+novel ideas and solutions.\medskip{}
+\item Transformative Role in Hypothesis Generation: In social sciences,
+AI acts as an \textquotedbl intelligent guess machine,\textquotedbl{}
+identifying patterns and correlations in complex datasets.\medskip{}
+\item Interdisciplinary Data Integration: AI's ability to process and synthesize
+diverse datasets fosters comprehensive understandings of societal
+dynamics. \medskip{}
+\item Ensuring Scientific Robustness: While AI-generated hypotheses offer
+significant potential, they also risk producing spurious correlations. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The \emph{Middle-intelligence Trap}}
+\begin{itemize}
+\item \textbf{Limited Understanding of Human Intelligence}: 
+\begin{itemize}
+\item AI systems are built on an incomplete understanding of human cognition. 
+\item This limitation constrains their ability to replicate the transformative
+and exploratory power of human intelligence.\medskip{}
+\end{itemize}
+\item \textbf{Influence of Initial Conditions and Randomness}: 
+\begin{itemize}
+\item AI models, particularly large language models (LLMs), rely on initial
+conditions such as parameter settings and prompt design.
+\item Moreover, their outputs often depend on probabilistic sampling from
+statistical distributions. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key Indicators}
+\begin{itemize}
+\item \textbf{AI Utilization Metrics}: Assess the depth and breadth of AI
+use across industries, particularly in critical decision-making and
+innovation processes. Identify potential over-reliance and its implications
+for traditional workflows and human creativity. \medskip{}
+\item \textbf{Model Complexity and Effectiveness Metrics}: Evaluate the
+complexity, performance, and generalization capacity of AI models
+to measure their potential to complement or replace human expertise.
+\medskip{}
+\item \textbf{Innovation Source Diversity Metrics}: Analyze the contributions
+of humans, AI, and human-AI collaboration to innovation. Tracking
+this diversity helps ensure that innovation processes remain dynamic
+and multidimensional. \medskip{}
+\item \textbf{Human Cognitive Engagement Metrics}: Quantify the extent of
+human involvement in creative thinking, problem-solving, and decision-making
+to understand how AI affects cognitive effort and human participation.
+\medskip{}
+\item \textbf{Breakthrough Innovation Frequency Metrics}: Monitor the occurrence
+of major theoretical advancements and disruptive technologies, evaluating
+whether AI dependence impacts the dynamism of innovation. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI's Impact on Economics}
+\begin{itemize}
+\item Shift from Information Access to Tailored Insights:
+\begin{itemize}
+\item Transition from data retrieval in the internet age to personalized,
+on-demand insights in the AI era.
+\item Facilitates deeper understanding and nuanced decision-making.\medskip{}
+\end{itemize}
+\item Enhanced Inquiry into Economic Complexity:
+\begin{itemize}
+\item AI-powered simulations can integrate granular data---spanning individual
+preferences, social network structures, geographic details, and environmental
+parameters---without the strict assumptions once necessary for analytical
+tractability.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI's Impact on Economics}
+\begin{itemize}
+\item Rational Expectations: Widespread misinformation could cause agents’
+beliefs to deviate from reality, undermining traditional models of
+rational or bounded rationality.\medskip{}
+\item Coordination Mechanisms: AI-driven platforms may amplify herding behaviors
+and speculative bubbles, challenging classic economic coordination
+models.\medskip{}
+\item Policy Effectiveness: Distorted narratives could reduce the impact
+of policy interventions, requiring innovative strategies to counter
+misinformation.\medskip{}
+\item Erosion of Shared Beliefs: AI’s ability to create and spread large-scale
+narratives could weaken the foundations of trust and shared understanding
+critical to economic exchange.\medskip{}
+\item Rise of a \textquotedbl Network of Delusions\textquotedbl : AI-fueled
+delusions may blur the line between truth and fiction, complicating
+societal cooperation and decision-making.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Mathematical Prerequisites}
+\begin{itemize}
+\item Calculus \& Optimization:
+\begin{itemize}
+\item Explains how parameter updates navigate the loss surface during model
+training.
+\item Helps diagnose convergence issues, such as avoiding local minima or
+saddle points.
+\item Essential for understanding gradient descent and neural network training
+in economic forecasting.\medskip{}
+\end{itemize}
+\item Linear Algebra:
+\begin{itemize}
+\item Critical for handling large-scale matrix operations in ML algorithms.
+\item Supports tasks like forward/backpropagation in neural networks and
+large-scale regressions.
+\item Enables efficient processing of high-dimensional economic datasets
+through techniques like sparse matrix operations.\medskip{}
+\end{itemize}
+\item Probability \& Statistics:
+\begin{itemize}
+\item Provides tools for quantifying uncertainty and assessing model reliability.
+\item Ensures statistical and economic relevance of ML model outputs.
+\item Supports hypothesis testing for evaluating the impact of policy interventions
+predicted by ML models.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Manifolds and Differential Geometry}
+\begin{itemize}
+\item Manifold Hypothesis in ML:
+\begin{itemize}
+\item Real-world data in high-dimensional spaces $(\ensuremath{\mathbb{R}^{n}})$
+often lie near low-dimensional manifolds $(\ensuremath{M^{d}},\ensuremath{d\ll n})$.
+\item Example: Faces occupy a manifold constrained by anatomy and physiology
+within $\mathbb{R}^{W\times H\times\text{channels}}$.
+\end{itemize}
+\item Manifold Learning Techniques:
+\begin{itemize}
+\item Isomap: Uses geodesic distances to preserve global manifold geometry.
+\item UMAP: Optimizes local neighborhood relationships for efficient 2D/3D
+embeddings.
+\item Diffusion Maps: Reveals manifold structure using eigenfunctions of
+the graph Laplacian.
+\item Tools like geodesics $(\ensuremath{\text{shortest path on }M})$ and
+curvature $(\ensuremath{\kappa})$ analyze movement in curved parameter
+spaces.
+\end{itemize}
+\item Manifolds in Economics:
+\begin{itemize}
+\item High-dimensional spaces (e.g., agent states) reduce to manifolds due
+to constraints:
+\begin{itemize}
+\item Budget Constraints, Incentive Compatibility, etc;
+\item Effective dimensions $(\ensuremath{\dim(M)})$ reflect the true degrees
+of freedom in economic systems, aiding in simplifying computations
+and revealing core dynamics.
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{From Probability to Transport}
+\begin{itemize}
+\item Optimal Transport Basic: 
+\begin{itemize}
+\item Formalizes transforming one probability distribution $\ensuremath{P}$
+into another $\ensuremath{Q}$ while minimizing cost: 
+\end{itemize}
+\[
+\min_{\gamma\in\Pi(P,Q)}\int_{\mathcal{X}\times\mathcal{X}}c(x,y)\,d\gamma(x,y),
+\]
+
+where $c(x,y)$ is the transport cost, and $\gamma(x,y)$ is the transport
+plan with marginals $P$ and $Q$.
+\begin{itemize}
+\item The minimum cost defines the Wasserstein distance, which respects
+spatial geometry and is robust compared to simpler metrics like KL
+divergence.
+\end{itemize}
+\item Key Differences from Euclidean and Hausdorff Distances:
+\begin{itemize}
+\item Euclidean Distance: Measures point-to-point differences in a fixed
+coordinate space and does not account for the distributional structure
+or mass transport between probability measures.
+\item Hausdorff Distance: Computes the greatest of all the distances from
+a point in one set to the closest point in the other set. It is suitable
+for comparing sets but does not capture how probability mass is distributed
+over the space.
+\item Wasserstein Distance: Accounts for both the geometry of the underlying
+space and the amount of probability mass that must be shifted to transform
+one distribution into another, thereby providing a more natural and
+robust metric for probability distributions.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{From Probability to Transport}
+\begin{itemize}
+\item Wasserstein Gradient Flows: 
+\begin{itemize}
+\item Generalize gradient descent to evolve probability distributions $(\ensuremath{\mu_{t}})$
+via: 
+\end{itemize}
+\[
+\mu_{t+1}=\mu_{t}\eta\nabla_{\mu}^{\mathrm{W}}\mathcal{F}(\mu_{t}),
+\]
+where $\nabla_{\mu}^{\mathrm{W}}$ represents the gradient in Wasserstein
+space. 
+\begin{itemize}
+\item Connects iterative optimization with continuous flows in probability
+space.
+\end{itemize}
+\item Economic Applications: Tracking Distributional Shifts
+\begin{itemize}
+\item OT quantifies the “cost” of transitioning wealth or resources from
+$P_{t}$ to $P_{t+1}$. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Calculating Gradients in Wasserstein Space}
+\begin{itemize}
+\item Functional Gradient in Probability Space:
+\begin{itemize}
+\item For a functional $\mathcal{F}(\mu)$, the first variation (Fréchet
+derivative) is given by: $\frac{\delta\mathcal{F}}{\delta\mu}(x)$,which
+measures the impact of small perturbations in $\mu$ at $x$.
+\item Mathematically, it is defined as the Gateaux derivative: $\frac{\delta\mathcal{F}}{\delta\mu}(x)=\lim_{\epsilon\to0}\frac{\mathcal{F}((1-\epsilon)\mu+\epsilon\nu)-\mathcal{F}(\mu)}{\epsilon}$,
+where $\nu$ is another probability measure, and $(1-\epsilon)\mu+\epsilon\nu$
+is a perturbed distribution.
+\item The Gateaux derivative evaluates how $\mathcal{F}$ changes when $\mu$
+is perturbed in the \textquotedbl direction\textquotedbl{} of $\nu$.
+\item Example: tax policy as a function of the income distribution in the
+model with heterogenous agents.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs, Ergodicity, and High-Dimensional Parameter Spaces}
+\begin{itemize}
+\item Parameters as Distributions:
+\begin{itemize}
+\item LLMs (e.g., GPT-3 with 175+ billion parameters) can be viewed as defining
+a distribution in a high-dimensional parameter space.
+\item Training involves iterative updates to this parameter distribution
+to minimize loss:
+\begin{itemize}
+\item Initialization: Random or fixed small values.
+\item Updates: Gradual “transport” of the distribution via methods like
+stochastic gradient descent or Adam.
+\end{itemize}
+\item Parallel to macro models, where millions of agent states evolve toward
+a stationary distribution under incomplete markets.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{LLMs, Ergodicity, and High-Dimensional Parameter Spaces}
+\begin{itemize}
+\item Convergence and Ergodicity:
+\begin{itemize}
+\item Stationary Distributions in Macro: Agent decisions and shocks balance
+out, creating long-term stability.
+\item Stable Equilibria in LLMs: Training converges to stable local minima,
+yielding robust out-of-sample performance.
+\end{itemize}
+\item Key Drivers of Convergence:
+\begin{itemize}
+\item Algorithmic Design in LLMs: Success hinges on effective optimizers,
+data batching, and learning-rate schedules that guide parameter distributions
+to optimal basins.
+\item Implications for Macro Models:
+\begin{itemize}
+\item Shift focus from solving for a few parameters to iterating over entire
+cross-sectional distributions.
+\item Employ gradient-based or OT-inspired methods to accelerate convergence
+in large-scale dynamic equilibria.
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Software Prerequisites}
+\begin{itemize}
+\item Programming Languages:
+\begin{itemize}
+\item Python: Core language for ML with libraries like TensorFlow, PyTorch,
+and scikit-learn for data manipulation and model development.
+\item SQL: Essential for querying and managing structured economic datasets.
+\end{itemize}
+\item Data Handling and Processing:
+\begin{itemize}
+\item Pandas/NumPy: Tools for efficient numerical computation and data manipulation
+in Python.
+\end{itemize}
+\item Machine Learning Frameworks:
+\begin{itemize}
+\item scikit-learn: Simple implementation of standard ML models like regressions
+and clustering.
+\item TensorFlow/PyTorch: For deep learning models and scalable computation.
+\end{itemize}
+\item Visualization and Communication:
+\begin{itemize}
+\item Matplotlib/Seaborn: Key tools for visualizing data and model outcomes.
+\end{itemize}
+\item Version Control:
+\begin{itemize}
+\item Git: Critical for tracking changes and collaborating on ML research
+projects.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Exercise}
+\begin{itemize}
+\item Exercise: Use an AI you’re familiar with to get step-by-step instructions
+on setting up Python and a virtual environment (e.g., installing Anaconda
+or Python, creating a virtual environment, and installing basic packages
+like NumPy).
+\begin{itemize}
+\item You may ask what are the essential things needed to run Python on
+your computer, the strucutre of the environment etc;
+\item Test it: Write and run a short Python script (e.g., print “Hello,
+AI Economics!”) to confirm everything is working.
+\end{itemize}
+\item Observation: Pay close attention to how the AI structures its instructions,
+especially any “chain of thought” (if your AI version provides it).
+Reflect on the clarity and logic of the steps given and note any potential
+improvements or inconsistencies.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Technological Shifts and Creative Evolution}
+\begin{itemize}
+\item AI and Customizable Information: How does AI differ from the Internet
+in providing not just access but personalized, adaptive information?
+What does this mean for learning, creativity, and expertise?
+\item Photography in the Late 19th Century: How did the introduction of
+photography affect traditional art forms such as painting and sculpture?
+Did it challenge them, or spur new movements?
+\item Smartphone Cameras in the 21st Century: How has the widespread availability
+of high-quality cameras in smartphones transformed professional photography
+and everyday image creation?
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Democratization vs. Professional Domains}
+
+\end{frame}
+
+
+
+%--- Slide 2: Dimensions Explanation
+\begin{frame}{Three Interpretable Dimensions}
+  \begin{itemize}
+    \item \textbf{Dimension 1: Animal-ness}
+      \begin{itemize}
+         \item 0.0 = not an animal, 1.0 = definitely an animal
+      \end{itemize}
+    \item \textbf{Dimension 2: Royalty}
+      \begin{itemize}
+         \item 0.0 = not royal, 1.0 = definitely royal
+      \end{itemize}
+    \item \textbf{Dimension 3: Fruit-ness}
+      \begin{itemize}
+         \item 0.0 = not a fruit, 1.0 = definitely a fruit
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+%--- Slide 3: Word Embeddings
+\begin{frame}[fragile]{Word Embeddings in 3D}
+  \textbf{Dictionary of Word -> [Animal-ness, Royalty, Fruit-ness]}:
+
+  \begin{lstlisting}[language=Python, basicstyle=\small\ttfamily]
+words = {
+    "dog":         [1.0, 0.0, 0.0],
+    "cat":         [1.0, 0.0, 0.0],
+    "king":        [0.0, 1.0, 0.0],
+    "queen":       [0.0, 1.0, 0.0],
+    "apple":       [0.0, 0.0, 1.0],
+    "banana":      [0.0, 0.0, 1.0],
+    "dragon":      [0.7, 0.3, 0.0],
+    "monkey_king": [1.0, 0.5, 0.0],
+    "tomato":      [0.0, 0.0, 0.5],
+}
+  \end{lstlisting}
+\end{frame}
+
+\end{document}

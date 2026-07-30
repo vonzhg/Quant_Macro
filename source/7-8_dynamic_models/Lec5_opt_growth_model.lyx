@@ -1,0 +1,4651 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Quant Macro w/ Machine Learning
+\begin_inset Newline newline
+\end_inset
+
+3: Numerical Solution of Dynamic Models
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+University of Nebraska
+\begin_inset Newline newline
+\end_inset
+
+Zhongnan University of Economics and Law
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Theoretical Background
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Introduction
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Based on Santos (1999), 
+\begin_inset Quotes eld
+\end_inset
+
+Chapter 5 Numerical solution of dynamic economic models
+\begin_inset Quotes erd
+\end_inset
+
+, Vol 1, 311-386, Handbook of Macroeconomics.
+\end_layout
+
+\begin_layout Itemize
+Introduce numerical methods to solve dynamic programming (DP) models.
+ 
+\end_layout
+
+\begin_layout Itemize
+DP models with sequential decision making: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Arrow, Harris, and Marschak (1951) → optimal inventory model.
+ 
+\end_layout
+
+\begin_layout Itemize
+Lucas and Prescott (1971) → optimal investment model.
+ 
+\end_layout
+
+\begin_layout Itemize
+Brock and Mirman (1972) → optimal growth model under uncertainty.
+ 
+\end_layout
+
+\begin_layout Itemize
+Lucas (1978) and Brock (1980) → asset pricing models.
+ 
+\end_layout
+
+\begin_layout Itemize
+Kydland and Prescott (1982) → business cycle model.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The basic framework
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Almost any DP can be formulated as Markov decision process (MDP).
+ But many economic problems cannot recast as a DP due to frictions, externalitie
+s, strategic behaviors etc.
+ 
+\end_layout
+
+\begin_layout Itemize
+An agent, given state 
+\begin_inset Formula $s_{t}\in S$
+\end_inset
+
+ takes an optimal action 
+\begin_inset Formula $a_{t}\in A(s)$
+\end_inset
+
+ that determines current utility 
+\begin_inset Formula $u(s_{t},a_{t})$
+\end_inset
+
+ and affects the distribution of next period’s state 
+\begin_inset Formula $s_{t+1}$
+\end_inset
+
+ via a Markov chain 
+\begin_inset Formula $p(s_{t+1}|s_{t},a_{t})$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The problem is to choose 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+, where 
+\begin_inset Formula $a_{t}=\alpha_{t}(s_{t})$
+\end_inset
+
+, that solves 
+\begin_inset Formula 
+\[
+V(s)=\max_{\alpha}\mathbb{E}_{\alpha}\left\{ \sum_{t=0}^{T}\beta^{t}u(s_{t},a_{t})|s_{0}=s\right\} 
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The difficulty is that we are not looking for a set of numbers 
+\begin_inset Formula $a={a_{1},...,a_{T}}$
+\end_inset
+
+ but for a set of functions 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The DP problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+DP simplifies the MDP problem, allowing us to find 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ using a recursive procedure.
+ 
+\end_layout
+
+\begin_layout Itemize
+Basically, it uses 
+\begin_inset Formula $V$
+\end_inset
+
+ as a shadow price to map a stochastic/multiperiod problem into a deterministic/
+static optimization problem.
+ 
+\end_layout
+
+\begin_layout Itemize
+We are going to focus on infinite horizon problems, where V is the unique
+ solution for the Bellman equation 
+\begin_inset Formula $V=B(V)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Where 
+\begin_inset Formula $B$
+\end_inset
+
+ is called the Bellman operator, that is defined as:
+\begin_inset Formula 
+\[
+B(V)(s)=\max_{a}\left[u(s,a)+\beta\int V(s')p(s'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\alpha(s)$
+\end_inset
+
+ is equal to the solution to the Bellman equation for each 
+\begin_inset Formula $s$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman operator and the Bellman equation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We will review the mathematical foundations for the Bellman equation.
+ 
+\end_layout
+
+\begin_layout Itemize
+It has a very nice property: 
+\begin_inset Formula $B$
+\end_inset
+
+ is a contraction mapping.
+ 
+\end_layout
+
+\begin_layout Itemize
+This will allow us to use some numerical procedures to find the solution
+ to the Bellman equation recursively.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Computation: speed vs.
+ accuracy
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The approximating error 
+\begin_inset Formula $ε$
+\end_inset
+
+ introduces a trade-off: better accuracy (lower 
+\begin_inset Formula $ε$
+\end_inset
+
+) versus shorter time to find the solution (higher 
+\begin_inset Formula $ε$
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Itemize
+The time needed to find the solution also depends on the dimension of the
+ problem: 
+\begin_inset Formula $d$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We want the fastest method given a pair 
+\begin_inset Formula $(ε,d)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Why do we want the fastest method? 
+\end_layout
+
+\begin_layout Itemize
+Normally, this algorithms are nested into a bigger optimization algorithm.
+\end_layout
+
+\begin_layout Itemize
+Hence, we will have to solve the Bellman equation for various values of
+ the “structural” parameters defining 
+\begin_inset Formula $β$
+\end_inset
+
+, 
+\begin_inset Formula $u$
+\end_inset
+
+, and 
+\begin_inset Formula $p$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+MDP definitions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A MDP is defined by the following objects: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A state space 
+\begin_inset Formula $S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+An action space 
+\begin_inset Formula $A$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A family of constraints 
+\begin_inset Formula $A(s)$
+\end_inset
+
+ for 
+\begin_inset Formula $s∈S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A transition probability 
+\begin_inset Formula $p(ds′|s,a)=Pr(s_{t+1}=ds′|s_{t}=s,a_{t}=a)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+A single period utility 
+\begin_inset Formula $u(s,a$
+\end_inset
+
+).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The agent problem is to choose 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ such that:
+\begin_inset Formula 
+\[
+\max_{\alpha}\int_{s_{0}}...\int_{s_{T}}[u(s_{t},\alpha_{t}(s_{t}))]p(ds_{t}|s_{t-1},\alpha(s_{t-1}))p_{0}(ds_{0})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $p_{0}(ds_{0})$
+\end_inset
+
+ is the probability distribution over the initial state.
+ 
+\end_layout
+
+\begin_layout Itemize
+This problem is very complicated: search over a set of functions 
+\begin_inset Formula $\alpha=\{\alpha_{1},...,\alpha_{T}\}$
+\end_inset
+
+ and make a 
+\begin_inset Formula $T+1$
+\end_inset
+
+-dimension integral.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the finite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula $T<∞$
+\end_inset
+
+ (the problem has a finite horizon), DP is equivalent to backward induction.
+ In the terminal period 
+\begin_inset Formula $α_{T}$
+\end_inset
+
+ is:
+\begin_inset Formula 
+\[
+\alpha_{T}(s_{T})=\arg\max_{\alpha_{T}\in A(s_{T})}u(s_{T},a_{T})
+\]
+
+\end_inset
+
+and 
+\begin_inset Formula $V_{T}(s_{T})=u(s_{T},\alpha_{T}(s_{T}))$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+For periods 
+\begin_inset Formula $t=1,...,T−1$
+\end_inset
+
+, we can find 
+\begin_inset Formula $V_{t}$
+\end_inset
+
+ and 
+\begin_inset Formula $\alpha_{t}$
+\end_inset
+
+ by recursion:
+\begin_inset Formula 
+\begin{align*}
+\alpha_{t}(s_{t}) & =\arg\max_{a_{t}\in A(s_{t})}\left[u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},a_{t})\right]\\
+V_{t}(s_{t}) & =u(s_{t},a_{t})+\beta\int V_{t+1}(s_{t+1})p(ds_{t+1}|s_{t},\alpha_{t}(s_{t}))
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+It could be the case that 
+\begin_inset Formula $a_{t}=\alpha_{t}(s_{t},a_{t−1},s_{t−1},...)$
+\end_inset
+
+ depend on the whole history, but it can be shown that separability and
+ the Markovian property of 
+\begin_inset Formula $p$
+\end_inset
+
+ imply that 
+\begin_inset Formula $a_{t}=α_{t}(s_{t})$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+If 
+\begin_inset Formula $T=∞$
+\end_inset
+
+, we do not have a finite state.
+ 
+\end_layout
+
+\begin_layout Itemize
+On the other hand, the separability and the Markovian property of 
+\begin_inset Formula $p$
+\end_inset
+
+ imply that 
+\begin_inset Formula $a_{t}=\alpha(s_{t})$
+\end_inset
+
+, that is, the problem has a stationary Markovian structure.
+ 
+\end_layout
+
+\begin_layout Itemize
+The optimal policy only depend on 
+\begin_inset Formula $s$
+\end_inset
+
+, it does not depend on 
+\begin_inset Formula $t$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Thus, the optimal stationary markovian rule is characterized by:
+\begin_inset Formula 
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This equation is known as the Bellman equation.
+ 
+\end_layout
+
+\begin_layout Itemize
+It is a functional equation (mapping from functions to functions).
+ 
+\end_layout
+
+\begin_layout Itemize
+The function 
+\begin_inset Formula $V$
+\end_inset
+
+ is the fixed point to this functional equation.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+To determine existence and uniqueness, we need to impose: 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+\begin_inset Formula $S$
+\end_inset
+
+ and 
+\begin_inset Formula $A$
+\end_inset
+
+ are compact metric spaces.
+ 
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Formula $u(s,a)$
+\end_inset
+
+ is jointly continuous and bounded.
+ 
+\end_layout
+
+\begin_layout Enumerate
+\begin_inset Formula $s\rightarrow A(s)$
+\end_inset
+
+ is a continuous correspondence.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\mathbb{B}(S)$
+\end_inset
+
+ the Banach space of bounded, measurable real-valued functions on 
+\begin_inset Formula $S$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $\parallel f\parallel=\sup_{s\in S}|f(s)|$
+\end_inset
+
+ for 
+\begin_inset Formula $f\in\mathbb{B}(S)$
+\end_inset
+
+ be the sup norm.
+ 
+\end_layout
+
+\begin_layout Itemize
+The Bellman operator is:
+\begin_inset Formula 
+\[
+BV(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int W(s')p(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The Bellman equation is then a fixed point to the operator: 
+\begin_inset Formula $V=B(V)$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Bellman equation in the infinite horizon problem
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Blackwell (1965) and Denardo (1967) show that the Bellman operator is a
+ contraction mapping: for 
+\begin_inset Formula $W,V$
+\end_inset
+
+ in 
+\begin_inset Formula $\mathbb{B}(S)$
+\end_inset
+
+,
+\begin_inset Formula 
+\[
+\parallel B(V)-B(W)\parallel\leq\beta\parallel V-W\parallel
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Contraction mapping theorem: if 
+\begin_inset Formula $B$
+\end_inset
+
+ is a contractor operator mapping on a Banach Space 
+\begin_inset Formula $\mathbb{B}$
+\end_inset
+
+, then 
+\begin_inset Formula $B$
+\end_inset
+
+ has an unique fixed point.
+ 
+\end_layout
+
+\begin_layout Itemize
+Blackwell’s theorem: the Stationary Markovian 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ defined by:
+\begin_inset Formula 
+\begin{align*}
+\alpha(s) & =\arg\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]\\
+V(s) & =u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\end{align*}
+
+\end_inset
+
+solves the associated MDP problem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+A trivial example
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Consider 
+\begin_inset Formula $u(s,a)=1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Given that 
+\begin_inset Formula $u$
+\end_inset
+
+ is constant, let us assume that 
+\begin_inset Formula $V$
+\end_inset
+
+ is also constant.
+ 
+\end_layout
+
+\begin_layout Itemize
+If we substitute this result into the Bellman equation, we get:
+\begin_inset Formula 
+\[
+V=\max_{a\in A(s)}\left[1+\beta\int Vp(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+And the unique solution is 
+\begin_inset Formula $V=\frac{1}{1-\beta}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Clearly, the MDP problem implies that 
+\begin_inset Formula $V=1+\beta+\beta^{2}+...$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+So, they are equivalent.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+A Numerical Dynamic Programming Algorithm
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical DP Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We have reviewed some theoretical background on dynamic programming.
+\end_layout
+
+\begin_layout Itemize
+Now, we will discuss its numerical implementation.
+ 
+\end_layout
+
+\begin_layout Itemize
+Perhaps the most important solution algorithm to learn: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Wide applicability.
+ 
+\end_layout
+
+\begin_layout Itemize
+Many known results.
+ 
+\end_layout
+
+\begin_layout Itemize
+Template for other algorithms.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Importance of keeping the “curse of dimensionality” under control.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Value function iteration
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Well-known, basic algorithm of dynamic programming.
+\end_layout
+
+\begin_layout Itemize
+We have tight convergence properties and bounds on errors.
+ 
+\end_layout
+
+\begin_layout Itemize
+Well suited for parallelization.
+ 
+\end_layout
+
+\begin_layout Itemize
+It will always (perhaps quite slowly) work.
+ 
+\end_layout
+
+\begin_layout Itemize
+How do we implement the operator?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Value function iteration
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+We begin with the Bellman operator:
+\begin_inset Formula 
+\[
+B(V)(s)=u(s,\alpha(s))+\beta\int V(s')p(ds'|s,\alpha(s))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Specify 
+\begin_inset Formula $V^{(0)}$
+\end_inset
+
+ and apply Bellman operator:
+\begin_inset Formula 
+\[
+V^{(1)}(s)=u(s,\alpha(s))+\beta\int V^{(0)}(s')p(ds'|s,\alpha(s))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Iterate until convergence:
+\begin_inset Formula 
+\begin{align*}
+V^{(T)}(s) & =u(s,\alpha(s))+\beta\int V^{(T-1)}(s')p(ds'|s,\alpha(s))\\
+\parallel V^{(T)}-V^{(T-1)}\parallel & <tolw
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Basic idea is restrict the set of functions to a finite-dimensional domain,
+ which can be captured by a finite number of instructions.
+\end_layout
+
+\begin_layout Itemize
+These functions will be defined over a compact domain 
+\begin_inset Formula $S$
+\end_inset
+
+ via piecewise affine interpolation.
+ Different interpolation schemes can be used.
+\end_layout
+
+\begin_layout Itemize
+Our grid is a finite collection of simplices (in 
+\begin_inset Formula $R^{l}$
+\end_inset
+
+ is the convex combination of 
+\begin_inset Formula $l+1$
+\end_inset
+
+ points, so in 
+\begin_inset Formula $R$
+\end_inset
+
+ it is an interval) 
+\begin_inset Formula $\{S^{j}\}$
+\end_inset
+
+ such that 
+\begin_inset Formula $\cup S^{j}=S,\:and\mbox{ \ensuremath{int(S^{i})\cap int(S^{j})=\textrm{Ø for all \ensuremath{i\neq j.}}}}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+Also, we define a generic vertex by (
+\begin_inset Formula $k^{j})$
+\end_inset
+
+ and the mesh size as 
+\begin_inset Formula $h=max_{j}diam(S^{j}).$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The space of functions we will employ, is
+\begin_inset Formula 
+\[
+{\normalcolor \mathcal{W}^{h}=\{V^{h}:S\rightarrow R\,\mbox{| \ensuremath{V^{h}} is bdd, continuous, and }}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\ensuremath{DV^{h}}\mbox{ is constant in }\ensuremath{int(S^{j})\}.}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+For a given grid 
+\begin_inset Formula $\{S^{j}\}$
+\end_inset
+
+ with mesh size 
+\begin_inset Formula $h$
+\end_inset
+
+ the following is the value function iteration algorithm
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Initial step: select an accuracy level 
+\begin_inset Formula $TOLW$
+\end_inset
+
+ and an initial guess 
+\begin_inset Formula $W_{0}^{h}\in\mathcal{W}^{h}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Value function operator 
+\begin_inset Formula $T^{h}W_{n}^{h}$
+\end_inset
+
+ can be defined at vertex point 
+\begin_inset Formula $k^{j}$
+\end_inset
+
+ by
+\begin_inset Formula 
+\[
+W_{n+1}^{h}(k^{j})=\max_{k'}v(k^{j},k')+\beta W_{n}(k')
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+s.t.\mbox{ \ensuremath{(k^{j},k')} feasible, and \ensuremath{k^{j},k'\in S.}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+End of iteration: If 
+\begin_inset Formula $||W_{n+1}-W_{n}||\leq TOLW$
+\end_inset
+
+ stop; else, increment 
+\begin_inset Formula $n$
+\end_inset
+
+ by 1 and return to step 2
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Formulation of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Exact problem: 
+\begin_inset Formula 
+\[
+V(s)=\max_{a\in A(s)}\left[u(s,a)+\beta\int V(s')p(ds'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Approximated problem:
+\begin_inset Formula 
+\[
+\hat{V}(s)=\max_{a\in\hat{A}(s)}\left[u(s,a)+\beta\sum_{i=1}^{N}\hat{V}(s_{i}')p(ds_{i}'|s,a)\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Discretization
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Huge literature on numerical analysis on how to efficiently generate grids.
+ 
+\end_layout
+
+\begin_layout Itemize
+Two main issues: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+How to select points 
+\begin_inset Formula $s_{i}$
+\end_inset
+
+ .
+\end_layout
+
+\begin_layout Itemize
+How to approximate 
+\begin_inset Formula $p$
+\end_inset
+
+ by 
+\begin_inset Formula $\Pi_{N}$
+\end_inset
+
+ .
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+See previous slides on:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Interpolation;
+\end_layout
+
+\begin_layout Itemize
+Approximation of AR(1);
+\end_layout
+
+\begin_layout Itemize
+Numerical optimization
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Assumptions and implications
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The state space is compact, and the feasible set for 
+\begin_inset Formula $\left(k,k'\right)$
+\end_inset
+
+ is convex.
+\end_layout
+
+\begin_layout Itemize
+The 
+\begin_inset Quotes eld
+\end_inset
+
+indirect utility
+\begin_inset Quotes erd
+\end_inset
+
+ 
+\begin_inset Formula $v$
+\end_inset
+
+ is continuous, and 
+\begin_inset Formula $C^{2}$
+\end_inset
+
+ with bounded derivatives.
+ Moreover, it satisfies a strong form of concavity: There exists a constant
+ 
+\begin_inset Formula $\eta>0$
+\end_inset
+
+ such that 
+\begin_inset Formula $v(k,k')+\frac{1}{2}\eta||k'||^{2}$
+\end_inset
+
+ is concave on 
+\begin_inset Formula $k,k'$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Optimal paths are interior
+\end_layout
+
+\begin_layout Itemize
+Theorem 3.1 and Corollary 3.2: These assumptions imply the true value function
+ is 
+\begin_inset Formula $C^{2},$
+\end_inset
+
+ and the policy function 
+\begin_inset Formula $C^{1}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Properties of the Numerical Algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Lemma 4.1.
+ Under our assumptions, the numerical algorithm has a unique limit 
+\begin_inset Formula $W^{h}\in\mathcal{W}^{h}.$
+\end_inset
+
+ Further, this limit can be approached to arbitrary precision in a finite
+ number of iterations (that is, for any 
+\begin_inset Formula $\epsilon>0$
+\end_inset
+
+ there is 
+\begin_inset Formula $N<\infty:$
+\end_inset
+
+ 
+\begin_inset Formula $sup_{k}|W_{\tilde{n}}^{h}-W^{h}|<\epsilon$
+\end_inset
+
+ for all 
+\begin_inset Formula $\tilde{n}>N).$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Theorem 4.3.
+ Let 
+\begin_inset Formula $W,g$
+\end_inset
+
+ be the true value and policy functions (i.e., the limit of the value function
+ iteration operator without discretizing, and the corresponding policy)
+ and 
+\begin_inset Formula $W^{h},g^{h}$
+\end_inset
+
+ be the limit of the numerical algorithm above.
+ Then, under our assumptions 
+\begin_inset Formula 
+\[
+||W-W^{h}||\leq\frac{M}{1-\beta}h^{2}
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+||g(k^{j})-g^{h}(k^{j})||\leq\left(\frac{M}{1-\beta}\right)^{1/2}h\mbox{ for all \ensuremath{k^{j}.}}
+\]
+
+\end_inset
+
+Where 
+\begin_inset Formula $M$
+\end_inset
+
+ is a constant that depends on model primitives.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Intuition behind these results
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Key for Theorem 4.3: If 
+\begin_inset Formula $T,T^{h}$
+\end_inset
+
+ denote the value function iteration, and its discretized counterpart above,
+ then
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $||W-W^{h}||=||TW-T^{h}W^{h}||\leq||TW-T^{h}W||+||T^{h}W-T^{h}W^{h}||$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\leq||TW-T^{h}W||+\beta||W-W^{h}||
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Hence 
+\begin_inset Formula $||W-W^{h}||\leq\frac{||TW-T^{h}W||}{1-\beta}\leq\frac{\gamma h^{2}}{2(1-\beta)}$
+\end_inset
+
+, where 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ is a bound on the second derivative of the true value function.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Modifications to speed up the algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Value function iteration is reliable, but it is very slow.
+ A lot of iterations are needed, in general, to achieve 
+\begin_inset Formula $||W_{n+1}^{h}-W_{n}^{h}||$
+\end_inset
+
+ low enough.
+\end_layout
+
+\begin_layout Itemize
+The number of iterations required is a function of how far the initial condition
+ 
+\begin_inset Formula $W_{0}^{h}$
+\end_inset
+
+ is from the actual fixed point of the operator.
+ Since the true solution is 
+\begin_inset Quotes eld
+\end_inset
+
+close
+\begin_inset Quotes erd
+\end_inset
+
+ to the fixed point of the operator for any small 
+\begin_inset Formula $h$
+\end_inset
+
+, the closer the initial guess is to the true solution, the closer we will
+ converge.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Modifications to speed up the algorithm
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Multigrid methods
+\end_layout
+
+\begin_layout Itemize
+The idea is simple: solve the model under a relatively coarse grid with
+ mesh size 
+\begin_inset Formula $h_{0},$
+\end_inset
+
+ which results in a fixed point 
+\begin_inset Formula $W^{h_{0}}.$
+\end_inset
+
+ This function can then be used as initial condition for the value function
+ iteration with a finer mesh size 
+\begin_inset Formula $h_{1}<h_{0}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Multigrid
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset Graphics
+	filename table6.pdf
+	lyxscale 50
+	width 12cm
+	height 4cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename table7.pdf
+	lyxscale 50
+	width 12cm
+	height 4cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Modified policy function
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Initial step: select an accuracy level 
+\begin_inset Formula $TOLW,$
+\end_inset
+
+ a constant 
+\begin_inset Formula $m,$
+\end_inset
+
+ and an initial guess 
+\begin_inset Formula $W_{0}^{h}\in\mathcal{W}^{h}.$
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+Policy improvement step: Find the policy function 
+\begin_inset Formula 
+\[
+g_{n+1}^{h}(k^{j})=\arg\max_{k'}v(k^{j},k')+\beta W_{n}(k')
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+s.t.\mbox{ \ensuremath{(k^{j},k')}feasible, and \ensuremath{k^{j},k'\in S.}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Policy evaluation step: 
+\begin_inset Formula 
+\[
+W_{n+1}^{h}(k^{j})=v(k^{j},g_{n+1}^{h}(k^{j}))+\beta v(g_{n+1}^{h}(k^{j}),g_{n+1}^{h}(g_{n+1}^{h}(k^{j})))+
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
++...\beta^{m-1}v\left(\left(g_{n+1}^{h}\right)^{m-1}(k^{j}),\left(g_{n+1}^{h}\right)^{m}(k^{j})\right)+\beta^{m}W_{n}(\left(g_{n+1}^{h}\right)^{m}(k^{j}))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+End of iteration: If 
+\begin_inset Formula $||W_{n+1}-W_{n}||\leq TOLW$
+\end_inset
+
+ stop; else, increment 
+\begin_inset Formula $n$
+\end_inset
+
+ by 1 and return to step (a)
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Other Modifications
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Explore certain properties of value and policy functions:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+monotonicity;
+\end_layout
+
+\begin_layout Itemize
+concavity;
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Endogenous grids.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Reinforcement learning.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Howard's Improvement
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In standard value iteration, each step involves updating the value function
+ for all states in the state space.
+ In contrast, Howard's improvement involves alternating between two steps:
+ policy evaluation and policy improvement.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In the policy evaluation step, the value of the current policy is calculated
+ for each state.
+ The value function is updated for each state according to the current policy.
+ Once the policy evaluation step is complete, and the value function has
+ been updated, the policy improvement step begins.
+ 
+\end_layout
+
+\begin_layout Itemize
+In the policy improvement step, the policy is updated by choosing the action
+ that maximizes the expected value for each state, given the current value
+ function.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Howard's Improvement
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The significant advantage of Howard's policy iteration is that the policy
+ often converges to the optimal policy in fewer steps than it takes for
+ the value function to converge in value iteration.
+ Hence, it can be much more efficient, especially in problems with a large
+ state space.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Standard Value Iteration updates the value function in each iteration without
+ waiting for it to converge.
+ It only updates the policy once the value function has converged.
+\end_layout
+
+\begin_layout Itemize
+Foundational algorithms in reinforcement learning, an area of machine learning
+ that focuses on how an agent should act in an environment to maximize some
+ notion of cumulative reward.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equations
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The Euler equation of the one sector growth model is
+\begin_inset Formula 
+\[
+\frac{1}{Ak_{t}^{\alpha}+(1-\delta)k_{t}-k_{t+1}}=\beta\frac{\alpha Ak_{t+1}^{\alpha-1}+1-\delta}{Ak_{t+1}^{\alpha}+(1-\delta)k_{t+1}-k_{t+2}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Further, because of the principle of optimality we know there is a unique
+ 
+\begin_inset Formula $g(k)$
+\end_inset
+
+ such that the sequence 
+\begin_inset Formula $\{k_{t}\},$
+\end_inset
+
+ recursively generated by 
+\begin_inset Formula $k_{t+1}=g(k_{t})$
+\end_inset
+
+, given 
+\begin_inset Formula $k_{0},$
+\end_inset
+
+ solves the planner problem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equation residuals
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose we have an arbitrary 
+\begin_inset Formula $\tilde{g}(k)$
+\end_inset
+
+ that satisfies, at all 
+\begin_inset Formula $k,$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{1}{Ak^{\alpha}+(1-\delta)k-\tilde{g}(k)}\approx\beta\frac{\alpha A(\tilde{g}(k))^{\alpha-1}+1-\delta}{A(\tilde{g}(k))^{\alpha}+(1-\delta)\tilde{g}(k)-\tilde{g}(\tilde{g}(k))}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Can we say that 
+\begin_inset Formula $\tilde{g}(k)$
+\end_inset
+
+ is a good approximation to the true solution of the model?
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Accuracy of Numerical Solutions Using the Euler Equations
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Intuition from static problems
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+LEMMA 2.1 (Santos ECTA 2000): 
+\size footnotesize
+Assume that 
+\begin_inset Formula $F:R^{l}\rightarrow R$
+\end_inset
+
+ is a 
+\begin_inset Formula $C^{2}$
+\end_inset
+
+ mapping.
+ Let 
+\begin_inset Formula $DF(x)$
+\end_inset
+
+ be the derivative of function F at point x.
+ Assume that 
+\begin_inset Formula $F$
+\end_inset
+
+ is concave in the following strong sense: There is a constant 
+\begin_inset Formula $\eta>0$
+\end_inset
+
+ such that for all x in 
+\begin_inset Formula $R\mbox{\ensuremath{^{l}}}$
+\end_inset
+
+ the function 
+\begin_inset Formula $F(x)+(\eta/2)||x||^{2}$
+\end_inset
+
+ is concave.
+ Let 
+\begin_inset Formula $x^{*}=\arg\max F(x).$
+\end_inset
+
+ Then 
+\begin_inset Formula $||DF(x)||\leq\epsilon$
+\end_inset
+
+ implies 
+\begin_inset Formula $||x-x^{*}||\leq(1/\eta)\epsilon$
+\end_inset
+
+ and 
+\begin_inset Formula $||F(x)-F(x^{*})||\leq(1/\eta)\epsilon^{2}.$
+\end_inset
+
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\size footnotesize
+Proof:
+\series default
+ for 
+\begin_inset Formula $F:R\rightarrow R.$
+\end_inset
+
+ A first order Taylor approximation of 
+\begin_inset Formula $F'$
+\end_inset
+
+ around 
+\begin_inset Formula $x^{*}$
+\end_inset
+
+ yields
+\begin_inset Formula 
+\[
+F'(x)=F'(x^{*})+F''(s)(x-x^{*})
+\]
+
+\end_inset
+
+But the first derivative vanishes at the maximizer 
+\begin_inset Formula $x^{*},$
+\end_inset
+
+ and 
+\begin_inset Formula $\eta$
+\end_inset
+
+ is a lower bound for the curvature of 
+\begin_inset Formula $F.$
+\end_inset
+
+ Hence 
+\begin_inset Formula $\epsilon\geq|F'(x)|\geq\eta|x-x^{*}|$
+\end_inset
+
+ together imply 
+\begin_inset Formula $|x-x^{*}|\leq\epsilon/\eta.$
+\end_inset
+
+ Finally, by the concavity of 
+\begin_inset Formula $F,$
+\end_inset
+
+ 
+\begin_inset Formula $F(x)-F(x^{*})\leq F'(x)(x-x^{*}),$
+\end_inset
+
+ but 
+\begin_inset Formula $|F'(x)|\leq\epsilon$
+\end_inset
+
+ and 
+\begin_inset Formula $|x-x^{*}|\leq\epsilon/\eta$
+\end_inset
+
+ and thus 
+\begin_inset Formula $|F(x)-F(x^{*})|\leq(1/\eta)\epsilon^{2}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Dynamic version
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Assumption 1: Endogenous predetermined variables lie in a compact set; the
+ feasible set is convex
+\end_layout
+
+\begin_layout Itemize
+Assumption 2: Value function is 
+\begin_inset Formula $C^{2}$
+\end_inset
+
+ and strongly concave
+\end_layout
+
+\begin_layout Itemize
+Assumption 3: Equilibrium paths lie in the interior of the feasible set
+ for every initial condition
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Dynamic version
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+To simplify the presentation I focus here on the deterministic version of
+ the model with one state variable, but the results generalize to stochastic
+ models and several states
+\end_layout
+
+\begin_layout Itemize
+The necessary conditions for a path 
+\begin_inset Formula $\{k_{t}$
+\end_inset
+
+} to be optimal can be written as
+\begin_inset Formula 
+\[
+v_{2}(k_{t},k_{t+1})+\beta v_{1}(k_{t+1},k_{t+2})=0,
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $v$
+\end_inset
+
+ is the 
+\begin_inset Quotes eld
+\end_inset
+
+indirect
+\begin_inset Quotes erd
+\end_inset
+
+ utility (once we wrote everything in terms of the endogenous states), and
+ 
+\begin_inset Formula $v_{i}$
+\end_inset
+
+ denotes the partial derivative of this function with respect to its 
+\begin_inset Formula $i-th$
+\end_inset
+
+ argument
+\end_layout
+
+\begin_layout Itemize
+Define 
+\begin_inset Formula 
+\[
+\epsilon=\max_{k}|v_{2}(k,\hat{g}(k))+\beta v_{1}(\hat{g}(k),\hat{g}(\hat{g}(k)))|
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Dynamic version
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose 
+\begin_inset Formula $|g-\hat{g}|\leq\delta$
+\end_inset
+
+, then if the difference between orbits can be bounded, then the discounted
+ lifetime utility under 
+\begin_inset Formula $g,$
+\end_inset
+
+ 
+\begin_inset Formula $W,$
+\end_inset
+
+ and under 
+\begin_inset Formula $\hat{g},$
+\end_inset
+
+ 
+\begin_inset Formula $W_{\hat{g}}$
+\end_inset
+
+ satisfy 
+\begin_inset Formula $|W-W_{\hat{g}}|\leq H\epsilon\delta/(1-\beta)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Suppose 
+\begin_inset Formula $|W-W_{\hat{g}}|\leq\gamma,$
+\end_inset
+
+ then 
+\begin_inset Formula $|g-\hat{g}|\leq(2\gamma/\eta)^{1/2}$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Intuition for the proofs
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset Formula $W(k)-W_{\hat{g}}(k)=\sum\beta^{t}(v(k_{t},k_{t+1})-v(\widehat{k}_{t},\hat{k}_{t+1}))\leq\sum\beta^{t}(v_{1}(\widehat{k}_{t},\hat{k}_{t+1})(k_{t}-\hat{k}_{t})+v_{2}(\widehat{k}_{t},\hat{k}_{t+1})(k_{t+1}-\hat{k}_{t+1})=$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $v_{2}(\widehat{k}_{0},\hat{k}_{1})(k_{1}-\hat{k}_{1})+\beta v_{1}(\widehat{k}_{1},\hat{k}_{2})(k_{1}-\hat{k}_{1})+....=\sum\beta^{t}(v_{2}(\widehat{k}_{t},\hat{k}_{t+1})+\beta v_{1}(\widehat{k}_{t+1},\hat{k}_{t+2}))(k_{t}-\hat{k}_{t})\leq$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $\delta\sum\beta^{t}(k_{t}-\hat{k}_{t}).$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If the distance between approximate and actual solution, 
+\begin_inset Formula $|k_{t}-\hat{k}_{t}|,$
+\end_inset
+
+ is bounded for all 
+\begin_inset Formula $t$
+\end_inset
+
+ then we are done.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Intuition for the proofs
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Alternatively, assume 
+\begin_inset Formula $|k_{t}-\hat{k}_{t}|\leq\epsilon$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $k_{2}-\hat{k}_{2}=g(k_{1})-\widehat{g}(\hat{k}_{1})=g(k_{1})-g(\hat{k}_{1})+g(\hat{k}_{1})-\widehat{g}(\hat{k}_{1})=g(k_{1})-g(\hat{k}_{1})+\epsilon=g'(s)(k_{1}-\hat{k}_{1})=\epsilon(1+g'(s))$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Hence, if derivative of policy is bounded we can apply recursively the above
+ and end up with bounds
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Main results v1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Assumption 4: For all 
+\begin_inset Formula $\delta>0$
+\end_inset
+
+ there is 
+\begin_inset Formula $H>0$
+\end_inset
+
+ such that if 
+\begin_inset Formula $||g-\hat{g}||\leq\delta$
+\end_inset
+
+ then 
+\begin_inset Formula $||k_{t}-\hat{k}_{t}||\leq H\delta$
+\end_inset
+
+ for all 
+\begin_inset Formula $t>1.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Theorem 3.3: Let 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ be the maximum Euler equation residual of function 
+\begin_inset Formula $\hat{g}$
+\end_inset
+
+.
+ Then, under Assumptions 1-4 we have
+\begin_inset Formula 
+\begin{eqnarray*}
+||W-W_{\hat{g}}||\leq\frac{2H^{2}\epsilon^{2}}{\eta(1-\beta)^{2}} &  & ||g-\hat{g}||\leq\frac{2H\epsilon}{\eta(1-\beta)}.
+\end{eqnarray*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Main results v2
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Let 
+\begin_inset Formula $L=\max_{k}|v_{11}(k,g(k))|$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Theorem 3.5: Let 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ be the maximum Euler equation residual of function 
+\begin_inset Formula $\hat{g}$
+\end_inset
+
+.
+ Then, under Assumptions 1-3 we have
+\size footnotesize
+
+\begin_inset Formula 
+\begin{eqnarray*}
+||W-W_{\hat{g}}||\leq\frac{2}{\eta(1/\sqrt{\beta}-1)^{2}(1-\sqrt{\beta})^{2}}\frac{L}{\eta}\epsilon^{2}\\
+||g-\hat{g}||\leq\frac{2}{\eta(1/\sqrt{\beta}-1)(1-\sqrt{\beta})}\left(\frac{L}{\eta}\right)^{1/2}\epsilon.
+\end{eqnarray*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Euler equation based methods
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Euler equations can be easily computed for any arbitrary policy function.
+\end_layout
+
+\begin_layout Itemize
+Under standard regularity conditions, the accuracy of approximation of a
+ policy function is proportional to the magnitude of its Euler equation.
+\end_layout
+
+\begin_layout Itemize
+The constant of proportion depends on primitives like the discount factor,
+ the curvature of the utility function, and the curvature of the value function.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Solution methods based on the Euler equations
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Target
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Since small Euler equation residuals imply small approximation error the
+ aim is to find a policy function 
+\begin_inset Formula $\hat{g}$
+\end_inset
+
+ that achieves
+\begin_inset Formula 
+\[
+\max_{k}|v_{2}(k,\hat{g}(k))+\beta v_{1}(\hat{g}(k),\hat{g}(\hat{g}(k))|\leq\epsilon
+\]
+
+\end_inset
+
+for our given choice of 
+\begin_inset Formula $\epsilon.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+To make this computable, we have to work with policy functions that can
+ be characterized by a finite vector of parameters, 
+\begin_inset Formula $\zeta\in R^{n}.$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Perturbation and Projection
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Perturbation methods, pioneered by Judd and Guu (1997), take a Taylor approximat
+ion around a point where the system can be solved with arbitrary precision.
+ This point typically corresponds to the deterministic steady state of the
+ model.
+ 
+\end_layout
+
+\begin_layout Itemize
+Projection methods, developed by Judd (1992), aim instead at global approximatio
+ns.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Projection
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Consider our one-dimensional example.
+ 
+\end_layout
+
+\begin_layout Itemize
+Projection means solving for the 
+\begin_inset Formula $n$
+\end_inset
+
+ components of vector 
+\begin_inset Formula $\zeta,$
+\end_inset
+
+ which fully characterize function 
+\begin_inset Formula $g_{\zeta}.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+To solve for 
+\begin_inset Formula $n$
+\end_inset
+
+ unknowns, we need 
+\begin_inset Formula $n$
+\end_inset
+
+ equations.
+ Of course, the equations we want to solve are the Euler equations
+\begin_inset Formula 
+\[
+v_{2}(k_{\zeta}^{j},g_{\zeta}(k_{\zeta}^{j}))+\beta v_{1}(g_{\zeta}(k_{\zeta}^{j}),g_{\zeta}(g_{\zeta}(k_{\zeta}^{j}))=0
+\]
+
+\end_inset
+
+at 
+\begin_inset Formula $n$
+\end_inset
+
+ predetermined values of capital, 
+\begin_inset Formula $k_{\zeta}^{j}\in K,$
+\end_inset
+
+ with 
+\begin_inset Formula $j=1...n.$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We make 
+\begin_inset Formula $k_{\zeta}^{j}$
+\end_inset
+
+ depend on the vector of parameters because some functional basis tell you
+ where to place the points (for instance, Chebyshev polynomials).
+ Some others do not (for instance, finite elements).
+\end_layout
+
+\begin_layout Itemize
+When this method works, it is fast and very accurate.
+ Key to success is having a good initial guess (a vector of parameters 
+\begin_inset Formula $\zeta_{0}$
+\end_inset
+
+ close to the solution).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+A stochastic model
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\size footnotesize
+Consider the problem
+\begin_inset Formula 
+\begin{eqnarray*}
+\max_{\{c(z^{t}),l(z^{t}),k((z^{t})\}}\sum_{t}\sum_{z^{t}}\beta^{t}\pi(z^{t})u(c(z^{t}),l(z^{t}))
+\end{eqnarray*}
+
+\end_inset
+
+s.t.
+\begin_inset Formula 
+\[
+c(z^{t})+k(z^{t})=z_{t}\left(k(z^{t-1})\right)^{\alpha}(1-l(z^{t}))^{1-\alpha}+(1-\delta)k(z^{t-1})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+FOCS are:
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+\begin_inset Formula $u_{c}=\lambda(z^{t})$
+\end_inset
+
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+\begin_inset Formula $u_{l}=\lambda(z^{t})(1-\alpha)z_{t}\left(k(z^{t-1})\right)^{\alpha}(1-l(z^{t}))^{-\alpha}$
+\end_inset
+
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\size footnotesize
+\begin_inset Formula $\lambda(z^{t})=\sum_{z_{+1}|z^{t}}\lambda(z^{t}z_{t+1})\pi(z^{t}z_{t+1})[\alpha z_{t+1}\left(k(z^{t})\right)^{\alpha-1}(1-l(z^{t}z_{t+1}))^{1-\alpha}+(1-\delta)]$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here 
+\size small
+
+\begin_inset Formula $\lambda(z^{t})$
+\end_inset
+
+ 
+\size default
+is the multiplier of feasibility constraint.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Eqn Charaterization
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $u_{l}=u_{c}(1-\alpha)z_{t}\left(k(z^{t-1})\right)^{\alpha}(1-l(z^{t}))^{-\alpha}$
+\end_inset
+
+
+\size default
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $u_{c(z^{t})}=\sum_{z_{+1}}\pi(z^{t+1})u_{c(z^{t+1})}[\alpha z_{t+1}\left(k(z^{t})\right)^{\alpha-1}(1-l(z^{t}z_{t+1}))^{1-\alpha}+(1-\delta)]$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Projection Method
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Target: Find functions 
+\begin_inset Formula $g^{c}(k,z),g^{l}(k,z),g^{k'}(k,z)$
+\end_inset
+
+ such that:
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $(1)\mbox{ }u_{l}(g^{c}(k,z),g^{l}(k,z))=u_{c}(g^{c}(k,z),g^{l}(k,z))(1-\alpha)zk^{\alpha}(1-g^{l}(k,z))^{-\alpha}$
+\end_inset
+
+
+\size default
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $(2)\mbox{ }u_{c}(g^{c}(k,z),g^{l}(k,z))=\sum_{z'|z}\pi(z'|z)u_{c(z')}[\alpha z'\left(g^{k'}(k,z),z'\right)^{\alpha-1}(1-g^{l}(g^{k'}(k,z),z'))^{1-\alpha}+(1-\delta)]$
+\end_inset
+
+
+\size default
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula $ $
+\end_inset
+
+
+\begin_inset Formula $(3)\mbox{ }g^{c}(k,z)+g^{k'}(k,z)=zk^{\alpha}(1-g^{l}(k,z))^{1-\alpha}+(1-\delta)k$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Implementation details
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+In this model it would work as follows: a grid 
+\begin_inset Formula $\{k_{i}\}_{i=1}^{N}$
+\end_inset
+
+, and 
+\begin_inset Formula $M$
+\end_inset
+
+ possible shocks are given.
+ If we do piecewise linear functions, solving for a function 
+\begin_inset Formula $g^{k'}$
+\end_inset
+
+ amounts to solving for 
+\begin_inset Formula $NxM$
+\end_inset
+
+ unknowns 
+\begin_inset Formula $\{k_{i,z}'\}_{i=1,..,N;\mbox{z=1,..,M. }}$
+\end_inset
+
+ The equations to be solved are the Euler equations.
+\end_layout
+
+\begin_layout Standard
+Consider a trial value, 
+\begin_inset Formula $\{k_{i,z}'\}_{i=1,..,N;\mbox{z=1,..,M }},$
+\end_inset
+
+ used by your non-linear solver.
+ To evaluate the Euler equations first we need a subroutine that solves
+ for 
+\begin_inset Formula $c,l$
+\end_inset
+
+, at each point 
+\begin_inset Formula $k,z$
+\end_inset
+
+ of the grid, in the 2x2 no-linear system 
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $(1)\mbox{ }u_{l}(c,l)=u_{c}(c,l)(1-\alpha)zk_{i}^{\alpha}(1-l)^{-\alpha}$
+\end_inset
+
+
+\size default
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula $ $
+\end_inset
+
+
+\begin_inset Formula $(3)\mbox{ }c+k'_{i,z}=zk_{i}^{\alpha}(1-l)^{1-\alpha}+(1-\delta)k_{i}$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Implementation details (2)
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Also, consider the Euler equation
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size footnotesize
+\begin_inset Formula $(2)\mbox{ }u_{c}(g^{c}(k,z),g^{l}(k,z))=\sum_{z'|z}\pi(z'|z)u_{c(z')}[\alpha z'\left(g^{k'}(k,z),z'\right)^{\alpha-1}(1-g^{l}(g^{k'}(k,z),z'))^{1-\alpha}+(1-\delta)]$
+\end_inset
+
+
+\size default
+
+\begin_inset VSpace smallskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Observe that 
+\begin_inset Formula $u_{c(z')}$
+\end_inset
+
+ is: 
+\begin_inset Formula $u_{c}(g^{c}(g^{k'}(k,z),z'),g^{l}(g^{k'}(k,z),z'))$
+\end_inset
+
+; hence, the arguments require the consumption and leisure functions at
+ points that are not on the grid.
+ Interpolation is required.
+\end_layout
+
+\begin_layout Standard
+Hence, the nonlinear solver requires evaluation of a function, which in
+ turn requires solving a system of nonlinear equations, and the intepolation
+ described above.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $ $
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Projection (tips 1)
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The number of unknowns can grow very rapidly.
+ It is better to solve analytically (or implictly) as many functions as
+ possible.
+\end_layout
+
+\begin_layout Itemize
+In this model, we have to solve really for one function only.
+\end_layout
+
+\begin_layout Itemize
+Note that, at each given point of the state 
+\begin_inset Formula $(k,z),$
+\end_inset
+
+ if 
+\begin_inset Formula $g^{k'}$
+\end_inset
+
+ is given then feasibility and the foc for labor-leisure yield 
+\begin_inset Formula $g^{c},g^{l}.$
+\end_inset
+
+ They are non linear equations, but we can nest a nonlinear solver inside
+ our projection routine.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Projection (tips 2)
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Nonlinear solvers require you provide a departing point of values for the
+ given functions.
+\end_layout
+
+\begin_layout Itemize
+A good initial guess is key to success
+\end_layout
+
+\begin_layout Itemize
+Need to impose penalties to avoid 0/0, inifinite values, roots of negative
+ consumptions, etc
+\end_layout
+
+\begin_layout Itemize
+Compute steady state first.
+ Start from a model with very small shocks.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Careful with polynomial interpolation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Graphics
+	filename polynomial.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Time to compute...
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Exercises
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Q1.
+
+\size footnotesize
+ This problem introduces you to dynamic programming in an infinite horizon
+ growth model on the computer.
+ Assume that households have log preferences 
+\begin_inset Formula $\ln(c)$
+\end_inset
+
+, a discount factor 
+\begin_inset Formula $\beta=0.98$
+\end_inset
+
+, the production technology satisfies 
+\begin_inset Formula $Y_{t}=Z_{t}K_{t}^{\theta}$
+\end_inset
+
+ where 
+\begin_inset Formula $\theta=0.36$
+\end_inset
+
+, and capital fully depreciates at rate 
+\begin_inset Formula $\delta=1.0$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+State the dynamic programming problem.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Write an algorithm to explain how you want to solve the problem numerically.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Solve the equilibrium (by grid search) using one of the following program
+ language: Matlab, Python, Fortran, C/C++.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Consider the following improvement
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\size footnotesize
+explore the monotonicity;
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+explore the concavity;
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Howard improvement;
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+iteration based on Euler equation;
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+shooting method;
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+finite element projection.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\size footnotesize
+Plot the value function over 
+\begin_inset Formula $K$
+\end_inset
+
+.
+ Compared with the true equilibrium value.
+ Is it increasing? Is it Concave?
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Repeat step 4 for optimal decision rule.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Exercises
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Q2.
+
+\size footnotesize
+ Assume that households have log preferences, the production technology
+ satisfies 
+\begin_inset Formula $Y_{t}=Z_{t}K_{t}^{\theta}$
+\end_inset
+
+ where 
+\begin_inset Formula $\theta=0.36$
+\end_inset
+
+, and capital depreciates at rate 
+\begin_inset Formula $\delta=0.025$
+\end_inset
+
+.
+ We will assume technology shocks follow a 2 state Markov Process: 
+\begin_inset Formula $Z_{t}\in\left\{ Z^{g}=1.25,Z^{b}=0.2\right\} $
+\end_inset
+
+.
+ The transition matrix is calibrated to NBER business cycle data where we
+ take an expansion to be an instance of a positive technology shock and
+ recession to be an instance of a negative technology shock.
+ The transition matrix is given by
+\begin_inset Formula 
+\[
+\prod=\left[\begin{array}[t]{cc}
+0.977 & 0.023\\
+0.074 & 0.926
+\end{array}\right]
+\]
+
+\end_inset
+
+where, for instance, 
+\begin_inset Formula $prob(Z_{t+1}=Z^{g}|Z_{t}=Z^{g})=0.977$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Find the invariant distribution of 
+\begin_inset Formula $Z_{t}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+State the dynamic programming problem.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Write an algorithm to explain how you want to solve the problem numerically.
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Solve the equilibrium using one of the following program language: Matlab,
+ Python, Fortran, C/C++.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Plot the value function over 
+\begin_inset Formula $K$
+\end_inset
+
+ for each state 
+\begin_inset Formula $Z$
+\end_inset
+
+.
+ Is it increasing? Is it Concave?
+\end_layout
+
+\begin_layout Enumerate
+
+\size footnotesize
+Repeat step 5 for optimal decision rule.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Python Code:
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+import numpy as np 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+import matplotlib.pyplot as plt
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+# Parameters 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+alpha = 0.4 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+beta = 0.96 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+tol = 1e-6
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+# Discretized state space 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+k_min = 0.01 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+k_max = 2 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+n_k = 100 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+k_grid = np.linspace(k_min, k_max, n_k)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+# Initial guess for value function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+V_old = np.zeros(n_k)
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+while True: 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+# Allocate memory to store new value function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+V_new = np.zeros(n_k) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+# Policy function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+policy = np.zeros(n_k) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+# Loop over all states 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+for i in range(n_k): 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+k = k_grid[i] 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+max_value = -1e10 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+# Loop over all possible k' 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+for j in range(n_k): 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+k_plus = k_grid[j] 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+# Check the budget constraint 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+if k**alpha - k_plus >= 0: 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+# Consumption 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+c = k**alpha - k_plus 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+# Value of this choice 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+value = np.log(c) + beta * V_old[j] 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator parbreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Python Code:
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+# Update maximum value and policy function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+if value > max_value: 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+max_value = value 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+V_new[i] = value 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+policy[i] = k_plus 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+# Check the convergence criteria 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+if np.max(np.abs(V_old - V_new)) < tol: 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+
+\begin_inset space \quad{}
+\end_inset
+
+break 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+# Update value function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+\begin_inset space \quad{}
+\end_inset
+
+V_old = V_new.copy()
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+# Plot value function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.figure() 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.plot(k_grid, V_new) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.title('Value Function') plt.show()
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+# Plot policy function 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.figure() 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.plot(k_grid, policy) 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.title('Policy Function') 
+\end_layout
+
+\begin_layout Standard
+
+\shape italic
+\size tiny
+\color blue
+plt.show() 
+\end_layout
+
+\end_deeper
+\end_body
+\end_document

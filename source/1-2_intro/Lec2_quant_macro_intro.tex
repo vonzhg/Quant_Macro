@@ -1,0 +1,820 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+
+\makeatother
+
+\begin{document}
+\title{Workshop on AI, Machine Learning for Economists\\
+2: Introduction of Quantitative Macro}
+\author{Zhigang Feng}
+\date{\today\\
+}
+
+\makebeamertitle
+%
+
+
+\begin{frame}
+
+\frametitle{Outline}
+\begin{itemize}
+\item What is Quant Macro?
+\begin{itemize}
+\item a field within economics that uses numerical methods and computational
+tools to solve and analyze macroeconomic models. The aim of this field
+is to provide precise, quantitative answers to economic questions.
+\item some commonly used methods in Quant Macro include dynamic programming,
+numerical optimization, and Monte Carlo simulation.
+\end{itemize}
+\end{itemize}
+\medskip{}
+
+\begin{itemize}
+\item Workhorse models in quant macro
+\begin{itemize}
+\item neoclassical (stochastic) optimal growth model;
+\item Aiyagari-Hugget model with incomplete market;
+\item Krusell-Smith model with aggregate uncertainty;
+\item Over-lapping generations model;
+\item The New Keynesian DSGE model.\medskip{}
+\end{itemize}
+\item Computation basis and numerical methods for macro\medskip{}
+\item Machine learning for macro dynamic equilibrium models
+\end{itemize}
+\end{frame}
+%
+
+%
+\begin{frame}
+
+\frametitle{What is Quant Macro}
+
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{pic/quant}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Optimal Growth Model at the Core}
+
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{pic/neocextension}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Optimal Growth Model}
+\begin{itemize}
+\item The household solves the following dynamic optimization problem
+\[
+\max_{\left\{ c_{t},k_{t+1}\right\} _{t=0}^{\infty}}\sum_{t=0}^{\infty}\beta^{t}\log c_{t}
+\]
+\[
+c_{t}+k_{t+1}=Ak_{t}^{\alpha}+(1-\delta)k_{t}
+\]
+\[
+\beta\in(0,1),\mbox{ }A>0,\mbox{ }\alpha\in(0,1),\mbox{ }\delta\in[0,1]
+\]
+\[
+k_{t},\mbox{ }c_{t}\geq0,\mbox{ }k_{0}\mbox{ given, \ensuremath{t=0,1,2,....}}
+\]
+\item Recursive formulation
+\[
+v(k)=\max_{k_{+}}\log c+\beta v(k_{+})
+\]
+\[
+(k,k_{+})\in\Omega
+\]
+\[
+\Omega:=\{(k,k_{+})|Ak^{\alpha}+(1-\delta)k-c-k_{+}\geq0,\mbox{ \ensuremath{k\in R^{+}}},\mbox{ \ensuremath{k_{+}\in R^{+}}}\}
+\]
+\item Equilibrium: value function $v(k)$, policy function $k_{+}=g(k)$.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Results for Optimal Growth Model}
+
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{pic/neoclastruct}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Results for Computing Opt. Growth Model}
+\begin{itemize}
+\item Principle of optimality:
+\begin{itemize}
+\item an optimal policy has the property that whatever the initial state
+and initial decision are, the remaining decisions must constitute
+an optimal policy with regard to the state resulting from the first
+decision.
+\item the optimal growth model is a problem of inter-temporal optimization,
+where the representative agent must choose the optimal path of consumption
+to maximize their lifetime utility. The principle of optimality is
+used to solve this problem by showing that the optimal path of consumption
+can be found by solving a series of simpler problems.\medskip{}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Results for Computing Opt. Growth Model}
+\begin{itemize}
+\item Contraction mapping theorem:
+\begin{itemize}
+\item a fundamental result in metric space theory. In the context of dynamic
+programming, it's often used to establish the existence and uniqueness
+of value functions. The theorem states that if a function is a contraction
+mapping on a complete metric space, then it has a unique fixed point,
+and iterative applications of the function will converge to this fixed
+point.
+\item It shows that the Bellman equation, which is a recursive representation
+of the representative agent's problem, has a unique solution.\medskip{}
+\end{itemize}
+\item Blackwell's sufficient conditions for a contraction mapping: 
+\begin{itemize}
+\item a set of sufficient conditions under which an operator on a space
+of bounded functions is a contraction. These conditions are often
+used in the proof of the existence and uniqueness of solutions to
+dynamic programming problems.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Results for Computing Opt. Growth Model}
+\begin{itemize}
+\item Theorem of the maximum:
+\begin{itemize}
+\item a fundamental result in the theory of optimal control and dynamic
+programming. 
+\item it provides conditions under which the maximum value of utility can
+be found by setting the derivative of the objective function to zero,
+which in turn determines the optimal path of consumption.\medskip{}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Results for Computing Opt. Growth Model}
+\begin{itemize}
+\item Dynamic programming: 
+\begin{itemize}
+\item a method for solving complex problems by breaking them down into simpler,
+overlapping subproblems. It is applicable to problems exhibiting the
+properties of overlapping subproblems and optimal substructure (described
+above in the principle of optimality). 
+\item the method takes a complex problem, breaks it down into simpler stages,
+solves each of these stages, and uses the solutions to these simpler
+stages to construct a solution to the original problem. 
+\item dynamic programming is widely used in optimization problems, and forms
+the backbone of many algorithms in computer science and operations
+research.
+\item the representative agent's problem is formulated as a dynamic programming
+problem, and the value function (which represents the maximum lifetime
+utility attainable from a given state) is found by solving the Bellman
+equation.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equations}
+
+The first order conditions for individuals are
+\[
+u_{c}(c_{t}(k_{t},K_{t},k_{t+1},z_{t}))=
+\]
+\[
+\beta E_{t}u_{c}(c_{t+1}(k_{t+1},K_{t+1},k_{t+2},z_{t+1}))F_{1}(k_{t+1},K_{t+1},z_{t+1}).
+\]
+Hence, individuals must have in mind a law of motion for aggregate
+capital. In equilibrium $k_{t}=K_{t}.$
+\end{frame}
+
+\begin{frame}{Recursive Equilibrium?}
+
+\begin{itemize}
+\item Requires existence of functions $g,G$ such that:
+\[
+u_{c}(c(k,K,g(k,K,z),z))=
+\]
+\[
+\beta E_{0}u_{c}(c(g(k,K,z),G(K,z),k'',z'))F_{1}(g(k,K,z),G(K,z),z'),
+\]
+where $k''=g(g(k,z),G(k,z),z').$
+\item Additionally, $G(k,z)=g(k,z)$. 
+\item This is a complicated fixed point problem.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Operator}
+
+Let $H^{0}=0,$ and define $H^{j+1}(K,z)$ be the $x$ that solves
+\[
+u_{c}(c(K,K,x,z))=\beta E_{0}u_{c}(c(x,x,H^{j}(x,z'),z'))F_{1}(x,x,z').
+\]
+If a unique solution for $x$ exists. Then, the above operations define
+a sequence of functions. 
+
+A good candidate for a recursive equilibria is the limit point of
+this sequence.
+\end{frame}
+
+\begin{frame}{Conditions for unique solution for x}
+
+\[
+u_{c}(F(K,K,z)-x)=\beta E_{0}u_{c}(F(x,x,z')-H^{j}(x,z')))F_{1}(x,x,z').
+\]
+
+If the marginal utility of consumption is decreasing, then the left
+hand side is increasing in $x.$
+
+The assumptions, as discussed in Greenwood and Hoffman (1995, JET),
+put constraints on cross derivatives such that the right hand side
+of the equation is decreasing (and thus a unique solution must exist).
+
+The slope of the right hand side is:$u_{cc}(F_{1}+F_{2}-\frac{\partial H}{\partial x})F_{1}+u_{c}(F_{11}+F_{12})$
+\end{frame}
+
+\begin{frame}{Limit for functions defined by the operator?}
+
+\begin{itemize}
+\item Two common ways of searching for fixed points (of functions in this
+case).
+
+\begin{itemize}
+\item Dynamic programming exploits contraction properties.
+\item Monotonicity properties.
+\end{itemize}
+\item If for each $K,z$ the sequence $\{H^{j}(K,z)\}_{j}$ is increasing
+and bounded then a limit exists. Further, conditions can be imposed
+to obtain bounds on the sequence of derivatives $\left\{ \frac{\partial H^{j}}{\partial K}\right\} _{j}$. 
+\item Hence the sequence of functions from the G-H operator is equicontinuous,
+and converges to a continuous function.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Monotonicity of the sequence of functions}
+
+\[
+u_{c}(F(K,K,z)-x)=\beta E_{0}u_{c}(F(x,x,z')-H^{j}(x,z')))F_{1}(x,x,z').
+\]
+
+\begin{itemize}
+\item Function $H^{j+1}=TH^{j}$ is the solution $x$ to the equation above.
+\item The left hand side is increasing in $x$, while the right side is
+decreasing.
+\item Therefore, whenever $H^{j}>G^{j}$ it must be the case that $TH^{j}>TG.^{j}$
+(the previous inequalities mean pointwise higher, for each given $z$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Does the limit characterize equilibria?}
+
+\begin{itemize}
+\item By construction ...$x$ that solves 
+\[
+u_{c}(c(K,K,x,z))=\beta E_{0}u_{c}(c(x,x,H^{j}(x,z'),z'))F_{1}(x,x,z')...
+\]
+the limit function satisfies the above equation.
+\item Given this transition, a unique solution to the individual problem
+exists $k'=q(k,K,z).$
+\item When $k=K$ then $q=H^{*}$ (with $H^{*}$ the limit of the operator)
+solves the individual Euler equation since it solves the above equation.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Bewley-Aiyagari-Hugget Model}
+\begin{itemize}
+\item Continuum of infinitely lived households with total measure 1 \smallskip{}
+\item Households are subject to uninsurable income shocks \smallskip{}
+\item Households are \emph{ex-ante} identical, i.e. before income shocks
+are realized \smallskip{}
+\item Households differ \emph{ex-post}, i.e. after income shocks have materialized,
+with respect to asset holdings, depending on the sequence of income
+shocks \smallskip{}
+\item Incomplete markets models endogenously generate wealth inequality
+and social mobility 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Bewley-Aiyagari-Hugget Model}
+\begin{itemize}
+\item Income shocks $\epsilon$ are idiosyncratic, i.e. \emph{i.i.d.} across
+\emph{households} (but not necessarily iid across \emph{time}) \smallskip{}
+\item Aggregate income is assumed to be constant \smallskip{}
+\item Labor supply is inelastic: income shocks are interpreted as shocks
+to labor productivity \smallskip{}
+\item Shocks follow Markov chain with transition matrix $\pi(\epsilon,\epsilon')$ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Bewley-Aiyagari-Hugget Model}
+\begin{itemize}
+\item Recursive formulation: 
+\[
+v(a,\epsilon;\lambda)=\max_{c,a'}\{u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon';\lambda')\pi(\epsilon,\epsilon')\}
+\]
+s.t. 
+\begin{eqnarray*}
+c+a' & = & (1+r(\lambda))a+w(\lambda)\epsilon\\
+a' & \geq & -\underline{a}
+\end{eqnarray*}
+where $r\equiv\tilde{r}-\delta$, $\epsilon$ are shocks to labor
+productivity and $\lambda(a,\epsilon)$ is the distribution of households
+across states 
+\item In stationary equilibrium, the distribution of households across states
+will be invariant: the probability distribution will permanently reproduce
+itself 
+\[
+\lambda(a,\epsilon)=\lambda'(a,\epsilon)=\lambda^{*}(a,\epsilon)
+\]
+ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item There is a continuum of households, and each one is endowed with one
+unit of time. 
+\item Households can provide $\epsilon$ units of labor. $\epsilon$ can
+take value 0 (unemployed) or 1 (employed).
+\item There is also a stochastic shock to the aggregate productivity of
+the only firm, $z_{t}.$ This shock can take two values $z_{g},z_{b}.$
+\item Individual and aggregate shocks are correlated. Shocks are Markov
+processes. Individual shocks are such that the fraction of unemployed
+is $u_{g}$ when aggregate productivity is good, and $u_{b}$ when
+it is bad. 
+\item There is only one asset. Capital, and each agent is constrained to
+hold a positive amount at any given state.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item Households collect income from working and from renting their capital
+to the firm.
+\item Let $\Gamma$ be the current measure of consumers over holdings of
+capital and employment.
+\item The firm employs an aggregate measure of time $\bar{l}$ and capital
+$\bar{k.}$ 
+\item The production function is Cobb-Douglas and thus $w=(1-\alpha)\bar{k}^{\alpha}\bar{l}^{-\alpha};r=\alpha\bar{k}^{\alpha-1}\bar{l}^{1-\alpha}$
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item A recursive characterization of the household problem (on the minimal
+state space) would be
+\[
+v(k,\epsilon;\Gamma,z)=\max_{c,k'}U(c)+\beta E[v(k',\epsilon';\Gamma',z'|z,\epsilon]
+\]
+subject to
+\begin{eqnarray*}
+c+k'=rk+wl\epsilon+(1-\delta)k\\
+\Gamma'=H(\Gamma,z,z')\\
+k'\geq0\\
+\end{eqnarray*}
+\item Note that agents need to know what drives the evolution of distribution
+functions. Mapping $H$ is not trivial to solve for.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues}
+\begin{itemize}
+\item Existence of simple Markov equilibrium: characterized by a state-space,
+a policy function, and a transition function.
+\begin{itemize}
+\item When equilibria are Pareto efficient, simple Markov equilibria can
+be shown to exist under fairly mild conditions.
+\item On the other hand, when equilibria are not Pareto efficient -- for
+example, when markets are incomplete or economic agents behave strategically
+-- forward-looking variables often have to be included for a Markov
+equilibrium to exist.
+\end{itemize}
+\item Uniqueness and/or continuity of equilibrium
+\item Numerical errors and accuracy of computation.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues--Example 1}
+\begin{itemize}
+\item Consumer’s problem (takes sequences of taxes and prices as given)
+\[
+\max\sum\beta^{t}u(c_{t},n_{t},g_{t})
+\]
+subject to 
+\[
+k_{t+1}+c_{t}=k_{t}+(1-\theta_{t})r_{t}k_{t}+(1-\tau_{t})w_{t}n_{t};n_{t}\le1
+\]
+\item Firm’s problem is static since consumer’s own capital. Prices equal
+marginal product. Standard FOCs characterize consumer’s solution.
+\item Optimal taxation problem is to choose sequences ${g_{t},\theta_{t},\tau_{t}}$
+that solve: 
+\[
+\max\sum\beta^{t}u(c_{t},n_{t},g_{t})
+\]
+subject to $g_{t}=\theta_{t}r_{t}k_{t}+\tau_{t}w_{t}n_{t}$, together
+with the FOCs of consumers and firms.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues--Example 1}
+\begin{itemize}
+\item Minimal state space is not sufficient to characterize a solution.
+There is an additional constraint that has to be recursively computed. 
+\item Notice that optimality for the problem of the consumer (with respect
+to capital) implies
+\[
+\lambda_{t}=\lambda_{t+1}\beta[(1-\theta_{t+1})f_{k}(k_{t+1},n_{t+1})+1-\delta].
+\]
+\item FOCS for consumption and labor yield 
+\[
+\lambda_{t}=u_{c_{t}};u_{n}=(1-\tau_{t})u_{c}f_{n}
+\]
+\item From the last two equations and the consumer’s constraint we can solve
+for labor, consumption, and capital tomorrow as functions of taxes
+and the current multiplier.
+\item The intertemporal equation can, of course, be written as
+\[
+\lambda_{t-1}=\lambda_{t}\beta[(1-\theta_{t})f_{k}(k_{t},n_{t})+1-\delta].
+\]
+\item One must include $\lambda_{t-1}$ as an additional state variable,
+whose domain is unknown.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues--Example 2}
+
+The economy is made up of a representative household and a single
+firm. For a given sequence of interest rates $\left\{ r_{t}\right\} $
+and taxes $\left\{ \tau_{t}\right\} $ the representative household
+solves the following optimization problem
+\begin{gather*}
+\max\sum_{t=0}^{\infty}\beta^{t}\log(c_{t})\\
+s.t.\hspace{2in}\\
+c_{t}+k_{t+1}\leq\pi_{t}+\left(1-\tau_{t}\right)r_{t}k_{t}+T_{t}\\
+k_{0}\text{ given, }0<\beta<1,\text{ }\\
+\text{ }c_{t}\geq0\text{, }k_{t+1}\geq0\text{ for all }t\geq0.
+\end{gather*}
+
+Taxes are functions of the aggregate capital stock $K_{t}.$ All tax
+revenues are rebated back to the consumer as lump-sum transfers $T_{t}.$
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues--Example 2}
+
+Let 
+\[
+f(K)=K^{1/3}\text{, }\beta=0.95.
+\]
+
+and consider the following piecewise linear tax function:
+
+\[
+\tau(K)=\left\{ \begin{array}{ll}
+0.10 & \text{if \ }K\leq0.160002\\
+0.05-10(K-0.165002) & \text{if \ }0.160002\leq K\leq0.170002\\
+0 & \text{if \ }K\geq0.170002.
+\end{array}\right.
+\]
+Santos (2002, Prop. 3.4) shows that a continuous Markov equilibrium
+fails to exist. For this specification of the model, there are three
+steady states: The middle steady state is unstable and has two complex
+eigenvalues while the other two steady states are saddle-path stable.
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Theoretical Issues--Example 2}
+\begin{center}
+\includegraphics[width=11cm,height=7cm]{pic/cycle_compare}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Numerical Techniques Required}
+\begin{itemize}
+\item Function Approximation and Interpolation:
+\begin{itemize}
+\item Used to approximate policy and value functions in dynamic programming
+models.
+\item Techniques include linear, cubic splines, and Chebyshev polynomials,
+which allow accurate representation of functions over large domains
+with fewer computational resources.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Numerical Optimization and Differentiation:
+\begin{itemize}
+\item Optimization: Essential for solving agents' optimization problems,
+including consumption-savings decisions or firm profit maximization.
+Common methods include Newton-Raphson, gradient descent, and global
+optimization (e.g., grid search).
+\item Differentiation: Numerical derivatives are often needed when analytical
+derivatives are unavailable. Techniques like finite differences or
+automatic differentiation (via tools like TensorFlow) are widely used.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Stochastic Process Approximation (e.g., AR(1)):
+\begin{itemize}
+\item Approximation of stochastic processes, such as productivity shocks
+modeled as AR(1) processes. Techniques include Tauchen's method or
+Rouwenhorst discretization to construct Markov chains that represent
+the stochastic process.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Numerical Techniques Required}
+\begin{itemize}
+\item Numerical Simulation:
+\begin{itemize}
+\item Simulating macroeconomic models with shocks to evaluate dynamic paths.
+\item Commonly used for Monte Carlo methods or simulating transition dynamics
+in models like DSGEs.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Linearization, Perturbation, and Projection Methods:
+\begin{itemize}
+\item Linearization: First-order approximations around the steady state
+to solve DSGE models.
+\item Perturbation: Higher-order expansions (e.g., second or third order)
+to capture nonlinear dynamics, particularly under uncertainty.
+\item Projection Methods: Approximating policy functions using basis functions
+(e.g., Chebyshev polynomials, Fourier methods) to handle highly nonlinear
+models.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Numerical Techniques Required}
+\begin{itemize}
+\item Machine Learning Techniques:
+\begin{itemize}
+\item Deep Neural Networks (DNNs): Used for approximating high-dimensional
+policy/value functions.
+\item Reinforcement Learning: For dynamic programming problems where traditional
+methods struggle with dimensionality.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Dynamic System Solvers:
+\begin{itemize}
+\item Solving systems of differential and difference equations (e.g., Euler
+equations, Bellman equations) using techniques like Euler methods,
+and collocation methods.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Grid Construction and Adaptation:
+\begin{itemize}
+\item Smart grid design (e.g., adaptive grids, sparse grids) to efficiently
+evaluate functions in high-dimensional state spaces.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Programming Languages}
+\begin{itemize}
+\item Python: Python is a high-level, interpreted, general-purpose programming
+language.
+\begin{itemize}
+\item uses a syntax that is closer to human languages than to machine languages,
+which makes it easier to write, read, and maintain;
+\item the code you write is not directly translated to machine language
+before execution. Instead, a separate program -- the interpreter
+-- reads and executes the code line by line. This provides flexibility
+and makes prototyping quick and easy, but it can also result in slower
+execution speed compared to compiled languages like C++ or Java.{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Programming Languages}
+\begin{itemize}
+\item Pytorch: a Python-based scientific computing package serving two broad
+purposes: 
+\begin{itemize}
+\item A replacement for NumPy to use the power of GPUs: NumPy is a fundamental
+package for scientific computing with Python. However, it doesn't
+natively support GPU acceleration, a feature that is increasingly
+important in the field of machine learning. 
+\item A deep learning research platform that provides maximum flexibility
+and speed: PyTorch is designed to be intuitive and easy to use, while
+also allowing you to leverage the full power and flexibility of the
+underlying hardware. It provides a dynamic computational graph, which
+means that the network behavior can be changed programmatically at
+runtime. {\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Install anaconda: https://www.anaconda.com/products/individual\#Downloads{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\item Install PyCharm: https://www.jetbrains.com/pycharm/download/\#section=windows 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Testing Code}
+
+All lecture notes, codes, as well as readings are within this folder.
+
+{\small\textit{\textcolor{blue}{https://tinyurl.com/AIecon25}}}{\small\par}
+\begin{center}
+\includegraphics[width=6cm,totalheight=6cm]{figures/AIecon25-400}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+\begin{itemize}
+\item The basics of machine learning
+\begin{itemize}
+\item neuron, activation function, loss function, back-propagation, automatic
+differentiation 
+\item mini-batch, epoch, episodes
+\item unsupervised, unsupervised, reinforcement learning{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Recast the computation of dynamic equilibrium model into a machine
+learning problem{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\item Why machine learning
+\begin{itemize}
+\item flexible functional base, grid free, overcome curse of dimensionality
+\item automatic differentiation using modern computing power
+\item hardware, software supports and updates
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Our Goals}
+\begin{itemize}
+\item Learn how to solve the following class of economies using traditional
+numerical methods
+\begin{itemize}
+\item neoclassical growth model, 
+\item Aiyagari model with heterogenous agents and incomplete market
+\item Krusell-Smith model with aggregate uncertainty{\small\textit{\textcolor{blue}{\medskip{}
+}}}{\small\par}
+\end{itemize}
+\item Redo the above exercises using Machine Learning
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Exercise}
+\begin{itemize}
+\item Exercise: After setting up your Python environment, use an AI tool
+of your choice to draft and run your first piece of code.
+\begin{itemize}
+\item Context: Consider a classical numerical problem from your field---such
+as solving an optimal growth model via value function iteration.
+\item Prompt Design: Before asking, plan your prompt carefully to provide
+enough context and detail so the AI produces high-quality, executable
+code.
+\item Implementation: Copy the AI-generated code into your newly configured
+environment, run it, and confirm it produces the desired output.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

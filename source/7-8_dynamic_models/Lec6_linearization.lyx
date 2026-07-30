@@ -1,0 +1,2742 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Quant Macro w/ Machine Learning
+\begin_inset Newline newline
+\end_inset
+
+7: Linearization and Perturbation
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+University of Nebraska
+\begin_inset Newline newline
+\end_inset
+
+Zhongnan University of Economics and Law
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Method
+\end_layout
+
+\begin_layout Itemize
+The perturbation method is a local method.
+ It approximates the solution in the vicinity of a particular point (usually
+ the steady state).
+ 
+\end_layout
+
+\begin_layout Itemize
+The main idea here is to linearize (first-order perturbation) or to produce
+ a higher-order Taylor series expansion (second-order or higher perturbation)
+ of the equations around the steady state.
+ 
+\end_layout
+
+\begin_layout Itemize
+Perturbation methods are typically faster and less computationally demanding
+ than projection methods, but the solutions they provide are only valid
+ locally around the point of expansion.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Basic RBC
+\end_layout
+
+\begin_layout Itemize
+Benchmark set up:
+\begin_inset Formula 
+\begin{align*}
+\max\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}\left\{ \log c_{t}+\psi\log(1-l_{t})\right\} \\
+c_{t}+k_{t+1}=k_{t}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}+(1-\delta)k_{t},\forall t>0\\
+z_{t}=\rho z_{t-1}+\epsilon_{t},\epsilon_{t}\sim N(0,\sigma)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This is a dynamic optimization problem.
+ 
+\end_layout
+
+\begin_layout Itemize
+This problem does not have a “paper and pencil” solution.
+ 
+\end_layout
+
+\begin_layout Itemize
+Traditional solution: linearization.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Equilibrium conditions
+\end_layout
+
+\begin_layout Itemize
+From the household problem+firms’s problem+aggregate conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\left(1+\alpha k_{t+1}^{\alpha-1}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}-\delta\right)\right\} \\
+\psi\frac{c_{t}}{1-l_{t}} & =(1-\alpha)k_{t+1}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{-\alpha}\frac{1}{l_{t}}\\
+c_{t}+k_{t+1} & =k_{t}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}+(1-\delta)k_{t}\\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Steady state
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\sigma=0$
+\end_inset
+
+, the equilibrium conditions are:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\frac{1}{c_{t+1}}\left(1+\alpha k_{t+1}^{\alpha-1}l_{t}^{1-\alpha}-\delta\right)\\
+\psi\frac{c_{t}}{1-l_{t}} & =(1-\alpha)k_{t+1}^{\alpha}l_{t}^{-\alpha}\frac{1}{l_{t}}\\
+c_{t}+k_{t+1} & =k_{t}^{\alpha}l_{t}^{1-\alpha}+(1-\delta)k_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The equilibrium conditions imply a steady state:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c} & =\beta\frac{1}{c}\left(1+\alpha k^{\alpha-1}l^{1-\alpha}-\delta\right)\\
+\psi\frac{c}{1-l} & =(1-\alpha)k^{\alpha}l^{-\alpha}\frac{1}{l}\\
+c+\delta k & =k^{\alpha}l^{1-\alpha}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Steady state
+\end_layout
+
+\begin_layout Itemize
+Solution:
+\begin_inset Formula 
+\begin{align*}
+k & =\frac{\mu}{A_{1}+A_{2}\mu}\\
+l & =A_{2}k\\
+c & =A_{1}k\\
+y & =k^{\alpha}l^{1-\alpha}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula $A_{1}=\psi^{1-\alpha}-\delta$
+\end_inset
+
+, 
+\begin_inset Formula $A_{2}=\left(\frac{1/\beta-1+\delta}{\alpha}\right)^{\frac{1}{1-\alpha}}$
+\end_inset
+
+, and 
+\begin_inset Formula $\mu=\frac{1}{\psi}(1-\alpha)A_{2}^{-\alpha}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+Loglinearization or linearization? 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Linearization is a mathematical technique used to approximate a function
+ near a particular point.
+ This is useful when working with functions that are complex or nonlinear,
+ as it simplifies their analysis.
+ Linearization involves taking the first-order Taylor series expansion of
+ the function around a steady-state or equilibrium point.
+ However, linearization can sometimes lead to inaccurate approximations
+ if the function changes drastically away from the point of approximation.
+\end_layout
+
+\begin_layout Itemize
+Loglinearization, on the other hand, involves taking the natural logarithm
+ of the model's equations before performing linearization.
+ This method is particularly useful when dealing with models featuring exponenti
+al growth or multiplicatively interacting variables.
+ Loglinearization transforms multiplicative relationships into additive
+ ones and exponential growth rates into linear growth rates, simplifying
+ analysis.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+Loglinearization: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Take variable 
+\begin_inset Formula $x_{t}$
+\end_inset
+
+ and substitute by 
+\begin_inset Formula $xe^{\hat{x_{t}}}$
+\end_inset
+
+ where:
+\begin_inset Formula 
+\[
+\hat{x}_{t}=\log\frac{x_{t}}{x}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The variable 
+\begin_inset Formula $\hat{x}_{t}$
+\end_inset
+
+ represents the log-deviation with respect to the steady state.
+\end_layout
+
+\begin_layout Itemize
+Linearize with respect to 
+\begin_inset Formula $\hat{x}_{t}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+Suppose that we have 
+\begin_inset Formula $f(x)=\frac{g(x)}{h(x)}$
+\end_inset
+
+,
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+take 
+\begin_inset Formula $\log$
+\end_inset
+
+ over the equation
+\begin_inset Formula 
+\[
+\log(f(x))=\log(g(x))-\log(h(x))
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+take 1-st order Taylor approximation around 
+\begin_inset Formula $x^{*}$
+\end_inset
+
+
+\begin_inset Formula 
+\begin{align*}
+\log f(x) & \thickapprox\log f(x^{*})+\frac{f'(x^{*})}{f(x^{*})}(x-x^{*})
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\log f(x^{*})+\frac{f'(x^{*})}{f(x^{*})}(x-x^{*}) & =\log g(x^{*})+\frac{g'(x^{*})}{g(x^{*})}(x-x^{*})-\left(\log h(x^{*})+\frac{h'(x^{*})}{h(x^{*})}(x-x^{*})\right)\\
+\frac{f'(x^{*})}{f(x^{*})}(x-x^{*}) & =\frac{g'(x^{*})}{g(x^{*})}(x-x^{*})-\frac{h'(x^{*})}{h(x^{*})}(x-x^{*})
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+Cobb-Douglas Production Function
+\begin_inset Formula 
+\begin{align*}
+y_{t} & =e^{z_{t}}k_{t}^{\alpha}n_{t}^{1-\alpha}\\
+\ln y_{t} & =z_{t}+\alpha\ln k_{t}+(1-\alpha)\ln n_{t}\\
+\ln y^{*}+\frac{1}{y^{*}}(y_{t}-y^{*}) & =\left(\begin{array}{c}
+z^{*}+(z_{t}-z^{*})\\
++\alpha\ln k^{*}+\frac{\alpha}{k^{*}}(k_{t}-k^{*})\\
++(1-\alpha)\ln n^{*}+\frac{1-\alpha}{n^{*}}(n_{t}-n^{*})
+\end{array}\right)\\
+\frac{y_{t}-y^{*}}{y^{*}} & =(z_{t}-z^{*})+\alpha\frac{k_{t}-k^{*}}{k^{*}}+(1-\alpha)\frac{n_{t}-n^{*}}{n^{*}}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+We linearize:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\left(1+\alpha k_{t+1}^{\alpha-1}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}-\delta\right)\right\} \\
+\psi\frac{c_{t}}{1-l_{t}} & =(1-\alpha)k_{t+1}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{-\alpha}\frac{1}{l_{t}}\\
+c_{t}+k_{t+1} & =k_{t}^{\alpha}\left(e^{z_{t}}l_{t}\right)^{1-\alpha}+(1-\delta)k_{t}\\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+around 
+\begin_inset Formula $l$
+\end_inset
+
+, 
+\begin_inset Formula $k$
+\end_inset
+
+, and 
+\begin_inset Formula $c$
+\end_inset
+
+ with a First-order Taylor Expansion.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Linearization 
+\end_layout
+
+\begin_layout Itemize
+We obtain:
+\begin_inset Formula 
+\begin{align*}
+-\frac{c_{t}-c}{c} & =\mathbb{E}_{t}\left\{ \begin{array}{c}
+-\frac{c_{t+1}-c}{c}+\alpha(1-\alpha)\beta\frac{y}{k}z_{t+1}+\\
+\alpha(\alpha-1)\beta\frac{y}{k^{2}}(k_{t+1}-k)+\alpha(1-\alpha)\beta\frac{y}{kl}(l_{t+1}-l)
+\end{array}\right\} \\
+\frac{c_{t}-c}{c} & +\frac{1}{1-l}(l_{t}-l)=(1-\alpha)z_{t}+\alpha\frac{k_{t}-k}{k}-\alpha\frac{l_{t}-l}{l}\\
+(c_{t}-c) & +(k_{t+1}-k)=\left\{ \begin{array}{c}
+y(1-\alpha)z_{t}+\alpha\frac{(k_{t}-k)}{k}+(1-\alpha)\frac{l_{t}-l}{l}\\
++(1-\delta)(k_{t}-k)
+\end{array}\right\} \\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Rewriting the system
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\alpha_{1}(c_{t}-c) & =\mathbb{E}_{t}\left\{ \alpha_{1}(c_{t+1}-c)+\alpha_{2}z_{t+1}+\alpha_{3}(k_{t+1}-k)+\alpha_{4}(l_{t+1}-l)\right\} \\
+(c_{t}-c) & =\alpha_{5}z_{t}+\alpha c\frac{k_{t}-k}{k}+\alpha_{6}(l_{t}-l)\\
+(c_{t}-c)+(k_{t+1}-k) & =\alpha_{7}z_{t}+\alpha_{8}(k_{t}-k)+\alpha_{9}(l_{t}-l)\\
+z_{t} & =\rho z_{t-1}+\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\[
+\begin{array}{cc}
+\alpha_{1}=-\frac{1}{c} & \alpha_{2}=\alpha(1-\alpha)\beta\frac{y}{k}\\
+\alpha_{3}=\alpha(\alpha-1)\beta\frac{y}{k^{2}} & \alpha_{4}=\alpha(1-\alpha)\beta\frac{y}{kl}\\
+\alpha_{5}=(1-\alpha)c & \alpha_{6}=-\left(\frac{\alpha}{l}+\frac{1}{1-l}\right)c\\
+\alpha_{7}=(1-\alpha)y & \alpha_{8}=y\frac{\alpha}{k}+1-\delta\\
+\alpha_{9}=y\frac{1-\alpha}{l} & y=k^{\alpha}l^{1-\alpha}
+\end{array}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Rewriting the system
+\end_layout
+
+\begin_layout Itemize
+After some algebra the system is reduced to:
+\begin_inset Formula 
+\begin{align*}
+A(k_{t+1}-k)+B(k_{t}-k)+C(l_{t}-l)+Dz_{t} & =0\\
+\mathbb{E}_{t}\left(\begin{array}{c}
+G(k_{t+1}-k)+H(k_{t}-k)+J(l_{t+1}-l)\\
+K(l_{t}-l)+Lz_{t+1}+Mz_{t}
+\end{array}\right) & =0\\
+\mathbb{E}_{t}z_{t+1} & =\rho z_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We have eliminated one control: 
+\begin_inset Formula $c_{t}$
+\end_inset
+
+ .
+ This is not necessary in general: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Policy functions that we find.
+ 
+\end_layout
+
+\begin_layout Itemize
+Numerical differences.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+How do we solve this system of equations? Different yet equivalent approaches.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Undetermined coefficients
+\end_layout
+
+\begin_layout Itemize
+We guess policy functions of the form
+\begin_inset Formula 
+\begin{align*}
+(k_{t+1}-k) & =P_{1}(k_{t}-k)+P_{2}z_{t}\\
+(l_{t}-l) & =R_{1}(k_{t}-k)+R_{2}z_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Plug them in, use linearity of expectation and to get:
+\size footnotesize
+
+\begin_inset Formula 
+\begin{align*}
+A(P_{1}(k_{t}−k)+P_{2}z_{t})+B(k_{t}−k)+C(R_{1}(k_{t}−k)+R_{2}z_{t})+Dz_{t} & =0\\
+\left[\begin{array}{c}
+G(P_{1}(k_{t}−k)+P_{2}z_{t})+H(k_{t}−k)+J(R_{1}(P_{1}(k_{t}−k)+P_{2}z_{t})+R_{2}Nz_{t})\\
++K(R_{1}(k_{t}−k)+R_{2}z_{t})+(LN+M)z_{t}
+\end{array}\right] & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Solving the system
+\end_layout
+
+\begin_layout Itemize
+Since these equations need to hold for any value 
+\begin_inset Formula $(k_{t+1}−k)$
+\end_inset
+
+ or 
+\begin_inset Formula $z_{t}$
+\end_inset
+
+, we need to equate each coefficient to zero.
+ 
+\end_layout
+
+\begin_layout Itemize
+Coefficients on 
+\begin_inset Formula $(k_{t}−k)$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+AP_{1}+B+CR_{1} & =0\\
+GP_{1}+H+JR_{1}P_{1}+KR_{1} & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Coefficients on 
+\begin_inset Formula $z_{t}$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+AP_{2}+CR_{2}+D & =0\\
+(G+JR_{1})P_{2}+JR_{2}N+KR_{2}+LN+M & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Solving the system
+\end_layout
+
+\begin_layout Itemize
+We have a system of four equations on four unknowns 
+\begin_inset Formula $\left(P_{1},P_{2},R_{1},R_{2}\right)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+To solve it, first note that
+\begin_inset Formula 
+\[
+R_{1}=−C_{1}(AP_{1}+B)=−C_{1}AP_{1}−C_{1}B
+\]
+
+\end_inset
+
+then 
+\begin_inset Formula 
+\[
+P_{1}^{2}+\left(\frac{B}{A}+\frac{K}{J}−\frac{GC}{JA}\right)P_{1}+\frac{KB-HC}{JA}=0
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We have two solutions: one stable 
+\begin_inset Formula $P_{1}<1$
+\end_inset
+
+ and another unstable.
+\end_layout
+
+\begin_layout Itemize
+If we pick the stable root and find 
+\begin_inset Formula $R_{1}=−C_{1}(AP_{1}+B)$
+\end_inset
+
+, we have to a system of two linear equations on two unknowns with solution:
+\begin_inset Formula 
+\begin{align*}
+P_{2} & =\frac{-D(JN+K)+CLN+CM}{AJN+AK−CG−CJR_{1}}\\
+R_{2} & =\frac{−ALN−AM+DG+DJR_{1}}{AJN+AK−CG−CJR1}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Practical implementation
+\end_layout
+
+\begin_layout Itemize
+How do we do this in practice? 
+\end_layout
+
+\begin_layout Itemize
+Solving quadratic equations: “A Toolkit for Analyzing Nonlinear Dynamic
+ Stochastic Models Easily” by Harald Uhlig.
+ 
+\end_layout
+
+\begin_layout Itemize
+Using dynare.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+General structure of linearized system
+\end_layout
+
+\begin_layout Itemize
+Given 
+\begin_inset Formula $m$
+\end_inset
+
+ states 
+\begin_inset Formula $s_{t}$
+\end_inset
+
+, 
+\begin_inset Formula $n$
+\end_inset
+
+ controls 
+\begin_inset Formula $y_{t}$
+\end_inset
+
+, and 
+\begin_inset Formula $k$
+\end_inset
+
+ exogenous stochastic processes 
+\begin_inset Formula $z_{t+1}$
+\end_inset
+
+, we have:
+\begin_inset Formula 
+\begin{align*}
+As_{t}+Bs_{t−1}+Cy_{t}+Dz_{t} & =0\\
+\mathbb{E}_{t}(Fs_{t+1}+Gs_{t}+Hs_{t−1}+Jy_{t+1}+Ky_{t}+Lz_{t+1}+Mz_{t}) & =0\\
+\mathbb{E}_{t}z_{t+1} & =Nz_{t}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula $C$
+\end_inset
+
+ is of size 
+\begin_inset Formula $l×n$
+\end_inset
+
+, 
+\begin_inset Formula $l≥n$
+\end_inset
+
+ and of rank 
+\begin_inset Formula $n$
+\end_inset
+
+, 
+\begin_inset Formula $F$
+\end_inset
+
+ is of size 
+\begin_inset Formula $(m+n−l)×n$
+\end_inset
+
+, and that 
+\begin_inset Formula $N$
+\end_inset
+
+ has only stable eigenvalues.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+General structure of linearized system
+\end_layout
+
+\begin_layout Itemize
+We guess policy functions of the form:
+\begin_inset Formula 
+\begin{align*}
+s_{t} & =Ps_{t−1}+Qz_{t}\\
+y_{t} & =Rs_{t−1}+Uz_{t}
+\end{align*}
+
+\end_inset
+
+where 
+\begin_inset Formula $P,Q,R$
+\end_inset
+
+, and 
+\begin_inset Formula $U$
+\end_inset
+
+ are matrices such that the computed equilibrium is stable.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+General structure of linearized system
+\end_layout
+
+\begin_layout Itemize
+For simplicity, suppose 
+\begin_inset Formula $l=n$
+\end_inset
+
+ (standard case, see Uhlig’s chapter for the general case).
+ Then: 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $P$
+\end_inset
+
+ satisfies the matrix quadratic equation:
+\begin_inset Formula 
+\[
+\left(F−JC^{−1}A\right)P^{2}−\left(JC^{−1}B−G+KC^{−1}A\right)P−KC^{−1}B+H=0
+\]
+
+\end_inset
+
+The equilibrium is stable iff 
+\begin_inset Formula $\max(abs(eig(P)))<1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $R$
+\end_inset
+
+ is given by:
+\begin_inset Formula 
+\[
+R=−C^{−1}(AP+B)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $Q$
+\end_inset
+
+ satisfies:
+\begin_inset Formula 
+\begin{align*}
+N'\otimes(F-JC^{-1}A)+I_{k}\otimes(JR+FP+G-KC^{-1}A)vec(Q)\\
+=vec[(JC^{-1}D-L)N+KC^{-1}D-M]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $U$
+\end_inset
+
+ satisfies:
+\begin_inset Formula $U=-C^{-1}(AQ+D)$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+General structure of linearized system
+\end_layout
+
+\begin_layout Standard
+To solve for the 
+\begin_inset Formula $m×m$
+\end_inset
+
+ matrix 
+\begin_inset Formula $P$
+\end_inset
+
+ in
+\begin_inset Formula 
+\[
+\Psi P^{2}-\Phi P-\Gamma=0
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Define the 
+\begin_inset Formula $2m×2m$
+\end_inset
+
+ matrices:
+\begin_inset Formula 
+\[
+\Delta_{1}=\left[\begin{array}{cc}
+\Phi & \Gamma\\
+l_{m} & 0_{m}
+\end{array}\right],\Delta_{2}=\left[\begin{array}{cc}
+\Psi & 0_{m}\\
+0_{m} & l_{m}
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $s$
+\end_inset
+
+ be the generalized eigenvector and 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ be the corresponding generalized eigenvalue of 
+\begin_inset Formula $\Delta_{1}$
+\end_inset
+
+ w.r.t.
+ 
+\begin_inset Formula $\Delta_{2}$
+\end_inset
+
+.
+ Then, we can write 
+\begin_inset Formula $s′=[\lambda x′,x′]$
+\end_inset
+
+ for some 
+\begin_inset Formula $x\in\mathbb{R}^{m}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+If 
+\begin_inset Formula $\exists$
+\end_inset
+
+ 
+\begin_inset Formula $m$
+\end_inset
+
+ generalized eigenvalues 
+\begin_inset Formula $λ1,λ2,...,λm$
+\end_inset
+
+ with generalized eigenvectors 
+\begin_inset Formula $s_{1},...,s_{m}$
+\end_inset
+
+ of 
+\begin_inset Formula $\Delta_{1}$
+\end_inset
+
+ w.r.t.
+ 
+\begin_inset Formula $\Delta_{2}$
+\end_inset
+
+., written as 
+\begin_inset Formula $s′=[λx_{i}′,x_{i}′]$
+\end_inset
+
+ for some 
+\begin_inset Formula $x_{i}\in\mathbb{R}^{m}$
+\end_inset
+
+ and if 
+\begin_inset Formula $(x_{1},...,x_{m})$
+\end_inset
+
+ is linearly independent, then:
+\begin_inset Formula 
+\[
+P=\Omega\Lambda\Omega^{-1}
+\]
+
+\end_inset
+
+is a solution to the matrix quadratic equation where 
+\begin_inset Formula $Ω=[x_{1},...,x_{m}]$
+\end_inset
+
+ and 
+\begin_inset Formula $Λ=[λ_{1},...,λ_{m}]$
+\end_inset
+
+.
+ The solution of P is stable if 
+\begin_inset Formula $\max|λ_{i}|<1$
+\end_inset
+
+.
+ Conversely, any diagonalizable solution 
+\begin_inset Formula $P$
+\end_inset
+
+ can be written in this way.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+We want to solve a functional equations of the form: 
+\begin_inset Formula $H(d)=0$
+\end_inset
+
+ for an unknown decision rule 
+\begin_inset Formula $d$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Perturbation solves the problem by specifying:
+\begin_inset Formula 
+\[
+d^{n}(x,\theta)=\sum_{i=0}^{n}\theta_{0}(x-x_{0})^{i}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+We use implicit-function theorems to find coefficients 
+\begin_inset Formula $θ_{i}$
+\end_inset
+
+ ’s.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The implicit function theorem is a foundational result in mathematical analysis
+ and calculus.
+ It essentially tells us that if a relation implicitly defines one variable
+ as a function of the other variables, then under certain conditions, we
+ can treat that variable as an explicit function of the other variables.
+\end_layout
+
+\begin_layout Itemize
+Suppose we have a function 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+, which defines 
+\begin_inset Formula $d$
+\end_inset
+
+ implicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+.
+ The implicit function theorem states that if 
+\begin_inset Formula $H$
+\end_inset
+
+ is continuously differentiable and the derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to 
+\begin_inset Formula $d$
+\end_inset
+
+ is nonzero at a particular point (say, 
+\begin_inset Formula $d_{0},x_{0},\theta_{0}$
+\end_inset
+
+), then in some neighborhood of 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+, there exists a function 
+\begin_inset Formula $d=f(x,\theta)$
+\end_inset
+
+ that satisfies 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+.
+ In other words, we can express 
+\begin_inset Formula $d$
+\end_inset
+
+ explicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+ near the point 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Furthermore, the function 
+\begin_inset Formula $H(d(x,\theta))$
+\end_inset
+
+ = 0 is equal to zero for all values of 
+\begin_inset Formula $x,\theta$
+\end_inset
+
+, then it is a constant function (equal to zero).
+ The derivative of a constant function is zero, since the rate of change
+ is zero: 
+\begin_inset Formula $H_{x}=H_{\theta}=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Inherently local approximation.
+ Often good global properties.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Perturbation Methods
+\end_layout
+
+\begin_layout Itemize
+When there is inequality constraints associated with Kuhn-Tuker conditions,
+ we can do the following transformation.
+\end_layout
+
+\begin_layout Itemize
+Consider the complementarity condition: 
+\begin_inset Formula 
+\begin{equation}
+a\geq0,\quad h\geq0,\quad\text{and}\quad ah=0,
+\end{equation}
+
+\end_inset
+
+ where 
+\begin_inset Formula $a$
+\end_inset
+
+ and 
+\begin_inset Formula $h$
+\end_inset
+
+ are non-negative variables, and at least one of them must be zero.
+ 
+\end_layout
+
+\begin_layout Itemize
+The Fischer-Burmeister function for this condition is given by:
+\begin_inset Formula 
+\begin{equation}
+\Psi^{FB}(a,h)=a+h-\sqrt{a^{2}+h^{2}}=0.
+\end{equation}
+
+\end_inset
+
+ This function behaves differently in various regions of the
+\begin_inset Formula $(a,h)$
+\end_inset
+
+ space: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+When 
+\begin_inset Formula $a>0$
+\end_inset
+
+ and 
+\begin_inset Formula $h=0$
+\end_inset
+
+, we have 
+\begin_inset Formula $\Psi^{FB}(a,0)=a-a=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+When 
+\begin_inset Formula $a=0$
+\end_inset
+
+ and 
+\begin_inset Formula $h>0$
+\end_inset
+
+, we have 
+\begin_inset Formula $\Psi^{FB}(0,h)=h-h=0$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+When 
+\begin_inset Formula $a=0$
+\end_inset
+
+ and 
+\begin_inset Formula $h=0$
+\end_inset
+
+, we have 
+\begin_inset Formula $\Psi^{FB}(0,0)=0-0=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+In all these cases, the Fischer-Burmeister function satisfies the complementarit
+y condition.
+ However, for 
+\begin_inset Formula $a>0$
+\end_inset
+
+ and 
+\begin_inset Formula $h>0$
+\end_inset
+
+, the function yields a non-zero value, 
+\begin_inset Formula $\Psi^{FB}(a,h)<0$
+\end_inset
+
+, due to the Cauchy-Schwarz inequality.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A simple example
+\end_layout
+
+\begin_layout Itemize
+Imagine we want to compute
+\end_layout
+
+\begin_layout Itemize
+We do not remember how to do it.
+ 
+\end_layout
+
+\begin_layout Itemize
+But, we note that
+\begin_inset Formula 
+\[
+\sqrt{26}=\sqrt{25*1.04}=\sqrt{25}*\sqrt{1.04}=5*\sqrt{1.04}\approx5*1.02=5.1
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Exact solution: 
+\begin_inset Formula $\sqrt{26}=5.09902$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+More in general:
+\begin_inset Formula 
+\[
+\sqrt{x}=\sqrt{y^{2}*(1+\epsilon)}=y*\sqrt{1+\epsilon}\approx y*(1+\theta)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Accuracy depends on how big 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+ is.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A simple example
+\end_layout
+
+\begin_layout Itemize
+Suppose we have the following system to solve for an unknown function d(x):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+H(d,x)=d^{2}+x-1=0
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We first solve for the steady state, which in this case is 
+\begin_inset Formula $d*=\sqrt{1-x^{*}}$
+\end_inset
+
+, where 
+\begin_inset Formula $x^{*}$
+\end_inset
+
+ is the value of 
+\begin_inset Formula $x$
+\end_inset
+
+ at the steady state.
+ Let's assume 
+\begin_inset Formula $x^{*}=0$
+\end_inset
+
+, so the steady state value of 
+\begin_inset Formula $d$
+\end_inset
+
+ is 
+\begin_inset Formula $d^{*}=1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Next, we write the Taylor series expansion of H around the steady state
+ 
+\begin_inset Formula $(d^{*},x^{*})$
+\end_inset
+
+ up to the first order:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+H(d,x)≈H(d^{*},x^{*})+\frac{∂H}{∂d}*(d-d^{*})+\frac{∂H}{∂d}*(x-x^{*})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This simplifies to:
+\end_layout
+
+\begin_layout Quotation
+\begin_inset Formula 
+\[
+H(d,x)≈(d^{*})^{2}+x^{*}-1+2*(d^{*}-1)*(d-d^{*})+(x-x^{*})
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A simple example
+\end_layout
+
+\begin_layout Itemize
+And substituting 
+\begin_inset Formula $d^{*}=1$
+\end_inset
+
+ and 
+\begin_inset Formula $x^{*}=0$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+H(d,x)≈0+2*(d-1)+x
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Now we specify a first-order approximation to the decision rule, 
+\begin_inset Formula $d^{1}=a_{0}+a_{1}*x$
+\end_inset
+
+, and substitute it into the equation above, which we then set to 0:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+0=2*(a_{0}+a_{1}*x-1)+x
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This equation needs to hold for all x.
+ Hence, we set the coefficients on the left and right side equal to each
+ other, yielding two equations:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+2*(a_{0}-1)=0\\
+2*a_{1}+1=0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Therefore, the approximate decision rule is 
+\begin_inset Formula $d^{1}(x)=1/2-1/2*x$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Applications in economics
+\end_layout
+
+\begin_layout Itemize
+Judd and Guu (1993) showed how to apply it to economic problems.
+ 
+\end_layout
+
+\begin_layout Itemize
+Recently, perturbation methods have been gaining much popularity.
+ 
+\end_layout
+
+\begin_layout Itemize
+In particular, second- and third-order approximations are easy to compute
+ and notably improve accuracy.
+ 
+\end_layout
+
+\begin_layout Itemize
+Perturbation theory is the generalization of the well-known linearization
+ strategy.
+ 
+\end_layout
+
+\begin_layout Itemize
+Hence, we can use much of what we already know about linearization.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Regular versus singular perturbations
+\end_layout
+
+\begin_layout Itemize
+Regular perturbation: a small change in the problem induces a small change
+ in the solution.
+ 
+\end_layout
+
+\begin_layout Itemize
+Singular perturbation: a small change in the problem induces a large change
+ in the solution.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Example: excess demand function.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Most problems in economics involve regular perturbations.
+ 
+\end_layout
+
+\begin_layout Itemize
+Sometimes, however, we can have singularities.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Example: introducing a new asset in an incomplete market model.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+References
+\end_layout
+
+\begin_layout Itemize
+General: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A First Look at Perturbation Theory by James G.
+ Simmonds and James E.
+ Mann Jr.
+ 
+\end_layout
+
+\begin_layout Itemize
+Advanced Mathematical Methods for Scientists and Engineers: Asymptotic Methods
+ and Perturbation Theory by Carl M.
+ Bender, Steven A.
+ Orszag.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Economics: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+“Perturbation Methods for General Dynamic Stochastic Models” by Hehui Jin
+ and Kenneth Judd.
+ 
+\end_layout
+
+\begin_layout Itemize
+“Perturbation Methods with Nonlinear Changes of Variables” by Kenneth Judd.
+ 
+\end_layout
+
+\begin_layout Itemize
+A gentle introduction: “Solving Dynamic General Equilibrium Models Using
+ a Second-Order Approximation to the Policy Function” by Mart ́ın Uribe
+ and Stephanie Schmitt-Grohe.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stochastic neoclassical growth model
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{align*}
+\max\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}\left\{ \log c_{t}\right\} \\
+c_{t}+k_{t+1}=e^{z_{t}}k_{t}^{\alpha},\forall t>0\\
+z_{t}=\rho z_{t-1}+\sigma\epsilon_{t},\epsilon_{t}\sim N(0,1)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Equilibrium conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c_{t}} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c_{t+1}}\alpha e^{z_{t+1}}k_{t+1}^{\alpha-1}\right\} \\
+c_{t}+k_{t+1} & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Solution and steady state
+\end_layout
+
+\begin_layout Itemize
+Exact solution (found by “guess and verify”):
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =(1-\alpha\beta)e^{z_{t}}k_{t}^{\alpha}\\
+k_{t+1} & =\alpha\beta e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Steady state is also easy to find:
+\begin_inset Formula 
+\begin{align*}
+k & =(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+c & =(\alpha\beta)^{\frac{\alpha}{1-\alpha}}-(\alpha\beta)^{\frac{1}{1-\alpha}}\\
+z & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The goal
+\end_layout
+
+\begin_layout Itemize
+We are searching for decision rules:
+\begin_inset Formula 
+\[
+d=\begin{cases}
+c_{t}=c(k_{t},z_{t})\\
+k_{t+1}=k(k_{t},z_{t})
+\end{cases}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Then we have: 
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}\\
+z_{t} & =\rho z_{t-1}+\sigma\epsilon_{t}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This is a system of functional equations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A perturbation solution
+\end_layout
+
+\begin_layout Itemize
+Rewrite the problem in terms of perturbation parameter 
+\begin_inset Formula $λ$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Different possibilities for 
+\begin_inset Formula $λ$
+\end_inset
+
+.
+ let try 
+\begin_inset Formula 
+\[
+z_{t}=\rho z_{t-1}+\lambda\sigma\epsilon_{t}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+when 
+\begin_inset Formula $\lambda=1$
+\end_inset
+
+, the original model.
+\end_layout
+
+\begin_layout Itemize
+when 
+\begin_inset Formula $\lambda=0$
+\end_inset
+
+, deterministic case.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Now we are searching for the decision rules:
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =c(k_{t},z_{t};\lambda)\\
+k_{t+1} & =k(k_{t},z_{t};\lambda)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Itemize
+We will build a local approximation around 
+\begin_inset Formula $(k,0;0)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Given equilibrium conditions:
+\begin_inset Formula 
+\begin{align*}
+\frac{1}{c(k_{t},z_{t})} & =\beta\mathbb{E}_{t}\left\{ \frac{1}{c(k(k_{t},z_{t}))}\alpha e^{\rho z_{t}+\sigma\epsilon_{t+1}}k(k_{t},z_{t})^{\alpha-1}\right\} \\
+c(k_{t},z_{t})+k(k_{t},z_{t}) & =e^{z_{t}}k_{t}^{\alpha}
+\end{align*}
+
+\end_inset
+
+We will take derivatives with respect to 
+\begin_inset Formula $k_{t},z_{t}$
+\end_inset
+
+, and 
+\begin_inset Formula $λ$
+\end_inset
+
+ and evaluate them around 
+\begin_inset Formula $(k,0;0)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Apply Taylor’s theorem and a version of the implicit-function theorem.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula 
+\begin{align*}
+c_{t} & =c\left(k_{t},z_{t};1\right)|_{k,0,0}=c\left(k,0;0\right)\\
+ & +c_{k}\left(k,0;0\right)\left(k_{t}-k\right)+c_{z}\left(k,0;0\right)z_{t}+c_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}c_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}c_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}c_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}c_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}c_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}c_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}c_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}c_{\lambda z}\left(k,0;0\right)\lambda z_{t}+\frac{1}{2}c_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Taylor’s theorem
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Formula 
+\begin{align*}
+k_{t+1} & =k\left(k_{t},z_{t};1\right)|_{k,0,0}=k\left(k,0;0\right)\\
+ & +k_{k}\left(k,0;0\right)\left(k_{t}-k\right)+k_{z}\left(k,0;0\right)z_{t}+k_{\lambda}\left(k,0;0\right)\\
+ & +\frac{1}{2}k_{kk}\left(k,0;0\right)\left(k_{t}-k\right)^{2}+\frac{1}{2}k_{kz}\left(k,0;0\right)\left(k_{t}-k\right)z_{t}+\frac{1}{2}k_{k\lambda}\left(k,0;0\right)\left(k_{t}-k\right)\\
+ & +\frac{1}{2}k_{zk}\left(k,0;0\right)z_{t}\left(k_{t}-k\right)+\frac{1}{2}k_{zz}\left(k,0;0\right)z_{t}^{2}+\frac{1}{2}k_{z\lambda}\left(k,0;0\right)z_{t}\\
+ & +\frac{1}{2}k_{\lambda k}\left(k,0;0\right)\left(k_{t}-k\right)+\frac{1}{2}k_{\lambda z}\left(k,0;0\right)z_{t}+\frac{1}{2}k_{\lambda^{2}}\left(k,0;0\right)\\
+ & +...
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+A perturbation solution
+\end_layout
+
+\begin_layout Itemize
+From now on, to save on notation, we will write
+\begin_inset Formula 
+\[
+F(k_{t},z_{t};\lambda)=\mathbb{E}_{t}\left[\begin{array}{c}
+\frac{1}{c(k_{t},z_{t};\lambda)}-\beta\frac{\alpha e^{\rho z_{t}+\lambda\sigma\epsilon_{t+1}}k(k_{t},z_{t};\lambda)^{\alpha-1}}{c(k(k_{t},z_{t};\lambda),\rho z_{t}+\lambda\sigma\epsilon_{t+1};\lambda)}\\
+c(k_{t},z_{t};\lambda)+k(k_{t},z_{t})-e^{z_{t}}k_{t}^{\alpha}
+\end{array}\right]=\left[\begin{array}{c}
+0\\
+0
+\end{array}\right]
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Note that:
+\begin_inset Formula 
+\begin{align*}
+F(k_{t},z_{t};\lambda) & =H(c_{t},c_{t+1},k_{t},k_{t+1},z_{t};\lambda)\\
+ & =H\left(c_{t}(k_{t},z_{t};\lambda),c_{t+1}(k(k_{t},z_{t};\lambda),z_{t+1};\lambda),k_{t},k(k_{t},z_{t};\lambda),z_{t};\lambda\right)
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Denote 
+\begin_inset Formula $H_{i}$
+\end_inset
+
+ as the partial derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to the 
+\begin_inset Formula $i$
+\end_inset
+
+ component and drop the evaluation at the steady state of the functions
+ when we do not need it.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+First-order approximation
+\end_layout
+
+\begin_layout Itemize
+We take derivatives of 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ around 
+\begin_inset Formula $k$
+\end_inset
+
+, 
+\begin_inset Formula $0$
+\end_inset
+
+, and 
+\begin_inset Formula $0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Because 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ must be equal to zero for any possible values of 
+\begin_inset Formula $k_{t}$
+\end_inset
+
+ , 
+\begin_inset Formula $z_{t}$
+\end_inset
+
+ , and 
+\begin_inset Formula $λ$
+\end_inset
+
+, the derivatives of any order of 
+\begin_inset Formula $F$
+\end_inset
+
+ must also be zero.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Suppose we have a function 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+, which defines 
+\begin_inset Formula $d$
+\end_inset
+
+ implicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+.
+ The implicit function theorem states that if 
+\begin_inset Formula $H$
+\end_inset
+
+ is continuously differentiable and the derivative of 
+\begin_inset Formula $H$
+\end_inset
+
+ with respect to 
+\begin_inset Formula $d$
+\end_inset
+
+ is nonzero at a particular point (say, 
+\begin_inset Formula $d_{0},x_{0},\theta_{0}$
+\end_inset
+
+), then in some neighborhood of 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+, there exists a function 
+\begin_inset Formula $d=f(x,\theta)$
+\end_inset
+
+ that satisfies 
+\begin_inset Formula $H(d,x,\theta)=0$
+\end_inset
+
+.
+ In other words, we can express 
+\begin_inset Formula $d$
+\end_inset
+
+ explicitly as a function of 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\theta$
+\end_inset
+
+ near the point 
+\begin_inset Formula $(x_{0},\theta_{0})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Furthermore, the function 
+\begin_inset Formula $H(d(x,\theta))$
+\end_inset
+
+ = 0 is equal to zero for all values of 
+\begin_inset Formula $x,\theta$
+\end_inset
+
+, then it is a constant function (equal to zero).
+ The derivative of a constant function is zero, since the rate of change
+ is zero: 
+\begin_inset Formula $H_{x}=H_{\theta}=0$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Hence:
+\begin_inset Formula 
+\begin{align*}
+F_{k}(k,0;0) & =H_{1}c_{k}+H_{2}c_{k}k_{k}+H_{3}+H_{4}k_{k}=0\\
+F_{z}(k,0;0) & =H_{1}c_{z}+H_{2}\left(c_{k}k_{z}+c_{z}\rho\right)+H_{4}k_{z}+H_{5}=0\\
+F_{\lambda}(k,0;0) & =H_{1}c_{\lambda}+H_{2}\left(c_{k}k_{\lambda}+c_{\lambda}\right)+H_{4}k_{\lambda}+H_{6}=0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+First-order approximation
+\end_layout
+
+\begin_layout Itemize
+We need to find six unknowns: 
+\begin_inset Formula 
+\[
+c_{k},c_{z},c_{\lambda},k_{k},k_{z},k_{\lambda}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Note that 
+\begin_inset Formula 
+\[
+F_{\lambda}(k,0;0)=H_{1}c_{\lambda}+H_{2}\left(c_{k}k_{\lambda}+c_{\lambda}\right)+H_{4}k_{\lambda}+H_{6}=0
+\]
+
+\end_inset
+
+is a linear and homogeneous system in 
+\begin_inset Formula $c_{λ}$
+\end_inset
+
+ and 
+\begin_inset Formula $k_{λ}$
+\end_inset
+
+.
+ Hence 
+\begin_inset Formula 
+\[
+c_{\lambda}=k_{\lambda}=0
+\]
+
+\end_inset
+
+and we have four unknowns and four equations.
+\end_layout
+
+\begin_layout Itemize
+This means that the system is certainty equivalent: no precautionary behavior.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Second-order approximation
+\end_layout
+
+\begin_layout Itemize
+We take second-order derivatives of 
+\begin_inset Formula $F(k_{t},z_{t};λ)$
+\end_inset
+
+ around 
+\begin_inset Formula $\left(k,0,0\right)$
+\end_inset
+
+:
+\begin_inset Formula 
+\begin{align*}
+F_{kk}(k,0;0) & =0\\
+F_{kz}(k,0;0) & =0\\
+F_{k\lambda}(k,0;0) & =0\\
+F_{zz}(k,0;0) & =0\\
+F_{z\lambda}(k,0;0) & =0\\
+F_{\lambda\lambda}(k,0;0) & =0
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+We substitute the coefficients that we already know.
+ A linear system of 12 equations on 12 unknowns.
+\end_layout
+
+\begin_layout Itemize
+We have the term 
+\begin_inset Formula $\frac{1}{2}c_{\lambda\lambda}(k,0,0)$
+\end_inset
+
+, which captures precautionary behavior.
+\end_layout
+
+\begin_layout Itemize
+We can continue the iteration for as long as we want.
+ And the procedure is recursive!
+\end_layout
+
+\end_deeper
+\end_body
+\end_document

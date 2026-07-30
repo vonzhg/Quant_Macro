@@ -1,0 +1,2070 @@
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{ae,aecompl}
+\usepackage{amssymb,amsmath,amstext}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% --------------------------------------------------
+% Listings: Python syntax highlighting
+% --------------------------------------------------
+\definecolor{codegray}{RGB}{230,230,230}
+\definecolor{codeblue}{RGB}{0,0,160}
+\definecolor{codegreen}{RGB}{0,120,0}
+\definecolor{codered}{RGB}{160,0,0}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codered},
+    frame=single,
+    framerule=0.3pt,
+    rulecolor=\color{codegray},
+    backgroundcolor=\color{codegray!15},
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+% --------------------------------------------------
+% Beamer theme & colors
+% --------------------------------------------------
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+\definecolor{TitleBlue}{RGB}{0,0,200}
+
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamercolor{title}{fg=TitleBlue}
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Footer with slide numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+
+\title{AI \& ML for Quant Macro\\
+Lec. 3-A: Coding with AI}
+\author{Zhigang Feng}
+\date{Spring 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+%===========================================================
+\section{Introduction: The Research Architect Approach}
+%===========================================================
+
+\begin{frame}
+\frametitle{The Core Message}
+
+\textbf{You can implement sophisticated macro models with AI assistance}, even if coding from scratch feels difficult. The key is mastering five foundational areas:
+
+\begin{enumerate}
+    \item \textbf{Economic Theory}: Optimization problems, equilibrium concepts, optimality conditions
+    \item \textbf{Algorithm Design}: Value function iteration, Euler equation methods, policy iteration
+    \item \textbf{Numerical Techniques}: Optimization, interpolation, discretization, simulation
+    \item \textbf{Advanced Methods}: Perturbation, projection methods, and their trade-offs
+    \item \textbf{Code Literacy}: Reading code, understanding what it delivers, spotting issues
+\end{enumerate}
+
+\vspace{0.3cm}
+
+Once these foundations are solid, the actual coding can be \textbf{assisted or outsourced to AI} via tools like Cursor, Claude Code, and Claude Skills. You become the \textbf{research architect}---AI becomes your implementation partner.
+\end{frame}
+
+\begin{frame}
+\frametitle{What's Changing in the AI Era}
+
+AI tools can now write code from descriptions, debug errors, translate math into implementations, and refactor existing code. This shifts where you spend your time:
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Traditional Approach}
+\begin{itemize}
+    \item Write every line yourself
+    \item Debug syntax errors manually
+    \item Hours on implementation details
+    \item Bottleneck: \textit{coding skill}
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Research Architect}
+\begin{itemize}
+    \item Design algorithms precisely
+    \item Direct AI implementation
+    \item Validate economic correctness
+    \item Bottleneck: \textit{understanding}
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+
+Your comparative advantage lies in knowing \textit{what question you want to answer}. AI can write code and check whether it is correct, but only you know what problem you're trying to solve and whether the answer makes economic sense.
+\end{frame}
+
+%===========================================================
+\section{The Five Pillars of Knowledge}
+%===========================================================
+
+\begin{frame}
+\frametitle{Pillar 1: Economic Theory}
+
+You must be able to \textbf{formulate the economic problem} precisely:
+
+\vspace{0.3cm}
+
+\textbf{Household optimization:}
+\begin{itemize}
+    \item Write the objective: $\max \mathbb{E}_0 \sum_{t=0}^\infty \beta^t u(c_t, n_t)$
+    \item Specify constraints: budget, borrowing limits, information structure
+    \item Derive optimality conditions: Euler equations, transversality
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Equilibrium concepts:}
+\begin{itemize}
+    \item Define competitive equilibrium: optimality + market clearing
+    \item Understand recursive competitive equilibrium formulation
+    \item Know when to use partial vs.\ general equilibrium
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why this matters:} Without a precisely formulated problem, no amount of AI coding skill will produce useful results. You must specify the problem; AI helps solve it.
+\end{frame}
+
+\begin{frame}
+\frametitle{Pillar 2: Algorithm Design}
+
+You must know \textbf{how to translate theory into computation}:
+
+\vspace{0.3cm}
+
+\textbf{Dynamic programming approach:}
+\begin{itemize}
+    \item Bellman equation formulation: $V(s) = \max_a \{u(s,a) + \beta \mathbb{E}[V(s')]\}$
+    \item Value function iteration: iterate $T(V) \to V^*$ until convergence
+    \item Policy function iteration: faster convergence, more complex per step
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Euler equation methods:}
+\begin{itemize}
+    \item Time iteration on Euler equations directly
+    \item Endogenous grid method (EGM): invert Euler equation for speed
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Note:} These are foundational examples to get you started. In practice, you'll learn many more methods (parameterized expectations, monotone operators, etc.). The key is understanding enough to choose appropriately and communicate effectively with AI.
+\end{frame}
+
+\begin{frame}
+\frametitle{Pillar 3: Numerical Techniques}
+
+You must understand \textbf{how computation works} and potential pitfalls:
+
+\vspace{0.3cm}
+
+\textbf{Core techniques:}
+\begin{itemize}
+    \item \textbf{Optimization}: Grid search, Newton methods, choice of solver for FOCs
+    \item \textbf{Interpolation}: Linear, cubic spline, Chebyshev---accuracy vs.\ speed trade-offs
+    \item \textbf{Discretization}: Tauchen, Rouwenhorst for AR(1) processes; grid design
+    \item \textbf{Simulation}: Monte Carlo for moments, ergodic distribution computation
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Common issues you must recognize:}
+\begin{itemize}
+    \item Occasionally binding constraints (borrowing limits, irreversibility)
+    \item Curse of dimensionality in high-dimensional state spaces
+    \item Interpolation errors near kinks in policy functions
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why this matters:} When AI-generated code produces wrong results, you diagnose whether it's a grid problem, interpolation error, or algorithm bug.
+\end{frame}
+
+\begin{frame}
+\frametitle{Pillar 4: Advanced Numerical Methods}
+
+For larger or more complex models, you need \textbf{advanced solution techniques}:
+
+\vspace{0.3cm}
+
+\textbf{Perturbation methods:}
+\begin{itemize}
+    \item Linear approximation around steady state (1st order)
+    \item Higher-order for welfare, risk premia (2nd, 3rd order)
+    \item Fast but local---accuracy degrades far from steady state
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Projection methods:}
+\begin{itemize}
+    \item Global approximation using basis functions (Chebyshev, finite elements)
+    \item Handles nonlinearities and occasionally binding constraints
+    \item Computationally intensive, requires careful convergence checks
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Note:} Again, these are illustrative. You should develop familiarity with multiple methods. Understanding trade-offs (speed vs.\ accuracy, local vs.\ global) lets you choose wisely and guide AI implementation.
+\end{frame}
+
+\begin{frame}
+\frametitle{Pillar 5: Code Literacy}
+
+You must be able to \textbf{read and understand code}, even if you don't write it from scratch:
+
+\vspace{0.3cm}
+
+\textbf{What code literacy means:}
+\begin{itemize}
+    \item Read a VFI loop and verify it matches your algorithm design
+    \item Identify where the Bellman equation is evaluated, how expectations are computed
+    \item Spot potential issues: wrong indexing, missing constraints, numerical instability
+    \item Understand data structures: arrays, grids, interpolation objects
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Language familiarity (Python focus):}
+\begin{itemize}
+    \item NumPy arrays and vectorized operations
+    \item Control flow: loops, conditionals, function definitions
+    \item Common libraries: SciPy (optimization, interpolation), Numba (speed)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Why this matters:} AI writes code; you verify it implements what you designed. Without code literacy, you cannot validate AI output or diagnose problems.
+\end{frame}
+
+\begin{frame}
+\frametitle{From Foundations to AI-Assisted Coding}
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{You Provide (Foundations)} & \textbf{AI Provides (Implementation)} \\ \hline
+Research question and model & Syntactically correct code \\ \hline
+Algorithm choice and design & Translation to Python/Julia/etc. \\ \hline
+Numerical method selection & Optimization, interpolation routines \\ \hline
+Convergence/accuracy criteria & Diagnostic outputs and plots \\ \hline
+Economic interpretation of results & Debugging and refactoring \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+Once you master the five pillars, you can effectively direct AI to handle implementation. The division of labor is clear: \textbf{you are the architect}, AI is the builder. You design the structure and inspect the construction; AI handles the bricks and mortar.
+\end{frame}
+
+%===========================================================
+\section{AI Tools for Implementation}
+%===========================================================
+
+\begin{frame}
+\frametitle{AI Tools: Overview}
+
+With foundations in place, you can leverage AI tools for implementation:
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{3.5cm}|p{5cm}|}
+\hline
+\textbf{Type} & \textbf{Examples} & \textbf{Best For} \\ \hline
+Chatbox & Claude, ChatGPT & Algorithm design, theory questions, debugging with full context \\ \hline
+IDE-Integrated & Cursor, Copilot & Real-time coding assistance, inline suggestions, file-aware edits \\ \hline
+Autonomous Agent & Claude Code, Aider & Multi-file projects, large refactoring, autonomous iteration \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{Recommended workflow:} Use Claude chatbox for algorithm design and deep debugging. Use Cursor for day-to-day implementation. Use Claude Code for larger autonomous tasks like converting legacy codebases.
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool 1: Claude Chatbox (Design and Reasoning)}
+
+Claude's chatbox interface excels at algorithm design and deep reasoning:
+
+\vspace{0.3cm}
+
+\textbf{Strengths:}
+\begin{itemize}
+    \item Large context window---can process papers, code, and detailed specifications together
+    \item Strong mathematical and economic reasoning
+    \item Can discuss trade-offs: ``Should I use VFI or EGM for this problem?''
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Best uses:}
+\begin{itemize}
+    \item \textbf{Algorithm design}: ``Design a VFI algorithm for Aiyagari with these features...''
+    \item \textbf{Paper implementation}: Upload PDF, ask ``Explain and implement Section 3's algorithm''
+    \item \textbf{Debugging}: Provide code + error + economic context for diagnosis
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Note:} AI capabilities evolve rapidly. Context window sizes, reasoning abilities, and tool integration improve frequently. The principle remains: use chatbox for design-level thinking.
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool 2: Cursor (IDE Integration)}
+
+Cursor integrates AI directly into VS Code, providing real-time assistance as you implement:
+
+\vspace{0.3cm}
+
+\textbf{Key features:}
+\begin{itemize}
+    \item \textbf{Inline completion} (Tab): AI suggests code as you type based on context
+    \item \textbf{Chat} (Cmd/Ctrl+L): Ask questions with full file context---``Why is this loop slow?''
+    \item \textbf{Composer} (Cmd/Ctrl+I): Describe changes in natural language, AI edits multiple files
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Typical workflow:}
+\begin{enumerate}
+    \item Design your algorithm in Claude chatbox (get the logic right)
+    \item Open Cursor, describe the algorithm, let AI generate initial code
+    \item Use inline completion to fill in details; use Chat to debug
+    \item Run code, validate results, iterate
+\end{enumerate}
+
+\vspace{0.2cm}
+
+\textbf{Best practice:} Always provide economic context, not just code snippets.
+\end{frame}
+
+\begin{frame}
+\frametitle{Tool 3: Claude Code (Autonomous Agent)}
+
+Claude Code is a terminal-based agent that works autonomously on larger tasks:
+
+\vspace{0.3cm}
+
+\textbf{What it does:}
+\begin{itemize}
+    \item Reads and writes multiple files across your project
+    \item Runs code, observes errors, debugs and fixes autonomously
+    \item Continues iterating until the task is complete (or asks for guidance)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Best uses:}
+\begin{itemize}
+    \item Converting a MATLAB codebase to Python
+    \item Implementing a complete algorithm from a paper description
+    \item Large-scale refactoring (e.g., restructuring a project)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Key difference from Cursor:} Cursor assists your coding in real-time; Claude Code works autonomously while you supervise. You provide the specification and validation criteria; it handles the implementation loop.
+\end{frame}
+
+%===========================================================
+\section{The Iterative Development Workflow}
+%===========================================================
+
+\begin{frame}
+\frametitle{The Iterative Workflow: Core Principle}
+
+Regardless of which AI tool you use, follow this systematic approach:
+
+\vspace{0.3cm}
+
+\begin{center}
+\large
+\textbf{Design Algorithm $\rightarrow$ Implement Code $\rightarrow$ Validate $\rightarrow$ Extend $\rightarrow$ Repeat}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{Key distinction:} Separate \textbf{algorithm design} from \textbf{code implementation}.
+\begin{itemize}
+    \item First, design the algorithm on paper or in discussion with AI (state space, Bellman equation, solution method, convergence criterion)
+    \item Then, implement the designed algorithm in code
+    \item These are different activities requiring different thinking
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Start simple:} Begin with the simplest model version that has an analytical benchmark. Validate thoroughly. Add features one at a time, validating at each step. This catches bugs early and builds confidence incrementally.
+\end{frame}
+
+\begin{frame}
+\frametitle{The Five-Step Workflow}
+
+\textbf{Step 1: Design Algorithm} (before any coding)
+\begin{itemize}
+    \item Specify state space, Bellman equation, solution method, convergence criterion
+    \item \textbf{Check extensibility}: ``Can this design accommodate the next feature?''
+\end{itemize}
+
+\textbf{Step 2: Implement Code}
+\begin{itemize}
+    \item Translate algorithm to code; include diagnostics (convergence plots, Euler residuals)
+\end{itemize}
+
+\textbf{Step 3: Validate Thoroughly}
+\begin{itemize}
+    \item Technical: convergence, no NaN, grid adequacy
+    \item Economic: sensible results, correct comparative statics, limiting cases
+\end{itemize}
+
+\textbf{Step 4: Extend Algorithm Design}
+\begin{itemize}
+    \item Add \textit{one} feature; update algorithm design \textit{before} coding
+\end{itemize}
+
+\textbf{Step 5: Repeat}
+\begin{itemize}
+    \item Each validated version becomes the foundation for the next
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why This Workflow Works}
+
+\textbf{1. Separating design from implementation catches conceptual errors early}
+
+Algorithm bugs are cheaper to fix on paper than in code. Design first, then implement.
+
+\vspace{0.3cm}
+
+\textbf{2. Clear attribution of bugs}
+
+Adding one feature at a time means you know exactly what caused any new issue.
+
+\vspace{0.3cm}
+
+\textbf{3. AI succeeds with structured, well-specified instructions}
+
+Good communication makes good collaboration. When you provide clear algorithm specifications with precise inputs, outputs, and success criteria, AI delivers better results. Vague requests produce vague code.
+
+\vspace{0.3cm}
+
+\textbf{4. Analytical benchmarks catch errors early}
+
+The simplest version often has closed-form solutions. Validating against these catches fundamental errors before complexity obscures them.
+\end{frame}
+
+%===========================================================
+\section{Example: RBC Model}
+%===========================================================
+
+\begin{frame}
+\frametitle{Example 1: RBC Model}
+
+\textbf{Goal:} Implement a stochastic RBC model with variable labor supply.
+
+\vspace{0.3cm}
+
+\textbf{Don't start with the full model!} Instead, build incrementally:
+
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Version} & \textbf{Features} & \textbf{Benchmark} \\ \hline
+0 & Deterministic, fixed labor & Closed-form steady state \\ \hline
+1 & Add stochastic productivity & Limiting case = Version 0 \\ \hline
+2 & Add variable labor supply & Limiting case = Version 1 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{Version 0 specifics:} Log utility, Cobb-Douglas production, VFI solution. Steady state is $k^* = \left(\frac{\alpha\beta}{1-\beta(1-\delta)}\right)^{\frac{1}{1-\alpha}}$. We use VFI even for the deterministic case because the algorithm structure extends naturally to the stochastic version.
+\end{frame}
+
+\begin{frame}
+\frametitle{RBC: Design Algorithm First}
+
+\textbf{Step 1: Design algorithm} (before any coding)
+
+\vspace{0.2cm}
+
+Your prompt to AI: ``Design a VFI algorithm for deterministic RBC with: (1) Production $Y = K^\alpha$, depreciation $\delta$; (2) Bellman equation $V(k) = \max_{k'} \log(K^\alpha + (1-\delta)K - k') + \beta V(k')$; (3) Grid search over $k'$.''
+
+\vspace{0.3cm}
+
+\textbf{Before implementing, check extensibility:}
+
+``Can this algorithm design extend to: (a) stochastic productivity with state $(k, A)$? (b) variable labor as additional choice? Show where these would enter the algorithm.''
+
+\vspace{0.3cm}
+
+\textbf{Why?} If the algorithm structure can't accommodate shocks, you'll redesign later. Better to get the design right first. The algorithm should have clear places where you'd add the expectation operator and additional choice variables.
+\end{frame}
+
+\begin{frame}
+\frametitle{RBC: Implement and Validate}
+
+\textbf{Step 2: Implement code with diagnostics}
+
+\vspace{0.2cm}
+
+``Implement this algorithm in Python. Include: (1) Convergence plot: sup norm $|V^{n+1} - V^n|$ vs iteration; (2) Compare numerical $k^*$ to analytical formula; (3) Plot policy $k'(k)$ with 45-degree line; (4) Euler equation residuals.''
+
+\vspace{0.3cm}
+
+\textbf{Step 3: Validate} (your job, not AI's)
+\begin{itemize}
+    \item Does $k'(k)$ cross the 45-degree line at analytical $k^*$?
+    \item Are Euler residuals near machine precision ($< 10^{-8}$)?
+    \item Do comparative statics work? (Higher $\beta$ $\Rightarrow$ higher $k^*$)
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Step 4-5: Extend and repeat}
+
+After Version 0 validates, design the stochastic extension (add AR(1) productivity, Tauchen discretization). Implement. Validate that setting $\sigma=0$ recovers Version 0. Continue to variable labor.
+\end{frame}
+
+%===========================================================
+\section{Example: Aiyagari Model}
+%===========================================================
+
+\begin{frame}
+\frametitle{Example 2: Aiyagari Model (Partial Equilibrium)}
+
+\textbf{Goal:} Solve the household problem in Aiyagari (1994) with idiosyncratic income risk.
+
+\vspace{0.3cm}
+
+\textbf{Model:} Households maximize $\mathbb{E}_0 \sum_{t=0}^\infty \beta^t u(c_t)$ subject to $c + a' = (1+r)a + wz$ and $a' \geq \underline{a}$, where $z$ is idiosyncratic productivity following a Markov process.
+
+\vspace{0.3cm}
+
+\textbf{Incremental build:}
+
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Version} & \textbf{Features} & \textbf{Benchmark} \\ \hline
+0 & Deterministic income ($z=1$) & Three analytical cases \\ \hline
+1 & Stochastic income & Limiting case = Version 0 \\ \hline
+2 & Stationary distribution & Distribution sums to 1 \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+Partial equilibrium: $r$ and $w$ taken as given. General equilibrium comes later.
+\end{frame}
+
+\begin{frame}
+\frametitle{Aiyagari: Version 0 and Extensions}
+
+\textbf{Version 0: Deterministic savings}
+
+Three analytical benchmarks based on $\beta(1+r)$:
+\begin{itemize}
+    \item $\beta(1+r) = 1$: Constant consumption; $a'(a) = a$
+    \item $\beta(1+r) < 1$: Decumulate; $a \to \underline{a}$
+    \item $\beta(1+r) > 1$: Accumulate; $a$ grows
+\end{itemize}
+
+All three cases must match theory before proceeding.
+
+\vspace{0.3cm}
+
+\textbf{Version 1: Add income uncertainty}
+
+Design algorithm with state $(a,z)$, Tauchen discretization. Validate that $\sigma_z = 0$ recovers Version 0. Check precautionary savings: $\mathbb{E}[a]$ exceeds deterministic steady state.
+
+\vspace{0.3cm}
+
+\textbf{Version 2: Stationary distribution}
+
+Compute $\mu(a,z)$ from policy function. Validate: sums to 1, mass at constraint, higher $\sigma_z \Rightarrow$ more inequality.
+\end{frame}
+
+%===========================================================
+\section{Validation Principles}
+%===========================================================
+
+\begin{frame}
+\frametitle{Validation: Your Core Responsibility}
+
+AI writes code. \textbf{You validate economics.} At every iteration:
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Technical Checks}
+\begin{itemize}
+    \item Convergence achieved?
+    \item No NaN/Inf values?
+    \item Policy not hitting grid boundaries?
+    \item Euler residuals small?
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Economic Checks}
+\begin{itemize}
+    \item Results economically sensible?
+    \item Comparative statics correct?
+    \item Limiting cases recover benchmarks?
+    \item Matches analytical solutions?
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.5cm}
+
+\textbf{Debugging with AI:} Provide full context (code + error + expected behavior + economic intuition). AI suggests diagnostics; you run them and report back. AI catches indexing errors and numerical issues; you catch economic nonsense.
+\end{frame}
+
+%===========================================================
+\section{Claude Code: Encoding Your Workflow}
+%===========================================================
+
+\begin{frame}
+\frametitle{The Evolution of Coding Assistance}
+
+\textbf{Two decades ago (C++/Fortran):}
+\begin{itemize}
+    \item Write functions yourself: interpolation, optimization, rootfinding
+    \item Debug low-level issues (integer division: $1/3 = 0$, not $0.333$)
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{A few years ago (Python/Julia):}
+\begin{itemize}
+    \item Call library functions: \texttt{scipy.optimize}, \texttt{numpy.interp}
+    \item Focus on algorithm logic, not implementation details
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Recently (AI chatbox, Cursor):}
+\begin{itemize}
+    \item Describe the algorithm; AI writes the code that calls the libraries
+    \item You validate results; AI debugs and iterates
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Now (Claude Code with skills, agents, and rules):}
+\begin{itemize}
+    \item Encode your \textit{entire methodology} once---AI follows it every time
+    \item Specialized agents review, test, and fix autonomously
+    \item Quality gates enforce standards before code ships
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Two Platforms for Encoding Workflows}
+
+Claude offers two systems for persisting your workflow instructions:
+
+\vspace{0.3cm}
+
+\begin{center}
+\small
+\begin{tabular}{|p{2.5cm}|p{4.2cm}|p{4.2cm}|}
+\hline
+& \textbf{Claude.ai Projects} & \textbf{Claude Code} \\ \hline
+\textbf{Interface} & Web browser & Terminal (CLI) \\ \hline
+\textbf{Instructions} & Project knowledge base & \texttt{CLAUDE.md} + \texttt{.claude/} folder \\ \hline
+\textbf{Invocation} & Always loaded in project & Skills: \texttt{/command}; Rules: auto-loaded \\ \hline
+\textbf{Code execution} & No & Yes (bash, scripts, compilers) \\ \hline
+\textbf{Multi-agent} & No & Yes (parallel subagents) \\ \hline
+\textbf{Best for} & Design, reasoning, analysis & Implementation, testing, workflows \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+We focus on \textbf{Claude Code}---the system that can run your code, spawn specialized reviewers, and iterate autonomously.
+\end{frame}
+
+\begin{frame}
+\frametitle{The Conceptual Map: Claude Code vs.\ Python}
+
+Every Claude Code component maps to a familiar programming concept:
+
+\vspace{0.2cm}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Python} & \textbf{Claude Code} & \textbf{Location} \\ \hline
+Functions & \textbf{Skills} (slash commands) & \texttt{.claude/skills/} \\ \hline
+Classes & \textbf{Agents} (specialized workers) & \texttt{.claude/agents/} \\ \hline
+Subprocess / thread & \textbf{Subagents} (delegated tasks) & Spawned at runtime \\ \hline
+Config files (\texttt{.yaml}) & \textbf{Rules} (auto-loaded standards) & \texttt{.claude/rules/} \\ \hline
+\texttt{main()} & \textbf{Orchestrator} & Rule: \texttt{orchestrator-protocol.md} \\ \hline
+Database / state & \textbf{Memory} & \texttt{CLAUDE.md}, \texttt{MEMORY.md} \\ \hline
+Log files & \textbf{Session logs} & \texttt{quality\_reports/} \\ \hline
+\texttt{while} / \texttt{if} & \textbf{Natural language control flow} & Skill and agent definitions \\ \hline
+\texttt{assert} / tests & \textbf{Quality gates} (80/90/95) & Rule: \texttt{orchestrator-protocol.md} \\ \hline
+Decorators & \textbf{Hooks} (event triggers) & \texttt{settings.json} \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+\textbf{Key insight:} You are writing a ``program'' in natural language. The same design principles apply: modularity, separation of concerns, reusability.
+\end{frame}
+
+\begin{frame}
+\frametitle{The Workflow at a Glance}
+
+\begin{center}
+\small
+\[
+\text{You}
+\rightarrow \text{Instruction}
+\rightarrow \text{Rules + Orchestrator}
+\rightarrow \text{Skill Workflow}
+\rightarrow \text{Agents/Subagents}
+\rightarrow \text{Output}
+\]
+\end{center}
+
+\vspace{0.2cm}
+
+\textbf{Two entry points:}
+\begin{itemize}
+    \item \textbf{Slash command} (\texttt{/solve-model ...}): directly selects that skill.
+    \item \textbf{Plain English}: Claude plans under active rules, then executes directly or chooses a skill.
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Direction of control:} Rules $\to$ skill/workflow $\to$ agents. Agents do \textbf{not} choose skills.
+
+\vspace{0.1cm}
+
+\textbf{Python analogy:} Like \texttt{controller(input) -> workflow() -> workers() -> result}.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{What a Project Looks Like}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+my-macro-project/
++-- CLAUDE.md                    # Project brain (read every session)
++-- MEMORY.md                    # Corrections: [LEARN:tag] entries
++-- .claude/
+|   +-- settings.json            # Permissions for Python, git, etc.
+|   +-- skills/                  # Workflows you invoke (/command)
+|   |   +-- solve-model/         #   /solve-model aiyagari v0
+|   |   |   +-- SKILL.md         #   Workflow: design -> implement -> validate
+|   |   |   +-- references/      #   Algorithm specs and benchmarks
+|   |   |       +-- rbc-guide.md
+|   |   |       +-- aiyagari-guide.md
+|   |   +-- validate/            #   /validate aiyagari v1
+|   |       +-- SKILL.md
+|   +-- agents/                  # Specialized reviewers
+|   |   +-- code-reviewer.md     #   Code quality, vectorization
+|   |   +-- domain-reviewer.md   #   Economic correctness
+|   |   +-- verifier.md          #   Runs code, checks output
+|   +-- rules/                   # Standards (always active)
+|       +-- plan-first-workflow.md
+|       +-- orchestrator-protocol.md
+|       +-- iterative-workflow.md
+|       +-- verification-protocol.md
+|       +-- code-conventions.md
++-- scripts/                     # Python code (aiyagari_v0.py, ...)
++-- output/                      # Figures, tables, results
++-- quality_reports/plans/        # Plans and session logs
+\end{lstlisting}
+
+\normalfont
+Compare: \texttt{skills/} $\approx$ function library, \texttt{agents/} $\approx$ class definitions, \texttt{rules/} $\approx$ config files, \texttt{CLAUDE.md} $\approx$ environment variables.
+\end{frame}
+
+\begin{frame}
+\frametitle{Skills = Callable Workflows (The Orchestrator)}
+
+A \textbf{skill} is a multi-step workflow invoked by name. It is the component that ties everything together:
+
+\vspace{0.3cm}
+
+\begin{columns}
+\begin{column}{0.45\textwidth}
+\textbf{Python function:}
+\begin{itemize}
+    \item Defined once, called by name
+    \item Takes arguments
+    \item Executes a defined sequence
+    \item Calls other functions / classes
+\end{itemize}
+\end{column}
+
+\begin{column}{0.45\textwidth}
+\textbf{Claude Code skill:}
+\begin{itemize}
+    \item Defined in \texttt{SKILL.md}
+    \item Invoked: \texttt{/skillname arg}
+    \item Follows step-by-step instructions
+    \item References agent files by name
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.3cm}
+
+\textbf{A skill's steps reference agents:}
+\begin{itemize}
+    \item Step 3: ``Run the verifier agent'' $\to$ Claude reads \texttt{verifier.md}, follows its checklist
+    \item Step 4: ``Run code-reviewer and domain-reviewer'' $\to$ Claude reads both, runs them (possibly in parallel as subagents)
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Control is one-way:} skills call agents; agent files never choose which skill runs.
+
+\vspace{0.1cm}
+
+\textbf{Skills are the glue.} Rules constrain behavior; agents define roles; \textit{skills} sequence them into a workflow.
+\end{frame}
+
+\begin{frame}
+\frametitle{Agents = Role Descriptions (Not a Dispatch System)}
+
+An \textbf{agent file} is a markdown document that describes a specialized role---its checklist, review criteria, and report format. Claude Code does \textbf{not} have a native agent dispatcher. Agents run only when a skill (or an always-on rule like the orchestrator) references them. What actually happens:
+
+\vspace{0.3cm}
+
+\begin{enumerate}
+    \item A \textbf{skill/rule} says: ``spawn the code-reviewer agent''
+    \item Claude \textbf{reads} \texttt{.claude/agents/code-reviewer.md}
+    \item Claude either:
+    \begin{itemize}
+        \item[(a)] \textbf{Adopts the role itself}---follows the checklist in the current conversation, or
+        \item[(b)] \textbf{Launches a subagent} via the Task tool---a separate Claude instance that receives the agent file as its prompt
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Why separate files?} A single prompt checking vectorization, equilibrium conditions, and convergence does a mediocre job at everything. Separate agent files let Claude focus on one dimension at a time.
+
+\vspace{0.2cm}
+
+\textbf{Subagent = child process.} Option (b) runs in its own context window. Multiple subagents can run \textbf{in parallel}, like Python's \texttt{multiprocessing}. The result is returned to the main conversation.
+
+\vspace{0.15cm}
+
+\textbf{No reverse routing:} agent files do not decide the skill; they only execute their assigned role.
+\end{frame}
+
+\begin{frame}
+\frametitle{Rules = Always-On Guardrails}
+
+\textbf{Rules} are the only component that requires zero user action:
+\begin{itemize}
+    \item Every \texttt{.md} file in \texttt{.claude/rules/} is loaded at session start
+    \item Claude obeys them throughout the entire session---you never invoke them
+    \item They constrain \textit{all} work: skill-invoked, plain English, or ad-hoc editing
+\end{itemize}
+
+\vspace{0.15cm}
+
+\textbf{Memory} = persistent state across sessions:
+\begin{itemize}
+    \item \texttt{CLAUDE.md}: project context, conventions, folder structure (read every session)
+    \item \texttt{MEMORY.md}: corrections from past sessions (\texttt{[LEARN:tag]} format)
+    \item Session logs: why decisions were made (not just what changed)
+\end{itemize}
+
+\vspace{0.15cm}
+
+\textbf{Hooks} = event-triggered scripts (like decorators):
+\begin{itemize}
+    \item Fire automatically on events (e.g., after every Claude response)
+    \item Enforce behaviors that must survive long conversations
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Key distinction:} Rules tell Claude how to behave. Memory tells Claude what it knows. Hooks enforce behavior mechanically (shell scripts, not natural language).
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 1 --- You Give an Instruction}
+
+Claude Code starts by reading \texttt{CLAUDE.md} --- your project's ``README for AI'':
+
+\vspace{0.1cm}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+CLAUDE.md tells Claude:
+  - What this project is (AI & ML for Quant Macro)
+  - Available skills: /solve-model, /validate
+  - Available agents: code-reviewer, domain-reviewer, verifier
+  - Rules in .claude/rules/ (auto-loaded every session)
+  - Folder structure, conventions, model versions (v0-v2)
+\end{lstlisting}
+
+\vspace{0.1cm}
+
+Then you give an instruction --- two styles:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+Plain English:  "Implement the Aiyagari model with income risk."
+Invoke a skill: /solve-model aiyagari
+\end{lstlisting}
+
+\vspace{0.1cm}
+
+\begin{itemize}
+    \item \textbf{Plain English:} Claude plans under your rules and may execute directly or select an existing skill.
+    \item \textbf{/solve-model:} Claude follows \textit{that exact} encoded workflow (\texttt{SKILL.md}).
+    \item \textbf{Agent selection:} happens downstream inside the active workflow; agents never select skills.
+    \item \textbf{Either way:} Rules and orchestrator activate automatically
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{Python analogy:} \texttt{CLAUDE.md} $\approx$ \texttt{\_\_init\_\_.py} + \texttt{pyproject.toml}. It bootstraps Claude's understanding before any work begins.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 2a --- Rules Activate}
+
+\textbf{Rules load automatically} from \texttt{.claude/rules/} (NOT from SKILL.md):
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+.claude/rules/                  <- all .md files auto-loaded
+  plan-first-workflow.md        -> "plan before coding"
+  orchestrator-protocol.md      -> "implement-verify-review loop"
+  iterative-workflow.md         -> "start simple, validate, extend"
+  verification-protocol.md      -> "always run code before reporting"
+  code-conventions.md           -> "set.seed(), no hardcoded paths"
+\end{lstlisting}
+
+\vspace{0.2cm}
+
+\textbf{The three layers, in activation order:}
+\begin{enumerate}
+    \item \textbf{Rules} = \texttt{.claude/rules/*.md}. Loaded automatically. Always active. You never invoke them. They constrain \textit{how} Claude behaves.
+    \item \textbf{Skills} = \texttt{.claude/skills/*/SKILL.md}. Invoked by you with \texttt{/command}. They define \textit{what} Claude does.
+    \item \textbf{Agents} = \texttt{.claude/agents/*.md}. Referenced by skills/rules. They define \textit{who} does a sub-task (what role Claude adopts).
+\end{enumerate}
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} Rules $\approx$ config loaded at import time. Skills $\approx$ functions you call. Agents $\approx$ class definitions instantiated by those functions.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 2b --- Planning}
+
+The \texttt{plan-first-workflow.md} rule detects a non-trivial task:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+Claude: "This is non-trivial. Let me plan first."
+
+  Plan:
+    Version 0: Deterministic savings (3 analytical benchmarks)
+    Version 1: Add income risk (Tauchen discretization)
+    Version 2: Stationary distribution
+
+  Saves plan -> quality_reports/plans/2026-02-08_aiyagari.md
+
+Claude: "Here is my plan. Approve?"
+
+You: "Approved."
+\end{lstlisting}
+
+\vspace{0.2cm}
+
+\textbf{Why save the plan to a file?} Claude's conversation window has limited memory. Saving the plan to disk ensures it survives even very long sessions.
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} Planning $\approx$ writing pseudocode before coding. The saved plan file $\approx$ a design document that persists beyond the current REPL session.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 3 --- Orchestrator Loop}
+
+\textbf{The orchestrator} is \texttt{.claude/rules/orchestrator-protocol.md} --- a rule, not a command. It activates automatically after plan approval:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+--- For each version (V0, V1, V2): ---
+
+Step 1: IMPLEMENT  -> writes scripts/aiyagari_v0.py
+Step 2: VERIFY     -> runs code, checks convergence
+Step 3: REVIEW     -> spawns agents (code-reviewer,
+                      domain-reviewer) in parallel
+Step 4: FIX        -> applies agent suggestions
+Step 5: SCORE      -> 85/100 >= 80 threshold? Done.
+
+--- Repeats loop for Version 1, then Version 2 ---
+\end{lstlisting}
+
+\vspace{0.1cm}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 3 --- Orchestrator Loop (cont.)}
+
+\textbf{Where does this logic live?}
+\begin{itemize}
+    \item The loop structure is in \texttt{.claude/rules/orchestrator-protocol.md} (a rule---always active)
+    \item Agent roles are defined in \texttt{.claude/agents/*.md} (inert until referenced)
+    \item The skill provides domain-specific steps that reference agents by name
+\end{itemize}
+
+\vspace{0.1cm}
+
+\textbf{What ``spawns agents'' actually means:} The rule says ``run code-reviewer.'' Claude reads \texttt{code-reviewer.md}, adopts its role (or launches a subagent), follows its checklist, and returns a report. The agent file is a prompt template, not a running process.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Execution: Phase 4 --- Results and Learning}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+Claude: "All 3 versions complete. Score: 88/100.
+  - V0: k* = 3.42 matches analytical formula
+  - V1: precautionary savings confirmed
+  - V2: distribution sums to 1.0
+  Code: scripts/aiyagari_v0.py, v1.py, v2.py"
+
+You: "The comparative statics for beta look wrong."
+
+Claude: [investigates -> grid too coarse near constraint]
+        [fixes grid, re-runs, validates]
+        [saves to MEMORY.md:]
+          [LEARN:aiyagari] Grid needs finer spacing
+          near borrowing constraint for accurate
+          comparative statics.
+\end{lstlisting}
+
+\vspace{0.2cm}
+
+\textbf{Next session:} Claude reads \texttt{MEMORY.md} and never makes the same mistake again.
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} \texttt{MEMORY.md} $\approx$ a persistent database of lessons learned. Each \texttt{[LEARN:tag]} entry is like adding a regression test that prevents future regressions.
+\end{frame}
+
+\begin{frame}
+\frametitle{Your Role: What You Build}
+
+\textbf{You are the architect.} Claude Code is powerful, but it needs your project structure to follow your methodology. Two options:
+
+\vspace{0.15cm}
+
+\begin{columns}
+\begin{column}{0.48\textwidth}
+\textbf{Option 1: Start from a template}
+\begin{itemize}
+    \item Fork an existing workflow project (like the one in this course)
+    \item Modify skills, agents, and rules for your domain
+    \item Add your model-specific reference files
+\end{itemize}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\textbf{Option 2: Build from scratch}
+\begin{itemize}
+    \item Create the \texttt{.claude/} folder structure
+    \item Write skills for your common workflows
+    \item Write agents for your review dimensions
+    \item Write rules for your standards
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.15cm}
+
+\textbf{The key investment:} Writing good skills and rules takes a few hours upfront, but saves you from re-explaining your methodology in every future session. Like writing a library: effort once, reuse forever.
+\end{frame}
+
+\begin{frame}
+\frametitle{Skill File Structure}
+
+A skill lives in \texttt{.claude/skills/[name]/} with a required \texttt{SKILL.md}:
+
+\vspace{0.3cm}
+
+\begin{center}
+\ttfamily
+\begin{tabular}{l}
+.claude/skills/solve-model/ \\
+\quad $\vdash$ SKILL.md \quad\quad\quad\quad\quad\; (required: workflow steps) \\
+\quad $\llcorner$ references/ \quad\quad\quad\quad\; (optional: detailed guides) \\
+\quad\quad\quad $\vdash$ rbc-guide.md \quad\; (RBC algorithm details) \\
+\quad\quad\quad $\llcorner$ aiyagari-guide.md \; (Aiyagari details) \\
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\normalfont
+\textbf{SKILL.md} has two parts:
+\begin{enumerate}
+    \item \textbf{YAML frontmatter}: Name and description (determines when skill triggers)
+    \item \textbf{Markdown body}: Workflow instructions, validation criteria, prompting patterns
+\end{enumerate}
+
+\vspace{0.2cm}
+
+Reference files contain detailed model-specific algorithms. Claude loads them only when needed, keeping context efficient.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Agent File Structure}
+
+An agent is a \textbf{single \texttt{.md} file} in \texttt{.claude/agents/}---a role description, not executable code:
+
+\vspace{0.2cm}
+
+\begin{center}
+\ttfamily
+\begin{tabular}{l}
+.claude/agents/ \\
+\quad $\vdash$ code-reviewer.md \;\;\;\; (vectorization, stability, style) \\
+\quad $\vdash$ domain-reviewer.md \; (equations, equilibrium, intuition) \\
+\quad $\llcorner$ verifier.md \quad\quad\quad\quad\; (runs code, checks convergence) \\
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+\normalfont
+Each file specifies:
+\begin{itemize}
+    \item \textbf{What} it reviews (code quality? domain correctness? convergence?)
+    \item \textbf{How} it reports (severity levels, structured format)
+    \item \textbf{Permissions} (reviewers are read-only; verifier can execute code)
+\end{itemize}
+
+\vspace{0.2cm}
+
+\textbf{These files are inert until referenced.} They sit in the folder doing nothing. When a skill step says ``spawn the code-reviewer,'' Claude reads the file, adopts its role, and follows its checklist.
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} Agent file $\approx$ class definition. Not instantiated until called. Multiple agents can be instantiated in parallel from the same file.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Rule File Structure}
+
+A rule is a \textbf{single \texttt{.md} file} in \texttt{.claude/rules/}:
+
+\vspace{0.2cm}
+
+\begin{center}
+\ttfamily
+\begin{tabular}{l}
+.claude/rules/ \\
+\quad $\vdash$ plan-first-workflow.md \;\;\; (plan before coding) \\
+\quad $\vdash$ orchestrator-protocol.md \; (implement-verify-review loop) \\
+\quad $\vdash$ iterative-workflow.md \;\;\;\; (start simple, extend) \\
+\quad $\vdash$ verification-protocol.md \; (always test before reporting) \\
+\quad $\llcorner$ code-conventions.md \;\;\;\;\;\; (set.seed, no hardcoded paths) \\
+\end{tabular}
+\end{center}
+
+\vspace{0.2cm}
+
+\normalfont
+Rules are \textbf{always active}. You never invoke them. Claude reads every rule file at the start of every session and obeys them throughout.
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} Rules $\approx$ \texttt{pyproject.toml} + linter configs. They constrain all code without being called explicitly.
+\end{frame}
+
+\begin{frame}
+\frametitle{How Skills, Agents, and Rules Connect}
+
+\begin{center}
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+& \textbf{Rules} & \textbf{Skills} & \textbf{Agents} \\ \hline
+\textbf{Location} & \texttt{.claude/rules/} & \texttt{.claude/skills/} & \texttt{.claude/agents/} \\ \hline
+\textbf{Loaded} & Automatically, always & When you type \texttt{/cmd} & When a skill/rule references them \\ \hline
+\textbf{Purpose} & \textit{How} to behave & \textit{What} to do & \textit{Who} does a sub-task \\ \hline
+\textbf{Mechanism} & Claude obeys & Claude follows steps & Claude reads \& adopts role \\ \hline
+\textbf{Python $\approx$} & Config / linter & Function & Class definition \\ \hline
+\textbf{Example} & ``plan before coding'' & \texttt{/solve-model} & \texttt{code-reviewer.md} \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{The causal chain:}
+\begin{enumerate}
+    \item \textbf{Rules} are loaded at session start---they constrain everything that follows
+    \item You invoke a \textbf{skill} (or give plain English and Claude plans a workflow)
+    \item The active workflow says ``use the code-reviewer agent''---Claude reads the \textbf{agent file} and follows its checklist (or launches a subagent with those instructions)
+\end{enumerate}
+
+\vspace{0.1cm}
+
+Rules are always on. Skills are user-invoked or workflow-selected. Agents are downstream workers referenced by skills/rules.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Tracing the Flow: \texttt{/solve-model aiyagari} (1/2)}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+my-macro-project/
++-- CLAUDE.md                    # 1. Read first: project context
++-- MEMORY.md                    # 2. Read: past corrections
++-- .claude/
+|   +-- rules/                   # 3. ALL 5 rule files auto-loaded
+|   |   +-- plan-first-workflow.md
+|   |   +-- orchestrator-protocol.md
+|   |   +-- iterative-workflow.md
+|   |   +-- verification-protocol.md
+|   |   +-- code-conventions.md
+|   +-- skills/
+|   |   +-- solve-model/
+|   |       +-- SKILL.md         # 4. Read: you typed /solve-model
+|   |       +-- references/
+|   |           +-- aiyagari-guide.md  # 5. Read: SKILL.md says "see ref"
+|   +-- agents/
+|       +-- code-reviewer.md     # 6. Spawned later by orchestrator
+|       +-- domain-reviewer.md   # 6. Spawned later by orchestrator
+|       +-- verifier.md          # 6. Runs scripts, checks output
++-- scripts/                     # 7. Code written here
++-- output/                      # 7. Results saved here
++-- quality_reports/plans/        # 8. Plans saved here
+\end{lstlisting}
+
+Numbers show the \textbf{reading order}. Claude reads 1--5 before writing any code; 6--8 happen during the orchestrator loop.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Tracing the Flow: \texttt{/solve-model aiyagari} (2/2)}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+You type: /solve-model aiyagari
+
+Step 1: Read CLAUDE.md             -> knows project, conventions
+Step 2: Read MEMORY.md             -> recalls past corrections
+Step 3: Load .claude/rules/*       -> all constraints active
+Step 4: Read solve-model/SKILL.md  -> gets your workflow steps
+Step 5: SKILL.md says "see references/aiyagari-guide.md"
+        -> reads detailed algorithm specs
+
+--- plan-first-workflow.md rule kicks in ---
+Step 6: Write plan, save to quality_reports/plans/
+Step 7: Ask for approval -> You: "Approved."
+
+--- orchestrator-protocol.md rule activates ---
+Step 8:  IMPLEMENT  -> writes scripts/aiyagari_v0.py
+Step 9:  VERIFY     -> spawns verifier.md agent
+                       (runs script, checks convergence, no NaN)
+Step 10: REVIEW     -> spawns code-reviewer.md agent
+                       spawns domain-reviewer.md agent
+Step 11: FIX        -> applies their suggestions
+Step 12: SCORE      -> Correctness >= 8? Done. Next version.
+\end{lstlisting}
+
+Every step maps to a specific file in the project folder.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inside CLAUDE.md}
+
+\texttt{CLAUDE.md} is Claude's ``README for AI'' --- read at the start of every session:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+# CLAUDE.md --- Aiyagari Model Project
+
+**Project:** AI & ML for Quant Macro
+**Language:** Python (NumPy/SciPy)
+**Philosophy:** Never skip validation between versions.
+
+## Available Skills
+| Command                | What It Does                       |
+| /solve-model aiyagari  | Iterative model-building workflow  |
+| /validate aiyagari v1  | Run benchmarks and convergence     |
+
+## Available Agents
+| Agent           | Mode      | Purpose                      |
+| code-reviewer   | READ-ONLY | Vectorization, stability     |
+| domain-reviewer | READ-ONLY | Equations, equilibrium       |
+| verifier        | EXECUTE   | Runs scripts, checks output  |
+
+## Model Versions
+v0: Deterministic savings  |  v1: Income risk  |  v2: GE
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inside MEMORY.md}
+
+\texttt{MEMORY.md} stores corrections so Claude never repeats the same mistake:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+# MEMORY.md --- Accumulated Learnings
+
+[LEARN:aiyagari-grid] Asset grid should use more points
+  near the borrowing constraint. Triple-exponential
+  spacing with 200 points. Linear grids need 500+.
+
+[LEARN:vfi-howard] Howard improvement cuts VFI iterations
+  by ~80%. After every 25 VFI iterations, run 50 Howard
+  steps. Convergence tolerance: 1e-8 on sup-norm.
+
+[LEARN:notation] Convention: V for value function,
+  c_pol for consumption policy, a_pol for savings policy,
+  Pi for transition matrix, mu for stationary distribution.
+\end{lstlisting}
+
+\vspace{0.2cm}
+
+\textbf{How entries are created:} When you correct Claude (``the grid is too coarse''), Claude saves a \texttt{[LEARN:tag]} entry. Next session, it reads these before starting work.
+
+\vspace{0.2cm}
+
+\textbf{Python analogy:} \texttt{MEMORY.md} $\approx$ a persistent database of regression tests. Each entry prevents a known failure from recurring.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{SKILL.md: Frontmatter and Body}
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+---
+name: Solve Model
+description: Iterative model building -- design, implement,
+  validate, extend
+command: solve-model
+arguments:
+  - name: model    # e.g., aiyagari, rbc
+  - name: version  # v0, v1, v2
+---
+# Solve Model Skill
+
+## Steps
+### 1. Design Algorithm
+Read references/{model}-guide.md. Save plan to quality_reports/.
+
+### 2. Implement with Diagnostics
+Write scripts/{model}_{version}.py. Include convergence,
+benchmarks, figures. Follow rules/code-conventions.md.
+
+### 3. Validate
+Run verifier agent. Run domain-reviewer. Run code-reviewer.
+ALL must pass before proceeding.
+
+### 4. Extend
+Only after validation. Move to next version.
+\end{lstlisting}
+
+Invoked with: \texttt{/solve-model aiyagari v0}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inside a Reference File: \texttt{rbc-guide.md}}
+
+Reference files live inside a skill folder. They contain the detailed algorithm specs that \texttt{SKILL.md} links to:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+# RBC Model -- Algorithm Reference
+
+## Model: u(c) = c^(1-sigma)/(1-sigma), Y = z*K^alpha*L^(1-alpha)
+## Params: sigma=2, alpha=0.36, beta=0.99, delta=0.025
+
+## Version 0: Deterministic Steady State
+- r_ss = 1/beta - 1,  K_ss = (alpha/(r_ss+delta))^(1/(1-alpha))
+- Benchmark: K_ss = 11.812, C_ss = 0.8615
+
+## Version 1: Stochastic TFP
+- log(z') = rho*log(z) + eps, rho=0.95, sigma_z=0.007
+- Tauchen: N_z=7, m=3 std devs. Grid: N_k=200
+- Benchmark: E[K] ~ 11.81, std(Y)/std(z) ~ 1.4
+
+## Version 2: Variable Labor
+- FOC: chi*l^(1/eta) = w*c^(-sigma), eta=1.0
+- Benchmark: E[L] ~ 1.0, labor procyclical
+\end{lstlisting}
+
+Claude loads reference files \textbf{only when needed}. Ask about RBC $\to$ reads rbc-guide.md. Ask about Aiyagari $\to$ reads aiyagari-guide.md. Keeps context efficient.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inside an Agent File: \texttt{code-reviewer.md}}
+
+Agent files live in \texttt{.claude/agents/}. Each defines one specialist:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+---
+name: Code Reviewer
+mode: read-only
+tools: [Read, Glob, Grep]
+---
+# Code Reviewer Agent
+
+You are a code quality reviewer for quantitative macro.
+**You are READ-ONLY. Do not modify any files.**
+
+## Review Checklist
+- Numerical stability (no division by zero, convergence check)
+- Vectorization (NumPy broadcasting, not Python for loops)
+- Reproducibility (np.random.seed(42), no hardcoded paths)
+- Clarity (key equations commented, conventions followed)
+
+## Report Format
+[SEVERITY] Description
+  File: scripts/filename.py, Line: N
+Severities: CRITICAL, HIGH, MEDIUM, LOW
+\end{lstlisting}
+
+\textbf{Python analogy:} An agent file $\approx$ a class definition. The orchestrator creates an instance when it needs that specialist's review.
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Inside a Rule File: \texttt{orchestrator-protocol.md}}
+
+Rule files live in \texttt{.claude/rules/}. They are always active --- never invoked:
+
+\begin{lstlisting}[style=pythonstyle,language={},basicstyle=\ttfamily\scriptsize]
+---
+trigger: after any code implementation
+priority: critical
+---
+# Orchestrator Protocol
+
+Every code change follows: Implement -> Verify -> Review -> Fix
+
+1. IMPLEMENT --- Write/modify code in scripts/
+2. VERIFY    --- Run via verifier agent; check convergence, no NaN
+3. REVIEW    --- Spawn code-reviewer AND domain-reviewer (parallel)
+4. FIX       --- Apply fixes (Critical > High > Medium)
+5. SCORE     --- Correctness >= 8, Code Quality >= 6
+
+Max 3 fix iterations per step. Each loop must show improvement.
+
+## Agent Selection
+| Step    | Agent           | Mode     |
+| Verify  | verifier        | EXECUTE  |
+| Review  | code-reviewer   | READ-ONLY|
+| Review  | domain-reviewer | READ-ONLY|
+\end{lstlisting}
+
+This is the ``\texttt{main()}'' of Claude Code --- the rule that coordinates skills, agents, and quality gates into one autonomous loop.
+\end{frame}
+
+\begin{frame}
+\frametitle{Using Skills: Three Approaches}
+
+\textbf{Approach 1: Claude Code} (most powerful)
+\begin{itemize}
+    \item Place skill in \texttt{.claude/skills/[name]/SKILL.md}
+    \item Invoke: \texttt{/skillname} in the terminal
+    \item Full capabilities: run code, spawn agents, compile, test, iterate
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Approach 2: Claude.ai Projects} (web interface)
+\begin{itemize}
+    \item Create a Project; add workflow files to its knowledge base
+    \item Instructions loaded in every conversation within that Project
+    \item Good for design and reasoning, but cannot execute code
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Approach 3: Paste into conversation}
+\begin{itemize}
+    \item Copy instructions directly into a chat message
+    \item Does not persist---must re-paste each session
+    \item Good for one-off use or testing before formalizing
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Complete Architecture}
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Python} & \textbf{Claude Code} & \textbf{Activation} & \textbf{Role} \\ \hline
+Config / linter & Rules & Auto (session start) & Standards \\ \hline
+Functions & Skills (\texttt{/cmd}) & You invoke & Workflow steps \\ \hline
+Class definitions & Agents (\texttt{.md}) & Skills reference & Role templates \\ \hline
+\texttt{multiprocessing} & Subagents & Skills launch & Parallel execution \\ \hline
+\texttt{main()} & Orchestrator rule & Auto (always on) & Loop coordination \\ \hline
+State / DB & \texttt{CLAUDE.md} & Auto (session start) & Project context \\ \hline
+Logging & Session logs & During execution & Decision history \\ \hline
+\texttt{while}/\texttt{if} & Natural language & In skill/rule text & Control flow \\ \hline
+\texttt{assert} / tests & Quality gates & In orchestrator & Acceptance criteria \\ \hline
+Decorators & Hooks & Event-triggered & Shell enforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\textbf{The activation chain:} Rules + Memory load automatically $\to$ you invoke a skill $\to$ the skill references agents $\to$ agents execute (or are launched as subagents) $\to$ quality gates in the orchestrator rule decide whether to iterate or stop.
+\end{frame}
+
+%===========================================================
+\section{Summary}
+%===========================================================
+
+\begin{frame}
+\frametitle{The Complete Picture}
+
+\textbf{Master the five pillars:}
+\begin{enumerate}
+    \item Economic theory: formulate problems, define equilibria
+    \item Algorithm design: VFI, EGM, policy iteration---and many more
+    \item Numerical techniques: optimization, interpolation, their pitfalls
+    \item Advanced methods: perturbation, projection, trade-offs
+    \item Code literacy: read code, verify it matches your design
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\textbf{Then leverage AI tools:}
+\begin{itemize}
+    \item Claude chatbox for algorithm design and debugging
+    \item Cursor for day-to-day implementation
+    \item Claude Code for autonomous larger tasks
+    \item Claude Skills to encode your methodology for consistent reuse
+\end{itemize}
+
+\vspace{0.3cm}
+
+\textbf{Always follow the workflow:} Design algorithm $\rightarrow$ Implement $\rightarrow$ Validate $\rightarrow$ Extend $\rightarrow$ Repeat.
+\end{frame}
+
+\begin{frame}
+\frametitle{Key Takeaway}
+
+\begin{center}
+\Large
+You don't need to be an expert coder.
+
+\vspace{0.5cm}
+
+You need to understand theory, algorithms, and numerics well enough to \textbf{specify problems clearly}, \textbf{direct AI effectively}, and \textbf{validate results rigorously}.
+\end{center}
+
+\vspace{0.5cm}
+
+AI democratizes implementation. Your unique value is knowing \textit{what} to compute, \textit{why} it matters economically, and \textit{whether} the results are correct. Master the foundations, communicate clearly with AI, and it handles the rest.
+\end{frame}
+
+
+%===========================================================
+% SECTION 9: EXERCISE - AI-ASSISTED DYNAMIC EQUILIBRIUM MODELING
+%===========================================================
+\section{Exercise: AI-Assisted Dynamic Equilibrium Modeling}
+
+\begin{frame}
+\frametitle{Exercise Overview}
+
+\textbf{Goal}: Build a reusable framework for solving and extending dynamic equilibrium models using AI tools.
+
+\begin{itemize}
+    \item \textbf{Starting point}: Lab11A notebook --- Krusell-Smith (1998) solved with Deep Equilibrium Nets (DEQN) in PyTorch.
+    \item \textbf{Workflow} (5 parts):
+    \begin{enumerate}
+        \item \textbf{Document the model} --- formal math in \LaTeX
+        \item \textbf{Document the algorithm} --- pseudo-code for DEQN
+        \item \textbf{Structure the code} --- refactor notebook into modules
+        \item \textbf{Create a Claude Code project} --- skills, agents, rules
+        \item \textbf{Iterate with extensions} --- add features, validate, repeat
+    \end{enumerate}
+    \item This is a \textbf{semester project}, not a homework. AI tools (Claude Code, Cursor) are expected to help you accomplish it.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+% The KS Model
+%-----------------------------------------------------------
+
+\begin{frame}
+\frametitle{The Krusell-Smith (1998) Model --- Overview}
+
+\begin{itemize}
+    \item \textbf{Heterogeneous agents} with incomplete markets and aggregate uncertainty.
+    \item Why it is a benchmark:
+    \begin{itemize}
+        \item Simplest model combining \textbf{idiosyncratic risk} (employment shocks) with \textbf{aggregate risk} (TFP shocks).
+        \item Requires tracking the \textbf{wealth distribution} as a state variable.
+        \item Classic test case for computational methods in macro.
+    \end{itemize}
+    \item The Lab11A notebook solves this model using \textbf{Deep Equilibrium Nets} (DEQN) in PyTorch.
+\end{itemize}
+
+\begin{block}{Your task}
+Understand this model deeply enough to \textbf{document it formally} and then \textbf{extend it}.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Model --- Households}
+
+Households maximize lifetime utility:
+\[
+    \max \; \mathbb{E}_0 \sum_{t=0}^{\infty} \beta^t \, u(c_t), \quad u(c) = \frac{c^{1-\gamma}}{1-\gamma}
+\]
+
+subject to:
+\begin{itemize}
+    \item \textbf{Budget constraint}: $c_t + a_{t+1} = (1+r_t)\, a_t + w_t \, e_t$
+    \item \textbf{Borrowing constraint}: $a_{t+1} \geq \underline{a}$
+    \item \textbf{Idiosyncratic productivity}: $e_t$ follows a Markov chain with transition matrix $\Pi_e$
+\end{itemize}
+
+\medskip
+In the notebook: $\gamma = 1/\texttt{eis} = 2$, $\beta = 0.98$, $\underline{a} = 0$, and $e$ takes 3 values (Rouwenhorst discretization).
+\end{frame}
+
+\begin{frame}
+\frametitle{The Model --- Firms and Equilibrium}
+
+\textbf{Representative firm} with Cobb-Douglas production:
+\[
+    Y_t = Z_t \, K_t^\alpha \, L^{1-\alpha}
+\]
+
+\textbf{Competitive prices}:
+\[
+    r_t = \alpha \, Z_t \left(\frac{K_t}{L}\right)^{\alpha-1} - \delta, \quad
+    w_t = (1-\alpha) \, Z_t \left(\frac{K_t}{L}\right)^{\alpha}
+\]
+
+\textbf{Aggregate TFP shock}: $Z_t$ follows a Markov chain (Tauchen, 5 states, $\rho = 0.9$, $\sigma = 0.007$).
+
+\medskip
+\textbf{Recursive Competitive Equilibrium}: A policy function $a'(a, e, Z, \mu)$, a price system $(r, w)$, and a law of motion for $\mu$ (the wealth distribution) such that:
+\begin{enumerate}
+    \item Households optimize given prices.
+    \item Firms maximize profits.
+    \item Markets clear: $K_{t+1} = \int a'(a, e, Z_t, \mu_t) \, d\mu_t$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part 1 --- Document the Model}
+
+\textbf{Instructions}: Write a standalone \LaTeX{} file that formally describes the model.
+
+\begin{itemize}
+    \item \textbf{Include}:
+    \begin{itemize}
+        \item Model primitives (preferences, technology, shocks)
+        \item Household problem (Bellman equation or sequential formulation)
+        \item Firm problem and competitive prices
+        \item Equilibrium definition (markets, consistency)
+    \end{itemize}
+    \item \textbf{Tip}: Use AI to translate from the notebook's code comments to formal math. Paste the notebook cells into Cursor and ask: \textit{``Write the formal economic model that this code implements.''}
+    \item \textbf{Deliverable}: \texttt{model\_documentation.tex}
+\end{itemize}
+
+\begin{block}{Why document first?}
+Writing the math forces you to understand the model \textbf{before} touching the code. This prevents ``coding by copy-paste'' and makes extensions much easier.
+\end{block}
+\end{frame}
+
+%-----------------------------------------------------------
+% The DEQN Algorithm
+%-----------------------------------------------------------
+
+\begin{frame}
+\frametitle{The DEQN Algorithm --- Overview}
+
+\textbf{Deep Equilibrium Nets} (Azinovic, Gaegauf, Scheidegger, 2022):
+
+\begin{itemize}
+    \item \textbf{Key idea}: A neural network approximates the policy function $\sigma(a, e, Z, K) \to$ savings rate.
+    \item \textbf{Training}: Minimize Euler equation errors across simulated economies.
+    \item \textbf{Three components}:
+    \begin{enumerate}
+        \item \textbf{Initialization} --- use Sequence-Space Jacobian (SSJ) to compute steady state and calibrate grids.
+        \item \textbf{Policy network} --- neural net maps individual + aggregate state to savings decisions.
+        \item \textbf{Cloud simulation} --- $N$ independent copies of the economy evolve in parallel. Each copy $n$ traces out a \emph{sequence}:
+        \[
+            (\mu_{n,0},\, Z_{n,0}) \;\to\; (\mu_{n,1},\, Z_{n,1}) \;\to\; \cdots \;\to\; (\mu_{n,T},\, Z_{n,T})
+        \]
+        advancing one period per training epoch. Aggregate capital $K_{n,t} = \int a\, d\mu_{n,t}$ is computed from the distribution, giving a batch of aggregate states $\{(K_n, Z_n)\}_{n=1}^{N}$ for training.
+    \end{enumerate}
+\end{itemize}
+
+\begin{block}{Why DEQN?}
+It avoids the ``curse of dimensionality'' that plagues grid-based methods. Adding state variables (new shocks, assets) requires only changing the NN input dimension --- no exponential grid explosion.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The DEQN Algorithm --- Initialization and Forward Pass}
+
+\begin{enumerate}
+    \item \textbf{Calibrate \& steady state}: Use SSJ to solve for $K_{ss}$, grids, and the stationary distribution $\mu_{ss}$.
+    \item \textbf{Initialize cloud}: $N$ copies of $\mu_{ss}$, each paired with a random TFP draw $Z_n$. All copies start identical; over training, they diverge as each experiences a different shock history.
+    \item \textbf{Forward pass}: Neural net maps $(a, e, Z, K) \to$ savings rate $\sigma$. Compute savings:
+    \[
+        a' = \underline{a} + \sigma \cdot (\text{coh} - \underline{a})
+    \]
+    \item \textbf{Euler errors}: Sample random agents, compute:
+    \[
+        \varepsilon = 1 - \frac{\beta \, \mathbb{E}\left[(1+r') \, u'(c')\right]}{u'(c)}
+    \]
+\end{enumerate}
+
+Steps 1--2 run once. Steps 3--4 run every training epoch.
+\end{frame}
+
+\begin{frame}
+\frametitle{The DEQN Algorithm --- Training Loop}
+
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{Backpropagate}: Loss $= \mathbb{E}[\varepsilon^2]$. Update NN weights via Adam optimizer.
+    \item \textbf{Transport distribution}: Move $\mu_t \to \mu_{t+1}$ using the policy function (linear interpolation on asset grid + Markov transition for $e$).
+    \item \textbf{Repeat}: Update aggregate capital $K_{t+1} = \int a \, d\mu_{t+1}$, draw next $Z$, go to step 3.
+\end{enumerate}
+
+\medskip
+The loop (steps 3--7) runs for 2000 epochs. The loss should decrease steadily; policy functions should stabilize.
+
+\begin{block}{Key insight}
+The neural network learns by minimizing Euler equation residuals --- the same optimality condition you derived on paper. The cloud advances one period per epoch: after $T$ epochs, each copy has traversed $T$ time periods, generating sequences of distributions $\{\mu_{n,t}\}$ that explore a wide range of aggregate states $(K, Z)$.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Cloud --- Why It Is Needed and How It Connects to Actor-Critic}
+
+\textbf{Why a cloud?} The wealth distribution $\mu$ is a state variable in the KS model (see Lec.~6, slide ``Mapping Macro to RL'': State $= (k, z, \Delta)$). To train the neural network, we need diverse aggregate states $(K, Z)$, but $K = \int a\, d\mu$ depends on $\mu$.
+
+\begin{itemize}
+    \item \textbf{At epoch 0}: All $N$ copies start at $\mu_{ss}$, so $K_n \approx K_{ss}$. Only $Z_n$ varies.
+    \item \textbf{As training progresses}: Each copy's $\mu_{n,t}$ evolves under its own TFP shock sequence, causing the aggregate capitals $\{K_n\}$ to spread out across a realistic range.
+    \item \textbf{Result}: The cloud generates a batch of diverse, economically realistic $(K_n, Z_n)$ pairs --- analogous to a training batch in deep learning.
+\end{itemize}
+
+\begin{block}{Connection to Actor-Critic (Lec.~6)}
+Both DEQN and actor-critic use \emph{simulation} to generate training data. In actor-critic, the $T_{\text{sim}}$-step return simulates a representative agent forward to reduce bias in value estimates (two networks: actor + critic). In DEQN, the cloud simulates $N$ heterogeneous economies forward, using Euler equation residuals as the loss (one network, no critic needed). The cloud solves the intractable distribution transition $\mu' = H(\mu)$ identified in Lec.~6 by simply \emph{simulating} it forward.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part 2 --- Document the Algorithm}
+
+\textbf{Instructions}: Add an algorithm section to your \texttt{model\_documentation.tex}.
+
+\begin{itemize}
+    \item Write each step in \textbf{pseudo-code} (not Python --- language-agnostic).
+    \item Document:
+    \begin{itemize}
+        \item \textbf{Inputs}: calibration parameters, grid sizes, NN architecture.
+        \item \textbf{Outputs}: trained policy network, simulated distribution.
+        \item \textbf{Convergence criterion}: loss $< \epsilon$ or max epochs.
+    \end{itemize}
+    \item \textbf{Map each step to the notebook cell} that implements it:
+    \begin{itemize}
+        \item Step 1 (SSJ) $\to$ Cells 4--5
+        \item Step 2 (Network) $\to$ Cell 7
+        \item Step 3 (Physics) $\to$ Cell 8
+        \item Steps 4--7 (Training loop) $\to$ Cell 10
+    \end{itemize}
+    \item \textbf{Deliverable}: Updated \texttt{model\_documentation.tex} with algorithm section.
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+% Code Structure
+%-----------------------------------------------------------
+
+\begin{frame}
+\frametitle{Part 3 --- Structure the Code}
+
+The notebook is \textbf{monolithic} --- all logic in one file. Restructure into modules:
+
+\medskip
+\begin{tabular}{lp{9cm}}
+\textbf{File} & \textbf{Responsibility} \\
+\hline
+\texttt{config.json} & All parameters: $\beta$, $\alpha$, $\delta$, grid sizes, NN architecture, training hyperparameters \\
+\texttt{model.py} & \texttt{KrusellSmithModel} class: prices, utility, distribution transport \\
+\texttt{network.py} & \texttt{KS\_Network} class: neural net architecture \\
+\texttt{train.py} & Training loop: cloud simulation, Euler errors, optimization \\
+\texttt{dashboard.py} & Live monitoring: loss plots, policy function visualization, $K$ dynamics \\
+\texttt{main.py} & Entry point: load config, initialize, train, save results \\
+\end{tabular}
+
+\medskip
+\textbf{Tip}: Paste notebook cells into Cursor and ask: \textit{``Refactor this into a class in model.py with methods for get\_prices, utility\_prime, and transport\_distribution.''}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Code Structure --- \texttt{config.json} Example}
+
+\begin{lstlisting}[style=pythonstyle,basicstyle=\ttfamily\scriptsize]
+{
+  "model": {
+    "beta": 0.98,  "gamma": 2.0,
+    "alpha": 0.36, "delta": 0.025,
+    "rho_e": 0.966, "sd_e": 0.5,
+    "rho_tfp": 0.9, "sigma_tfp": 0.007
+  },
+  "grid": {
+    "nA": 100, "nE": 3, "nTFP": 5,
+    "amin": 0, "amax": 50
+  },
+  "network": {
+    "n_hidden": 64, "n_layers": 3,
+    "activation": "mish"
+  },
+  "training": {
+    "n_epochs": 2000, "batch_size": 256,
+    "n_agents_sample": 64,
+    "lr": 1e-3, "scheduler_step": 500,
+    "scheduler_gamma": 0.5
+  }
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}
+\frametitle{Code Structure --- Key Design Principles}
+
+\begin{itemize}
+    \item \textbf{Separation of concerns}:
+    \begin{itemize}
+        \item Economics logic (\texttt{model.py}) is separate from ML logic (\texttt{network.py}) and orchestration (\texttt{train.py}).
+        \item You can change the NN architecture without touching the economics, and vice versa.
+    \end{itemize}
+    \item \textbf{Configuration-driven}:
+    \begin{itemize}
+        \item Change parameters in \texttt{config.json} without modifying code.
+        \item Run experiments by swapping config files.
+    \end{itemize}
+    \item \textbf{Dashboard for monitoring}:
+    \begin{itemize}
+        \item Watch the loss curve, policy functions, and $K$ dynamics evolve during training.
+        \item Catch problems early (divergence, flat loss, unreasonable policies).
+    \end{itemize}
+    \item \textbf{Testability}: Each module can be tested independently. Does \texttt{model.get\_prices(K, Z)} return the right values? Does the NN output have the right shape?
+\end{itemize}
+\end{frame}
+
+%-----------------------------------------------------------
+% Claude Code Project
+%-----------------------------------------------------------
+
+\begin{frame}
+\frametitle{Part 4 --- Create a Claude Code Project}
+
+\textbf{Goal}: Set up a \texttt{.claude/} directory so Claude Code can help you extend models systematically.
+
+\medskip
+Using the Claude Code components introduced above, create:
+\begin{itemize}
+    \item \textbf{\texttt{CLAUDE.md}} --- project overview, folder structure, workflow rules, current state
+    \item \textbf{Skills} (\texttt{.claude/skills/}) --- slash commands for common operations
+    \item \textbf{Agents} (\texttt{.claude/agents/}) --- specialized reviewers
+    \item \textbf{Rules} (\texttt{.claude/rules/}) --- workflow constraints that are always enforced
+\end{itemize}
+
+\medskip
+\begin{block}{Why this matters}
+Without a \texttt{CLAUDE.md}, the AI has no memory of your project structure. With one, it knows \textit{exactly} where your model is, what your code does, and how to extend it safely.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\frametitle{Claude Code Project --- Skills to Create}
+
+\begin{tabular}{lp{8cm}}
+\textbf{Skill} & \textbf{What it does} \\
+\hline
+\texttt{/extend-model} & Add a feature to the model (new shock, preference, constraint). Updates \texttt{model\_documentation.tex}. \\
+\texttt{/extend-algorithm} & Update the DEQN algorithm for the extended model. Adjusts pseudo-code and identifies code changes needed. \\
+\texttt{/extend-code} & Modify the Python codebase to implement the extension. Updates \texttt{model.py}, \texttt{network.py}, etc. \\
+\texttt{/run-experiment} & Run training with a specific \texttt{config.json}. Save results and logs. \\
+\texttt{/validate-model} & Check Euler errors, inspect policy function shapes, verify steady-state convergence. \\
+\texttt{/document-extension} & Update \texttt{model\_documentation.tex} after a code change is validated. \\
+\end{tabular}
+
+\medskip
+Each skill is a markdown file in \texttt{.claude/skills/} that tells Claude Code exactly what steps to follow.
+\end{frame}
+
+\begin{frame}
+\frametitle{Claude Code Project --- Agents and Rules}
+
+\textbf{Agents} (specialized reviewers in \texttt{.claude/agents/}):
+
+\begin{tabular}{lp{8.5cm}}
+\texttt{model-reviewer} & Check economic logic: are the FOCs correct? Is the equilibrium definition consistent? \\
+\texttt{code-reviewer} & Check Python/PyTorch: shapes, device placement, gradient flow, numerical stability. \\
+\texttt{algorithm-reviewer} & Check numerical methods: convergence, interpolation accuracy, distribution transport. \\
+\end{tabular}
+
+\medskip
+\textbf{Rules} (always-on constraints in \texttt{.claude/rules/}):
+
+\begin{tabular}{lp{8.5cm}}
+\texttt{iterative-workflow.md} & Always extend minimally: one feature at a time. \\
+\texttt{validation-protocol.md} & Always validate (Euler errors $< 10^{-3}$) before extending further. \\
+\texttt{documentation-first.md} & Update \texttt{model\_documentation.tex} before writing code. \\
+\end{tabular}
+\end{frame}
+
+%-----------------------------------------------------------
+% The Iterative Extension Workflow
+%-----------------------------------------------------------
+
+\begin{frame}
+\frametitle{Part 5 --- The Iterative Extension Workflow}
+
+\textbf{Start}: Base KS model --- working and validated.
+
+\medskip
+\textbf{Extension 1: Add labor supply choice} (minimal change)
+\begin{itemize}
+    \item \textbf{Model}: Add labor-leisure tradeoff to household problem.
+    \[
+        u(c, \ell) = \frac{c^{1-\gamma}}{1-\gamma} - \psi \frac{\ell^{1+\phi}}{1+\phi}
+    \]
+    \item \textbf{Algorithm}: Neural net now outputs \textbf{two} decisions: (savings rate, labor supply).
+    \item \textbf{Code}: Update \texttt{network.py} output dimension, add labor FOC to \texttt{model.py}.
+    \item \textbf{Validate}: Does it converge? Are policy functions reasonable?
+\end{itemize}
+
+\medskip
+\textbf{Extension 2}: Add a second asset (bonds + capital). \\
+\textbf{Extension 3}: Your research model.
+\end{frame}
+
+\begin{frame}
+\frametitle{The Iteration Cycle}
+
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm and 1.8cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=2.2cm, minimum height=0.7cm, font=\small, align=center},
+    arrow/.style={->, >=stealth, thick}
+]
+    \node[box, fill=blue!10] (doc) {Model\\Documentation};
+    \node[box, fill=blue!10, right=of doc] (algo) {Algorithm\\Design};
+    \node[box, fill=blue!10, right=of algo] (code) {Code\\Changes};
+    \node[box, fill=blue!10, right=of code] (test) {Test \&\\Validate};
+
+    \node[box, fill=green!15, below=0.8cm of test] (next) {Next\\Extension};
+    \node[box, fill=red!15, below=0.8cm of code] (debug) {Debug\\with AI};
+
+    \draw[arrow] (doc) -- (algo);
+    \draw[arrow] (algo) -- (code);
+    \draw[arrow] (code) -- (test);
+    \draw[arrow] (test) -- node[right, font=\footnotesize] {pass} (next);
+    \draw[arrow] (test) -- node[below, font=\footnotesize] {fail} (debug);
+    \draw[arrow] (debug) -- (code);
+    \draw[arrow] (next.south) -- ++(0,-0.5) -| node[below, near start, font=\footnotesize] {repeat} (doc.south);
+\end{tikzpicture}
+
+\medskip
+This is the \textbf{``Research Architect''} workflow. Each cycle adds one feature, validates it, then moves on.
+\end{frame}
+
+\begin{frame}
+\frametitle{Deliverables}
+
+\begin{enumerate}
+    \item \textbf{\texttt{model\_documentation.tex}} --- formal model description + algorithm pseudo-code.
+    \item \textbf{Structured Python codebase} --- 6 files:
+    \begin{itemize}
+        \item \texttt{config.json}, \texttt{model.py}, \texttt{network.py},
+        \item \texttt{train.py}, \texttt{dashboard.py}, \texttt{main.py}
+    \end{itemize}
+    \item \textbf{Claude Code project} --- \texttt{.claude/} directory with:
+    \begin{itemize}
+        \item \texttt{CLAUDE.md} (project guide),
+        \item at least 3 skills,
+        \item at least 2 agents,
+        \item at least 2 rules.
+    \end{itemize}
+    \item \textbf{At least one model extension} --- documented, coded, and validated.
+    \item \textbf{Brief report} (1--2 pages): What worked? What didn't? How did AI help?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Tips for Working with AI}
+
+\begin{itemize}
+    \item \textbf{Start small}: Get the base model working and validated first. Do not jump to extensions until you understand the base.
+    \item \textbf{Be specific}: Instead of \textit{``refactor this code,''} say \textit{``Refactor this cell into a class with methods \texttt{get\_prices}, \texttt{utility\_prime}, and \texttt{transport\_distribution}.''}
+    \item \textbf{Validate everything}: AI-generated code can have subtle bugs in economic logic. Always check:
+    \begin{itemize}
+        \item Do Euler errors converge below $10^{-3}$?
+        \item Are policy functions monotone in wealth?
+        \item Does aggregate $K$ stay near the steady state?
+    \end{itemize}
+    \item \textbf{Document as you go}: The \texttt{.tex} file IS your thinking. If you cannot write down the math, you do not understand the model well enough to code it.
+    \item \textbf{Use the iterative cycle}: Never jump ahead. One extension at a time.
+\end{itemize}
+\end{frame}
+
+
+\end{document}

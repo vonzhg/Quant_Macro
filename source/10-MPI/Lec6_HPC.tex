@@ -1,0 +1,770 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[twoside,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[latin1]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+
+\makeatother
+
+\usepackage{babel}
+\begin{document}
+\title{Quant Macro w/ Machine Learning\\
+6: Parallel Computing}
+\author{Zhigang Feng}
+\institute{University of Nebraska\\
+Zhongnan University of Economics and Law}
+\date{\today}
+
+\makebeamertitle
+\begin{frame} \frametitle{Serial computing}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{serialProblem}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame} \frametitle{Parallel computing}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{parallelProblem}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame} \frametitle{Benefit of parallel computing}
+\begin{itemize}
+\item Time Efficiency: Parallel computing can significantly reduce the amount
+of time needed to solve a problem. Tasks are divided and executed
+concurrently, leading to faster results. This is particularly advantageous
+in situations where real-time or near-real-time processing is needed. 
+\item Cost Efficiency: Parallel computing allows for more efficient use
+of expensive resources. Instead of purchasing one high-performance
+supercomputer, multiple lower-cost machines can be used to achieve
+similar or better performance. The cost of electricity, cooling, and
+maintenance may also be lower.\medskip{}
+\item Parallel computing allows you to tackle problems that would be impossible
+or impractical to solve on a single machine. This is due to the increased
+computational power and combined memory resources of multiple processors.
+This can be particularly beneficial in fields like scientific computing,
+big data analysis, or machine learning, where large-scale problem-solving
+is common.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Benefit of parallel computing}
+\begin{itemize}
+\item Parallel computing is not confined to a single location. You can use
+resources distributed across different locations or even different
+continents. This can help improve the reliability of your system (through
+redundancy) and allow you to leverage geographically distributed resources,
+which can be more cost-effective or efficient depending on the task.\medskip{}
+\item Serial computing, where tasks are completed one after the other, has
+physical and practical limitations. Processor speed can only be increased
+so much before issues like overheating occur, and serial computing
+is inherently limited by the time it takes to execute each task sequentially.
+\medskip{}
+\item Parallel computing overcomes these limitations by enabling multiple
+tasks to be processed simultaneously. This scalability is one of the
+key advantages of parallel computing and is becoming increasingly
+important as data sizes and computational complexities continue to
+grow.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Application in Economics}
+
+\begin{figure}
+
+\caption{OLG with Indeterminacy}
+
+\begin{centering}
+\includegraphics[width=12cm,height=6cm]{olg_indet}
+\par\end{centering}
+\end{figure}
+
+\end{frame}
+
+\begin{frame} \frametitle{Application in Economics}
+\begin{itemize}
+\item Macroeconomic models often require the computation of equilibrium
+or the solution of high-dimensional optimization problems. Parallel
+computing allows for the efficient simulation of these models, even
+when they include many sectors, regions, or agents. 
+\item Cai and Lontzek (2019) solved their model in 8 hours using 110,688
+cores in parallel on the Blue Waters supercomputer. 
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Hardware for parallel computing}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth,height=0.8\paperheight]{xt6}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame} \frametitle{Concepts and terminology}
+\begin{itemize}
+\item Supercomputing / High Performance Computing (HPC)
+\begin{itemize}
+\item Supercomputing, also known as High Performance Computing (HPC), is
+the use of parallel processing for running advanced application programs
+efficiently, reliably, and quickly. 
+\item These are typically used for solving advanced computation-intensive
+problems.
+\end{itemize}
+\item CPU / Socket / Processor / Core
+\begin{itemize}
+\item CPU (Central Processing Unit): The primary component of a computer
+that performs most of the processing inside the computer. It interprets
+and carries out the basic instructions that operate a computer. 
+\item Socket: The component that provides the mechanical and electrical
+connections between the processor and the motherboard. 
+\item Core: A processor core is an independent processing unit within the
+CPU that reads and executes program instructions
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Concepts and terminology}
+\begin{itemize}
+\item Shared Memory
+\begin{itemize}
+\item Shared memory is a method where multiple processors in a system have
+access to the same memory. It's typically used in parallel computing
+for efficient data exchange between threads. 
+\item An example would be using shared memory in a multi-threaded programming
+model where threads can access and modify the same memory.
+\end{itemize}
+\item Distributed Memory
+\begin{itemize}
+\item In distributed memory systems, each processor has its own private
+memory (computational memory). Information is exchanged by passing
+messages between the processors. 
+\item This method can handle larger, more complex computations as you can
+add more nodes as needed.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Concepts and terminology}
+\begin{itemize}
+\item Communications
+\begin{itemize}
+\item In parallel computing, communication refers to how individual processes
+exchange data and coordinate their actions. 
+\item The choice of communication method has a significant impact on the
+performance of parallel programs.
+\end{itemize}
+\item Synchronization
+\begin{itemize}
+\item Synchronization is the coordination of threads to ensure the correct
+sequence of computation and access to shared resources. 
+\item It helps prevent issues like race conditions (A race condition occurs
+in a multi-threaded environment when two or more threads can access
+shared data and they try to change it at the same time) or deadlocks
+(a state in which each member of a group is waiting for another member,
+including itself, to take action, such as sending a message or more
+commonly releasing a lock).
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Concepts and terminology}
+\begin{itemize}
+\item Massively Parallel
+\begin{itemize}
+\item Massively parallel refers to the use of a large number of processors
+(or separate computers) simultaneously. 
+\item This term is typically used to describe \textquotedbl supercomputers\textquotedbl{}
+that perform complex calculations involving large amounts of data.
+\end{itemize}
+\item Embarrassingly Parallel
+\begin{itemize}
+\item Embarrassingly parallel is a term used to describe a problem that
+can be naturally separated into a large number of independent tasks.
+Each task can be solved without needing to communicate with any others. 
+\item Examples include simulations or parameter sweeps. 
+\end{itemize}
+\item Scalability
+\begin{itemize}
+\item Scalability in the context of parallel computing refers to a system's
+ability to maintain performance levels as the number of processors
+(or the load on the processors) is increased.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Parallel computer memory architectures}
+\begin{itemize}
+\item Shared Memory: 
+
+\begin{itemize}
+\item Pros: easy to program, data sharing are fast.
+\item Cons: lack of scalability between memory and CPUs.
+\end{itemize}
+\item Distributed Memory: 
+
+\begin{itemize}
+\item Pros: Memory is scalable with the number of processors. Cost effectiveness.
+\item More involved in programming.
+\item Hybrid Distributed-Shared Memory\\
+\includegraphics[width=0.7\textwidth]{hybird}
+
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Limits and costs of parallel computing}
+\begin{itemize}
+\item Amdahl's Law: a principle from computer science which offers a way
+to find the maximum improvement to an overall system when only a part
+of that system can be improved. It is named after the computer scientist
+Gene Amdahl, and is commonly used in parallel computing to predict
+the theoretical maximum speedup using multiple processors.
+\[
+speedup=\frac{1}{\frac{P}{\#CPU}+S}
+\]
+
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Limits and costs of parallel computing}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{amdahl2}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame} \frametitle{An example: evaluate function at grid
+points}
+\begin{itemize}
+\item Serial:
+
+\textit{\textcolor{blue}{do j = 1,n }}
+
+\textit{\textcolor{blue}{\ \ \ do i = 1,n }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ a(i,j) = fcn(i,j) }}
+
+\textit{\textcolor{blue}{\ \ \ end do }}
+
+\textit{\textcolor{blue}{end do\medskip{}
+}}
+\item Parallel:
+
+\textit{\textcolor{blue}{do j = mystart, myend }}
+
+\textit{\textcolor{blue}{\ \ \ do i = 1,n }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ a(i,j) = fcn(i,j) }}
+
+\textit{\textcolor{blue}{\ \ \ end do }}
+
+\textit{\textcolor{blue}{end do}}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Basic MPI operations}
+\begin{itemize}
+\item Before any MPI routine is called, the MPI environment must be initialized
+by MPI\_Init. It should be noted that all MPI programs must call MPI\_Init
+and it must be called before any other MPI routine. MPI\_Finalize
+is used to terminate the MPI environment. No more MPI routines may
+be called after MPI\_Finalize. 
+
+\textit{\textcolor{red}{MPI\_Init, MPI\_Finalize\smallskip{}
+}}
+\item To find out the total number of processes 
+
+\textit{\textcolor{red}{MPI\_Comm\_size }}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Basic MPI operations}
+\begin{itemize}
+\item MPI\_Comm\_rank returns the rank of the calling process within the
+specified communicator.
+
+\textit{\textcolor{red}{MPI\_Comm\_rank \smallskip{}
+}}
+\item MPI\_Gather is a collective communication routine that gathers data
+from all processes and delivers it to the root process.
+
+\textit{\textcolor{red}{MPI\_Gather\smallskip{}
+}}
+\item MPI\_Bcast is a collective communication routine that broadcasts a
+message from the process with rank \textquotedbl root\textquotedbl{}
+to all other processes within the communicator.
+
+\textit{\textcolor{red}{MPI\_Bcast }}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Parallel example - Pseudo code}
+
+\textbf{\textcolor{magenta}{MPI\_Init}}
+
+\textbf{\textcolor{magenta}{MPI\_Comm\_size}}
+
+\textbf{\textcolor{magenta}{MPI\_Comm\_rank}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ if I am MASTER}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ do until no more
+jobs }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ calculate
+a(i,j) = fcn(i,j)}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ end do}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ }}\textsc{\textcolor{green}{collect
+data from WORKER}}
+
+\textbf{\textcolor{magenta}{MPI\_Gather}}
+
+\textsc{\textcolor{green}{\ \ \ \ \ \ \ \ \ distribute data
+to WORKER}}
+
+\textbf{\textcolor{magenta}{MPI\_Bcast}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ }}\textit{\textcolor{blue}{else
+if I am WORKER}}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ do
+until no more jobs }}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ \ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ calculate
+a(i,j) = fcn(i,j), send results to MASTER}}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{end
+do}}
+
+\textcolor{black}{endif}
+
+\textbf{\textcolor{magenta}{MPI\_Finalize}}
+
+\end{frame}
+
+\begin{frame} \frametitle{Basic Operators}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth,height=0.8\paperheight]{mpi_operator}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame} \frametitle{A canonical optimal growth model}
+\begin{itemize}
+\item The household solves the following dynamic optimization problem
+\[
+\max_{\left\{ c_{t},k_{t+1}\right\} _{t=0}^{\infty}}\sum_{t=0}^{\infty}\beta^{t}\log c_{t}
+\]
+\[
+c_{t}+k_{t+1}=Ak_{t}^{\alpha}+(1-\delta)k_{t}
+\]
+\[
+\beta\in(0,1),\mbox{ }A>0,\mbox{ }\alpha\in(0,1),\mbox{ }\delta\in[0,1]
+\]
+\[
+k_{t},\mbox{ }c_{t}\geq0,\mbox{ }k_{0}\mbox{ given, \ensuremath{t=0,1,2,....}}
+\]
+\item Recursive formulation
+\[
+v(k)=\max_{k_{+}}\log c+\beta v(k_{+})
+\]
+\[
+(k,k_{+})\in\Omega
+\]
+\[
+\Omega:=\{(k,k_{+})|Ak^{\alpha}+(1-\delta)k-c-k_{+}\geq0,\mbox{ \ensuremath{k\in R^{+}}},\mbox{ \ensuremath{k_{+}\in R^{+}}}\}
+\]
+\item Equilibrium: value function $v(k)$, policy function $k_{+}=g(k)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Numerical algorithm}
+\begin{enumerate}
+\item Discritization of the state space: 
+\[
+K=\bigcup_{i}K^{i}\mbox{, }
+\]
+we approximate $v(k)$ with $\left\{ k_{i}\rightarrow v(k_{i})\right\} _{i=1}^{N_{k}}$.
+\item Initial step: set an accuracy level $\epsilon$ and an initial guess
+$v^{0}(k)$.
+\item Value function evaluation: let
+\[
+v^{(n+1)}(k_{i})=\max_{k_{+}}\log\left[Ak^{\alpha}+(1-\delta)k-k_{+}\right]+\beta v^{(n)}(k_{+})
+\]
+\item End of iteration: if $\parallel v^{(n+1)}-v^{(n)}\parallel\leq\epsilon$
+then stop; else $v^{(n)}=v^{(n+1)}$ ans return to step 3.
+\end{enumerate}
+\end{frame}
+
+\begin{frame} \frametitle{Parallelization - Pseudo code}
+
+do until convergence reached
+
+\textit{\textcolor{red}{\ \ \ }}computation
+
+\textit{\textcolor{red}{\ \ \ \ \ \ }}\textit{\textcolor{blue}{all
+CPU}}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ do
+until no more jobs }}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ \ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ calculate
+element: $V^{1}(k_{i})=\max u(c(k_{i}))+\beta V^{0}(k_{+})$}}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ \ \ \ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{send
+results to MASTER }}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{\ \ \ }}\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{blue}{end
+do}}
+
+\textit{\textcolor{red}{\ \ \ }}updating
+
+\textit{\textcolor{red}{\ \ \ \ \ \ if I am MASTER}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ collect dada for
+$V_{1}$ from WORKERs}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ set $V_{0}=V_{1}$
+and distribute $V_{0}$ to WORKERs}}
+
+end do
+
+\end{frame}
+
+\begin{frame} \frametitle{Sample code}
+
+\textit{\textcolor{blue}{MPI\_Status status; }}
+
+\textit{\textcolor{blue}{MPI\_Init(\&argc, \&argv);}}
+
+\textit{\textcolor{blue}{MPI\_Comm\_rank(MPI\_COMM\_WORLD, \&rank); }}
+
+\textit{\textcolor{blue}{MPI\_Comm\_size(MPI\_COMM\_WORLD, \&n\_proc); }}
+
+\textit{\textcolor{black}{do \{ }}
+
+\textit{\textcolor{black}{\ \ \ for (int iv = 0; iv < Nk; iv++)
+\{ vzero{[}iv{]} = -vone{[}iv{]}; \}\smallskip{}
+}}
+
+\textit{\textcolor{red}{\ \ \ for (}}\textbf{\textsc{\textcolor{green}{int
+ik = 0; ik < Nk/n\_proc; ik++}}}\textit{\textcolor{red}{) \{ }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ k0 = k\_vec{[}}}\textbf{\textsc{\textcolor{green}{rank{*}Nk/n\_proc
++ ik}}}\textit{\textcolor{red}{{]};}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ minimizor(value\_function); }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ argmax\_k1 = xmin; }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ msg{[}ik{]} = value\_function(tmp\_k1); }}
+
+\textit{\textcolor{red}{\ \ \ \} }}\textit{\textcolor{black}{\smallskip{}
+}}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ to be continued..}}
+
+\textit{\textcolor{black}{\} while (!checkEnd());}}
+
+\end{frame}
+
+\begin{frame} \frametitle{Sample code}
+
+\textit{\textcolor{black}{do \{ }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ continued..}}\textit{\textcolor{black}{\smallskip{}
+}}
+
+\textit{\textcolor{red}{\ \ \ }}\textit{\textcolor{black}{MPI\_Barrier(MPI\_COMM\_WORLD);}}
+\textit{\textcolor{black}{\smallskip{}
+}}
+
+\textit{\textcolor{red}{\ \ \ stat = MPI\_Gather(msg, N\_msg, MPI\_DOUBLE,
+msg\_Array, }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ \ N\_msg,
+MPI\_DOUBLE, root, MPI\_COMM\_WORLD); }}
+
+\textit{\textcolor{red}{\ \ \ if (rank == root)\{ }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ for (int row = 0; row <
+Nk; row++) \{ }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ vone{[}ik{]} =
+msg\_Array{[}ik{]}; }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \} }}
+
+\textit{\textcolor{red}{\ \ \ \}}}\textit{\textcolor{black}{\smallskip{}
+}}
+
+\textit{\textcolor{red}{\ \ \ stat = MPI\_Bcast (vone, Nk, MPI\_DOUBLE,
+root, }}
+
+\textit{\textcolor{red}{\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_COMM\_WORLD);}}\textit{\textcolor{black}{\smallskip{}
+}}
+
+\textit{\textcolor{black}{\} while (!checkEnd());}}
+
+\end{frame}
+
+\begin{frame} \frametitle{Parallel Computing in PyTorch}
+\begin{itemize}
+\item Data Parallelism: Parallelizing the data input, where the data is
+divided into smaller chunks and each chunk is processed independently. 
+\item Model Parallelism: The model is split across the computing units,
+each computing unit calculates different parts of the same model. 
+\item Hybrid Parallelism: A combination of both data and model parallelism.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Parallel Computing in PyTorch}
+\begin{itemize}
+\item PyTorch provides utilities for both Data Parallelism and Model Parallelism. 
+\item The PyTorch tensors can be distributed across devices and machines
+to parallelize the computations. 
+\item PyTorch supports GPU acceleration using NVIDIA's CUDA, making computations
+significantly faster.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Using GPU with PyTorch}
+\begin{itemize}
+\item PyTorch makes it easy to switch between CPU and GPU. To move tensors
+or models to GPU, we use the .to method. 
+\item The device where a tensor is currently located can be accessed with
+.device attribute. 
+\item Example of how to move tensors between devices.
+
+{\footnotesize\textit{\textcolor{blue}{import torch}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Check if CUDA is available
+and set the device }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{device = torch.device(\textquotedbl cuda\textquotedbl{}
+if torch.cuda.is\_available() else \textquotedbl cpu\textquotedbl )}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Define a tensor }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{tensor\_cpu = torch.zeros(2,
+2)}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Check the current device
+of tensor }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{print(tensor\_cpu.device) \#
+This will output: cpu}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Move the tensor to GPU if
+it's available }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{tensor\_gpu = tensor\_cpu.to(device)}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Check the current device
+of tensor }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{print(tensor\_gpu.device) \#
+This will output: cuda:0 if GPU is available, else cpu }}}{\footnotesize\par}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Data Parallelism in PyTorch}
+\begin{itemize}
+\item PyTorch's nn.DataParallel class allows us to wrap any module and it
+will be parallelized over batch dimension. This enables simultaneous
+computation over multiple GPUs. 
+\item An example code for using nn.DataParallel.
+
+{\footnotesize\textit{\textcolor{blue}{\# Check if multiple GPUs are
+available }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{if torch.cuda.device\_count()
+> 1: }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ print(\textquotedbl Let's
+use\textquotedbl , torch.cuda.device\_count(), \textquotedbl GPUs!\textquotedbl ) }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \# dim = 0 {[}30,
+xxx{]} -> {[}10, ...{]}, {[}10, ...{]}, {[}10, ...{]} on 3 GPUs }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ model = nn.DataParallel(model)}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Define your input data }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{input\_data = torch.randn(30,
+10)}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\# Use the model }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{output = model(input\_data)}}}{\footnotesize\par}
+\item In this example, if multiple GPUs are available, we wrap our model
+with nn.DataParallel, which will distribute the computations across
+all GPUs. The input data is automatically split on the first dimension
+and sent to each GPU, where a separate process computes the forward
+pass. Then, the results are collected back onto the first GPU.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Model Parallelism in PyTorch}
+\begin{itemize}
+\item PyTorch allows you to split your model into various parts and run
+these parts on different devices by using nn.Module. 
+\item An example code for implementing model parallelism.
+
+{\footnotesize\textit{\textcolor{blue}{class Model(nn.Module): }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ def \_\_init\_\_(self,
+device1, device2): }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ super(Model,
+self).\_\_init\_\_() }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ self.device1
+= device1 }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ self.device2
+= device2 }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ self.layer1
+= nn.Linear(10, 10).to(device1) }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ self.layer2
+= nn.Linear(10, 10).to(device2)}}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ def forward(self,
+x): }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ \# Forward
+pass on the first device }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ x = self.layer1(x.to(self.device1)) }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ \# Move tensor
+to the next device }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ x = x.to(self.device2) }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ \# Forward
+pass on the second device }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ x = self.layer2(x) }}}{\footnotesize\par}
+
+{\footnotesize\textit{\textcolor{blue}{\ \ \ \ \ \ return x}}}{\footnotesize\par}
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Model Parallelism in PyTorch}
+\begin{itemize}
+\item In this example, we manually split our model across two GPUs. The
+first layer of the model is placed on cuda:0 and the second layer
+on cuda:1. During the forward pass, the input data is first moved
+to cuda:0 where it goes through layer1. The output of layer1 is then
+moved to cuda:1 where it goes through layer2.
+\item While this does allow for larger models that don't fit on a single
+GPU, it doesn't provide any performance improvement unless the computation
+time for the two parts of the model is roughly equal. Also, the process
+of moving data between GPUs can introduce significant overhead, which
+might even lead to slower computations compared to using a single
+GPU.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Distributed Data Parallelism in PyTorch}
+\begin{itemize}
+\item DistributedDataParallel (DDP) is a wrapper that allows us to easily
+parallelize computations across multiple GPUs. 
+\begin{itemize}
+\item DDP wraps around any PyTorch module and replicates it across multiple
+GPUs.
+\item Each GPU is assigned a portion of the input data and performs forward
+and backward passes independently. 
+\item The gradients calculated on each GPU are then synchronized across
+all GPUs.
+\end{itemize}
+\item As part of the torch.nn.parallel package in PyTorch, DDP reduces the
+amount of computation per GPU, allows us to train larger models and
+batches. It uses collective communications from torch.distributed
+package for synchronizing gradients and buffers.
+\end{itemize}
+\end{frame}
+
+\begin{frame} \frametitle{Working with DistributedDataParallel}
+\begin{itemize}
+\item DistributedDataParallel (DDP) is a special form of Data Parallelism. 
+\item While Data Parallelism splits the input data across multiple GPUs
+within a single machine, DDP extends this concept to work across multiple
+machines, each with multiple GPUs. 
+\item Just like in Data Parallelism, in DDP, each GPU computes the entire
+model but on a different subset of the data.
+\end{itemize}
+\end{frame}
+\end{document}

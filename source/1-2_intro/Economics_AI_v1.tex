@@ -1,0 +1,1585 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169,xcolor=svgnames]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, theorems}
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI for Economics Research, and Economics of AI}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+\makeatother
+
+\begin{document}
+% Title page
+
+
+\begin{frame}
+\titlepage % Generate title page
+\end{frame}
+%
+
+
+
+
+
+% --- SLIDE 1: WHAT IS OPENROUTER? ---
+\begin{frame}{OpenRouter as a Market for Cognitive Services}
+    \begin{center}
+        \includegraphics[width=11cm,totalheight=5.5cm]{figures/openrouter}
+    \end{center}
+
+\end{frame}
+
+\begin{frame}{OpenRouter as a Market for Cognitive Services}
+
+    \begin{itemize}
+        \item OpenRouter is an \textbf{API router} that connects users to many AI models (OpenAI, Anthropic, OSS, etc.).
+        \item It plays the role of a \textbf{Cognitive Exchange}:
+        \begin{itemize}
+            \item Users submit prompts / tokens.
+            \item OpenRouter routes them to competing inference providers.
+            \item Pricing, latency, and quality are visible and comparable in one place.
+        \end{itemize}
+        \item Economically: a \textbf{spot market for AI inference}, i.e.\ for \emph{cognitive services}.
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 2: WHAT IS TRADED? HOW IS IT DIFFERENT? ---
+\begin{frame}{What Is Traded? Cognitive Services vs Traditional Goods}
+    \textbf{Good traded on OpenRouter:} \emph{Inference-time cognitive services} (tokens processed by models).
+
+    \vspace{0.3cm}
+    \begin{table}
+        \small
+        \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & \textbf{Machines} & \textbf{Broadband} & \textbf{AI Inference (OpenRouter)} \\
+        \midrule
+        Type of good & Durable capital & Network access & Cognitive service flow \\
+        Rivalry      & Rivalrous & Congested & Low rivalry (up to capacity) \\
+        Marginal cost & Positive & Low but geographic & Very low (energy + hardware) \\
+        Reproduction & Slow, physical & Infrastructure build-out & Copy weights / add GPUs \\
+        Switching cost & High & Moderate (ISP lock-in) & Near-zero (model-level) \\
+        Pricing unit & Machine / hour & Mbps / month & Token / call \\
+        \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.2cm}
+    \begin{itemize}
+        \item Unlike labor, a ``unit'' of AI cognition is:
+        \begin{itemize}
+            \item \textbf{Instantly scalable}, 
+            \item \textbf{Cheap to replicate},
+            \item Traded globally via API calls.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 3: AGI AND THE ECONOMIC DEFINITION OF HUMAN LABOR ---
+\begin{frame}{AGI and Human Labor in Economic Terms}
+    \textbf{AGI (as envisioned by Demis Hassabis, Sam Altman, etc.):}
+    \begin{itemize}
+        \item AI systems that can perform \textbf{most economically valuable tasks}
+        at or above human level.
+        \item Not narrow tools, but \textbf{general cognitive agents} that can:
+        \begin{itemize}
+            \item Learn, reason, plan, communicate,
+            \item Transfer skills across domains.
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+% --- SLIDE 3: AGI AND THE ECONOMIC DEFINITION OF HUMAN LABOR ---
+\begin{frame}{AGI and Human Labor in Economic Terms}
+
+    \vspace{0.3cm}
+    \textbf{Economic definition of human input:}
+    \begin{itemize}
+        \item \textbf{Physical labor}:
+        \begin{itemize}
+            \item Effort, strength, dexterity; operates on the physical world.
+        \end{itemize}
+        \item \textbf{Cognitive labor}:
+        \begin{itemize}
+            \item Perception, reasoning, memory, problem-solving, creativity.
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Key Idea}
+        Traditional economics mainly allowed substitution of \textbf{physical labor} by machines.
+        AGI implies large-scale substitution of \textbf{cognitive labor} by AI.
+    \end{alertblock}
+\end{frame}
+
+% --- SLIDE 4: INDUSTRIAL REVOLUTION → AI REVOLUTION ---
+\begin{frame}{From Industrial Revolution to the AI / AGI Revolution}
+    \textbf{Industrial Revolution:}
+    \begin{itemize}
+        \item Introduction of machines (steam, electricity, assembly lines).
+        \item Capital substituted for \textbf{physical labor} in many tasks:
+        \[
+            \text{``Muscle''} \; \Rightarrow \; \text{Machine}
+        \]
+        \item Growth models: $Y = A K^\alpha L^{1-\alpha}$ with $L$ mostly physical.
+    \end{itemize}
+
+\end{frame}
+
+% --- SLIDE 4: INDUSTRIAL REVOLUTION → AI REVOLUTION ---
+\begin{frame}{From Industrial Revolution to the AI / AGI Revolution}
+
+    \vspace{0.4cm}
+    \textbf{AI / AGI Era:}
+    \begin{itemize}
+        \item Large-scale models + agents substitute for \textbf{cognitive labor}:
+        \[
+            \text{``Mind''} \; \Rightarrow \; \text{AI/AGI}
+        \]
+        \item Human input decomposed into:
+        \[
+            L = L^{\text{phys}} + L^{\text{cog}}.
+        \]
+        \item OpenRouter-like markets: spot access to \emph{cognitive capital} (AI inference)
+        that can substitute $L^{\text{cog}}$ almost instantly.
+    \end{itemize}
+\end{frame}
+
+% --- SLIDE 5: TWO-DIMENSIONAL HUMAN LABOR + EXTREME TASKS ---
+\begin{frame}{Two-Dimensional Tasks: Physical vs Cognitive Intensity}
+    \textbf{Think of each task in 2D:}
+    \begin{itemize}
+        \item Physical intensity $p_i$,
+        \item Cognitive intensity $c_i$ .
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Extreme examples:}
+    \begin{itemize}
+        \item \textbf{Farmer plowing a field}
+        \begin{itemize}
+            \item High physical, low cognitive.
+            \item Tractors and machines have already substituted much of this.
+        \end{itemize}
+        \item \textbf{Sewing / fine needlework}
+        \begin{itemize}
+            \item Low physical effort, but high cognitive + fine-motor control:
+            perception, planning, dexterity.
+            \item Technically automatable, but:
+            \begin{itemize}
+                \item Training AI + robotics is \textbf{costly} (data $P_d$ high),
+                \item Value added per task is \textbf{low}.
+            \end{itemize}
+            \item So even if we \emph{can} build such AI, it may not be worth doing so.
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+% --- SLIDE 5: TWO-DIMENSIONAL HUMAN LABOR + EXTREME TASKS ---
+\begin{frame}{Two-Dimensional Tasks: Physical vs Cognitive Intensity}
+
+    \vspace{0.2cm}
+    \begin{block}{Key Mechanism}
+        Exposure to AI is not only about technical difficulty; it is about the
+        \textbf{value of the task} relative to the \textbf{cost of training and deploying} the AI.
+    \end{block}
+\end{frame}
+
+% --- SLIDE 6: ECONOMIC IMPLICATIONS AND TFP (VS ACEMOGLU) ---
+\begin{frame}{Economic Implications: TFP and Endogenous Exposure}
+    \textbf{Acemoglu-style TFP accounting:}
+    \[
+        \Delta TFP \approx \sum_{i \in \text{tasks}}
+        \underbrace{S_i}_{\text{GDP share}}
+        \times
+        \underbrace{E_i}_{\text{AI exposure}}
+        \times
+        \underbrace{\pi_i}_{\text{cost savings per exposed task}}.
+    \]
+
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item In existing work:
+        \begin{itemize}
+            \item $E_i$ (exposure) is largely \textbf{exogenous}: some tasks are judged ``AI-exposed,'' others not.
+            \item AI is often treated as a set of fixed tools with fixed capabilities.
+        \end{itemize}
+        \item In the AGI view:
+        \begin{itemize}
+            \item \textbf{All cognitive tasks are technically automatable} in the long run.
+            \item Exposure $E_i$ becomes \textbf{endogenous}:
+            \[
+                E_i = \mathbf{1}\{v_i \ge 1\}, \quad
+                v_i = \frac{\text{Value of automation in task } i}{\text{Training cost } F_i}.
+            \]
+            \item As training/inference costs fall, \textbf{more and more tasks cross} $v_i \ge 1$.
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Implication}
+        Over a long enough horizon, \textbf{exposure to AI becomes widespread and inevitable};
+        the key question is the \emph{timing and speed} with which tasks become exposed.
+    \end{alertblock}
+\end{frame}
+
+% --- SLIDE 7: UNIQUE FEATURES OF AI AS COGNITIVE CAPITAL ---
+\begin{frame}{What Current Research Often Overlooks}
+    \textbf{AI has special economic properties compared to human cognition:}
+    \begin{itemize}
+        \item \textbf{Near-zero marginal cost:}
+        \begin{itemize}
+            \item Once a model is trained, running one more query is cheap
+            (energy + hardware).
+        \end{itemize}
+        \item \textbf{Low cost of reproduction:}
+        \begin{itemize}
+            \item Copying model weights vs.\ raising and educating a human.
+        \end{itemize}
+        \item \textbf{Massive scalability:}
+        \begin{itemize}
+            \item We can spin up 1,000 agents in parallel; humans cannot scale that way.
+            \item OpenRouter-style platforms make this \emph{programmable and tradable}.
+        \end{itemize}
+        \item \textbf{Continuous quality ladder:}
+        \begin{itemize}
+            \item Model quality can improve rapidly; access can vary by price tier.
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+% --- SLIDE 7: UNIQUE FEATURES OF AI AS COGNITIVE CAPITAL ---
+\begin{frame}{What Current Research Often Overlooks}
+
+    \vspace{0.2cm}
+    \begin{block}{Difference from Standard Models}
+        Many existing models treat AI like a one-time tool that augments a single worker.
+        Here, AI is \textbf{reproducible cognitive capital} with:
+        \begin{itemize}
+            \item very elastic supply (given GPUs),
+            \item globally tradable (via APIs and routers),
+            \item potentially unlimited agent replication.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% --- SLIDE 8: A SIMPLE THEORETICAL FRAMEWORK ---
+\begin{frame}{A Simple Framework Incorporating These Ideas}
+    \textbf{1. Tasks and final good}
+    \begin{itemize}
+        \item Continuum of tasks $i \in [0,1]$ producing $y_i$.
+        \item Final good:
+        \[
+            Y = \left( \int_0^1 y_i^{\frac{\sigma-1}{\sigma}} \, di \right)^{\frac{\sigma}{\sigma-1}}.
+        \]
+    \end{itemize}
+
+    \vspace{0.1cm}
+    \textbf{2. Within-task production}
+    \[
+        y_i = A_i k_i^{\alpha_i} \ell_i^{\beta_i} H_i^{1-\alpha_i-\beta_i}, \quad
+        H_i = h_i + \theta_i a_i.
+    \]
+
+    \vspace{0.1cm}
+    \textbf{3. AI training technology}
+    \[
+        \theta_i = T(D_i, C_i) = \alpha D_i^{\beta} C_i^{\gamma}.
+    \]
+    \[
+        F_i = \min_{D_i,C_i} P_d(i) D_i + P_c C_i
+        \; \text{s.t.} \; \theta_i \ge z_i.
+    \]
+
+    \vspace{0.1cm}
+    \textbf{4. Value of automation and exposure}
+    \[
+        D_i = H_i^*(p_i, w_P, w_C, r_K, p_A(i)), \quad
+        V_i = \frac{(w_C - c_{\text{run}}(i)) D_i}{\rho},
+    \]
+    \[
+        v_i = \frac{V_i}{F_i}, \quad
+        E_i = \mathbf{1}\{ v_i \ge 1 \}.
+    \]
+
+\end{frame}
+
+% --- SLIDE 8: A SIMPLE THEORETICAL FRAMEWORK ---
+\begin{frame}{A Simple Framework Incorporating These Ideas}
+    \vspace{0.1cm}
+    \begin{block}{Interpretation}
+        \begin{itemize}
+            \item All cognitive tasks are \emph{technically} automatable.
+            \item OpenRouter-like markets then allocate \textbf{AI cognitive services} $a_i$ across tasks.
+            \item Which tasks are actually automated is determined by $v_i$:
+            value vs.\ training cost, i.e.\ \textbf{endogenous, economic exposure}.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+
+
+
+
+
+
+
+
+\section{AI and Intelligence}
+
+
+\begin{frame}
+\frametitle{The Evolution of Artificial Intelligence}
+\begin{itemize}
+    \item \textbf{Foundations (1950s)}: 
+    \begin{itemize}
+        \item Alan Turing introduces the ``universal machine'' and the ``Turing Test,'' establishing the theoretical bedrock (Turing, 1950).
+        \item John McCarthy coins ``Artificial Intelligence'' at the Dartmouth Conference, marking the field's academic birth (McCarthy et al., 2006; orig. 1955).
+    \end{itemize}
+    
+    \medskip
+    
+    \item \textbf{The Deep Learning Era (2010s)}: 
+    \begin{itemize}
+        \item Widespread adoption of neural networks and backpropagation enables processing of vast datasets, achieving superhuman performance in specific domains (LeCun, Bengio, \& Hinton, 2015).
+    \end{itemize}
+    
+    \medskip
+    
+    \item \textbf{The Generative Era (2017--Present)}:
+    \begin{itemize}
+        \item The introduction of the Transformer architecture (Vaswani et al., 2017) and Large Language Models (LLMs) shifts focus to general-purpose reasoning and generative capabilities (OpenAI, 2023; Anthropic, 2024).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+
+\frametitle{How People Use GPT}
+\begin{center}
+\includegraphics[width=12cm,totalheight=6cm]{figures/chatgpt}
+\par\end{center}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+
+\frametitle{What is intelligence}
+\begin{itemize}
+\item \textbf{Problem-Solving}: The capacity to identify problems and devise
+effective solutions. \medskip{}
+\item \textbf{Adaptability}: The ability to adjust behavior in response
+to changes in the environment. \medskip{}
+\item \textbf{Learning}: Acquiring new knowledge or skills through experience
+and education. \medskip{}
+\item \textbf{Reasoning}: Drawing conclusions based on available information,
+including logical reasoning and inference. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classification and Categorization in Human Cognition}
+\begin{itemize}
+\item This presentation focuses on the abilities to \textbf{categorize}, \textbf{find
+patterns}, and \textbf{generalize.}\medskip{}
+\item ``\textit{The first step in wisdom is to know the things themselves;
+this notion consists in having a true idea of the objects; objects
+are distinguished and known by classifying them methodically and giving
+them appropriate names. Therefore, classification and name-giving
+will be the foundation of our science.}'' -- Linnaeus (1758)\medskip{}
+\item Rosch (1975): people categorize objects and ideas not by rigid definitions
+but by comparing them to an idealized example within a category.\medskip{}
+\item Chomsky (1965): all human languages share a common underlying structure
+rooted in our biological makeup.
+\end{itemize}
+\end{frame}
+%
+
+\begin{frame}
+\frametitle{The Cognitive Debate: Intelligence vs. Mimicry}
+\begin{itemize}
+    \item \textbf{The Stochastic Parrot Hypothesis:}
+    \begin{itemize}
+        \item Bender (2024) argues LLMs produce ``ersatz fluency''—plausible text without communicative intent or world models. They remain valid simulators but not cognitive agents.
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Chomsky's Critique:}
+    \begin{itemize}
+        \item LLMs excel at \textbf{Description and Prediction} but fail at \textbf{Explanation}.
+        \item True intelligence requires distinguishing the ``possible'' from the ``impossible'' (causal reasoning), whereas LLMs rely on probabilistic correlation.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Reasoning Gap: Abduction and Generalization}
+\begin{itemize}
+    \item \textbf{Inductive vs. Abductive Reasoning:}
+    \begin{itemize}
+        \item AI excels at \textbf{Inductive Reasoning} (generalizing from massive data distributions).
+        \item Humans excel at \textbf{Abductive Reasoning} (inference to the best explanation from limited data).
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Evaluation Crisis (ARC-AGI):}
+    \begin{itemize}
+        \item Chollet (2024) highlights that while LLMs dominate semantic benchmarks (MMLU), they struggle with the \textbf{ARC-AGI} benchmark, which tests adaptation to novel abstract rules (System 2 reasoning).
+        \item This suggests current architectures mimic reasoning patterns rather than possessing fluid intelligence.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{itemize}
+    \item \textbf{Sargent (2023): Sources of Artificial Intelligence}
+    \begin{itemize}
+        \item The methodologies of \textbf{Galileo} and \textbf{Darwin} mirror modern machine learning:
+        \begin{itemize}
+            \item Collecting massive observational data (tables/specimens).
+            \item Reducing dimensionality (finding the hidden parameters).
+            \item Generalizing findings into predictive theories.
+        \end{itemize}
+        \item \textbf{Key Insight:} Modern AI compensates for human cognitive limitations (e.g., high-dimensional pattern matching) but lacks the human capacity for causal explanation.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{Artificial Intelligence}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/machine_learning}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Machine Learning}
+\begin{itemize}
+\item Supervised learning is one of the most widely used approaches in machine
+learning, where algorithms are trained on \textit{labeled data}. \medskip{}
+\item Unsupervised learning operates on unlabeled data, aiming to uncover
+latent patterns or structures without predefined outputs.\medskip{}
+\item Reinforcement Learning (RL) differs from supervised and unsupervised
+learning by focusing on how agents learn to make sequential decisions
+through interactions with their environment.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Deep Learning}
+\begin{itemize}
+\item Deep Learning is a subset of machine learning that uses neural networks
+with multiple layers (deep neural networks) to model complex patterns
+in data.\medskip{}
+\item A neural network consists of layers of interconnected nodes (neurons),
+where each neuron computes a weighted sum of its inputs and applies
+a non-linear activation function. The basic operation of a neuron
+is given by:
+
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+where $x_{i}$ are the inputs, $w_{i}$ are the weights, $b$ is the
+bias, and $\sigma$ is the activation function (e.g., sigmoid, ReLU).\medskip{}
+
+\item Deep neural networks stack multiple such layers to capture complex
+relationships.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Natural Language Processing (NLP)}
+\begin{itemize}
+\item Natural Language Processing focuses on enabling computers to understand,
+interpret, and generate human language. 
+\begin{itemize}
+\item the Bag-of-Words model: represents text as a vector of word counts,
+disregarding grammar and word order but capturing word frequency;
+\item Term Frequency-Inverse Document Frequency: weights words by their
+frequency in a document relative to their frequency across all documents;
+\item Word embeddings: map words to continuous vectors in a high-dimensional
+space, capturing semantic relationships. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Large Language Models (LLMs)}
+\begin{itemize}
+\item Large Language Models are advanced NLP models that utilize deep learning
+architectures, particularly Transformers Vaswani et al. (2017), to
+understand and generate human-like text. \medskip{}
+\item Mathematically, an LLM models the probability distribution of word
+sequences.
+\begin{itemize}
+\item embeddings: Each word or token $w_{i}$ is mapped to an embedding
+vector $\mathbf{e}_{i}$ in a continuous vector space, capturing semantic
+meaning.
+\item positional encoding: added to embeddings to retain information about
+the position of words in a sequence, essential for understanding context. 
+\item the Transformer architecture: employs self-attention mechanisms to
+weigh the relevance of different words in a sequence, allowing the
+model to capture long-range dependencies.
+\item decoding, the model generates text by predicting the next word based
+on the previous context.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision}
+\begin{itemize}
+\item Computer Vision enables machines to interpret and understand visual
+information from images or videos, emulating the human visual system.\medskip{}
+\item Mathematically, an image is represented as a matrix $I\in\mathbb{R}^{H\times W\times C}$,
+where $H$ is the height, $W$ is the width, and $C$ is the number
+of channels (e.g., RGB color channels).\medskip{}
+\item Convolutional Neural Networks (CNNs) process this input through layers
+that apply convolution operations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{center}
+\includegraphics[width=15cm]{figures/nvidia}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{itemize}
+\item The token growth that comes from companies finding practical uses
+for increasingly complex models: meaning yet more chip demand.\medskip{}
+\item Data centre construction already added 1 percentage point to US GDP
+in the first quarter of 2025, based on Apollo Global Management. \medskip{}
+\item Nvidia's Huang argues that the launch of “reasoning” bots that think,
+check and double-check before answering can end up using 1,000 times
+as many chunks of data per query than in simpler, earlier AI models.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% OVERARCHING QUESTION
+% ===============================================================
+
+\section{{\LARGE{}{}Economics of AI}}
+
+\begin{frame}
+\frametitle{The Central Question}
+
+
+When AI evolves from tool to economic agent,\\[0.3em] how will the fundamental logic of the market economy be restructured?
+
+\vspace{1em}
+
+\begin{itemize}
+\item AI is breaking through the traditional boundaries of ``capital goods,'' assuming functions previously exclusive to humans: \textbf{decision-making, negotiation, and creation}.
+
+\medskip
+
+\item This is not merely a technological shock---it is a fundamental challenge to the micro-foundations of market economics.
+
+\medskip
+
+\item When production functions, transaction costs, competitive mechanisms, and even factor definitions themselves are being rewritten, \textbf{what theoretical framework do we need?}
+\end{itemize}
+\end{frame}
+
+% ===============================================================
+% THEME 1: LABOR & SKILLS
+% ===============================================================
+\begin{frame}
+\frametitle{Part I: Labor and Skills}
+\framesubtitle{Core Question: Does AI flatten or amplify returns to human capital?}
+
+\textbf{The Dual Nature of AI's Impact:}
+\begin{itemize}
+\item \textit{Traditional View (Skill-Biased):} Technology complements high-skilled workers, widening income gaps.
+
+\item \textit{The Leveling Effect:} Generative AI makes expert tacit knowledge explicit and replicable, ``empowering'' low- and mid-skill workers to approach expert-level productivity.
+
+\item \textit{The Superstar Effect:} Top talent can manage vast clusters of AI agents, amplifying their marginal output exponentially.
+\end{itemize}
+
+\medskip
+
+\textbf{Which effect dominates varies by industry---and will determine future income distribution.}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part I: Labor and Skills}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{Heterogeneous Productivity Effects:} How does AI differentially affect workers across skill levels? (Substitution vs.\ Augmentation)
+
+\medskip
+
+\item \textbf{Task-Level Mechanisms:} Construction and validation of ``AI Exposure Indices'' at the task level.
+
+\medskip
+
+\item \textbf{New Task Creation:} Can the speed and quality of new task generation offset automation-driven displacement?
+
+\medskip
+
+\item \textbf{Factor Income Shares:} Will AI as a capital form permanently erode and restructure the labor-capital income distribution?
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part I: Labor and Skills}
+\framesubtitle{Evidence: The ``Leveling Effect''}
+
+\begin{block}{Brynjolfsson, Li, and Raymond (QJE 2023)}
+\textit{Generative AI at Work}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{Setting:} 5,000 customer support agents using a generative AI assistant.
+    \item \textbf{Main Finding:} AI increased productivity by \textbf{14\%} on average.
+    \item \textbf{Distributional Impact (The Leveling):}
+    \begin{itemize}
+        \item \textbf{Novice/Low-skilled workers:} Productivity increased by \textbf{34\%}.
+        \item \textbf{High-skilled/Expert workers:} Productivity impact was roughly \textbf{0\%}.
+    \end{itemize}
+    \item \textbf{Mechanism:} The AI captured the tacit knowledge of the best workers and disseminated it to the rest, acting as a skill equalizer rather than a skill bias amplifier.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% THEME 2: MARKETS & ORGANIZATION
+% ===============================================================
+\begin{frame}
+\frametitle{Part II: Markets and Organization}
+\framesubtitle{Core Question: When algorithms become market participants, how does the nature of competition change?}
+
+\textbf{The Transformation of Market Logic:}
+\begin{itemize}
+\item Traditional IO theory assumes human decision-makers with bounded rationality and behavioral biases.
+
+\item AI agents possess: (i) superior computational capacity, (ii) continuous real-time learning, (iii) reinforcement-based strategy adaptation.
+\end{itemize}
+
+\medskip
+
+\textbf{The Competition Paradox:}
+\begin{itemize}
+\item \textit{Pro-Competitive:} AI drastically reduces search and matching costs $\rightarrow$ pushes toward perfect competition.
+
+\item \textit{Anti-Competitive:} Algorithms may achieve \textbf{tacit collusion} through trial-and-error learning---without explicit communication---sustaining monopoly prices.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part II: Markets and Organization}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{Algorithmic Collusion:} How do RL agents reach tacit equilibria without explicit coordination? Implications for antitrust enforcement.
+
+\medskip
+
+\item \textbf{AI Agency Problems:} How to ensure incentive compatibility and assign liability when AI acts autonomously for principals.
+
+\medskip
+
+\item \textbf{The Firm Reimagined:} Applicability of transaction cost theory in the AI era; the Coasean ``one-person firm'' and hyper-atomized markets.
+
+\medskip
+
+\item \textbf{Platform Economy Barriers:} Data feedback loops under algorithmic dominance and risks of market structure ossification.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part II: Markets and Organization}
+\framesubtitle{Case Study: Algorithmic Price-Fixing}
+
+\begin{block}{DOJ vs. RealPage (2024)}
+\textit{Tacit Collusion via Software}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{The Mechanism:} RealPage's software collects private data from landlords on rental rates and lease terms. It feeds this into an algorithm that recommends pricing for all users.
+    \item \textbf{The Behavior:} The algorithm encourages landlords to adopt higher prices and hold units vacant rather than negotiating, effectively forming a cartel without direct human communication.
+    \item \textbf{Economic Implication:} This moves us from ``Tacit Collusion'' (theoretical possibility in repeated games) to ``Algorithmic Coordination'' (practical reality), challenging the definition of antitrust liability.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% THEME 3: DATA & INSTITUTIONS
+% ===============================================================
+\begin{frame}
+\frametitle{Part III: Data and Institutions}
+\framesubtitle{Core Question: How do we establish property rights and pricing for a non-rival factor with significant positive externalities?}
+
+\textbf{The Unique Economics of Data:}
+\begin{itemize}
+\item \textit{Non-Rivalry:} One party's use does not diminish another's; marginal cost $\approx 0$.
+
+\item \textit{Positive Externalities:} Social value of individual data far exceeds private value $\rightarrow$ standard market pricing fails.
+
+\item \textit{Scale Economies \& Fixed Costs:} Data collection and cleaning exhibit high fixed costs and increasing returns $\rightarrow$ de facto monopolies and ``data silos.''
+\end{itemize}
+
+\medskip
+
+\textbf{The Core Tension:} Protecting property rights (incentivizing production) vs.\ open sharing (maximizing efficiency).
+\end{frame}
+
+\begin{frame}
+\frametitle{Part III: Data and Institutions}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{Data Pricing Puzzle:} Non-rivalry, positive externalities, and increasing returns to scale.
+
+\medskip
+
+\item \textbf{Property Rights vs.\ Privacy:} Where is the efficiency frontier?
+
+\medskip
+
+\item \textbf{China's Institutional Experiment:} Economic interpretation of ``Data Factor $\times$'' initiatives and the ``Eastern Data, Western Computing'' resource allocation logic.
+
+\medskip
+
+\item \textbf{International Comparison:} EU, US, and Chinese models of data governance.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part III: Data and Institutions}
+\framesubtitle{Example: Property Rights at the Frontier}
+
+\begin{block}{New York Times vs. OpenAI}
+\textit{The Battle for the Input Factor}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{The Conflict:} LLMs require massive corpora of high-quality human text to function. Firms like OpenAI scraped this data without explicit licensing.
+    \item \textbf{Economic Issue:} If the AI (output) competes with the newspaper (input provider) using the newspaper's own intellectual property, the incentive to produce the input collapses.
+    \item \textbf{Institution Building:} We are witnessing the real-time Coasean bargaining process to establish pricing for a previously unpriced factor of production: human language data.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% THEME 4: GROWTH & PRODUCTIVITY
+% ===============================================================
+\begin{frame}
+\frametitle{Part IV: Growth and Productivity}
+\framesubtitle{Core Question: Why haven't we seen AI-driven productivity explosion? (Solow Paradox 2.0)}
+
+\textbf{The Latest Productivity Paradox:}
+\begin{itemize}
+\item \textit{J-Curve Hypothesis:} General-purpose technologies require massive complementary investments; returns lag behind adoption.
+\end{itemize}
+
+\medskip
+
+\textbf{A Deeper Problem---Measurement Failure:}
+\begin{itemize}
+\item AI improves \textbf{decision quality}, \textbf{creative output}, and \textbf{service experience}---not just physical quantities.
+
+\item Are our measurement frameworks and macro models capable of capturing AI's value creation?
+
+\item How meaningful is the traditional TFP concept when output is qualitative?
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part IV: Growth and Productivity}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{The Productivity J-Curve:} The ``growth trough'' and lag effects during GPT diffusion.
+
+\medskip
+
+\item \textbf{Sectoral Heterogeneity:} Industry variation in task automation and macro aggregation challenges.
+
+\medskip
+
+\item \textbf{Baumol's Cost Disease 2.0:} Widening cross-sector efficiency gaps and constraints on long-run growth.
+
+\medskip
+
+\item \textbf{Macro Model Reconstruction:} Moving from representative agents to heterogeneous tasks.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part IV: Growth and Productivity}
+\framesubtitle{Evidence: The Productivity Debate}
+
+\begin{block}{Acemoglu (2024): The Simple Macroeconomics of AI}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{The Skeptic's View:} Acemoglu estimates that generative AI will increase US productivity by only \textbf{0.66\% over 10 years}.
+    \item \textbf{Reasoning:}
+    \begin{itemize}
+        \item AI currently automates only a small fraction of total economic tasks (approx. 4.6\%).
+        \item Many "hard" problems remain outside AI's reach.
+    \end{itemize}
+    \item \textbf{The Gap:} This contrasts sharply with estimates (e.g., Goldman Sachs) predicting a 7\% increase in global GDP. The research frontier lies in determining which tasks are truly substitutable vs. complementary.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% THEME 5: ENERGY & COMPUTE
+% ===============================================================
+\begin{frame}
+\frametitle{Part V: Energy and Compute}
+\framesubtitle{Core Question: Does compute-driven intelligence growth face hard energy and environmental constraints?}
+
+\textbf{The Scale of the Challenge:}
+\begin{itemize}
+\item AI training and inference demand is growing exponentially $\rightarrow$ massive electricity consumption and carbon emissions.
+\end{itemize}
+
+\medskip
+
+\textbf{The Jevons Paradox:}
+\begin{itemize}
+\item Will efficiency gains in compute per unit be offset by total demand growth?
+
+\item If AI's efficiency benefits come at significant environmental cost, how do we assess net social value?
+
+\item What does this imply for optimal AI development paths and policy design?
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part V: Energy and Compute}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{The Economics of Compute:} AI-driven electricity demand shocks and marginal efficiency analysis.
+
+\medskip
+
+\item \textbf{Testing the Jevons Paradox:} Energy efficiency gains vs.\ total demand rebound in the AI sector.
+
+\medskip
+
+\item \textbf{Carbon Footprint Accounting:} AI industry emissions and cross-sector comparisons.
+
+\medskip
+
+\item \textbf{Green Computing Incentives:} Carbon taxes, energy quotas, and AI industry spatial allocation.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part V: Energy and Compute}
+\framesubtitle{Evidence: The Physical Constraints}
+
+\begin{block}{Microsoft and Three Mile Island (2024)}
+\textit{The Energy Hunger of AI}
+\end{block}
+
+\begin{itemize}
+    \item \textbf{The Event:} Microsoft signed a deal to restart Unit 1 of the Three Mile Island nuclear plant exclusively to power its data centers.
+    \item \textbf{Implication:} The marginal cost of AI scaling is no longer just "silicon" (chips) but "electrons" (baseload power).
+    \item \textbf{Economic Constraint:} This signals that energy availability is becoming the binding constraint on AI growth, potentially reviving the nuclear energy sector and reshaping regional energy markets.
+\end{itemize}
+\end{frame}
+
+
+% ===============================================================
+% THEME 6: GLOBAL ORDER
+% ===============================================================
+\begin{frame}
+\frametitle{Part VI: Global Order}
+\framesubtitle{Core Question: How will AI reshape the international division of labor and factor mobility?}
+
+\textbf{Two Transformative Forces:}
+
+\begin{itemize}
+\item \textbf{Service Tradability Revolution:}
+\begin{itemize}
+    \item AI dramatically lowers the ``tradability threshold'' for services $\rightarrow$ geographically constrained activities can now be delivered remotely.
+    \item Potential for global service sector reconfiguration---exceeding manufacturing shifts in scale and speed.
+\end{itemize}
+
+\medskip
+
+\item \textbf{Great Power Competition:}
+\begin{itemize}
+    \item AI technology itself becomes a core arena of geopolitical rivalry.
+    \item Rising risks of technological decoupling.
+\end{itemize}
+\end{itemize}
+
+\medskip
+
+\textbf{How will these forces interact to reshape the global economic landscape?}
+\end{frame}
+
+\begin{frame}
+\frametitle{Part VI: Global Order}
+\framesubtitle{Key Research Agenda}
+
+\begin{enumerate}
+\item \textbf{Service Trade Costs:} AI's impact on service tradability and global service sector restructuring.
+
+\medskip
+
+\item \textbf{Remote Labor Supply:} Expansion of remote work and wage pressure in advanced economies (Digital Labor Arbitrage).
+
+\medskip
+
+\item \textbf{Decoupling \& Value Chains:} Welfare analysis of technological decoupling and value chain reorganization.
+
+\medskip
+
+\item \textbf{International AI Governance:} The boundaries of competition and cooperation.
+\end{enumerate}
+\end{frame}
+
+
+
+
+\section{{\LARGE{}{}AI for Economics}}
+
+\begin{frame}
+
+\frametitle{AI--Data Analysis and Big Data Integration}
+\begin{itemize}
+\item AI's ability to process and integrate big data has significantly advanced
+economic research by enabling the analysis of large, complex datasets
+that often include high-dimensional and unstructured information.\medskip{}
+\item Khandani et al. (2010) used ML algorithms to improve credit risk modeling
+by analyzing extensive consumer credit data.\medskip{}
+\item Einav and Levin (2014) highlight the transformative impact of big
+data on economic research, emphasizing how large-scale datasets from
+online markets provide granular views of consumer behavior, pricing
+strategies, and market dynamics.\medskip{}
+\item Athey and Imbens (2017) discuss how machine learning is reshaping
+the field of economics by enabling the integration of diverse datasets---including
+traditional numerical data, as well as text, images, and network data.
+\medskip{}
+\item Dell (2024) introduces deep learning techniques to economists, providing
+practical guidance on the use of classifiers, regression models, generative
+AI, and embedding models.
+\end{itemize}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Forecasting and Predictive Analytics}
+\begin{itemize}
+\item AI, particularly machine learning (ML) and deep learning models, reshapes
+predictive analytics by offering more flexible, data-driven approaches
+that can capture intricate patterns and dependencies without heavily
+relying on these assumptions.\medskip{}
+\item Machine learning models have also greatly enhanced nowcasting---the
+prediction of the present or very near future state of key economic
+indicators like GDP, inflation, or unemployment rates.\medskip{}
+\item AI is expanding the types of data that can be used for economic forecasts.
+While traditional models typically rely on structured, time-series
+data, AI methods can integrate unstructured data sources such as text,
+images, and social media activity.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Causal Inference with AI Tools}
+\begin{itemize}
+\item A significant contribution in this area is the development of causal
+forests, an extension of random forests designed for estimating heterogeneous
+treatment effects (HTEs).\medskip{}
+\item Athey et al. (2019) developed generalized random forests, extending
+causal forests to estimate a wider range of quantities, such as quantile
+treatment effects and instrumental variable estimates.\medskip{}
+\item Double machine learning (DML), Chernozhukov (2018), integrates machine
+learning algorithms into the estimation of causal parameters while
+controlling for high-dimensional confounders. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Solving DSGE Models}
+\begin{itemize}
+\item AI techniques, especially deep learning, offer promising solutions
+by representing complex functions and solving optimization problems
+within these abstract economic spaces, making it feasible to analyze
+more nuanced and detailed models.\medskip{}
+\item AI also shows potential in simulating economic agents' behavior directly.
+For instance, Horton (2022) explore large language models (LLMs) as
+simulated economic agents, presenting an innovative framework for
+understanding decision-making processes within economic environments.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Text Analysis and LLMs}
+\begin{itemize}
+\item NLP techniques allow economists to systematically process and quantify
+text sources, uncovering patterns, sentiments, and relationships
+that were previously difficult to measure.
+\item LLMs have demonstrated remarkable potential not only in analyzing
+text data but also in assisting with various stages of the research
+process.
+\begin{itemize}
+\item idea generation
+\item writing and editing
+\item retrieve and synthesize relevant literature
+\item data analysis and cleaning
+\item solving equations
+\item enhance teaching
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+
+
+\section{{\LARGE{}{}The Middle-intelligence Trap}}
+
+% Slide 2: Defining the Trap
+\begin{frame}{Defining the Trap}
+    \begin{block}{The Concept}
+        The \textbf{Middle Intelligence Trap} is a systemic stagnation risk where adoption of AI leaves humans neither fully capable agents nor genuinely augmented beings, but stuck in a comfortable mediocrity.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{The Economic Analogy: The Middle-Income Trap}
+    \begin{itemize}
+        \item \textbf{Economics:} An economy loses low-cost advantages but lacks the innovation to reach high-income status.
+        \item \textbf{Intelligence:} Society relies on AI built on limited assumptions, causing cognitive evolution to stagnate in a sub-optimal equilibrium.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: The Gradual Cognitive Surrender
+\begin{frame}{The Gradual Cognitive Surrender}
+    We have surrendered cognitive ground piece by piece for decades:
+
+    \vspace{0.3cm}
+    \begin{description}
+        \item[1970s: Calculators] \hfill \\
+        Offloaded arithmetic. Numerical intuition and working memory engagement began to fade.
+        \item[1980s: Word Processors] \hfill \\
+        Offloaded physical writing. Reduced the "struggle to articulate" that creates deep conceptual connections.
+        \item[2000s: Search Engines] \hfill \\
+        Offloaded memory. We remember \textit{where} information is, not \textit{what} it contains.
+        \item[2020s: Generative AI] \hfill \\
+        Offloads \textbf{thinking} itself. Synthesizing arguments, structuring essays, and conceptual breakdown.
+    \end{description}
+\end{frame}
+
+% Slide 4: The Iron Law
+\begin{frame}{The Iron Law of Cognitive Tools}
+    \begin{alertblock}{The Iron Law}
+        Every tool that liberates us from cognitive labor simultaneously reduces our opportunities for cognitive training.
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item The struggle to find the right word or calculate a figure is not a bug---it is the feature that builds mental strength.
+        \item \textbf{The Risk:} When we eliminate the struggle, we eliminate the growth.
+    \end{itemize}
+\end{frame}
+
+% Slide 5: Mechanism - The Foundational Assumptions
+\begin{frame}{Mechanism: Three Assumptions}
+    To understand how the trap springs, we must accept three premises:
+
+    \begin{enumerate}
+        \item \textbf{Human Autonomy:} Human intelligence evolves through its own mechanisms (selection, culture, paradigm shifts) independent of AI.
+        \item \textbf{AI Expansion:} AI expands boundaries via massive data processing and pattern recognition.
+        \item \textbf{AI Constraint:} Current AI is constrained by initial conditions and optimization paradigms. It often approaches \textbf{local optima}, not global solutions.
+    \end{enumerate}
+\end{frame}
+
+% Slide 6: The Two Externalities
+\begin{frame}{The Consequences: Two Externalities}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{1. Research Frontier Stagnation}
+            If we outsource tasks to models stuck in local optima, we stop discovering fundamentally new approaches. We optimize the known rather than discovering the unknown.
+        \end{block}
+
+        \column{0.5\textwidth}
+        \begin{block}{2. Cognitive Atrophy}
+            The "Use-it-or-lose-it" mechanism. Prolonged dependence erodes:
+            \begin{itemize}
+                \item Micro-reasoning
+                \item Semantic analysis
+                \item Knowledge recombination
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% Slide 7: The Feedback Loop
+\begin{frame}{The Feedback Loop}
+    The trap deepens through a self-reinforcing cycle:
+
+    \vspace{0.5cm}
+    \centering
+    \textbf{Biased Narratives} $\xrightarrow{trains}$ \textbf{Simulation Models} \\
+    $\downarrow$ \\
+    \textbf{New False Information} $\xleftarrow{shapes}$ \textbf{Actual Beliefs}
+
+    \vspace{0.5cm}
+    \raggedright
+    \begin{itemize}
+        \item Without correction mechanisms, local biases become structural distortions.
+        \item \textbf{The Scarcity:} In a world of infinite explanation supply, the scarce resource becomes \textbf{meta-explanation ability}---the capacity to question and calibrate the AI.
+    \end{itemize}
+\end{frame}
+
+% Slide 2: Strategy 1 - Cognitive Reserves
+\begin{frame}{Strategy 1: Build Cognitive Reserves}
+    \begin{block}{The Central Bank Analogy}
+        Just as banks hold capital reserves for emergencies, we must deliberately protect mental capacities from automation. The goal is \textbf{capability preservation}, not efficiency.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{Essential Exercises for Economists:}
+    \begin{itemize}
+        \item \textbf{Manual Derivations:} Work through models by hand to understand \textit{why} an equilibrium exists, not just that the solver found one.
+        \item \textbf{Mental Arithmetic:} Practice rough estimation. Numerical intuition is required to spot implausible elasticities or multipliers.
+        \item \textbf{The "First Draft" Rule:} Write initial drafts without AI. The struggle to articulate builds deep understanding.
+        \item \textbf{Active Synthesis:} Summarize complex papers from memory, not via AI abstracting.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Strategy 2 - Strategic Friction
+\begin{frame}{Strategy 2: Demand Strategic Friction}
+    \begin{alertblock}{Friction is a Feature, Not a Bug}
+        Muscles do not strengthen without resistance. We must reject "frictionless" operations in favor of systems that force engagement.
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \textbf{Implementing Friction in Research:}
+    \begin{itemize}
+        \item \textbf{Conceptual Prerequisites:} Solve simple models (e.g., VFI) conceptually before deploying Neural Networks.
+        \item \textbf{Verification Points:} Mandatory stops where AI code must be audited line-by-line.
+        \item \textbf{Slow Thinking Spaces:} Seminars without slides; discussions without screens.
+        \item \textbf{Norms:} Disclosure and verification standards to maintain intellectual rigor.
+    \end{itemize}
+\end{frame}
+
+% Slide 4: Strategy 3 - Redefine Success Metrics
+\begin{frame}{Strategy 3: Redefine Success Metrics}
+    We must shift evaluation from \textit{Speed and Efficiency} to \textit{Depth and Novelty}.
+
+    \vspace{0.5cm}
+    \begin{table}
+        \centering
+        \begin{tabular}{l | l}
+            \textbf{Current Metric (AI-Optimized)} & \textbf{Necessary Metric (Human-Centric)} \\
+            \hline
+            \hline
+            Predictive Accuracy & Explanation Depth (Causal Insight) \\
+            \hline
+            Volume of Output & Genuine Originality \\
+            (Incremental Refinement) & (New Questions) \\
+            \hline
+            Speed of Execution & Meta-Explanation Ability \\
+            \hline
+            "Does the code run?" & "Why is the result true?" \\
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.3cm}
+    \textit{We must value one paper that opens a new question over ten papers that incrementally improve existing work by 2\%.}
+\end{frame}
+
+% Slide 5: Strategy 4 - Reimagining Education (Part I)
+\begin{frame}{Strategy 4: Reimagining Economics Education}
+    Moving beyond "Cookbook Methods" to distinctively human capabilities.
+
+    \vspace{0.5cm}
+    \begin{description}
+        \item[Critical Inquiry] \hfill \\
+        The ability to formulate the right question is now more valuable than executing standard analysis.
+        \item[Rigorous Foundations] \hfill \\
+        AI tools (Double ML, Causal Forests) must be embedded in rigorous econometrics. Understanding assumptions $>$ Running code.
+        \item[Socio-Technical Context] \hfill \\
+        Integrating ethics, algorithmic bias, and system dynamics directly into the curriculum.
+    \end{description}
+\end{frame}
+
+% Slide 6: Strategy 4 - Reimagining Education (Part II)
+\begin{frame}{Bridging Theory and Simulation}
+    Simulation-based methods (Multi-agent systems, RL) are central to modern analysis, but require a new pedagogical approach.
+
+    \vspace{0.5cm}
+    \begin{block}{The Requirement for High-Fidelity Simulations}
+        Students must learn to:
+        \begin{itemize}
+            \item Set constraints based on economic theory, not technical convenience.
+            \item Interpret large-scale outputs in economically meaningful ways.
+            \item Validate models against data and alternative specifications.
+            \item Reconcile simulation results with traditional theory.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+
+\section{{\LARGE{}{}Course}}
+
+% Slide 2: The Changing Landscape
+\begin{frame}{The Existential Question}
+    \begin{alertblock}{The Shift}
+        "The bottleneck in research is no longer writing code—it is knowing \textbf{what} code to write and \textbf{verifying} that it is correct."
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \textbf{The Risk of Being Left Behind:}
+    \begin{itemize}
+        \item If your value proposition is writing boilerplate Python/Matlab, you are now competing with free AI.
+        \item If you rely on AI without deep validation skills, you fall into the \textbf{Middle Intelligence Trap}—producing plausible but flawed research.
+        \item The field is bifurcating: Those who represent the "Human-in-the-Loop" vs. those replaced by the loop.
+    \end{itemize}
+\end{frame}
+
+
+
+% ---------------------------------------------------------
+% NEW SLIDE: The Core Philosophy
+% Based on "The Paradigm Shift: From Coder to Research Architect" section
+% ---------------------------------------------------------
+\begin{frame}
+\frametitle{The Paradigm Shift: From Coder to Research Architect}
+\begin{itemize}
+    \item \textbf{The Bottleneck has Shifted:}
+    \begin{itemize}
+        \item Previously: Writing the syntax and debugging code.
+        \item Now (AI Era): Knowing \textit{what} code to write and validiting if it is \textit{economically} correct.
+    \end{itemize}
+    \medskip
+    \item \textbf{The Goal: Become a "Research Architect"}
+    \begin{itemize}
+        \item \textbf{Competency 1: Theoretical Mastery.} Logic cannot be outsourced. You must define the algorithm on paper first.
+        \item \textbf{Competency 2: Tech Fluency.} Understanding the ecosystem (PyTorch, HPC, MPI) to direct AI tools.
+        \item \textbf{Competency 3: AI-Augmented Implementation.} "Specification-driven development"—translating logic into prompts.
+        \item \textbf{Competency 4: Critical Validation.} The heart of the course. Auditing AI output for technical bugs and economic implausibility.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% NEW SLIDE: ADDED BASED ON COMMENT 1 (Swiss Construction)
+% ---------------------------------------------------------
+\begin{frame}
+\frametitle{The Architect's Pitfall: A Swiss Parable}
+\begin{columns}
+    \column{0.5\textwidth}
+    \textbf{The Construction Paradox}
+    \begin{itemize}
+        \item In recent years, new buildings in Switzerland have looked visually stunning—modern, classical, designed by prestigious firms.
+        \item \textbf{The Reality:} Quality is declining. Residents report leaks, noise, and structural issues.
+    \end{itemize}
+    
+    \column{0.5\textwidth}
+    \textbf{The Root Cause}
+    \begin{itemize}
+        \item Firms hire excellent "design architects" but lack experience in actual construction fundamentals.
+        \item \textbf{The Lesson for Economists:} If you focus exclusively on being the "Architect" (prompting AI) but know nothing about the "bricks" (mathematical foundations and code execution), your research will look modern but fail structurally.
+    \end{itemize}
+\end{columns}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% NEW SLIDE: The Hands-On Workflow
+% Based on "Hands-On Philosophy" section
+% ---------------------------------------------------------
+\begin{frame}
+\frametitle{Hands-On Philosophy: Specification-Driven Development}
+In this course, we practice a specific 5-step workflow for every topic:
+\medskip
+\begin{enumerate}
+    \item \textbf{Math \& Economic Formulation:} Define the optimization problem and constraints (Bellman, Euler) on paper.
+    \item \textbf{Algorithmic Specification:} Design detailed pseudocode. This is the "human logic" layer.
+    \item \textbf{Define Deliverables:} Explicitly state required outputs (e.g., policy function plots, error distribution).
+    \item \textbf{AI-Augmented Implementation:} Feed specs to AI (ChatGPT/Copilot) to generate initial Python/PyTorch code.
+    \item \textbf{Critical Validation (Crucial):}
+    \begin{itemize}
+        \item Technical Audit: Check numerical stability and convergence.
+        \item Economic Safeguarding: Ensure results satisfy theory (e.g., consumption smoothing, monotonicity).
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------
+% NEW SLIDE: Updated Topic List (Part 1)
+% Replaces the old "Topics to Discuss" - Split into two for readability
+% ---------------------------------------------------------
+\begin{frame}
+\frametitle{Course Roadmap: Foundations \& The Bridge}
+\textbf{Part I: Foundations \& Tools}
+\begin{itemize}
+    \item Topic 1: AI for Economics Research (LLMs, Deep Learning overview).
+    \item Topic 2-3: Computation Basics \& Numerical Methods (Error handling, Roots, Optimization).
+    \item Topic 4: Programming Basics (Python, OOP, Intro to PyTorch tensors).
+\end{itemize}
+\bigskip
+\textbf{Part II: The Bridge (Classical $\rightarrow$ ML)}
+\begin{itemize}
+    \item Topic 5: Intro to ML for Economists (Neural Networks, Training loops).
+    \item Topic 6: Solving Macro Models with ML (Neural Nets vs. Classical VFI).
+    \item Topic 7-8: Classical Solutions (VFI, EGM) \& Advanced Acceleration.
+    \item Topic 9: Asset Pricing with Machine Learning
+
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------
+% NEW SLIDE: Updated Topic List (Part 2)
+% ---------------------------------------------------------
+\begin{frame}
+\frametitle{Course Roadmap: The Frontier}
+\textbf{Part III: Advanced Dynamics \& Heterogeneity}
+\begin{itemize}
+    \item Topic 10: Perturbation \& Projection Methods (Chebyshev, Smolyak).
+    \item Topic 11: High-Performance Computing (Parallelization, MPI, GPUs).
+    \item Topic 12: Heterogeneous Agents with ML (Aiyagari, Krusell-Smith, DeepHAM).
+    \item Topic 13: OLG Models (Classic Lifecycle vs. ML methods with aggregate shocks).
+ \end{itemize}
+\bigskip
+\textbf{Part IV: New Frontiers}
+\begin{itemize}
+    \item Topic 14: Reinforcement Learning (Actor-Critic for dynamic optimization).
+    \item Topic 15: Mean Field Games (Continuous time, HJB/KFE systems).
+    \item Topic 16: Large Language Models (Fine-tuning BERT/Transformers for economic text analysis).
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+% Slide 5: The Technology Stack
+\begin{frame}{What You Will Actually Build}
+    We move beyond toy models to the research frontier:
+
+    \vspace{0.3cm}
+    \begin{block}{Modern Toolstack}
+        \begin{itemize}
+            \item \textbf{Deep Learning for Macro:} Solving high-dimensional RBC and HANK models using Neural Networks (PyTorch).
+            \item \textbf{Heterogeneous Agents:} Solving Aiyagari, Krusell-Smith, and OLG models with DeepHAM and RL.
+            \item \textbf{Reinforcement Learning:} Actor-Critic algorithms for dynamic optimization.
+            \item \textbf{Mean Field Games:} Continuous time HJB/KFE systems.
+            \item \textbf{Large Language Models:} Fine-tuning BERT for economic sentiment analysis (Fed minutes, news).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+
+% Slide 7: Join Us
+\begin{frame}{Join the Course}
+    \centering
+    \LARGE
+    \textbf{Quant Macro with AI, Machine Learning}\\
+    \large
+    \vspace{0.5cm}
+    Prepare for the future of economic research.\\
+
+    \textbf{Web:} sites.google.com/site/zfeng202/
+\end{frame}
+
+
+
+
+\section{{\LARGE{}{}Book Projects}}
+
+\begin{frame}
+
+\frametitle{ML for Quant Macro}
+
+\begin{center}
+\includegraphics[width=5cm,totalheight=7cm]{figures/Quant_ML}
+\par\end{center}
+
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_1}
+\par\end{center}
+
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_2}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_3}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_4}
+\par\end{center}
+
+\end{frame}
+
+
+\section{{\LARGE{}{}Conclusion}}
+
+\begin{frame}
+
+\frametitle{Conclusion}
+\begin{itemize}
+\item The integration of artificial intelligence (AI) into social science
+research represents a profound shift, offering both opportunities
+and challenges.\medskip{}
+\item As AI transforms research paradigms, it also introduces ethical challenges.
+Issues of bias, privacy, and the potential for algorithmic discrimination
+require careful attention. \medskip{}
+\item The synergy between human creativity and AI’s computational power
+offers immense potential for scientific discovery. 
+\end{itemize}
+
+\end{frame}
+
+\end{document}

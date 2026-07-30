@@ -1,0 +1,7971 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 10
+\spacing single
+\use_hyperref true
+\pdf_bookmarks false
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\pdf_backref section
+\pdf_pdfusetitle false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content true
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Workshop on AI,
+ Machine Learning for Economists
+\begin_inset Newline newline
+\end_inset
+
+1:
+ Introduction of AI and ML 
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Date
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename figures/Screenshot 2025-01-14 at 10.47.25.png
+	lyxscale 20
+	scale 20
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename figures/Screenshot 2025-01-14 at 13.53.31.png
+	lyxscale 20
+	scale 30
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/Screenshot 2025-01-21 at 20.01.35.png
+	lyxscale 20
+	scale 20
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename figures/Screenshot 2025-01-14 at 10.49.19.png
+	lyxscale 20
+	scale 20
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Module 1:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Topic 1:
+ Artificial Intelligence for Economics Research
+\end_layout
+
+\begin_layout Itemize
+Topic 2:
+ Introduction to Computation for Macroeconomists
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Module 2:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Topic 3:
+ Numerical Methods for Macroeconomists
+\end_layout
+
+\begin_layout Itemize
+Topic 4:
+ Programming Basics for Economists
+\end_layout
+
+\begin_layout Itemize
+Topic 5:
+ Numerical Solution Methods for Dynamic Models
+\end_layout
+
+\begin_layout Itemize
+Topic 6:
+ Advanced Numerical Methods
+\end_layout
+
+\begin_layout Itemize
+Topic 7:
+ Perturbation and Projection Methods
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Module 3:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Topic 8:
+ Introduction to Machine Learning for Economists
+\end_layout
+
+\begin_layout Itemize
+Topic 9:
+ Solving Macroeconomic Models Using Machine Learning
+\end_layout
+
+\begin_layout Itemize
+Topic 10:
+ Heterogeneous Agents Models with Machine Learning
+\end_layout
+
+\begin_layout Itemize
+Topic 11:
+ Reinforcement Learning and Non-Optimal Economies
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Pioneers like Alan Turing introduced foundational concepts such as the "universal machine" and the famous "Turing test," laying the theoretical groundwork for AI,
+ Turing (1950).
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+In 1956,
+ John McCarthy coined the term "Artificial Intelligence" at the Dartmouth Conference,
+ marking the official birth of AI as an independent academic field,
+ Mccarthy (2006).
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The widespread adoption of deep learning,
+ large language models (LLMs),
+ and advanced algorithms has enabled AI to process vast amounts of information,
+ achieving unprecedented levels of sophistication,
+ Lecun (2015).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Recent 
+\begin_inset CommandInset href
+LatexCommand href
+name "FT Article"
+target "https://www.ft.com/content/32853b94-c210-421f-9c90-1d7eda6895d8"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Mental Health:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Tracks word choices in therapy sessions for better diagnosis and treatment.
+\end_layout
+
+\begin_layout Itemize
+Enhances accuracy beyond therapist memory and perception.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Law Enforcement:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Tools like Axon’s Draft One automate incident report creation.
+\end_layout
+
+\begin_layout Itemize
+Saves time,
+ boosting efficiency despite challenges like bias.
+\end_layout
+
+\begin_layout Itemize
+Market interest reflected in Axon’s 730% stock growth over five years.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Creative Empowerment:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI tools like ChatGPT enable non-experts to produce high-quality writing.
+\end_layout
+
+\begin_layout Itemize
+Lower barriers to entry in creative industries,
+ amplifying diverse perspectives.
+\end_layout
+
+\begin_layout Itemize
+Example:
+ A high school dropout co-authored a compelling book proposal using AI.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+Artificial intelligence (AI) has become increasingly significant in the social sciences.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Psychologists utilize machine learning algorithms to predict individual behavioral outcomes,
+ such as mental health risks,
+ academic performance,
+ and consumer habits,
+ Yarkoni (2017).
+ 
+\end_layout
+
+\begin_layout Itemize
+Sociologists increasingly apply AI and machine learning to social network analysis,
+ gaining insights into how social relationships form and shape behavior.
+ For instance,
+ Bail et al.
+ (2018) used machine learning to analyze large-scale social media data,
+ exploring how exposure to opposing political views influences political polarization.
+ 
+\end_layout
+
+\begin_layout Itemize
+Anthropologists employ data mining to identify cultural patterns and investigate cultural transmission and change,
+ Acerbi (2019).
+ In political science,
+ predictive models help forecast election outcomes and assess policy impacts,
+ Chatsiou & Mikhaylov (2024).
+ 
+\end_layout
+
+\begin_layout Itemize
+AI is also widely applied to large social datasets to identify crime patterns Perry (2013) and health trends Miotto (2018).
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+China’s Low-Cost LLMs:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+DeepSeek trained on ~2,000 second-rate chips,
+ costing under $6M
+\end_layout
+
+\begin_layout Itemize
+American LLMs often cost tens of millions to train
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Implications:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Lower barrier to entry and faster catching-up for new players
+\end_layout
+
+\begin_layout Itemize
+Open-source approaches allow others (including US firms) to replicate cost-saving techniques
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+“Reasoning” Models
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Models talk to themselves (chain-of-thought) before answering,
+ improved accuracy and relevance
+\end_layout
+
+\begin_layout Itemize
+Better-quality responses but higher per-query costs
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Economic Shift
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional tech:
+ high fixed costs,
+ near-zero marginal costs (winner-takes-all)
+\end_layout
+
+\begin_layout Itemize
+Emerging trend:
+ lower fixed costs,
+ higher usage costs → more fragmented competition
+\end_layout
+
+\begin_layout Itemize
+Efficiency in query processing becomes a critical advantage
+\end_layout
+
+\begin_layout Itemize
+How will tech giants adapt as training becomes cheaper but inference gets pricier?
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Introduction
+\end_layout
+
+\begin_layout Itemize
+AI as a Powerful Tool Complementing Existing Methods:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+how AI enhances the effectiveness of traditional research methods,
+ provides new perspectives,
+ and raises new research questions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The Impact of AI Integration into Socioeconomic Life:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the significant effects of AI on automation,
+ data control,
+ and cultural change,
+ exploring how these developments challenge existing social structures and introduce new research questions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Information,
+ truth,
+ power,
+ wisdom,
+ etc.
+ see 
+\shape italic
+\color blue
+
+\begin_inset Quotes eld
+\end_inset
+
+Nexus A Brief History of Information Networks from the Stone Age to AI
+\begin_inset Quotes erd
+\end_inset
+
+,
+ by Yuval Noah Harari.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+What is intelligence
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Problem-Solving
+\series default
+:
+ The capacity to identify problems and devise effective solutions.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Adaptability
+\series default
+:
+ The ability to adjust behavior in response to changes in the environment.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Learning
+\series default
+:
+ Acquiring new knowledge or skills through experience and education.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Reasoning
+\series default
+:
+ Drawing conclusions based on available information,
+ including logical reasoning and inference.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Classification and Categorization in Human Cognition
+\end_layout
+
+\begin_layout Itemize
+Let's focus on the abilities to 
+\series bold
+categorize
+\series default
+,
+ 
+\series bold
+find patterns
+\series default
+,
+ and 
+\series bold
+generalize.
+\series default
+
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+
+\shape italic
+The first step in wisdom is to know the things themselves;
+ this notion consists in having a true idea of the objects;
+ objects are distinguished and known by classifying them methodically and giving them appropriate names.
+ Therefore,
+ classification and name-giving will be the foundation of our science.
+\shape default
+
+\begin_inset Quotes erd
+\end_inset
+
+ – Linnaeus (1758)
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Rosch (1975):
+ people categorize objects and ideas not by rigid definitions but by comparing them to an idealized example within a category.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Chomsky (1965):
+ all human languages share a common underlying structure rooted in our biological makeup.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Human Intelligence and the Scientific Method
+\end_layout
+
+\begin_layout Itemize
+Sargent (2023):
+ the methodologies employed by scientists like 
+\series bold
+Galileo Galilei
+\series default
+ and 
+\series bold
+Charles Darwin
+\series default
+ can be viewed as early examples of what we now refer to as classical machine learning:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+collecting data,
+ 
+\end_layout
+
+\begin_layout Itemize
+identifying patterns,
+ 
+\end_layout
+
+\begin_layout Itemize
+generalizing findings into theories.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Human Intelligence and the Scientific Method
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/Galilei.png
+	lyxscale 20
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Human Intelligence Processes to AI
+\end_layout
+
+\begin_layout Itemize
+In AI,
+ machine learning algorithms categorize data,
+ recognize patterns within large datasets,
+ and make predictions based on learned models.
+ This parallels how humans naturally classify information and derive insights from their surroundings.
+\end_layout
+
+\begin_layout Itemize
+Fei-Fei Li’s work on the ImageNet project,
+ which developed a large-scale structured dataset with over 14 million images spanning approximately 22,000 categories,
+ Deng et al.
+ (2009).
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+inspired by Irving Biederman (1987) estimate that humans can recognize around 30,000 basic object categories.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A key distinction between human intelligence and AI
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Humans excel at 
+\series bold
+abductive reasoning
+\end_layout
+
+\begin_layout Itemize
+AI excels in 
+\series bold
+inductive reasoning
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Contrasting Human and AI Reasoning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="3">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Aspect
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Human Abductive Reasoning
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+AI Inductive Reasoning
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Approach
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Seeks plausible explanations for 
+\begin_inset Newline newline
+\end_inset
+
+observed phenomena.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Generalizes patterns 
+\begin_inset Newline newline
+\end_inset
+
+and trends from data.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Information Handling
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Works well with incomplete,
+ 
+\begin_inset Newline newline
+\end_inset
+
+ambiguous,
+ or noisy data.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Requires structured 
+\begin_inset Newline newline
+\end_inset
+
+and often large datasets.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Context Sensitivity
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Incorporates cultural,
+ emotional,
+ 
+\begin_inset Newline newline
+\end_inset
+
+and situational factors.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Lacks intrinsic understanding 
+\begin_inset Newline newline
+\end_inset
+
+of context.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Creativity
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Generates novel ideas and hypotheses 
+\begin_inset Newline newline
+\end_inset
+
+beyond observed data.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Limited to patterns 
+\begin_inset Newline newline
+\end_inset
+
+within the training data.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Strengths
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Innovation,
+ intuition,
+ adaptability.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Efficiency,
+ precision,
+ 
+\begin_inset Newline newline
+\end_inset
+
+and scalability.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Weaknesses
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Prone to cognitive biases 
+\begin_inset Newline newline
+\end_inset
+
+and errors in judgment.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Susceptible to overfitting 
+\begin_inset Newline newline
+\end_inset
+
+and lacks interpretability.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Origins of Human Abductive Reasoning
+\end_layout
+
+\begin_layout Itemize
+Evolutionary Necessity:
+ Developed as a survival mechanism to generate quick,
+ plausible explanations in uncertain environments with incomplete information.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Neural and Cognitive Creativity:
+ Driven by the prefrontal cortex and imagination,
+ humans integrate sensory input,
+ memory,
+ and intuition to hypothesize creatively.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Cultural and Social Collaboration:
+ Language and shared cultural narratives enhance collective reasoning,
+ allowing humans to refine hypotheses and adapt to complex contexts.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Contextual and Emotional Integration:
+ Abductive reasoning incorporates emotions and situational awareness,
+ enriching the relevance and plausibility of explanations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Impact of AI and Decentralized Information Production
+\end_layout
+
+\begin_layout Itemize
+Erosion of Trust and Increased Noise:
+ The proliferation of AI-generated misinformation reduces trust in data and complicates the process of identifying reliable inputs for hypothesis generation.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Reinforcement of Biases and Fragmentation:
+ Personalized fabricated content amplifies cognitive biases and creates siloed realities,
+ limiting diverse perspectives essential for robust abductive reasoning.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Overload and Outsourcing:
+ The overwhelming volume of information and reliance on AI for filtering may impair humans' innate capacity for creative and context-sensitive hypothesis generation.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Undermining Expertise:
+ The mimicry of authoritative sources by AI dilutes trust in expertise,
+ challenging the foundation of informed abductive reasoning.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Artificial Intelligence
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/AI.webp
+	lyxscale 50
+	width 15cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/machine_learning.webp
+	lyxscale 50
+	width 15cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key AI Technologies–Machine Learning
+\end_layout
+
+\begin_layout Itemize
+Supervised learning is one of the most widely used approaches in machine learning,
+ where algorithms are trained on 
+\shape italic
+labeled data
+\shape default
+.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Unsupervised learning operates on unlabeled data,
+ aiming to uncover latent patterns or structures without predefined outputs.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Reinforcement Learning (RL) differs from supervised and unsupervised learning by focusing on how agents learn to make sequential decisions through interactions with their environment.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Supervised Learning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/supervised.png
+	lyxscale 50
+	width 15cm
+	height 7.5cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Supervised Learning
+\end_layout
+
+\begin_layout Itemize
+Athey et al.
+ (2021) emphasizes how these models improve forecast accuracy,
+ particularly in high-dimensional settings and when integrating real-time data sources with traditional economic indicators.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Bussmann et al.
+ (2021) demonstrate that gradient boosting models not only outperform traditional credit scoring models in accuracy but also provide valuable insights into key predictors of creditworthiness.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Azinovic et al.
+ [2022],
+ Maliar et al.
+ [2021],
+ Gu et al.
+ [2024],
+ and Han et al.
+ [2024] show how leveraging neural networks to represent the policy functions of economic agents substantially reduces computational time while maintaining accuracy.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Unsupervised Learning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/unsupervised.png
+	lyxscale 50
+	width 15cm
+	height 7.5cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Unsupervised Learning–Latent Dirichlet Allocation
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/lda.png
+	lyxscale 50
+	width 15cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Unsupervised Learning
+\end_layout
+
+\begin_layout Itemize
+Currie et al.
+ (2020) employ LDA to analyze large corpora of academic texts,
+ extracting latent topics and trends in methodological developments over time.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Khachiyan et al.
+ (2022) examine the use of machine learning to predict economic growth at a granular,
+ microspatial level using satellite imagery.
+ The study highlights the role of unsupervised learning,
+ including clustering and feature extraction,
+ in preprocessing unstructured image data.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Dell,
+ M.
+ (Forthcoming) introduce deep learning methods for imputing structured information from large-scale,
+ unstructured text and image datasets in economic research.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Unsupervised Learning
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+LDA (Latent Dirichlet Allocation)
+\series default
+ is a generative probabilistic model used for 
+\series bold
+topic modeling
+\series default
+.
+ It assumes that documents are mixtures of topics,
+ and topics are mixtures of words.
+\end_layout
+
+\begin_layout Itemize
+Let:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $D$
+\end_inset
+
+ be a corpus of documents:
+ 
+\begin_inset Formula $D=\{d_{1},d_{2},\dots,d_{N}\}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $V$
+\end_inset
+
+ be a vocabulary of words:
+ 
+\begin_inset Formula $V=\{w_{1},w_{2},\dots,w_{M}\}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K$
+\end_inset
+
+ be the number of topics:
+ 
+\begin_inset Formula $K=\{t_{1},t_{2},\dots,t_{K}\}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+LDA aims to discover:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The 
+\series bold
+topic distribution
+\series default
+ for each document:
+ 
+\begin_inset Formula $\theta_{d}\sim\mathrm{Dirichlet}(\alpha)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+word distribution
+\series default
+ for each topic:
+ 
+\begin_inset Formula $\phi_{t}\sim\mathrm{Dirichlet}(\beta)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LDA–Generative Process
+\end_layout
+
+\begin_layout Standard
+How LDA assumes documents are produced.
+ It is a probabilistic “recipe” for generating documents from latent topics and words.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+For each topic 
+\begin_inset Formula $k$
+\end_inset
+
+:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+topic-word distribution
+\series default
+:
+ 
+\begin_inset Formula $\phi_{k}\sim\mathrm{Dirichlet}(\beta)$
+\end_inset
+
+.
+ 
+\begin_inset Newline newline
+\end_inset
+
+ (This determines the probability of each word in the vocabulary appearing in topic 
+\begin_inset Formula $k$
+\end_inset
+
+.) 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+For each document 
+\begin_inset Formula $d$
+\end_inset
+
+:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+document-topic distribution
+\series default
+:
+ 
+\begin_inset Formula $\theta_{d}\sim\mathrm{Dirichlet}(\alpha)$
+\end_inset
+
+.
+ 
+\begin_inset Newline newline
+\end_inset
+
+ (This determines the probability of each topic appearing in document 
+\begin_inset Formula $d$
+\end_inset
+
+.) 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+For each word 
+\begin_inset Formula $w$
+\end_inset
+
+ in document 
+\begin_inset Formula $d$
+\end_inset
+
+:
+
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Draw a 
+\series bold
+topic assignment
+\series default
+:
+ 
+\begin_inset Formula $z_{d,w}\sim\mathrm{Multinomial}(\theta_{d})$
+\end_inset
+
+.
+ 
+\begin_inset Newline newline
+\end_inset
+
+ (This assigns a topic to the word 
+\begin_inset Formula $w$
+\end_inset
+
+ in document 
+\begin_inset Formula $d$
+\end_inset
+
+.) 
+\end_layout
+
+\begin_layout Itemize
+Draw the 
+\series bold
+word
+\series default
+:
+ 
+\begin_inset Formula $w\sim\mathrm{Multinomial}(\phi_{z_{d,w}})$
+\end_inset
+
+.
+ 
+\begin_inset Newline newline
+\end_inset
+
+ (This generates the word 
+\begin_inset Formula $w$
+\end_inset
+
+ based on the topic-word distribution for the assigned topic 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.) 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\series bold
+Bayesian Aspect:
+
+\series default
+ This process is 
+\emph on
+Bayesian
+\emph default
+ because it uses priors (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) to generate latent variables (
+\begin_inset Formula $\theta_{d}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\phi_{k}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+) that produce the observed data (words in documents).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Dirichlet Distribution
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+It is a family of continuous multivariate probability distributions parameterized by a vector 
+\begin_inset Formula $\alpha$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Used as a prior for:
+ 
+\begin_inset Formula 
+\[
+\theta_{d}\sim\mathrm{Dirichlet}(\alpha)\quad(\text{document-topic distributions}),
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\phi_{t}\sim\mathrm{Dirichlet}(\beta)\quad(\text{topic-word distributions}).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Properties
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\theta_{d}$
+\end_inset
+
+ and 
+\begin_inset Formula $\phi_{t}$
+\end_inset
+
+ are probability vectors (they sum to 1).
+ 
+\end_layout
+
+\begin_layout Itemize
+The Dirichlet prior encourages 
+\emph on
+sparse
+\emph default
+ distributions,
+ meaning documents are likely to focus on a few topics,
+ and topics are likely to focus on a few words.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Inference
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+Given a corpus
+\series default
+ 
+\begin_inset Formula $D$
+\end_inset
+
+,
+ LDA infers:
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+posterior distribution
+\series default
+ of topics for each document:
+ 
+\begin_inset Formula $P(\theta_{d}\mid D,\alpha,\beta)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\series bold
+posterior distribution
+\series default
+ of words for each topic:
+ 
+\begin_inset Formula $P(\phi_{t}\mid D,\alpha,\beta)$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Inference Methods
+\series default
+:
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Gibbs Sampling
+\series default
+:
+ A Markov Chain Monte Carlo (MCMC) method to approximate the posterior by iteratively sampling topic assignments 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Variational Inference
+\series default
+:
+ An optimization-based method to approximate the posterior using a simpler distribution.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Inference (Detailed)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+Inference
+\series default
+ is the reverse of the generative process.
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Observed Data
+\series default
+:
+ A corpus of documents 
+\begin_inset Formula $D$
+\end_inset
+
+ with words 
+\begin_inset Formula $w$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Goal of Inference
+\series default
+:
+ Estimate 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The 
+\emph on
+document-topic distributions
+\emph default
+ 
+\begin_inset Formula $\theta_{d}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+topic-word distributions
+\emph default
+ 
+\begin_inset Formula $\phi_{k}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+topic assignments
+\emph default
+ 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Bayesian Connection
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The generative process assumes priors (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) and generates data.
+ 
+\end_layout
+
+\begin_layout Itemize
+Inference uses the observed data to compute the 
+\emph on
+posterior distributions
+\emph default
+ of the latent variables,
+ effectively “reversing” the generative process.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Gibbs Sampling
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+Gibbs Sampling
+\series default
+ is an inference algorithm that iteratively updates topic assignments 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Initialize
+\series default
+:
+ Randomly assign topics 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+ to each word in each document.
+ 
+\end_layout
+
+\begin_layout Enumerate
+
+\series bold
+Iterate
+\series default
+:
+ For each word 
+\begin_inset Formula $w$
+\end_inset
+
+ in each document 
+\begin_inset Formula $d$
+\end_inset
+
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Compute the probability of assigning each topic 
+\begin_inset Formula $k$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+P(z_{d,w}=k\mid z_{-d,w},w,\alpha,\beta)\;\propto\;\frac{n_{d,k}+\alpha}{n_{d}+K\alpha}\;\cdot\;\frac{n_{k,w}+\beta}{n_{k}+V\beta}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Sample a new topic 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+ from this distribution.
+ 
+\end_layout
+
+\begin_layout Itemize
+Update counts 
+\begin_inset Formula $n_{d,k}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $n_{k,w}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $n_{k}$
+\end_inset
+
+ accordingly.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Convergence
+\series default
+:
+ After many iterations,
+ the topic assignments stabilize.
+ We estimate:
+ 
+\begin_inset Formula 
+\[
+\theta_{d,k}=\frac{n_{d,k}+\alpha}{n_{d}+K\alpha}\quad(\text{document-topic distribution}),
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\phi_{k,w}=\frac{n_{k,w}+\beta}{n_{k}+V\beta}\quad(\text{topic-word distribution}).
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Bayesian Flavor
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+Bayesian Nature of LDA
+\series default
+:
+\end_layout
+
+\begin_layout Itemize
+LDA is inherently 
+\emph on
+Bayesian
+\emph default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Uses 
+\series bold
+priors
+\series default
+ (
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\beta$
+\end_inset
+
+) to encode assumptions about distributions.
+ 
+\end_layout
+
+\begin_layout Itemize
+Computes 
+\series bold
+posteriors
+\series default
+ (
+\begin_inset Formula $\theta_{d}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\phi_{k}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $z_{d,w}$
+\end_inset
+
+) given observed data.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The 
+\emph on
+generative process
+\emph default
+ describes how data is produced from priors.
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+inference
+\emph default
+ step reverses this to uncover hidden structures.
+ 
+\end_layout
+
+\begin_layout Itemize
+This approach:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Allows incorporating prior knowledge (e.g.,
+ sparsity).
+ 
+\end_layout
+
+\begin_layout Itemize
+Handles uncertainty in the estimation of latent variables.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Output
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+After Inference,
+ LDA Produces
+\series default
+:
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Document-Topic Matrix
+\series default
+:
+ Each row 
+\begin_inset Formula $\theta_{d}$
+\end_inset
+
+ is the topic distribution for document 
+\begin_inset Formula $d$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Topic-Word Matrix
+\series default
+:
+ Each row 
+\begin_inset Formula $\phi_{t}$
+\end_inset
+
+ is the word distribution for topic 
+\begin_inset Formula $t$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Applications
+\series default
+:
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Document Clustering
+\emph default
+:
+ Group documents by their dominant topics.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Topic Visualization
+\emph default
+:
+ Identify and interpret key topics in a corpus.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Feature Reduction
+\emph default
+:
+ Represent documents in a lower-dimensional topic space.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%----------------------------------------------------------
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+t
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+LDA–Example
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\series bold
+Example Setup
+\series default
+:
+\end_layout
+
+\begin_layout Itemize
+Suppose we have:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A corpus of 1000 documents (
+\begin_inset Formula $N=1000$
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Itemize
+A vocabulary of 10,000 words (
+\begin_inset Formula $M=10{,}000$
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Itemize
+10 topics (
+\begin_inset Formula $K=10$
+\end_inset
+
+).
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+LDA might discover:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Topic 1:
+ 
+\begin_inset Formula $\phi_{1}=\{\text{computer: 0.1},\text{algorithm: 0.08},\text{data: 0.07},\dots\}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+Topic 2:
+ 
+\begin_inset Formula $\phi_{2}=\{\text{health: 0.12},\text{patient: 0.09},\text{medical: 0.08},\dots\}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A document 
+\begin_inset Formula $d$
+\end_inset
+
+ might have:
+ 
+\begin_inset Formula 
+\[
+\theta_{d}=\{\text{Topic 1: 0.6},\text{Topic 2: 0.3},\dots\},
+\]
+
+\end_inset
+
+indicating it is mostly about computers/algorithms with some health-related content.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Reinforcement Learning
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/rl.png
+	lyxscale 50
+	width 15cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Timing 
+\end_layout
+
+\begin_layout Itemize
+Given the state of the economy:
+ 
+\begin_inset Formula $\left(A,\Gamma\right)$
+\end_inset
+
+,
+ the current government moves first,
+ and announces taxes,
+ and public spending:
+ 
+\begin_inset Formula $\hat{\varLambda}=\left\{ \tau^{k},\tau^{l},G\right\} $
+\end_inset
+
+.
+\begin_inset VSpace medskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+The private sector follow upon these policies:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+guess the actions of all future governments:
+ 
+\begin_inset Formula $\tilde{\varLambda}_{+}=\left\{ \tau_{+}^{k}\left(A_{+},\Gamma_{+}\right),\tau_{+}^{l}\left(A_{+},\Gamma_{+}\right),G_{+}\left(A_{+},\Gamma_{+}\right)\right\} $
+\end_inset
+
+;
+ 
+\end_layout
+
+\begin_layout Itemize
+guess the law of motion of state variables:
+ 
+\begin_inset Formula $\left(A_{+},\Gamma_{+},z_{+}^{j},a_{+}^{j}\right)=\tilde{\Phi}\left(A,\Gamma,z^{j},a^{j};\hat{\Lambda},\tilde{\varLambda}\right)$
+\end_inset
+
+;
+ 
+\end_layout
+
+\begin_layout Itemize
+optimal choices are given by
+\size footnotesize
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+{}
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Formula $\left\{ \hat{c}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right),\hat{l}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right),\hat{a}_{+}^{j}\left(S;\hat{\Lambda},\tilde{\varLambda},\tilde{\Phi}\right)\right\} $
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+\begin_inset VSpace bigskip
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Recursive Representation:
+ MPE
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\size footnotesize
+Given private sector's optimal responses 
+\begin_inset Formula $\left\{ \hat{c}^{j},\hat{l}^{j},\hat{a}_{+}^{j}\right\} $
+\end_inset
+
+ to any policy choice 
+\begin_inset Formula $\hat{\varLambda}$
+\end_inset
+
+ (current) and 
+\begin_inset Formula $\tilde{\varLambda}$
+\end_inset
+
+ (perceived future),
+ the government's problem can be recursively represented by the following problem 
+\begin_inset Formula 
+\begin{equation}
+\hat{W}(A,\Gamma;\tilde{W},\tilde{\varLambda})=\max_{\left\{ \tau_{k},\tau_{l},G\right\} }\left\{ \int\left[U\left(c^{j},G\right)-h(l^{j})\right]\mathbf{d}\Gamma\left(z,a|A\right)+\beta\cdot\mathbb{E}\tilde{W}\left(A_{+},\Gamma_{+};\tilde{\varLambda}_{+}\right)\right\} \label{P-2}
+\end{equation}
+
+\end_inset
+
+subject to feasibility and budget balance constraints:
+ 
+\begin_inset Formula 
+\begin{align}
+\int\left(\hat{c}^{j}+\hat{a}_{+}^{j}-(1-\delta)a^{j}\right)\mathbf{d}\Gamma(z,a|A)+G\leq A\cdot F(K,\hat{L})\label{eq:agg_bdg1}\\
+G\leq\tau^{k}\cdot\left(r-\delta\right)\cdot K+\tau^{l}\cdot w\cdot\hat{L}\label{govt_bdg}\\
+U_{\hat{c}^{j}}=\beta\cdot\mathbb{E}\left\{ [1+(1-\tau_{+}^{k})\cdot(r_{+}-\delta)]\cdot U_{\hat{c}_{+}^{j}}\right\} \label{eq:foc_hhd_1}\\
+(1-\tau^{l})\cdot w\cdot z^{j}\cdot U_{\hat{c}^{j}}=h_{\hat{l}^{j}}\label{eq:foc_hhd_2}\\
+\left(z_{+}^{j},a_{+}^{j},A_{+},\Gamma_{+}\right)=\hat{\Phi}\left(z,a,A,\Gamma\right)\label{gotv_8}
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $r=A\cdot F_{k}(K,\hat{L})$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $w=A\cdot F_{l}(K,\hat{L})$
+\end_inset
+
+.
+ Aggregate capital and labor supply are given by the market clearing conditions 
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Characterization of the MPE
+\end_layout
+
+\begin_layout Standard
+\noindent
+
+\size small
+\begin_inset Formula 
+\begin{equation}
+W(A,\Gamma;\varLambda)=\max_{\left\{ \tau^{k},\tau^{l},G,c^{j},l^{j},a_{+}^{j}\right\} }\left\{ \int\left[\begin{array}{c}
+U\left(c^{j},G\right)-h(l^{j})\end{array}\right]d\Gamma(z,a)+\beta\cdot\mathbb{E}W(A_{+},\Gamma_{+};\varLambda_{+})\right\} \label{eq:value_hhd}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\noindent
+\align left
+
+\size small
+subject to 
+\end_layout
+
+\begin_layout Standard
+
+\size small
+\begin_inset Formula 
+\begin{align}
+\int\left(c^{j}+a_{+}^{j}-(1-\delta)a^{j}\right)\mathbf{d}\Gamma(z,a|A)+G\leq A\cdot F(K,L)\label{eq:rce_bg1}\\
+G\leq\tau^{k}\cdot\left(r-\delta\right)\cdot\int a^{j}\mathbf{d}\Gamma(z,a|A)+\tau^{l}\cdot w\cdot\int\left(z^{j}\cdot l^{j}\right)\mathbf{d}\Gamma(z,a|A)\label{eq:rce_bg2}\\{}
+[(1-\tau^{k})\cdot(r-\delta)+\delta]\cdot a^{j}+(1-\tau^{l})\cdot w\cdot z^{j}\cdot l^{j}=c^{j}+a_{+}^{j}\label{eq:rce_bg3}\\
+U_{c^{j}}=\beta\cdot\mathbb{E}\left\{ [1+(1-\tau_{+}^{k})\cdot(r_{+}-\delta)]\cdot U_{c_{+}^{j}}\right\} \label{eq:rce_foc1}\\
+(1-\tau^{l})\cdot w\cdot z^{j}\cdot U_{c^{j}}=h_{l^{j}}\label{eq:rce_foc2}\\
+\left(z_{+}^{j},a_{+}^{j},A_{+},\Gamma_{+}\right)=\Phi\left(z,a,A,\Gamma\right)\label{eq:rce_lom}
+\end{align}
+
+\end_inset
+
+where 
+\begin_inset Formula $\varLambda_{+}=\left(\tau_{+}^{k},\tau_{+}^{l},G_{+}\right)\equiv\varLambda\left(A_{+},\Gamma_{+}\right)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Consistency in MPE
+\end_layout
+
+\begin_layout Itemize
+Household's optimal choices are optimal response to government policy:
+ 
+\begin_inset Formula 
+\[
+\left\{ c\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right),l\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right),a_{+}\left(S;\hat{\Lambda},\tilde{\Lambda},\tilde{\Phi}\right)\right\} .
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The perceived policy and actual one are consistency:
+ 
+\begin_inset Formula 
+\[
+\tilde{\varLambda}\left(A,\Gamma\right)=\hat{\varLambda}\left(A,\Gamma\right)=\Lambda\left(A,\Gamma\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The perceived transition function and the one implied by household's collective action are identical:
+ 
+\begin_inset Formula 
+\[
+\tilde{\Phi}\left(A,\Gamma,\Lambda\right)=\Phi\left(A,\Gamma,\Lambda\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\color red
+Aggregate approximation [Krusell & Smith (1998)] requires an additional consistency:
+
+\color inherit
+ 
+\begin_inset Formula 
+\[
+\tilde{\Phi}\left(A,\Gamma,\Lambda\right)\approx\tilde{\Phi}\left(A,m(\Gamma),\Lambda\right)=g\left(A,m(\Gamma),\Lambda\right)\approx\Phi\left(A,\Gamma,\Lambda\right)
+\]
+
+\end_inset
+
+
+\color red
+for all possible 
+\begin_inset Formula $\Lambda$
+\end_inset
+
+,feasible only when assuming a particularly functional form of 
+\begin_inset Formula $\Lambda(A,m)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key AI Technologies–Deep Learning
+\end_layout
+
+\begin_layout Itemize
+Deep Learning is a subset of machine learning that uses neural networks with multiple layers (deep neural networks) to model complex patterns in data.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+A neural network consists of layers of interconnected nodes (neurons),
+ where each neuron computes a weighted sum of its inputs and applies a non-linear activation function.
+ The basic operation of a neuron is given by:
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\begin_inset Formula 
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $x_{i}$
+\end_inset
+
+ are the inputs,
+ 
+\begin_inset Formula $w_{i}$
+\end_inset
+
+ are the weights,
+ 
+\begin_inset Formula $b$
+\end_inset
+
+ is the bias,
+ and 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ is the activation function (e.g.,
+ sigmoid,
+ ReLU).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Deep neural networks stack multiple such layers to capture complex relationships.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Network
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/dnn.webp
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Network
+\end_layout
+
+\begin_layout Standard
+Consider a simple two-layer neural network with an input layer,
+ one hidden layer,
+ and an output layer.
+ Let the input be 
+\begin_inset Formula $\mathbf{x}=[1.0,\,2.0]$
+\end_inset
+
+ and the target output be 
+\begin_inset Formula $\mathbf{y}=[1.0]$
+\end_inset
+
+.
+ Suppose the network has the following initial weights and biases:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\mathbf{W}^{(1)}=\begin{bmatrix}0.1 & -0.2\\
+0.3 & 0.4
+\end{bmatrix},\quad\mathbf{b}^{(1)}=[-0.3,\,0.1],\quad\mathbf{W}^{(2)}=\begin{bmatrix}0.2\\[6pt]
+-0.5
+\end{bmatrix},\quad\mathbf{b}^{(2)}=[\,0.4\,].
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Forward Propagation.
+\end_layout
+
+\begin_layout Standard
+The network first computes the linear combination in the hidden layer,
+ 
+\begin_inset Formula 
+\[
+\mathbf{z}^{(1)}\;=\;\mathbf{x}\,\mathbf{W}^{(1)}\;+\;\mathbf{b}^{(1)},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathbf{x}=[1.0,\,2.0]$
+\end_inset
+
+.
+ Substituting the values,
+ 
+\begin_inset Formula 
+\[
+\mathbf{z}^{(1)}=[\,1.0,\,2.0\,]\begin{bmatrix}0.1 & -0.2\\
+0.3 & 0.4
+\end{bmatrix}\;+\;[-0.3,\,0.1]=[\,0.7,\,0.6\,]\;+\;[-0.3,\,0.1]=[\,0.4,\,0.7].
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Network
+\end_layout
+
+\begin_layout Standard
+A sigmoid activation function 
+\begin_inset Formula $\sigma(z)=\frac{1}{1+e^{-z}}$
+\end_inset
+
+ is then applied element-wise to produce the hidden-layer output 
+\begin_inset Formula $\mathbf{a}^{(1)}$
+\end_inset
+
+:
+ 
+\begin_inset Formula 
+\[
+\mathbf{a}^{(1)}=\sigma(\mathbf{z}^{(1)})=[\,\sigma(0.4),\,\sigma(0.7)\,]\approx[\,0.5987,\,0.6682].
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The network then computes the output-layer linear combination,
+ 
+\begin_inset Formula 
+\[
+\mathbf{z}^{(2)}\;=\;\mathbf{a}^{(1)}\,\mathbf{W}^{(2)}\;+\;\mathbf{b}^{(2)}.
+\]
+
+\end_inset
+
+Using 
+\begin_inset Formula $\mathbf{W}^{(2)}=\begin{bmatrix}0.2\\
+-0.5
+\end{bmatrix}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mathbf{b}^{(2)}=[\,0.4\,]$
+\end_inset
+
+,
+ 
+\begin_inset Formula 
+\[
+\mathbf{z}^{(2)}=[\,0.5987,\,0.6682\,]\begin{bmatrix}0.2\\[3pt]
+-0.5
+\end{bmatrix}\;+\;[\,0.4\,]=(0.5987\times0.2+0.6682\times-0.5)\;+\;0.4=0.1856.
+\]
+
+\end_inset
+
+A sigmoid activation is again applied to obtain the final network prediction:
+ 
+\begin_inset Formula 
+\[
+\mathbf{y}_{\text{pred}}=\sigma(\mathbf{z}^{(2)})=\frac{1}{1+e^{-0.1856}}\approx0.5463.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Network
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/dnn_2.png
+	lyxscale 50
+	width 14cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Natural Language Processing (NLP)
+\end_layout
+
+\begin_layout Itemize
+Natural Language Processing focuses on enabling computers to understand,
+ interpret,
+ and generate human language.
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The Bag-of-Words model:
+ represents text as a vector of word counts,
+ disregarding grammar and word order but capturing word frequency;
+\end_layout
+
+\begin_layout Itemize
+Term Frequency-Inverse Document Frequency:
+ weights words by their frequency in a document relative to their frequency across all documents;
+\end_layout
+
+\begin_layout Itemize
+Word embeddings:
+ map words to continuous vectors in a high-dimensional space,
+ capturing semantic relationships.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+NLP–Bag-of-Words
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/bag_of_words.webp
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+NLP–Term Frequency-Inverse Document Frequency
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/tf-idf-eq.png
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+NLP–Term Frequency-Inverse Document Frequency
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/tf-idf.png
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+NLP–Word Embedding
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/word_examples.png
+	lyxscale 20
+	width 15cm
+	height 7.5cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Three Interpretable Dimensions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Dimension 1:
+ Animal-ness
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+0.0 = not an animal,
+ 1.0 = definitely an animal 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Dimension 2:
+ Royalty
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+0.0 = not royal,
+ 1.0 = definitely royal 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Dimension 3:
+ Fruit-ness
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+0.0 = not a fruit,
+ 1.0 = definitely a fruit 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+%--- Slide 3:
+ Word Embeddings
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 3
+status collapsed
+
+\begin_layout Plain Layout
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+\begin_layout Plain Layout
+Word Embeddings in 3D
+\end_layout
+
+\end_inset
+
+
+\series bold
+Dictionary of Word -> [Animal-ness,
+ Royalty,
+ Fruit-ness]
+\series default
+:
+\end_layout
+
+\begin_layout Frame
+\begin_inset listings
+lstparams "language=Python,basicstyle={\small\ttfamily}"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+words = {
+\end_layout
+
+\begin_layout Plain Layout
+
+    "dog":
+         [1.0,
+ 0.0,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "cat":
+         [1.0,
+ 0.0,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "king":
+        [0.0,
+ 1.0,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "queen":
+       [0.0,
+ 1.0,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "apple":
+       [0.0,
+ 0.0,
+ 1.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "banana":
+      [0.0,
+ 0.0,
+ 1.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "dragon":
+      [0.7,
+ 0.3,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "monkey_king":
+ [1.0,
+ 0.5,
+ 0.0],
+\end_layout
+
+\begin_layout Plain Layout
+
+    "tomato":
+      [0.0,
+ 0.0,
+ 0.5],
+\end_layout
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Word Embedding
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Goal
+\series default
+:
+ Represent words as dense vectors that capture semantic meaning
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Semantic Proximity:
+ Words with similar meanings (e.g.,
+ "king" and "queen") or shared contexts (e.g.,
+ "cat" and "dog") are mapped to nearby points in a high-dimensional vector space.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Distributional Hypothesis:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Words appearing in similar contexts statistically (e.g.,
+ "coffee" and "tea" both near "drink") are embedded closer together.
+\end_layout
+
+\begin_layout Itemize
+Word2Vec translates this idea into geometry:
+ similar words cluster in a high-dimensional vector space.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Dense Representation:
+ Words are encoded as dense vectors (e.g.,
+ 300 dimensions) instead of sparse one-hot vectors,
+ capturing latent features like gender,
+ tense,
+ or sentiment.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Analogies as Vector Arithmetic:
+ Relationships like king−man+woman≈queenking−man+woman≈queen emerge because embeddings encode semantic/grammatical offsets.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% Slide 3:
+ Intuition
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Word Embedding
+\end_layout
+
+\begin_layout Itemize
+Visual:
+ A 2D "word map" with clusters:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Animals:
+ "dog," "cat," "puppy" close together.
+\end_layout
+
+\begin_layout Itemize
+Royalty:
+ "king," "queen," "prince" in another cluster.
+\end_layout
+
+\begin_layout Itemize
+Arrows:
+ "king → queen ≈ man → woman."
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Key Analogies:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Words are like cities on a map (closer = more similar).
+\end_layout
+
+\begin_layout Itemize
+Relationships are like compass directions (e.g.,
+ "gender" or "plurality").
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Word Embedding
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Objective
+\series default
+:
+ Train a model to predict context words (e.g.,
+ surrounding words) from a target word (e.g.,
+ center word).
+ Maximize the probability of predicting context words 
+\begin_inset Formula $c$
+\end_inset
+
+ given target 
+\begin_inset Formula $t$
+\end_inset
+
+.
+ 
+\begin_inset Formula 
+\begin{align*}
+\max\prod_{(t,c)}P(c|t) & =\frac{\exp(\mathbf{v}_{c}^{\top}\mathbf{u}_{t})}{\sum_{w\in V}\exp(\mathbf{v}_{w}^{\top}\mathbf{u}_{t})}
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\mathbf{u}_{t}$
+\end_inset
+
+:
+ Target word's embedding vector 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\mathbf{v}_{c}$
+\end_inset
+
+:
+ Context word's embedding vector 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $V$
+\end_inset
+
+:
+ Vocabulary (all words) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Purpose
+\series default
+:
+ Measures how likely context 
+\begin_inset Formula $c$
+\end_inset
+
+ appears near target 
+\begin_inset Formula $t$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Example
+\series default
+:
+ For the sentence "The cat sits on the mat",
+ if the target word is "sits",
+ the model tries to predict nearby words like "cat",
+ "on",
+ "the",
+ and "mat" (depending on the window size).
+\end_layout
+
+\begin_layout Itemize
+Result:
+ Words that appear in similar contexts get similar vector representations.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Negative Sampling
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Problem
+\series default
+:
+ The denominator is computationally expensive for large vocabularies (e.g.,
+ 1 million words).
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Solution
+\series default
+:
+ Use negative sampling to approximate this without calculating the full sum.
+\begin_inset Formula 
+\begin{align*}
+J(\theta)=\log\sigma(\mathbf{v}_{c}^{\top}\mathbf{u}_{t})+\sum_{k=1}^{K}\mathbb{E}_{n_{k}\sim P(w)}[\log\sigma(-\mathbf{v}_{n_{k}}^{\top}\mathbf{u}_{t})]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\sigma$
+\end_inset
+
+:
+ Sigmoid function 
+\begin_inset Formula $(1/(1+e^{-x}))$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+First term:
+ Maximize real context similarity 
+\end_layout
+
+\begin_layout Itemize
+Second term:
+ Minimize similarity to 
+\begin_inset Formula $K$
+\end_inset
+
+ negative samples 
+\end_layout
+
+\begin_layout Itemize
+Typical 
+\begin_inset Formula $K$
+\end_inset
+
+:
+ 5-25 negative samples 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Target Word:
+ "inflation"
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Positive Context Words:
+ "prices",
+ "CPI",
+ "central bank"
+\end_layout
+
+\begin_layout Itemize
+Negative Samples:
+ "agriculture",
+ "tourism",
+ "mining"
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% Slide 6:
+ Training Process
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Training Process
+\end_layout
+
+\begin_layout Enumerate
+Initialize all vectors randomly 
+\end_layout
+
+\begin_layout Enumerate
+Slide window over corpus:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Window size = 5:
+ 2 words left + 2 right + target 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+For each (target,
+ context) pair:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Update 
+\begin_inset Formula $\mathbf{u}_{t}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $\mathbf{v}_{c}$
+\end_inset
+
+,
+ and 
+\begin_inset Formula $\mathbf{v}_{n_{k}}$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Repeat for multiple epochs 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Update Rule
+\series default
+ (for single pair):
+ 
+\begin_inset Formula 
+\begin{align*}
+\mathbf{u}_{t} & :=\mathbf{u}_{t}+\alpha(\sigma(-\mathbf{v}_{c}^{\top}\mathbf{u}_{t})\mathbf{v}_{c})\\
+\mathbf{v}_{c} & :=\mathbf{v}_{c}+\alpha(\sigma(-\mathbf{v}_{c}^{\top}\mathbf{u}_{t})\mathbf{u}_{t})
+\end{align*}
+
+\end_inset
+
+
+\begin_inset Formula $\alpha$
+\end_inset
+
+ = learning rate
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% Slide 7:
+ Key Properties
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Learned Properties
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Semantic Relationships
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+puppy
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+cat
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+kitten
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Syntactic Patterns
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+quick
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+quickly
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+slow
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+slowly
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Cross-Lingual Patterns
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) in English 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+perro
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) in Spanish 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Emergent Property
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Emergent Property
+\series default
+:
+ a pattern or behavior that arises from the system’s training process but is not explicitly programmed
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Relationship
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Example
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gender
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+king - man + woman = queen
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Plurality
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+apple - apples + oranges = orange
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Tense
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+walk - walked + ran = run
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Economic Relationships
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+inflation−deflation = boom−recession
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Policy Analysis:
+ Detecting shifts in how terms like "austerity" or "stimulus" are semantically linked over time.
+\end_layout
+
+\begin_layout Itemize
+Cross-Domain Comparison:
+ Measuring how closely terms like "carbon tax" align with "climate change" vs.
+ "economic growth" in legislative texts.
+\end_layout
+
+\begin_layout Itemize
+Bias Detection:
+ Identifying unintended associations (e.g.,
+ vec("CEO")vec("CEO") closer to vec("man")vec("man") than vec("woman")vec("woman")).
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% Slide 8:
+ Limitations
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Limitations & Considerations
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Static Representations
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Cannot handle polysemy (
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+bank
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+ as river vs financial) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Bias Amplification
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+doctor
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+nurse
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\begin_inset Formula $\approx$
+\end_inset
+
+ vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+man
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) - vec(
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+woman
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+) 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Rare Words
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Poor representations for low-frequency words 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Context Insensitivity
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Same vector used for all contexts of a word 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+% Slide 9:
+ Applications
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Applications
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Semantic Search
+\series default
+:
+ 
+\end_layout
+
+\begin_layout Itemize
+Find 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+canine
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+ documents when searching for 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+dog
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Recommendation Systems
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+Users who liked Hamlet might enjoy Macbeth
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+"
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Text Classification
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Average word vectors as document representations 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Machine Translation
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Cross-lingual vector space alignment 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Transformer models (BERT,
+ GPT) build on these ideas with dynamic contextual embeddings 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Large Language Models (LLMs)
+\end_layout
+
+\begin_layout Itemize
+Large Language Models are advanced NLP models that utilize deep learning architectures,
+ particularly Transformers Vaswani et al.
+ (2017),
+ to understand and generate human-like text.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Mathematically,
+ an LLM models the probability distribution of word sequences.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+embeddings:
+ Each word or token 
+\begin_inset Formula $w_{i}$
+\end_inset
+
+ is mapped to an embedding vector 
+\begin_inset Formula $\mathbf{e}_{i}$
+\end_inset
+
+ in a continuous vector space,
+ capturing semantic meaning.
+\end_layout
+
+\begin_layout Itemize
+positional encoding:
+ added to embeddings to retain information about the position of words in a sequence,
+ essential for understanding context.
+ 
+\end_layout
+
+\begin_layout Itemize
+the Transformer architecture:
+ employs self-attention mechanisms to weigh the relevance of different words in a sequence,
+ allowing the model to capture long-range dependencies.
+\end_layout
+
+\begin_layout Itemize
+decoding,
+ the model generates text by predicting the next word based on the previous context.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Tokenization
+\end_layout
+
+\begin_layout Itemize
+Let 
+\begin_inset Formula $A$
+\end_inset
+
+ be an 
+\emph on
+alphabet
+\emph default
+ of characters (e.g.,
+ ASCII,
+ Unicode).
+ We write 
+\begin_inset Formula 
+\[
+\mathbb{A}\coloneqq\bigcup_{n\in\mathbb{N}}A^{n},
+\]
+
+\end_inset
+
+to denote the set of all possible finite sequences of characters from 
+\begin_inset Formula $A$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The 
+\emph on
+vocabulary
+\emph default
+,
+ denoted by 
+\begin_inset Formula 
+\[
+T=\{1,2,\dots,M\},
+\]
+
+\end_inset
+
+is a finite set of all possible tokens the model recognizes.
+ A 
+\emph on
+token
+\emph default
+ is a discrete unit of text as recognized by the model’s vocabulary.
+ 
+\end_layout
+
+\begin_layout Itemize
+Tokenization is a mapping from raw text to tokens:
+\begin_inset Formula 
+\[
+\mathcal{K}:\mathbb{A}\to\mathbb{T},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\[
+\mathbb{T}\coloneqq\bigcup_{m\in\mathbb{N}}T^{m}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Embedding
+\end_layout
+
+\begin_layout Itemize
+An 
+\emph on
+embedding function
+\emph default
+ 
+\begin_inset Formula 
+\[
+\mathcal{E}:T\to\mathbb{R}^{d},
+\]
+
+\end_inset
+
+assigns a 
+\begin_inset Formula $d$
+\end_inset
+
+-dimensional real-valued vector,
+ 
+\begin_inset Formula $\mathcal{E}(t)$
+\end_inset
+
+,
+ to each token 
+\begin_inset Formula $t\in T$
+\end_inset
+
+.
+ The geometry of these vectors captures semantic relationships b/t input words.
+\end_layout
+
+\begin_layout Itemize
+Given a token 
+\begin_inset Formula $t^{(i)}$
+\end_inset
+
+,
+ we first compute 
+\begin_inset Formula $e^{(i)}=\mathcal{E}(t^{(i)})$
+\end_inset
+
+,
+ then add the positional encoding:
+ 
+\begin_inset Formula 
+\[
+e^{(i)}+p(i).
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula 
+\[
+p:\mathbb{N}\to\mathbb{R}^{d}
+\]
+
+\end_inset
+
+with 
+\begin_inset Formula $p(i)$
+\end_inset
+
+ denoting a positional encoding vector for the 
+\begin_inset Formula $i$
+\end_inset
+
+-th token.
+ This sum is what the Transformer ultimately sees,
+ so that the model knows both 
+\emph on
+which
+\emph default
+ token is present and 
+\emph on
+where
+\emph default
+ it occurs in the sequence.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Transformer 
+\end_layout
+
+\begin_layout Itemize
+A Transformer can be viewed as a function 
+\begin_inset Formula 
+\[
+\mathcal{T}:\Bigl(\mathbb{R}^{d}\Bigr)^{n}\;\to\;\Bigl(\mathbb{R}^{d}\Bigr)^{n},
+\]
+
+\end_inset
+
+where:
+ 
+\begin_inset Formula $n$
+\end_inset
+
+ is the number of tokens in the input sequence,
+ and 
+\begin_inset Formula $d$
+\end_inset
+
+ is the embedding dimension (e.g.,
+ 512,
+ 768,
+ or 1024).
+ 
+\end_layout
+
+\begin_layout Itemize
+The Transformer usually stacks 
+\begin_inset Formula $L$
+\end_inset
+
+ layers (e.g.,
+ 6,
+ 12,
+ 24),
+ each transforming its input 
+\begin_inset Formula $\bigl(\mathbb{R}^{d}\bigr)^{n}$
+\end_inset
+
+ to an output 
+\begin_inset Formula $\bigl(\mathbb{R}^{d}\bigr)^{n}$
+\end_inset
+
+.
+ Stacking them repeatedly refines the token representations,
+ accumulating deeper contextual understanding.
+ One layer typically consists of:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Self-Attention Sub-Layer:
+
+\series default
+ Learns how each token “attends” to other tokens.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Normalization:
+
+\series default
+ Stabilizes and scales the activations to ease training.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Feed-Forward (MLP) Sub-Layer:
+
+\series default
+ Adds non-linear transformations that allow the model to capture more complex relationships.
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Residual Connections:
+
+\series default
+ Add the layer’s input back to its output to preserve information and help train deep models.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Transformer 
+\end_layout
+
+\begin_layout Standard
+Within the 
+\emph on
+self-attention
+\emph default
+ sub-layer,
+ each 
+\begin_inset Formula $e^{(i)}$
+\end_inset
+
+ is mapped to three different vectors:
+ 
+\begin_inset Formula 
+\[
+Q_{i}\;=\;W_{Q}\,e^{(i)},\quad K_{i}\;=\;W_{K}\,e^{(i)},\quad V_{i}\;=\;W_{V}\,e^{(i)},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $W_{Q},W_{K},W_{V}$
+\end_inset
+
+ are learned parameters (matrices) of size 
+\begin_inset Formula $k\times d$
+\end_inset
+
+.
+ Typically,
+ 
+\begin_inset Formula $k\leq d$
+\end_inset
+
+.
+ Intuitively:
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $Q_{i}$
+\end_inset
+
+ (the 
+\emph on
+query
+\emph default
+) represents what the 
+\begin_inset Formula $i$
+\end_inset
+
+-th token 
+\series bold
+wants
+\series default
+ to attend to.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $K_{i}$
+\end_inset
+
+ (the 
+\emph on
+key
+\emph default
+) represents what the 
+\begin_inset Formula $i$
+\end_inset
+
+-th token 
+\series bold
+offers
+\series default
+ or how it might be “matched”.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $V_{i}$
+\end_inset
+
+ (the 
+\emph on
+value
+\emph default
+) holds the 
+\series bold
+content
+\series default
+ (information) that can be passed along if another token attends to it.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Transformer 
+\end_layout
+
+\begin_layout Enumerate
+Compute Attention Scores:
+ For each token 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ we compare its query 
+\begin_inset Formula $Q_{i}$
+\end_inset
+
+ against the keys 
+\begin_inset Formula $\{K_{j}\}$
+\end_inset
+
+ of all tokens 
+\begin_inset Formula $j$
+\end_inset
+
+ that it is allowed to “see.”
+\begin_inset Formula 
+\[
+s_{j}^{(i)}\;=\;\frac{\langle Q_{i},K_{j}\rangle}{\sqrt{k}},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\langle\cdot,\cdot\rangle$
+\end_inset
+
+ denotes the dot product,
+ and 
+\begin_inset Formula $k$
+\end_inset
+
+ is the dimensionality of 
+\begin_inset Formula $Q_{i}$
+\end_inset
+
+ and 
+\begin_inset Formula $K_{j}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Enumerate
+Normalize these scores via a softmax function,
+ ensuring that all 
+\begin_inset Formula $\alpha_{j}^{(i)}$
+\end_inset
+
+ sum to 1:
+ 
+\begin_inset Formula 
+\[
+\alpha_{j}^{(i)}\;=\;\frac{\exp\!\bigl(s_{j}^{(i)}\bigr)}{\sum_{r\,\leq\,i}\exp\!\bigl(s_{r}^{(i)}\bigr)}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Enumerate
+Using the attention weights 
+\begin_inset Formula $\{\alpha_{j}^{(i)}\}$
+\end_inset
+
+,
+ we take a weighted sum of the 
+\begin_inset Formula $\{V_{j}\}$
+\end_inset
+
+ vectors:
+ 
+\begin_inset Formula 
+\[
+\text{AttnVec}_{i}\;=\;\sum_{j\,\leq\,i}\alpha_{j}^{(i)}\,V_{j}.
+\]
+
+\end_inset
+
+This step produces a single vector in 
+\begin_inset Formula $\mathbb{R}^{k}$
+\end_inset
+
+ for each token 
+\begin_inset Formula $i$
+\end_inset
+
+,
+ summarizing the information it “pulls” from the relevant tokens.
+\end_layout
+
+\begin_layout Enumerate
+Finally,
+ we map 
+\begin_inset Formula $\text{AttnVec}_{i}\in\mathbb{R}^{k}$
+\end_inset
+
+ back to 
+\begin_inset Formula $\mathbb{R}^{d}$
+\end_inset
+
+ via a learned linear transformation:
+ 
+\begin_inset Formula 
+\[
+\tilde{e}^{(i)}\;=\;W_{O}\,\text{AttnVec}_{i}\quad\in\;\mathbb{R}^{d},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $W_{O}$
+\end_inset
+
+ is a 
+\begin_inset Formula $(d\times k)$
+\end_inset
+
+ matrix.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Transformer 
+\end_layout
+
+\begin_layout Itemize
+Putting it together in functional form,
+ for the 
+\begin_inset Formula $l$
+\end_inset
+
+-th layer:
+ 
+\begin_inset Formula 
+\[
+\text{Layer}_{l}(x)\;=\;\bigl(\mathrm{Id}+\mathrm{MLP}_{l}\circ\mathrm{Norm}\bigr)\;\circ\;\bigl(\mathrm{Id}+\mathrm{SelfAttn}_{l}\circ\mathrm{Norm}\bigr)(x),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $x$
+\end_inset
+
+ is the input (size 
+\begin_inset Formula $n\times d$
+\end_inset
+
+) and the output has the same shape 
+\begin_inset Formula $n\times d$
+\end_inset
+
+.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+the input 
+\begin_inset Formula $\bigl(e^{(1)},e^{(2)},\dots,e^{(n)}\bigr)$
+\end_inset
+
+ is an ordered list of 
+\begin_inset Formula $n$
+\end_inset
+
+ vectors,
+ each in 
+\begin_inset Formula $\mathbb{R}^{d}$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+the output is another list 
+\begin_inset Formula $\bigl(e'^{(1)},e'^{(2)},\dots,e'^{(n)}\bigr)$
+\end_inset
+
+,
+ also in 
+\begin_inset Formula $\mathbb{R}^{d}$
+\end_inset
+
+ per token,
+ but enriched with the 
+\emph on
+context
+\emph default
+ from the entire sequence.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs–Decoding
+\end_layout
+
+\begin_layout Itemize
+Obtain a Probability Distribution Over the Vocabulary:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+a linear transformation projects the embedding 
+\begin_inset Formula $e'^{(n)}\in\mathbb{R}^{d}$
+\end_inset
+
+ to a vector of logits:
+ 
+\begin_inset Formula 
+\[
+\text{logits}=W_{\text{vocab}}\,e'^{(n)}+b_{\text{vocab}},
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $W_{\text{vocab}}\in\mathbb{R}^{M\times d}$
+\end_inset
+
+ is a weight matrix and 
+\begin_inset Formula $b_{\text{vocab}}\in\mathbb{R}^{M}$
+\end_inset
+
+ is a bias vector.
+ 
+\begin_inset Formula $M$
+\end_inset
+
+ is the size of the vocabulary.
+\end_layout
+
+\begin_layout Itemize
+A softmax function is then applied to these logits to obtain a probability distribution over the vocabulary:
+ 
+\begin_inset Formula 
+\[
+P(\text{next token}=x)=\frac{\exp(\text{logits}_{x})}{\sum_{y=1}^{M}\exp(\text{logits}_{y})}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+The self-attention mechanism ensures that 
+\begin_inset Formula $e'^{(n)}$
+\end_inset
+
+ incorporates relevant information from all preceding tokens 
+\begin_inset Formula $\{e^{(1)},e^{(2)},\dots,e^{(n)}\}$
+\end_inset
+
+.
+ Thus,
+ 
+\begin_inset Formula $e'^{(n)}$
+\end_inset
+
+ serves as a compressed representation of the entire sequence's relevant information.
+ 
+\end_layout
+
+\begin_layout Itemize
+Projecting 
+\begin_inset Formula $e'^{(n)}$
+\end_inset
+
+ to the vocabulary dimension 
+\begin_inset Formula $M$
+\end_inset
+
+ and applying the softmax yields a probability distribution for the 
+\begin_inset Formula $(n+1)$
+\end_inset
+
+-th token.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Computer Vision
+\end_layout
+
+\begin_layout Itemize
+Computer Vision enables machines to interpret and understand visual information from images or videos,
+ emulating the human visual system.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Mathematically,
+ an image is represented as a matrix 
+\begin_inset Formula $I\in\mathbb{R}^{H\times W\times C}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $H$
+\end_inset
+
+ is the height,
+ 
+\begin_inset Formula $W$
+\end_inset
+
+ is the width,
+ and 
+\begin_inset Formula $C$
+\end_inset
+
+ is the number of channels (e.g.,
+ RGB color channels).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Convolutional Neural Networks (CNNs) process this input through layers that apply convolution operations.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Computer Vision–AlexNet
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename figures/alexnet.webp
+	lyxscale 50
+	width 15cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Data Analysis and Big Data Integration
+\end_layout
+
+\begin_layout Itemize
+AI's ability to process and integrate big data has significantly advanced economic research by enabling the analysis of large,
+ complex datasets that often include high-dimensional and unstructured information.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Khandani et al.
+ (2010) used ML algorithms to improve credit risk modeling by analyzing extensive consumer credit data.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Einav and Levin (2014) highlight the transformative impact of big data on economic research,
+ emphasizing how large-scale datasets from online markets provide granular views of consumer behavior,
+ pricing strategies,
+ and market dynamics.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Athey and Imbens (2017) discuss how machine learning is reshaping the field of economics by enabling the integration of diverse datasets—
+including traditional numerical data,
+ as well as text,
+ images,
+ and network data.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Dell (2024) introduces deep learning techniques to economists,
+ providing practical guidance on the use of classifiers,
+ regression models,
+ generative AI,
+ and embedding models.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Forecasting and Predictive Analytics
+\end_layout
+
+\begin_layout Itemize
+AI,
+ particularly machine learning (ML) and deep learning models,
+ reshapes predictive analytics by offering more flexible,
+ data-driven approaches that can capture intricate patterns and dependencies without heavily relying on these assumptions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Machine learning models have also greatly enhanced nowcasting—
+the prediction of the present or very near future state of key economic indicators like GDP,
+ inflation,
+ or unemployment rates.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+AI is expanding the types of data that can be used for economic forecasts.
+ While traditional models typically rely on structured,
+ time-series data,
+ AI methods can integrate unstructured data sources such as text,
+ images,
+ and social media activity.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Causal Inference with AI Tools
+\end_layout
+
+\begin_layout Itemize
+A significant contribution in this area is the development of causal forests,
+ an extension of random forests designed for estimating heterogeneous treatment effects (HTEs).
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Athey et al.
+ (2019) developed generalized random forests,
+ extending causal forests to estimate a wider range of quantities,
+ such as quantile treatment effects and instrumental variable estimates.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Double machine learning (DML),
+ Chernozhukov (2018),
+ integrates machine learning algorithms into the estimation of causal parameters while controlling for high-dimensional confounders.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Solving DSGE Models
+\end_layout
+
+\begin_layout Itemize
+AI techniques,
+ especially deep learning,
+ offer promising solutions by representing complex functions and solving optimization problems within these abstract economic spaces,
+ making it feasible to analyze more nuanced and detailed models.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+AI also shows potential in simulating economic agents' behavior directly.
+ For instance,
+ Horton (2022) explore large language models (LLMs) as simulated economic agents,
+ presenting an innovative framework for understanding decision-making processes within economic environments.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Text Analysis and LLMs
+\end_layout
+
+\begin_layout Itemize
+NLP techniques allow economists to systematically process and quantify these text sources,
+ uncovering patterns,
+ sentiments,
+ and relationships that were previously difficult to measure.
+\end_layout
+
+\begin_layout Itemize
+Korinek (2023) show that LLMs have demonstrated remarkable potential not only in analyzing text data but also in assisting with various stages of the research process.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+idea generation
+\end_layout
+
+\begin_layout Itemize
+writing and editing
+\end_layout
+
+\begin_layout Itemize
+retrieve and synthesize relevant literature
+\end_layout
+
+\begin_layout Itemize
+data analysis and cleaning
+\end_layout
+
+\begin_layout Itemize
+solving equations
+\end_layout
+
+\begin_layout Itemize
+enhance teaching
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Agent Bank
+\end_layout
+
+\begin_layout Itemize
+In 
+\begin_inset Quotes eld
+\end_inset
+
+Generative Agent Simulations of 1,000 People
+\begin_inset Quotes erd
+\end_inset
+
+,
+ Park et al (2024) present a novel agent architecture that simulates the attitudes and behaviors of 1,052 real individuals
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+applying large language models to qualitative interviews about their lives;
+\end_layout
+
+\begin_layout Itemize
+the generative agents replicate participants' responses on the General Social Survey w/ 85% accuracy;
+\end_layout
+
+\begin_layout Itemize
+provides a foundation for new tools that can help investigate individual and collective behavior.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI–Social Economic Landscape
+\end_layout
+
+\begin_layout Itemize
+Labor market
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Concentration of economic power
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Altering power dynamics
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Reflections on AI Technologies
+\end_layout
+
+\begin_layout Itemize
+Sensitivity to Hyperparameters and Initial Conditions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Local Minima and Saddle Points.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Algorithmic Monoculture and Systemic Errors.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Data Leakage and Overestimation of Performance.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Creative Collaboration and Hypothesis Generation
+\end_layout
+
+\begin_layout Itemize
+AI as a Creative Collaborator:
+ AI enhances human potential by generating novel ideas and solutions.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Transformative Role in Hypothesis Generation:
+ In social sciences,
+ AI acts as an "intelligent guess machine," identifying patterns and correlations in complex datasets.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Interdisciplinary Data Integration:
+ AI's ability to process and synthesize diverse datasets fosters comprehensive understandings of societal dynamics.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Ensuring Scientific Robustness:
+ While AI-generated hypotheses offer significant potential,
+ they also risk producing spurious correlations.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+The 
+\emph on
+Middle-intelligence Trap
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Limited Understanding of Human Intelligence
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI systems are built on an incomplete understanding of human cognition.
+ 
+\end_layout
+
+\begin_layout Itemize
+This limitation constrains their ability to replicate the transformative and exploratory power of human intelligence.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Influence of Initial Conditions and Randomness
+\series default
+:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI models,
+ particularly large language models (LLMs),
+ rely on initial conditions such as parameter settings and prompt design.
+\end_layout
+
+\begin_layout Itemize
+Moreover,
+ their outputs often depend on probabilistic sampling from statistical distributions.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key Indicators
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+AI Utilization Metrics
+\series default
+:
+ Assess the depth and breadth of AI use across industries,
+ particularly in critical decision-making and innovation processes.
+ Identify potential over-reliance and its implications for traditional workflows and human creativity.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Model Complexity and Effectiveness Metrics
+\series default
+:
+ Evaluate the complexity,
+ performance,
+ and generalization capacity of AI models to measure their potential to complement or replace human expertise.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Innovation Source Diversity Metrics
+\series default
+:
+ Analyze the contributions of humans,
+ AI,
+ and human-AI collaboration to innovation.
+ Tracking this diversity helps ensure that innovation processes remain dynamic and multidimensional.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Human Cognitive Engagement Metrics
+\series default
+:
+ Quantify the extent of human involvement in creative thinking,
+ problem-solving,
+ and decision-making to understand how AI affects cognitive effort and human participation.
+ 
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Breakthrough Innovation Frequency Metrics
+\series default
+:
+ Monitor the occurrence of major theoretical advancements and disruptive technologies,
+ evaluating whether AI dependence impacts the dynamism of innovation.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI's Impact on Economics
+\end_layout
+
+\begin_layout Itemize
+Shift from Information Access to Tailored Insights:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Transition from data retrieval in the internet age to personalized,
+ on-demand insights in the AI era.
+\end_layout
+
+\begin_layout Itemize
+Facilitates deeper understanding and nuanced decision-making.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Enhanced Inquiry into Economic Complexity:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+AI-powered simulations can integrate granular data—
+spanning individual preferences,
+ social network structures,
+ geographic details,
+ and environmental parameters—
+without the strict assumptions once necessary for analytical tractability.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI's Impact on Economics
+\end_layout
+
+\begin_layout Itemize
+Rational Expectations:
+ Widespread misinformation could cause agents’ beliefs to deviate from reality,
+ undermining traditional models of rational or bounded rationality.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Coordination Mechanisms:
+ AI-driven platforms may amplify herding behaviors and speculative bubbles,
+ challenging classic economic coordination models.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Policy Effectiveness:
+ Distorted narratives could reduce the impact of policy interventions,
+ requiring innovative strategies to counter misinformation.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Erosion of Shared Beliefs:
+ AI’s ability to create and spread large-scale narratives could weaken the foundations of trust and shared understanding critical to economic exchange.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Rise of a "Network of Delusions":
+ AI-fueled delusions may blur the line between truth and fiction,
+ complicating societal cooperation and decision-making.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Mathematical Prerequisites
+\end_layout
+
+\begin_layout Itemize
+Calculus & Optimization:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Explains how parameter updates navigate the loss surface during model training.
+\end_layout
+
+\begin_layout Itemize
+Helps diagnose convergence issues,
+ such as avoiding local minima or saddle points.
+\end_layout
+
+\begin_layout Itemize
+Essential for understanding gradient descent and neural network training in economic forecasting.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Linear Algebra:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Critical for handling large-scale matrix operations in ML algorithms.
+\end_layout
+
+\begin_layout Itemize
+Supports tasks like forward/backpropagation in neural networks and large-scale regressions.
+\end_layout
+
+\begin_layout Itemize
+Enables efficient processing of high-dimensional economic datasets through techniques like sparse matrix operations.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Probability & Statistics:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Provides tools for quantifying uncertainty and assessing model reliability.
+\end_layout
+
+\begin_layout Itemize
+Ensures statistical and economic relevance of ML model outputs.
+\end_layout
+
+\begin_layout Itemize
+Supports hypothesis testing for evaluating the impact of policy interventions predicted by ML models.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Manifolds and Differential Geometry
+\end_layout
+
+\begin_layout Itemize
+Manifold Hypothesis in ML:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Real-world data in high-dimensional spaces 
+\begin_inset Formula $(\ensuremath{\mathbb{R}^{n}})$
+\end_inset
+
+ often lie near low-dimensional manifolds 
+\begin_inset Formula $(\ensuremath{M^{d}},\ensuremath{d\ll n})$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Example:
+ Faces occupy a manifold constrained by anatomy and physiology within 
+\begin_inset Formula $\mathbb{R}^{W\times H\times\text{channels}}$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Manifold Learning Techniques:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Isomap:
+ Uses geodesic distances to preserve global manifold geometry.
+\end_layout
+
+\begin_layout Itemize
+UMAP:
+ Optimizes local neighborhood relationships for efficient 2D/3D embeddings.
+\end_layout
+
+\begin_layout Itemize
+Diffusion Maps:
+ Reveals manifold structure using eigenfunctions of the graph Laplacian.
+\end_layout
+
+\begin_layout Itemize
+Tools like geodesics 
+\begin_inset Formula $(\ensuremath{\text{shortest path on }M})$
+\end_inset
+
+ and curvature 
+\begin_inset Formula $(\ensuremath{\kappa})$
+\end_inset
+
+ analyze movement in curved parameter spaces.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Manifolds in Economics:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+High-dimensional spaces (e.g.,
+ agent states) reduce to manifolds due to constraints:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Budget Constraints,
+ Incentive Compatibility,
+ etc;
+\end_layout
+
+\begin_layout Itemize
+Effective dimensions 
+\begin_inset Formula $(\ensuremath{\dim(M)})$
+\end_inset
+
+ reflect the true degrees of freedom in economic systems,
+ aiding in simplifying computations and revealing core dynamics.
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+From Probability to Transport
+\end_layout
+
+\begin_layout Itemize
+Optimal Transport Basic:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Formalizes transforming one probability distribution 
+\begin_inset Formula $\ensuremath{P}$
+\end_inset
+
+ into another 
+\begin_inset Formula $\ensuremath{Q}$
+\end_inset
+
+ while minimizing cost:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\min_{\gamma\in\Pi(P,Q)}\int_{\mathcal{X}\times\mathcal{X}}c(x,y)\,d\gamma(x,y),
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where 
+\begin_inset Formula $c(x,y)$
+\end_inset
+
+ is the transport cost,
+ and 
+\begin_inset Formula $\gamma(x,y)$
+\end_inset
+
+ is the transport plan with marginals 
+\begin_inset Formula $P$
+\end_inset
+
+ and 
+\begin_inset Formula $Q$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+The minimum cost defines the Wasserstein distance,
+ which respects spatial geometry and is robust compared to simpler metrics like KL divergence.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Key Differences from Euclidean and Hausdorff Distances:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Euclidean Distance:
+ Measures point-to-point differences in a fixed coordinate space and does not account for the distributional structure or mass transport between probability measures.
+\end_layout
+
+\begin_layout Itemize
+Hausdorff Distance:
+ Computes the greatest of all the distances from a point in one set to the closest point in the other set.
+ It is suitable for comparing sets but does not capture how probability mass is distributed over the space.
+\end_layout
+
+\begin_layout Itemize
+Wasserstein Distance:
+ Accounts for both the geometry of the underlying space and the amount of probability mass that must be shifted to transform one distribution into another,
+ thereby providing a more natural and robust metric for probability distributions.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+From Probability to Transport
+\end_layout
+
+\begin_layout Itemize
+Wasserstein Gradient Flows:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Generalize gradient descent to evolve probability distributions 
+\begin_inset Formula $(\ensuremath{\mu_{t}})$
+\end_inset
+
+ via:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\mu_{t+1}=\mu_{t}\eta\nabla_{\mu}^{\mathrm{W}}\mathcal{F}(\mu_{t}),
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\nabla_{\mu}^{\mathrm{W}}$
+\end_inset
+
+ represents the gradient in Wasserstein space.
+ 
+\end_layout
+
+\begin_layout Itemize
+Connects iterative optimization with continuous flows in probability space.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Economic Applications:
+ Tracking Distributional Shifts
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+OT quantifies the “cost” of transitioning wealth or resources from 
+\begin_inset Formula $P_{t}$
+\end_inset
+
+ to 
+\begin_inset Formula $P_{t+1}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Calculating Gradients in Wasserstein Space
+\end_layout
+
+\begin_layout Itemize
+Functional Gradient in Probability Space:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+For a functional 
+\begin_inset Formula $\mathcal{F}(\mu)$
+\end_inset
+
+,
+ the first variation (Fréchet derivative) is given by:
+ 
+\begin_inset Formula $\frac{\delta\mathcal{F}}{\delta\mu}(x)$
+\end_inset
+
+,which measures the impact of small perturbations in 
+\begin_inset Formula $\mu$
+\end_inset
+
+ at 
+\begin_inset Formula $x$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Mathematically,
+ it is defined as the Gateaux derivative:
+ 
+\begin_inset Formula $\frac{\delta\mathcal{F}}{\delta\mu}(x)=\lim_{\epsilon\to0}\frac{\mathcal{F}((1-\epsilon)\mu+\epsilon\nu)-\mathcal{F}(\mu)}{\epsilon}$
+\end_inset
+
+,
+ where 
+\begin_inset Formula $\nu$
+\end_inset
+
+ is another probability measure,
+ and 
+\begin_inset Formula $(1-\epsilon)\mu+\epsilon\nu$
+\end_inset
+
+ is a perturbed distribution.
+\end_layout
+
+\begin_layout Itemize
+The Gateaux derivative evaluates how 
+\begin_inset Formula $\mathcal{F}$
+\end_inset
+
+ changes when 
+\begin_inset Formula $\mu$
+\end_inset
+
+ is perturbed in the "direction" of 
+\begin_inset Formula $\nu$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Example:
+ tax policy as a function of the income distribution in the model with heterogenous agents.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs,
+ Ergodicity,
+ and High-Dimensional Parameter Spaces
+\end_layout
+
+\begin_layout Itemize
+Parameters as Distributions:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+LLMs (e.g.,
+ GPT-3 with 175+ billion parameters) can be viewed as defining a distribution in a high-dimensional parameter space.
+\end_layout
+
+\begin_layout Itemize
+Training involves iterative updates to this parameter distribution to minimize loss:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Initialization:
+ Random or fixed small values.
+\end_layout
+
+\begin_layout Itemize
+Updates:
+ Gradual “transport” of the distribution via methods like stochastic gradient descent or Adam.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Parallel to macro models,
+ where millions of agent states evolve toward a stationary distribution under incomplete markets.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+LLMs,
+ Ergodicity,
+ and High-Dimensional Parameter Spaces
+\end_layout
+
+\begin_layout Itemize
+Convergence and Ergodicity:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Stationary Distributions in Macro:
+ Agent decisions and shocks balance out,
+ creating long-term stability.
+\end_layout
+
+\begin_layout Itemize
+Stable Equilibria in LLMs:
+ Training converges to stable local minima,
+ yielding robust out-of-sample performance.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Key Drivers of Convergence:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Algorithmic Design in LLMs:
+ Success hinges on effective optimizers,
+ data batching,
+ and learning-rate schedules that guide parameter distributions to optimal basins.
+\end_layout
+
+\begin_layout Itemize
+Implications for Macro Models:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Shift focus from solving for a few parameters to iterating over entire cross-sectional distributions.
+\end_layout
+
+\begin_layout Itemize
+Employ gradient-based or OT-inspired methods to accelerate convergence in large-scale dynamic equilibria.
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Software Prerequisites
+\end_layout
+
+\begin_layout Itemize
+Programming Languages:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Python:
+ Core language for ML with libraries like TensorFlow,
+ PyTorch,
+ and scikit-learn for data manipulation and model development.
+\end_layout
+
+\begin_layout Itemize
+SQL:
+ Essential for querying and managing structured economic datasets.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Data Handling and Processing:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Pandas/NumPy:
+ Tools for efficient numerical computation and data manipulation in Python.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine Learning Frameworks:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+scikit-learn:
+ Simple implementation of standard ML models like regressions and clustering.
+\end_layout
+
+\begin_layout Itemize
+TensorFlow/PyTorch:
+ For deep learning models and scalable computation.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Visualization and Communication:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Matplotlib/Seaborn:
+ Key tools for visualizing data and model outcomes.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Version Control:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Git:
+ Critical for tracking changes and collaborating on ML research projects.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Exercise
+\end_layout
+
+\begin_layout Itemize
+Exercise:
+ Use an AI you’re familiar with to get step-by-step instructions on setting up Python and a virtual environment (e.g.,
+ installing Anaconda or Python,
+ creating a virtual environment,
+ and installing basic packages like NumPy).
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+You may ask what are the essential things needed to run Python on your computer,
+ the strucutre of the environment etc;
+\end_layout
+
+\begin_layout Itemize
+Test it:
+ Write and run a short Python script (e.g.,
+ print “Hello,
+ AI Economics!”) to confirm everything is working.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Observation:
+ Pay close attention to how the AI structures its instructions,
+ especially any “chain of thought” (if your AI version provides it).
+ Reflect on the clarity and logic of the steps given and note any potential improvements or inconsistencies.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Technological Shifts and Creative Evolution
+\end_layout
+
+\begin_layout Itemize
+AI and Customizable Information:
+ How does AI differ from the Internet in providing not just access but personalized,
+ adaptive information?
+ What does this mean for learning,
+ creativity,
+ and expertise?
+\end_layout
+
+\begin_layout Itemize
+Photography in the Late 19th Century:
+ How did the introduction of photography affect traditional art forms such as painting and sculpture?
+ Did it challenge them,
+ or spur new movements?
+\end_layout
+
+\begin_layout Itemize
+Smartphone Cameras in the 21st Century:
+ How has the widespread availability of high-quality cameras in smartphones transformed professional photography and everyday image creation?
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Democratization vs.
+ Professional Domains
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\end_body
+\end_document

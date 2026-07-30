@@ -1,0 +1,227 @@
+```latex
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+
+\begin{document}
+
+%----------------------------------------------------------
+\begin{frame}[t]{LDA--Overview}
+\textbf{LDA (Latent Dirichlet Allocation)} is a generative probabilistic model used for \textbf{topic modeling}.
+It assumes that documents are mixtures of topics, and topics are mixtures of words.
+
+\begin{itemize}
+    \item Let:
+    \begin{itemize}
+        \item $D$ be a corpus of documents: $D = \{d_1, d_2, \dots, d_N\}$.
+        \item $V$ be a vocabulary of words: $V = \{w_1, w_2, \dots, w_M\}$.
+        \item $K$ be the number of topics: $K = \{t_1, t_2, \dots, t_K\}$.
+    \end{itemize}
+    \item LDA aims to discover:
+    \begin{itemize}
+        \item The \textbf{topic distribution} for each document: $\theta_d \sim \mathrm{Dirichlet}(\alpha)$.
+        \item The \textbf{word distribution} for each topic: $\phi_t \sim \mathrm{Dirichlet}(\beta)$.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Generative Process}
+\textbf{Generative Process:} Describes how LDA assumes documents are produced. It is a probabilistic “recipe” for generating documents from latent topics and words.
+
+\begin{enumerate}
+    \item \textbf{For each topic $k$:}
+    \begin{itemize}
+        \item Draw a \textbf{topic-word distribution}: $\phi_k \sim \mathrm{Dirichlet}(\beta)$.
+        \\
+        (This determines the probability of each word in the vocabulary appearing in topic $k$.)
+    \end{itemize}
+
+    \item \textbf{For each document $d$:}
+    \begin{itemize}
+        \item Draw a \textbf{document-topic distribution}: $\theta_d \sim \mathrm{Dirichlet}(\alpha)$. 
+        \\
+        (This determines the probability of each topic appearing in document $d$.)
+        \item \textbf{For each word $w$ in document $d$:}
+        \begin{itemize}
+            \item Draw a \textbf{topic assignment}: $z_{d,w} \sim \mathrm{Multinomial}(\theta_d)$. 
+            \\
+            (This assigns a topic to the word $w$ in document $d$.)
+            \item Draw the \textbf{word}: $w \sim \mathrm{Multinomial}(\phi_{z_{d,w}})$. 
+            \\
+            (This generates the word $w$ based on the topic-word distribution for the assigned topic $z_{d,w}$.)
+        \end{itemize}
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Bayesian Aspect:} This process is \emph{Bayesian} because it uses priors ($\alpha$ and $\beta$) to generate latent variables ($\theta_d$, $\phi_k$, and $z_{d,w}$) that produce the observed data (words in documents).
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Dirichlet Distribution}
+\textbf{Dirichlet Distribution:}
+\begin{itemize}
+    \item It is a family of continuous multivariate probability distributions parameterized by a vector $\alpha$.
+    \item Used as a prior for:
+    \[
+    \theta_d \sim \mathrm{Dirichlet}(\alpha) \quad (\text{document-topic distributions}), 
+    \]
+    \[
+    \phi_t \sim \mathrm{Dirichlet}(\beta) \quad (\text{topic-word distributions}).
+    \]
+    \item \textbf{Properties}:
+    \begin{itemize}
+        \item $\theta_d$ and $\phi_t$ are probability vectors (they sum to 1).
+        \item The Dirichlet prior encourages \emph{sparse} distributions, meaning documents are likely to focus on a few topics, and topics are likely to focus on a few words.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Inference}
+\textbf{Given a corpus} $D$, LDA infers:
+\begin{itemize}
+    \item The \textbf{posterior distribution} of topics for each document: $P(\theta_d \mid D, \alpha, \beta)$.
+    \item The \textbf{posterior distribution} of words for each topic: $P(\phi_t \mid D, \alpha, \beta)$.
+\end{itemize}
+
+\textbf{Inference Methods}:
+\begin{itemize}
+    \item \textbf{Gibbs Sampling}: A Markov Chain Monte Carlo (MCMC) method to approximate the posterior by iteratively sampling topic assignments $z_{d,w}$.
+    \item \textbf{Variational Inference}: An optimization-based method to approximate the posterior using a simpler distribution.
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Inference (Detailed)}
+\textbf{Inference} is the reverse of the generative process. 
+\begin{itemize}
+    \item \textbf{Observed Data}: A corpus of documents $D$ with words $w$.
+    \item \textbf{Goal of Inference}: Estimate
+    \begin{itemize}
+        \item The \emph{document-topic distributions} $\theta_d$.
+        \item The \emph{topic-word distributions} $\phi_k$.
+        \item The \emph{topic assignments} $z_{d,w}$.
+    \end{itemize}
+    \item \textbf{Bayesian Connection}:
+    \begin{itemize}
+        \item The generative process assumes priors ($\alpha$ and $\beta$) and generates data.
+        \item Inference uses the observed data to compute the \emph{posterior distributions} of the latent variables, effectively “reversing” the generative process.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Gibbs Sampling}
+\textbf{Gibbs Sampling} is an inference algorithm that iteratively updates topic assignments $z_{d,w}$.
+
+\begin{enumerate}
+    \item \textbf{Initialize}: Randomly assign topics $z_{d,w}$ to each word in each document.
+    \item \textbf{Iterate}: For each word $w$ in each document $d$:
+    \begin{itemize}
+        \item Compute the probability of assigning each topic $k$:
+        \[
+          P(z_{d,w} = k \mid z_{-d,w}, w, \alpha, \beta)
+          \;\propto\;
+          \frac{n_{d,k} + \alpha}{n_d + K \alpha}
+          \;\cdot\;
+          \frac{n_{k,w} + \beta}{n_k + V \beta}.
+        \]
+        \item Sample a new topic $z_{d,w}$ from this distribution.
+        \item Update counts $n_{d,k}$, $n_{k,w}$, and $n_k$ accordingly.
+    \end{itemize}
+    \item \textbf{Convergence}: After many iterations, the topic assignments stabilize. We estimate:
+    \[
+      \theta_{d,k} = \frac{n_{d,k} + \alpha}{n_d + K\alpha}
+      \quad(\text{document-topic distribution}),
+    \]
+    \[
+      \phi_{k,w} = \frac{n_{k,w} + \beta}{n_k + V\beta}
+      \quad(\text{topic-word distribution}).
+    \]
+\end{enumerate}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Bayesian Flavor}
+\textbf{Bayesian Nature of LDA}:
+\begin{itemize}
+    \item LDA is inherently \emph{Bayesian}:
+    \begin{itemize}
+        \item Uses \textbf{priors} ($\alpha$ and $\beta$) to encode assumptions about distributions.
+        \item Computes \textbf{posteriors} ($\theta_d$, $\phi_k$, $z_{d,w}$) given observed data.
+    \end{itemize}
+    \item The \emph{generative process} describes how data is produced from priors.
+    \item The \emph{inference} step reverses this to uncover hidden structures.
+    \item This approach:
+    \begin{itemize}
+        \item Allows incorporating prior knowledge (e.g., sparsity).
+        \item Handles uncertainty in the estimation of latent variables.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Output}
+\textbf{After Inference, LDA Produces}:
+\begin{itemize}
+    \item \textbf{Document-Topic Matrix}: Each row $\theta_d$ is the topic distribution for document $d$.
+    \item \textbf{Topic-Word Matrix}: Each row $\phi_t$ is the word distribution for topic $t$.
+\end{itemize}
+
+\textbf{Applications}:
+\begin{itemize}
+    \item \emph{Document Clustering}: Group documents by their dominant topics.
+    \item \emph{Topic Visualization}: Identify and interpret key topics in a corpus.
+    \item \emph{Feature Reduction}: Represent documents in a lower-dimensional topic space.
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Example}
+\textbf{Example Setup}:
+\begin{itemize}
+    \item Suppose we have:
+    \begin{itemize}
+        \item A corpus of 1000 documents ($N = 1000$).
+        \item A vocabulary of 10,000 words ($M = 10{,}000$).
+        \item 10 topics ($K = 10$).
+    \end{itemize}
+    \item LDA might discover:
+    \begin{itemize}
+        \item Topic 1: $\phi_1 = \{\text{computer: 0.1}, \text{algorithm: 0.08}, \text{data: 0.07}, \dots\}$.
+        \item Topic 2: $\phi_2 = \{\text{health: 0.12}, \text{patient: 0.09}, \text{medical: 0.08}, \dots\}$.
+    \end{itemize}
+    \item A document $d$ might have:
+    \[
+      \theta_d = \{\text{Topic 1: 0.6}, \text{Topic 2: 0.3}, \dots\},
+    \]
+    indicating it is mostly about computers/algorithms with some health-related content.
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}[t]{LDA--Summary}
+\textbf{LDA} is a probabilistic model for discovering latent topics in a corpus.
+\begin{itemize}
+    \item \textbf{Assumptions}:
+    \begin{itemize}
+        \item Documents are mixtures of topics.
+        \item Topics are mixtures of words.
+    \end{itemize}
+    \item \textbf{Key Components}:
+    \begin{itemize}
+        \item \emph{Dirichlet priors} for document-topic and topic-word distributions.
+        \item \emph{Inference} via Gibbs sampling or variational methods.
+    \end{itemize}
+    \item \textbf{Output}:
+    \begin{itemize}
+        \item Document-topic and topic-word matrices for analysis and visualization.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+%----------------------------------------------------------
+
+\end{document}
+```

@@ -1,0 +1,2492 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+% Use appropriate fonts and encoding
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+
+% Set section numbering and TOC depth
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Mathematics and graphics
+\usepackage{amsmath, amssymb, algorithm, algorithmicx, algpseudocode, graphicx}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+
+
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+
+% Added packages for code listings
+\usepackage{listings} % Provides the lstlisting environment
+\usepackage{xcolor}   % For syntax highlighting in listings
+
+% Hyperref setup (LyX style)
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}%
+  }
+\else
+  \hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}%
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% LyX specific LaTeX commands.
+\providecommand{\tabularnewline}{\\}
+
+%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}%
+}
+\makeatother
+
+% Beamer theme and font settings
+\usetheme{metropolis}  
+\usefonttheme{professionalfonts}
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{RedTitle}{RGB}{0,0,200}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+
+% Set the title color to blue
+\setbeamercolor{title}{fg=blue}
+
+% Title page and slide color settings
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Merged title information
+\title[Workshop on AI \& ML for Economists]{Workshop on AI, Machine Learning for Economists\\
+10: Reinforcement Learning\\[0.5em]
+}
+\author{Zhigang Feng}
+\date{\today}
+
+
+
+
+\begin{document}
+
+\makebeamertitle
+
+
+\begin{frame}{Lecture Overview}
+\begin{itemize}
+  \item \textbf{Reinforcement Learning (RL) for Economics:}
+    \begin{itemize}
+      \item Framework for sequential decision-making under uncertainty
+      \item Natural fit for dynamic optimization and control problems
+    \end{itemize}
+
+  \item \textbf{From MDPs to Monte Carlo and TD Methods:}
+    \begin{itemize}
+      \item Value function estimation via episodic and incremental updates
+      \item Exploration–exploitation trade-offs and learning stability
+    \end{itemize}
+
+  \item \textbf{Function Approximation and Deep RL:}
+    \begin{itemize}
+      \item Neural networks for high-dimensional value and policy functions
+      \item Actor-critic architecture for efficient learning with continuous states/actions
+    \end{itemize}
+
+  \item \textbf{Case Study – AlphaManager:}
+    \begin{itemize}
+      \item Offline RL with estimated environment and ambiguity aversion
+      \item A flexible framework for robust economic decision-making
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Reinforcement Learning in Economics}
+    \begin{itemize}
+        \item Reinforcement Learning (RL) is designed for sequential decision-making under uncertainty.
+        \item Agents maximize long-term objectives: profit, utility, welfare.
+        \item RL differs from supervised/unsupervised learning by interacting with environment to learn optimal policies.
+        \item Natural fit for economic models involving dynamic optimization.
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Markov Decision Process (MDP) Formulation}
+\begin{itemize}
+  \item An RL problem is typically formalized as a \textbf{Markov Decision Process (MDP)}: 
+  \[
+    (\mathcal{S}, \mathcal{A}, P, R, \gamma).
+  \]
+  \item $\mathcal{S}$ is the set of states; $\mathcal{A}$ is the set of actions (which may be discrete or continuous).
+  \item $P(s'|s,a)$ is the state transition function (the probability of moving to state $s'$ when action $a$ is taken in state $s$) and $R(s,a)$ is the reward for taking action $a$ in state $s$.
+  \item $\gamma \in [0,1)$ is the \textbf{discount factor} that trades off immediate and future rewards.
+  \item \textbf{Objective:} Find an optimal policy $\pi^*$ that maximizes the expected discounted return 
+  \[
+    E_\pi\!\left[\sum_{t=0}^\infty \gamma^t R_{t+1}\right].
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Agent-Environment Interaction Loop}
+At each time step, the agent observes the current state \(S_t\) and chooses an action \(A_t\). The environment then provides a reward \(R_{t+1}\) and transitions to a new state \(S_{t+1}\). 
+\vfill
+\centering
+\includegraphics[width=7cm]{agent_env_loop.png}
+\vfill
+\end{frame}
+
+
+\begin{frame}{Applications and Breakthroughs in Reinforcement Learning}
+\begin{itemize}
+    \item \textbf{Major Breakthroughs:}
+    \begin{itemize}
+        \item \textbf{AlphaGo (DeepMind, 2016):} First program to defeat a human Go champion. Utilized deep neural networks combined with RL (Monte Carlo Tree Search) to master complex strategies.
+        \item \textbf{AlphaZero (DeepMind, 2017):} Extended AlphaGo's success, learning entirely through self-play without human knowledge. Demonstrated superior performance in Go, chess, and shogi.
+        \item \textbf{Robotics and Autonomous Systems:} RL enables robots to learn tasks such as manipulation, navigation, and autonomous driving directly from trial and error interactions.
+    \end{itemize}
+
+    \item \textbf{Basic Idea of RL breakthroughs:}
+    \begin{itemize}
+        \item Combining RL with deep neural networks (Deep RL) allows handling high-dimensional state spaces.
+        \item Agents improve by continually interacting with the environment, guided by rewards that reinforce desired behaviors.
+        \item Self-play mechanisms enable agents to improve rapidly, discovering novel strategies without human input.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{How AlphaGo Works (High-Level Overview)}
+\begin{itemize}
+    \item \textbf{Policy \& Value Networks:}
+    \begin{itemize}
+        \item \textbf{Policy Network:} Estimates the probability of each possible move (action).
+        \item \textbf{Value Network:} Predicts the expected outcome (win/loss) given a board state.
+    \end{itemize}
+
+    \item \textbf{Self-Play Training Loop:}
+    \begin{itemize}
+        \item AlphaGo generates data by playing against itself, creating vast numbers of game trajectories.
+        \item After each game, it updates both networks (analogous to iterative DP updates) based on the observed states and outcomes.
+    \end{itemize}
+
+    \item \textbf{Monte Carlo Tree Search (MCTS):}
+    \begin{itemize}
+        \item Evaluates possible moves by simulating numerous future game progressions (\emph{rollouts}).
+        \item Uses outcomes of these simulations to decide which move is best from a given state.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How AlphaGo Works (MCTS)}
+
+\centering
+\includegraphics[width=16cm]{alpha_go_1.png}
+\vfill
+\end{frame}
+
+
+
+\begin{frame}{Monte Carlo Tree Search (MCTS): Intuition}
+\begin{itemize}
+    \item \textbf{Key Principle:}
+    \begin{itemize}
+        \item From a given position, simulate possible next moves (randomly or guided by a policy).
+        \item Repeat many times and \emph{average} their outcomes to estimate each move’s value.
+        \item By the law of large numbers, these simulations converge to a reliable expectation.
+    \end{itemize}
+
+    \item \textbf{Why a Simulation-Based Approach?}
+    \begin{itemize}
+        \item \textbf{Combinatorial Explosion:}
+        \begin{itemize}
+            \item In Go, the number of legal moves can exceed 200 at each step.
+            \item Total game-tree complexity is astronomical—far too large for exhaustive enumeration.
+        \end{itemize}
+        \item \textbf{Selective Exploration:}
+        \begin{itemize}
+            \item MCTS zeroes in on promising branches rather than exploring all possibilities.
+            \item This cuts computation dramatically while still uncovering effective strategies.
+        \end{itemize}
+        \item \textbf{Adaptive:}
+        \begin{itemize}
+            \item Balances trying uncertain moves (exploration) with prioritizing strong moves (exploitation).
+            \item Continually refines its estimates as more simulations are performed.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Monte Carlo Tree Search: Key Steps}
+\begin{enumerate}
+    \item \textbf{Selection:} 
+    \begin{itemize}
+        \item Apply an exploration-exploitation strategy (e.g., Upper Confidence Bound, UCB) to pick which node/move to explore.
+    \end{itemize}
+    \item \textbf{Simulation (Rollout):}
+    \begin{itemize}
+        \item Play out the chosen path (randomly or via a policy network) until reaching a terminal state.
+        \item Record the outcome (win/loss or payoff).
+    \end{itemize}
+    \item \textbf{Backpropagation of Results:}
+    \begin{itemize}
+        \item Update the estimated values of all moves/positions visited during the simulation.
+    \end{itemize}
+    \item \textbf{Move Selection:}
+    \begin{itemize}
+        \item After sufficient rollouts, select the move with the highest estimated value from the root position.
+    \end{itemize}
+\end{enumerate}
+\textbf{Outcome:} Over many iterations, MCTS refines its estimates of which moves are most advantageous.
+\end{frame}
+
+
+\begin{frame}{RL and Economic Decision-Making}
+\begin{itemize}
+    \item Many economic problems involve sequential choices (consumption-saving, investment, pricing).
+    \item \textbf{Traditional Approach:} Dynamic Programming or optimal control (solve Bellman/Euler equations).
+    \item \textbf{RL Approach:} Learn optimal actions by interacting with (or simulating) an environment.
+        \begin{itemize}
+            \item Allows for complex or partially-known models.
+            \item Handles high-dimensional states, stochastic shocks, and strategic interactions.
+        \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Connection to Dynamic Programming}
+    \begin{itemize}
+        \item Economists typically use DP to compute a value function $V(s)$ for each state $s$:
+        \[
+            V(s) = \max_{a}\Bigl\{ r(s,a) + \beta \mathbb{E}[V(s')|s,a] \Bigr\}.
+        \]
+        \item \textbf{MCTS vs. DP:}
+            \begin{itemize}
+                \item DP often requires enumerating all possible states and transitions.
+                \item MCTS adapts a DP-like backup idea to targeted, simulated trajectories, avoiding exhaustive state-space computation.
+            \end{itemize}
+        \item \textbf{Key Similarity:} Both update value estimates based on future returns.
+        \item \textbf{Key Difference:} RL (and MCTS) can work when transition probabilities and/or reward functions are not fully known.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{RL: Beyond Classical DP}
+    \begin{itemize}
+        \item RL algorithms (e.g., Q-learning, SARSA, actor-critic) extend DP to:
+        \begin{itemize}
+            \item Handle unknown transition models.
+            \item Address exploration-exploitation directly (not always obvious in classical DP).
+            \item Scale up through function approximation (e.g., neural networks for large state spaces).
+        \end{itemize}
+        \item Relevant for:
+        \begin{itemize}
+            \item High-dimensional macroeconomic models (numerical experiments).
+            \item Dynamic games in industrial organization (pricing, capacity investment).
+            \item Finance (asset allocation, hedging under uncertainty).
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Traditional Focus on \(V(s)\) in Economics}
+    \begin{itemize}
+        \item Economic models often emphasize \textbf{welfare} or \textbf{expected utility} from a given state.
+        \item Optimal policies are traditionally derived from \textbf{planner’s problems} or \textbf{equilibrium strategies}.
+        \item Dynamic programming (DP) methods solve for \(\mathbf{V^\pi(s)}\) rather than requiring explicit \(\mathbf{Q^\pi(s,a)}\).
+        \item Rational agents are assumed to optimize their behavior implicitly, making state values the natural focus.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Engineering and RL Focus on \(Q(s,a)\)}
+    \begin{itemize}
+        \item \textbf{Real-time decision-making:} Agents must choose the best action at each step.
+        \item \textbf{Unknown environments:} Learning explicit \(Q(s,a)\) allows decision-making without a full model.
+        \item \textbf{Direct policy selection:} Knowing \(Q(s,a)\) makes it easier to act optimally without further calculations.
+        \item Applications: Robotics, AI-based control, adaptive systems.
+    \end{itemize}
+\end{frame}
+
+
+
+
+
+
+\begin{frame}{Why (Deep) Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Flexible Function Approximation with Neural Networks.}
+    \begin{itemize}
+        \item Traditional dynamic programming methods typically rely on \emph{functional approximation methods that require a structured grid}, 
+        such as polynomial expansions (e.g., Chebyshev) or piecewise polynomial interpolation.
+        \item As the dimension of the state space grows, the number of grid points needed for accurate approximation can increase exponentially---the so-called ``curse of dimensionality.'' Even sophisticated methods that use sparse grids (e.g., Smolyak’s algorithm) only partially mitigate this explosion of computational requirements, and can still become infeasible at moderate-to-high dimensions.
+        \item Deep neural networks, by contrast, do not require defining an exhaustive, structured grid. They can approximate high-dimensional 
+        value and policy functions directly, using parameters (weights/biases) that scale more gracefully with dimension.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}    
+    \item \textbf{Data Efficiency Through Generative Process and Sampling.}
+    \begin{itemize}
+        \item Reinforcement learning algorithms were originally developed for settings where the environment (i.e., model) is \emph{not} fully known a priori.
+        \item As a result, sophisticated data generating process and sampling strategies (e.g., trajectory rollouts) emerged to \emph{learn} both policies and value functions. 
+        \item In macroeconomic models, we often do know or hypothesize the environment,  but as the complexity of that environment increases---for example, 
+      in heterogeneous-agent settings---traditional solution methods can become computationally prohibitive or analytically intractable. 
+      \begin{itemize}
+        \item While a law of motion may be specified mathematically, 
+      it might not admit a closed-form solution for the evolution of the distribution--a state variable 
+      (e.g., except in special continuous-time cases that permit an analytic Kolmogorov Forward Equation). 
+       \item In such circumstances, RL-style data genetative techniques are especially valuable, 
+      as they can approximate the relevant regions of the state space 
+      without requiring a fully tractable analytical representation 
+      or an exhaustive grid-based approach.
+      \end{itemize}
+
+        \item This targeted approach to sampling can save substantial computation time compared to covering the entire domain via a uniform grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Parallel and Hardware Acceleration.}
+    \begin{itemize}
+        \item Neural network training is highly amenable to modern hardware such as GPUs and TPUs, since it relies on large-scale linear algebra (matrix multiplications) that can be parallelized efficiently.
+        \item While one can also parallelize standard DP algorithms (e.g., via MPI or multi-core CPU) by distributing grid points across workers, 
+        the underlying operations in grid-based DP may not leverage GPUs as effectively.
+        \item In contrast, RL-style methods combine batches of simulated data with gradient-based updates to the network, a pattern that fits well into GPU-accelerated frameworks such as TensorFlow or PyTorch.
+        \item Consequently, RL-based approaches can handle high-dimensional problems more smoothly, as the core update steps (forward/backward passes in the network) map directly onto GPU-friendly operations.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\section{A Motivating Example}
+
+\begin{frame}{Motivating Example: A 3$\times$3 Economic Grid}
+\begin{itemize}
+    \item Reinforcement Learning (RL) addresses sequential decision-making under unknown or complex dynamics.
+    \item Economic interpretation: Policymaker navigating macroeconomic conditions (inflation, unemployment).
+    \item Goal: Achieve and maintain optimal state (low inflation, low unemployment), maximizing long-term rewards.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Environment Setup and Economic Interpretation}
+\begin{columns}
+\column{0.55\textwidth}
+\begin{itemize}
+    \item Each grid cell represents a macroeconomic state:
+    \begin{itemize}
+        \item Top-left ($S_{0,0}$): High inflation \& unemployment.
+        \item Bottom-right ($G \equiv S_{2,2}$): Low inflation \& unemployment (goal state).
+    \end{itemize}
+    \item Episode ends upon reaching the goal state with positive reward.
+\end{itemize}
+
+\column{0.45\textwidth}
+\centering
+\footnotesize
+\begin{tabular}{|c|c|c|}
+\hline
+$S_{0,0}$ & $S_{0,1}$ & $S_{0,2}$ \\[2pt]
+\scriptsize (High inf., & & \\[-2pt]
+\scriptsize High unemp.) & & \\
+\hline
+$S_{1,0}$ & $S_{1,1}$ & $S_{1,2}$ \\
+\hline
+$S_{2,0}$ & $S_{2,1}$ & $G\equiv S_{2,2}$ \\[2pt]
+& & \scriptsize (Low inf., Low unemp.)\\
+\hline
+\end{tabular}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Actions and Rewards}
+\textbf{Actions (Policy Interventions):}
+\begin{itemize}
+    \item \textbf{Up}: Contractionary policy (reduces inflation, may raise unemployment).
+    \item \textbf{Down}: Expansionary policy (reduces unemployment, may raise inflation).
+    \item \textbf{Left/Right}: Fiscal or structural interventions (shift inflation/unemployment horizontally).
+\end{itemize}
+
+\vspace{10pt}
+\textbf{Reward Structure:}
+\[
+R(s,a)=
+\begin{cases}
++1 & \text{if next state = Goal state } G,\\[3pt]
+0 & \text{otherwise.}
+\end{cases}
+\]
+\end{frame}
+
+\begin{frame}{Key Reinforcement Learning Concepts}
+\begin{itemize}
+    \item \textbf{Markov Decision Process (MDP):}\\[3pt]
+    $\langle \mathcal{S}, \mathcal{A}, P, R, \gamma \rangle$:
+    \begin{itemize}
+        \item $\mathcal{S}$: State space (inflation-unemployment pairs).
+        \item $\mathcal{A}$: Actions (policy choices).
+        \item $P$: Transition probabilities (unknown or simulated).
+        \item $R$: Reward function.
+        \item $\gamma$: Discount factor.
+        \item $G_{t}$: Total discounted return.
+    \end{itemize}
+    
+    \vspace{5pt}
+    \item \textbf{Policy} $\pi$: Mapping from states to actions.
+    
+    \vspace{5pt}
+    \item \textbf{Value Functions:}
+    \[
+    V^\pi(s)=\mathbb{E}[G_t\mid s_t=s,\pi],\quad Q^\pi(s,a)=\mathbb{E}[G_t\mid s_t=s,a_t=a,\pi].
+    \]
+
+    \vspace{5pt}
+    \item \textbf{Episode}: A trajectory from an initial state until reaching the goal or a horizon.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Motivation for Monte Carlo Methods}
+\begin{itemize}
+    \item Monte Carlo (MC) methods estimate optimal policies using simulated episodes.
+    \item Particularly effective when analytical solutions are infeasible due to complexity or dimensionality.
+    \item Learn policy empirically by averaging returns from interactions rather than solving dynamic programming explicitly.
+\end{itemize}
+
+\vspace{10pt}
+\textbf{Why MC?}
+\begin{itemize}
+    \item Easy implementation for complex or unknown transitions.
+    \item Directly estimates value functions from experience.
+    \item Sets stage for discussing enhancements: exploring starts, subepisodes, and exploration–exploitation tradeoffs.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Basic Monte Carlo Algorithm: Overview}
+\textbf{Key Idea:}
+    \begin{itemize}
+        \item Learn optimal policies by simulating \textbf{entire episodes} under a given policy \(\pi\).
+        \item Estimate action values \(Q(s,a)\) from observed returns instead of using explicit models.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Why Monte Carlo Methods?}
+    \begin{itemize}
+        \item They do \textbf{not require} transition probabilities \(p(s'\mid s,a)\).
+        \item Suitable for \textbf{high-dimensional} or \textbf{partially known} environments.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Illustrative Episode on the \(3\times 3\) Economic Grid}
+Example episode trajectory:
+\[
+S_{0,0}\xrightarrow{\text{Down}}S_{1,0}\xrightarrow{\text{Right}}S_{1,1}\xrightarrow{\text{Down}}S_{2,1}\xrightarrow{\text{Right}}G
+\]
+
+\begin{itemize}
+    \item At episode's end, compute cumulative returns for each state-action visited.
+    \item Update \(Q(s,a)\) by averaging these empirical returns over multiple episodes.
+    \item Repeated simulation converges to stable policy, guiding the economy reliably toward the goal state.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison to Model-Based Approach (1/2)}
+    \textbf{Model-Based Policy Iteration}
+    \begin{enumerate}
+        \item \textbf{Policy evaluation:} Solve the Bellman equation:
+        \[
+            v^\pi(s) = \sum_{a} \pi(a\mid s) \bigl[r(s,a) + \gamma \sum_{s'} p(s'\mid s,a) v^\pi(s')\bigr].
+        \]
+        \item \textbf{Action value computation:}
+        \[
+            q^\pi(s,a) = r(s,a) + \gamma \sum_{s'} p(s'\mid s,a) v^\pi(s').
+        \]
+    \end{enumerate}
+    \textbf{Requirement:} Must know \(p(s'\mid s,a)\) and reward distributions \(r(s,a)\).
+\end{frame}
+
+\begin{frame}{Comparison to Model-Based Approach (2/2)}
+    \textbf{Policy Improvement}
+    \begin{itemize}
+        \item Once \(q^\pi(s,a)\) is computed, update \(\pi\) greedily:
+        \[
+            \pi'(a \mid s) = \begin{cases}
+                1, & \text{if } a = \arg\max_{a'} q^\pi(s, a') \\
+                0, & \text{otherwise}.
+            \end{cases}
+        \]
+    \end{itemize}
+    \textbf{Challenges:}
+    \begin{itemize}
+        \item Computing \(p(s'\mid s,a)\) is often infeasible in real-world economic settings.
+        \item Monte Carlo methods bypass this by learning from sampled experience.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Basic Idea of Monte Carlo (MC)}
+    \textbf{Empirical Return Averaging}
+    \begin{itemize}
+        \item Simulate multiple \textbf{full episodes} from each \((s,a)\).
+        \item Collect total discounted return:
+        \[
+            G_t = \sum_{k=0}^{T-1} \gamma^k r_{t+k+1}.
+        \]
+        \item Compute empirical mean of returns for each \((s,a)\).
+    \end{itemize}
+    \textbf{Why Full Episodes?}
+    \begin{itemize}
+        \item Captures \textbf{long-run consequences} of actions.
+        \item Avoids dependence on explicit transition models.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Monte Carlo Update Rule}
+    \textbf{Estimate \(Q(s,a)\):}
+    \[
+        Q(s,a) \leftarrow \frac{1}{N} \sum_{i=1}^{N} G_0^{(i)},
+    \]
+    where:
+    \begin{itemize}
+        \item \(N\) is the number of simulated episodes.
+        \item \(G_0^{(i)}\) is the total return from episode \(i\).
+    \end{itemize}
+    \textbf{Iterative Improvement}
+    \begin{itemize}
+        \item Repeat this process for \textbf{every} state-action pair \((s,a)\).
+        \item Use the updated \(Q(s,a)\) to improve the policy.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Model-Based vs. Monte Carlo Methods}
+\begin{itemize}
+    \item \textbf{Model-Based Methods:}
+    \begin{itemize}
+        \item Rely on explicitly computing outcomes using known economic transitions.
+        \item Often impractical, especially when transitions are complex or unknown.
+    \end{itemize}
+
+    \vspace{10pt}
+
+    \item \textbf{Monte Carlo (MC) Methods:}
+    \begin{itemize}
+        \item Learn through simulated experiences without requiring explicit models.
+        \item Policymakers gain insights from observing the outcomes of numerous episodes.
+        \item Adjustments to policies are based on empirical results, enhancing practicality.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------------------------
+\begin{frame}{Applying Monte Carlo (MC) to the Classical Growth Model}
+  \textbf{Recap of the Growth Model Environment:}
+  \begin{itemize}
+    \item \textbf{State:} $k_t$ (capital) and possibly $z_t$ (shock).
+    \item \textbf{Action:} $c_t$ (consumption).
+    \item \textbf{Reward:} $r_t = u(c_t)$ (instantaneous utility).
+    \item \textbf{Transition:} 
+      \[
+        k_{t+1} \;=\; F(k_t, z_t) \;-\; c_t, 
+        \quad
+        z_{t+1}\text{ is drawn from a known or unknown process.}
+      \]
+  \end{itemize}
+
+  \vspace{5pt}
+  \textbf{Key Idea:} 
+  \begin{itemize}
+    \item Instead of \emph{explicitly} computing next-period capital for all $(k_t, c_t)$ on a grid, we \textbf{simulate} entire episodes.
+    \item Each episode yields a sequence $\{(k_0,c_0,r_0), (k_1,c_1,r_1), \dots\}$.
+    \item We use the empirical returns from these episodes to estimate $Q(k,c)$ or $V(k)$.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------
+\begin{frame}{Monte Carlo Episodes in the Growth Model}
+  \begin{itemize}
+    \item \textbf{Episode Setup:}
+      \begin{enumerate}
+        \item Initialize capital $k_0$ and shock $z_0$ (if applicable).
+        \item For $t = 0,1,\dots, T-1$:
+          \begin{itemize}
+            \item Choose consumption $c_t$ (from a given or exploratory policy).
+            \item Observe reward $r_t = u(c_t)$.
+            \item Transition to next state $(k_{t+1}, z_{t+1})$.
+          \end{itemize}
+        \item Collect total discounted return from $t=0$ to $T-1$:
+          \[
+            G_0 = \sum_{t=0}^{T-1} \gamma^t\,r_t.
+          \]
+      \end{enumerate}
+    \item \textbf{Multiple Episodes:}
+      \begin{itemize}
+        \item Repeat for $N$ independent episodes (different initial $k_0, z_0$).
+        \item Average the returns to estimate $Q(k,c)$ or $V(k)$.
+      \end{itemize}
+    \item \textbf{Policy Improvement:}
+      \begin{itemize}
+        \item Update consumption choices based on the new $Q$ or $V$ estimates.
+        \item Continue until convergence.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Why Monte Carlo Methods Work: Convergence to Optimal Policy}
+\begin{itemize}
+    \item \textbf{Long-Term Perspective:} MC methods simulate entire episodes, capturing long-term consequences and the cumulative effects of policy actions.
+
+    \item \textbf{Stable and Unbiased Estimates:} Repeatedly averaging returns from multiple episodes provides accurate and reliable estimates of policy effectiveness.
+
+    \item \textbf{Law of Large Numbers:} With sufficient episodes, estimates converge due to statistical properties, ensuring robust outcomes.
+
+    \item \textbf{Iterative Improvement:} Continuous sampling and adjustments naturally guide policies toward optimal decision-making, leading to eventual convergence.
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}{Practical Considerations for Economists}
+    \textbf{Data Collection}
+    \begin{itemize}
+        \item Each MC episode is analogous to a \textbf{complete trajectory} in economic modeling.
+        \item Large sample sizes (\(N\)) reduce variance but increase computational cost.
+    \end{itemize}
+    \textbf{Exploration–Exploitation Tradeoff}
+    \begin{itemize}
+        \item Ensuring sufficient \textbf{exploration} is critical for accurate estimation.
+        \item Similar to experimental design in economics.
+    \end{itemize}
+    \textbf{Scalability}
+    \begin{itemize}
+        \item MC methods work well in high dimensions but can be slow to converge.
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Challenges of Basic Monte Carlo (MC) Methods}
+Monte Carlo methods, while intuitive, face significant limitations in practical economic applications:
+
+\medskip
+\textbf{Full-Episode Dependence:}
+\begin{itemize}
+    \item Updates only occur after entire episodes are completed.
+    \item Inefficient for long-horizon economic models or continuous policy problems without clear termination.
+\end{itemize}
+
+\medskip
+\textbf{Exploration Dilemma:}
+\begin{itemize}
+    \item Infrequent visits to rare but important states (e.g., economic crises).
+    \item Artificial exploration (``exploring starts'') often unrealistic or costly.
+\end{itemize}
+
+\medskip
+\textbf{High Variance of Returns:}
+\begin{itemize}
+    \item Returns from full episodes often vary significantly.
+    \item Variance slows convergence, increasing computational demands.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Additional Challenges in Economic Modeling}
+When applying MC to realistic economic models, challenges intensify:
+
+\begin{itemize}
+    \item \textbf{Slow convergence:} Long episodes or infinite horizons require extensive simulations, making convergence computationally expensive.
+    
+    \item \textbf{Sparse sampling of rare events:} Important economic scenarios (financial crises, extreme policy outcomes) occur rarely, making it difficult for MC methods to accurately estimate their value.
+    
+    \item \textbf{Real-time updating constraints:} Economists often require continuous policy adjustments in response to ongoing data, whereas MC methods delay updates until episode completion.
+\end{itemize}
+
+These issues become especially pronounced as model complexity and state dimensionality increase, creating the well-known \emph{curse of dimensionality}.
+\end{frame}
+
+\begin{frame}{The Curse of Dimensionality in Economic Models}
+Economic environments often have complex, high-dimensional state spaces, which pose significant computational challenges:
+
+\medskip
+\begin{itemize}
+    \item State spaces grow rapidly as economic complexity increases (prices, interest rates, multi-sector models, heterogeneous agents).
+    \item Directly storing \(Q(s,a)\) for every state-action pair becomes impractical.
+    \item Function approximations (e.g., neural networks) are needed, but introduce sensitivity to initialization, hyperparameter tuning, and training stability concerns.
+\end{itemize}
+
+\medskip
+These issues significantly limit the effectiveness of basic Monte Carlo methods in realistic economic scenarios, motivating the development of more advanced reinforcement learning algorithms.
+\end{frame}
+
+\begin{frame}{Motivation for Improved Methods}
+To overcome Monte Carlo's limitations, the following improvements are essential:
+
+\medskip
+\begin{enumerate}
+    \item \textbf{Monte Carlo with Exploring Starts and Subepisodes:}
+    \begin{itemize}
+        \item Addresses sparse state-action exploration by systematically starting episodes from diverse initial conditions.
+        \item Facilitates faster, targeted updates and improved sampling efficiency.
+    \end{itemize}
+    
+    \item \textbf{Explicit Exploration–Exploitation Strategies:}
+    \begin{itemize}
+        \item Methods (e.g., $\epsilon$-greedy) explicitly manage the balance between exploring unknown policies and exploiting known successful policies.
+        \item Ensures comprehensive coverage of economically relevant states and actions.
+    \end{itemize}
+
+    \item \textbf{Incremental Updating (TD and Q-learning):}
+    \begin{itemize}
+        \item Temporal-Difference (TD) methods and Q-learning update value estimates after every decision step, dramatically reducing computational burden.
+        \item Particularly suitable for real-time, high-dimensional economic models with continuous or large state spaces.
+    \end{itemize}
+\end{enumerate}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{General Setting of RL Problem}
+
+
+\begin{frame}{From Monte Carlo to General Reinforcement Learning}
+\begin{itemize}
+    \item So far, we've illustrated Monte Carlo (MC) methods in a simple $3\times 3$ economic grid example.
+    \item Next, we place these Monte Carlo methods within the broader framework of Reinforcement Learning (RL).
+    \item RL generalizes classical dynamic programming (DP) methods familiar to economists, handling unknown or computationally challenging environments.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Markov Decision Process (MDP)}
+Formally, RL problems are described as a Markov Decision Process (MDP):
+
+\[
+\bigl\langle \mathcal{S}, \mathcal{A}, P, R, \gamma \bigr\rangle
+\]
+
+\begin{itemize}
+    \item \(\mathcal{S}\): Set of states the environment can be in.
+    \item \(\mathcal{A}\): Set of actions the agent can choose.
+    \item \(P(s'|s,a)\): Transition probabilities between states (possibly unknown or complex).
+    \item \(R(s,a)\): Reward function received after taking action \(a\) in state \(s\).
+    \item \(\gamma \in [0,1)\): Discount factor for future rewards.
+\end{itemize}
+
+\medskip
+\textbf{Agent's objective}: maximize cumulative discounted rewards:
+\[
+\mathbb{E}_{\pi}\left[\sum_{t=0}^{\infty}\gamma^t R(s_t,a_t)\mid s_0=s\right]
+\]
+\end{frame}
+
+\begin{frame}{Why Reinforcement Learning in Economics?}
+Economists often face problems where standard analytic DP methods become intractable:
+
+\medskip
+RL is valuable when:
+\begin{itemize}
+    \item Transition probabilities are partially observed, unknown, or highly complex (e.g., autonomous driving, trading in volatile markets).
+    \item State or action spaces are large, continuous, or include distributions of heterogeneous agents (e.g., a robotic arm’s joint angles, portfolio distributions).
+    \item Explicit analytic solutions or standard DP methods become computationally infeasible (e.g., computing exact solutions via exhaustive search).
+\end{itemize}
+
+\medskip
+RL provides two pathways:
+\begin{itemize}
+    \item \textbf{Model-free RL:} Learn policies purely from observed data without explicit transition models.
+    \item \textbf{Model-based RL:} Combine simulation (even from partial or approximate structural models) with learning methods when exact DP solutions are impractical.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Connecting Monte Carlo to Advanced RL Methods}
+The basic Monte Carlo method:
+\begin{itemize}
+    \item Estimates policy values by averaging returns from simulated episodes.
+    \item Avoids explicit dynamic programming equations.
+\end{itemize}
+
+\medskip
+Yet, Monte Carlo methods face key challenges:
+\begin{itemize}
+    \item Dependence on complete episodes (slow updating).
+    \item Insufficient exploration (rare states/actions inadequately explored).
+    \item High variance of returns.
+\end{itemize}
+
+\medskip
+These limitations motivate advanced methods covered next:
+\begin{itemize}
+    \item \textbf{Exploring Starts and Subepisodes}
+    \item \textbf{Explicit exploration–exploitation strategies}
+    \item \textbf{Incremental updating (TD, Q-learning)}
+\end{itemize}
+\end{frame}
+
+
+\section{Exploring Starts and Subepisodes}
+
+
+
+\begin{frame}{Key Idea: Subepisodes}
+    \textbf{Subepisodes Accelerate Learning}
+    \begin{itemize}
+        \item Instead of treating each full episode as an atomic unit:
+        \begin{itemize}
+            \item \textbf{First-Visit MC}: Update \(Q(s,a)\) only on the first occurrence per episode.
+            \item \textbf{Every-Visit MC}: Update \(Q(s,a)\) on \textbf{every} occurrence in an episode.
+        \end{itemize}
+        \item This allows policy updates to occur \textbf{faster}, leveraging all observed data.
+    \end{itemize}
+    \textbf{Advantage:}  
+    \begin{itemize}
+        \item Speeds up convergence compared to waiting for full-episode completion.
+        \item Ensures better sample efficiency in complex environments.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Key Idea: Exploring Starts}
+    \textbf{The Need for Exploring Starts}
+    \begin{itemize}
+        \item Standard MC methods assume that all \((s,a)\) pairs are visited \textbf{infinitely often}.
+        \item In practice, some states may be rare, leading to \textbf{poor exploration}.
+    \end{itemize}
+    \textbf{Exploring Starts Mechanism}
+    \begin{itemize}
+        \item Each episode \textbf{starts} from a randomly chosen \((s_0,a_0)\) with nonzero probability.
+        \item Ensures every \((s,a)\) receives enough visits to estimate \(Q(s,a)\).
+        \item Allows policy improvement to be \textbf{globally optimal} over time.
+    \end{itemize}
+    \textbf{Outcome:}  
+    \begin{itemize}
+        \item Ensures policy does not converge prematurely to a suboptimal solution.
+        \item Guarantees that \(Q(s,a)\) fully converges to true values.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Algorithm: Monte Carlo Control with Exploring Starts and Subepisodes}
+    \textbf{Step-by-Step Process:}
+    \begin{enumerate}
+        \item Select a random state-action pair \((s_0, a_0)\) with fixed nonzero probability.
+        \item Generate an episode following the current policy \(\pi_k\).
+        \item For each time step \(t\), compute the return from that point onward:
+        \[
+            G_t = \sum_{k=0}^{T-1} \gamma^k r_{t+k+1}.
+        \]
+        \item Update \(Q(s_t,a_t)\) using:
+        \[
+            Q(s_t,a_t) \leftarrow \frac{1}{N} \sum_{i=1}^{N} G_t^{(i)}.
+        \]
+        \item Improve the policy:
+        \[
+            \pi_{k+1}(s) = \arg\max_{a \in \mathcal{A}(s)} Q(s,a).
+        \]
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Comparison: Basic MC vs. MC Control with Exploring Starts}
+    \begin{itemize}
+        \item \textbf{Basic MC:}
+        \begin{itemize}
+            \item Simulates full episodes per \((s,a)\) pair.
+            \item Slow to update policy due to reliance on large numbers of episodes.
+        \end{itemize}
+        \item \textbf{MC Control with Exploring Starts:}
+        \begin{itemize}
+            \item Uses subepisode updates to increase efficiency.
+            \item Ensures \textbf{all} \((s,a)\) pairs are visited regularly.
+            \item Updates policy \textbf{immediately} after each episode.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+
+
+%--- Slide 3 ---%
+\begin{frame}{Policy Updating \& Practical Constraints}
+  \begin{itemize}
+    \item \textbf{Faster Policy Updates}
+      \begin{itemize}
+        \item Instead of waiting for many episodes, we can update the policy after \emph{each} episode.
+        \item This quickly incorporates new knowledge, refining \(\pi\) more rapidly.
+      \end{itemize}
+    \item \textbf{Need for “Every Visit” or Exploring Starts}
+      \begin{itemize}
+        \item In theory, full convergence typically requires that every \((s,a)\) be explored infinitely often.
+        \item \emph{Exploring Starts} is one strict way to ensure this—by explicitly choosing each \((s,a)\) as an initial pair over time.
+        \item However, forcing “every visit” or exploring starts in real systems is often \emph{impractical} or \emph{costly}.
+      \end{itemize}
+    \item \textbf{Motivation for Alternative Exploration Methods}
+      \begin{itemize}
+        \item We need a mechanism to ensure sufficient coverage of \((s,a)\), \emph{without} artificially restarting from each pair.
+        \item \(\epsilon\)-greedy is a common solution.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+\section{\(\epsilon\)-Greedy}
+
+%--- Slide 4 ---%
+\begin{frame}{Monte Carlo with $\epsilon$-Greedy Exploration}
+  \begin{itemize}
+    \item \textbf{Core Idea}
+      \begin{itemize}
+        \item With probability \(1 - \epsilon\), select the best-known action (greedy).
+        \item With probability \(\epsilon\), select an action at random (exploration).
+      \end{itemize}
+    \item \textbf{Overcoming the “Every Visit” Requirement}
+      \begin{itemize}
+        \item Ensures all actions in each state have a nonzero probability of being selected.
+        \item Over many episodes, the agent visits a diverse range of \((s,a)\) pairs \emph{naturally}.
+        \item Eliminates the need for forced starts or engineering each \((s,a)\).
+      \end{itemize}
+    \item \textbf{Practical Convergence}
+      \begin{itemize}
+        \item \(\epsilon\)-greedy still achieves effective exploration in real systems.
+        \item Combined with subepisodes (first-visit or every-visit) and incremental policy updates, it delivers good performance without prohibitive resets.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison: Exploring Starts vs. $\epsilon$-Greedy}
+    \begin{itemize}
+        \item \textbf{Exploring Starts}
+        \begin{itemize}
+            \item Forces every \((s,a)\) to be visited enough times.
+            \item Ensures theoretical convergence but is impractical.
+        \end{itemize}
+        \item \textbf{$\epsilon$-Greedy}
+        \begin{itemize}
+            \item Selects a random action with probability \(\epsilon\), ensuring \textbf{implicit} exploration.
+            \item Allows every \((s,a)\) to be sampled eventually, without needing explicit control over start states.
+            \item More \textbf{efficient} and easier to implement in economics and business applications.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Algorithm: On-Policy Monte Carlo with $\epsilon$-Greedy}
+    \textbf{Step-by-Step Process}
+    \begin{enumerate}
+        \item Initialize \(Q(s,a)\) arbitrarily for all \(s \in \mathcal{S}, a \in \mathcal{A}\).
+        \item Set an \(\epsilon\)-soft policy \(\pi_0\).
+        \item Repeat until convergence:
+        \begin{itemize}
+            \item Generate an episode using \(\pi_k\).
+            \item Compute returns and update \(Q(s,a)\) using empirical averages.
+            \item Update \(\pi_{k+1}\) to be \(\epsilon\)-greedy w.r.t. the updated \(Q(s,a)\).
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Pseudocode: On-Policy Monte Carlo with $\epsilon$-Greedy}
+\centering
+\scalebox{0.75}{ % Reduce size by 25%
+\begin{minipage}{1.3\textwidth} % Allow wider scaling
+\begin{algorithm}[H]
+\caption{On-Policy MC with $\epsilon$-Greedy}
+\label{alg:mc-eg}
+\begin{algorithmic}[1]
+\State Initialize \(Q(s,a)\) arbitrarily for all \(s, a\)
+\State Set \(\pi_0(s)\) as an arbitrary \(\epsilon\)-soft policy
+\Repeat
+    \State Generate episode using \(\pi_k\), set \(G \gets 0\)
+    \For{\(t = T-1\) to \(0\)}
+        \State \(G \gets \gamma G + r_{t+1}\)
+        \If{\((s_t, a_t)\) is first visit in episode}
+            \State Update \(Q(s_t,a_t) \gets \frac{1}{N_k} \sum_{i=1}^{N_k} G_{k,i}\)
+        \EndIf
+    \EndFor
+    \For{\(s \in \mathcal{S}\)}
+        \State \(a^* \gets \arg\max_{a} Q(s,a)\)
+        \For{\(a \in \mathcal{A}(s)\)}
+            \State \(\pi_{k+1}(a\mid s) \gets \begin{cases} 
+                1 - \epsilon + \frac{\epsilon}{|\mathcal{A}(s)|}, & \text{if } a = a^* \\
+                \frac{\epsilon}{|\mathcal{A}(s)|}, & \text{otherwise} 
+                \end{cases}\)
+        \EndFor
+    \EndFor
+\Until{convergence}
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}
+}
+\end{frame}
+
+
+
+\begin{frame}{Mathematical Formulation of $\epsilon$-Greedy Policy}
+    \textbf{Policy Update Rule}
+    \begin{equation}
+        \pi_k(a\mid s) =
+        \begin{cases}
+            1 - \epsilon + \frac{\epsilon}{|\mathcal{A}(s)|}, & \text{if } a = \arg\max_{a' \in \mathcal{A}(s)} Q(s,a') \\[6pt]
+            \dfrac{\epsilon}{|\mathcal{A}(s)|}, & \text{otherwise}.
+        \end{cases}
+    \end{equation}
+    \textbf{Key Takeaways:}
+    \begin{itemize}
+        \item Ensures \textbf{exploration} without requiring artificial state selection.
+        \item Improves stability and prevents premature convergence.
+        \item Allows law of large numbers to apply for all \((s,a)\).
+    \end{itemize}
+\end{frame}
+
+
+\section{Exploration–Exploitation}
+
+%----------------------------------------------
+\begin{frame}{The Exploration--Exploitation Tradeoff}
+    \textbf{Key Challenge in RL:}
+    \begin{itemize}
+        \item \textbf{Exploitation:} Choose the best-known action to maximize \emph{immediate} reward.
+        \item \textbf{Exploration:} Try actions that may seem suboptimal now but could lead to better \emph{long-term} rewards.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Economic Analogy:}
+    \begin{itemize}
+        \item \textbf{Dynamic Pricing:} Should a firm use the current best-known price or test new prices for higher profits?
+        \item \textbf{Portfolio Management:} Stick to known “blue-chip” stocks or diversify into less-known assets with potential?
+        \item \textbf{Marketing Strategy:} Keep running the best-known ad or experiment with new channels for bigger returns?
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% BOLTZMANN Slide 1
+\begin{frame}{Boltzmann (Softmax) Exploration: Overview}
+    \textbf{Motivation:}
+    \begin{itemize}
+        \item Purely greedy methods \(\rightarrow\) risk ignoring promising actions not yet fully sampled.
+        \item \(\epsilon\)-greedy \(\rightarrow\) simple but uniform randomness (same probability for all actions when exploring).
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Idea of Boltzmann/Softmax:}
+    \begin{itemize}
+        \item Actions are chosen \textbf{probabilistically}, weighted by their current estimated value \(Q(s,a)\).
+        \item Higher-value actions are still more likely, but \emph{all} actions remain possible.
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% BOLTZMANN Slide 2
+\begin{frame}{Boltzmann (Softmax) Exploration: Details}
+    \textbf{Softmax Formula:}
+    \[
+       \Pr(a \mid s) \;=\; 
+       \frac{\exp\!\bigl(Q(s,a)/\tau\bigr)}{\sum_{a' \in \mathcal{A}} \exp\!\bigl(Q(s,a')/\tau\bigr)},
+    \]
+    where \(\tau>0\) is the \textbf{temperature}:
+    \begin{itemize}
+        \item \(\tau\) \textbf{high} \(\Rightarrow\) near-uniform exploration.
+        \item \(\tau\) \textbf{low} \(\Rightarrow\) near-greedy selection.
+        \item LLMs also use a “temperature” parameter, balancing creativity (exploration) and consistency (exploitation).
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Economic Example:}
+    \begin{itemize}
+        \item In \textbf{online advertising}, a firm allocates budget to each ad \(\propto \exp(\text{estimated ROI}/\tau)\). Ads with \textbf{higher ROI} get more funding, but other ads remain funded to some degree.
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% OPTIMISTIC Slide 1
+\begin{frame}{Optimistic Initial Values: Overview}
+    \textbf{Rationale:}
+    \begin{itemize}
+        \item If estimates \(Q(s,a)\) start too \emph{conservative}, the agent might never try new actions.
+        \item By initializing \(Q(s,a)\) artificially \textbf{high}, the agent is incentivized to \emph{test} each action at least once.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Economic Context:}
+    \begin{itemize}
+        \item A \textbf{startup} might initially assume \emph{all} product ideas are profitable until proven otherwise.
+        \item Prevents discarding potentially lucrative innovations due to limited early data.
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% OPTIMISTIC Slide 2
+\begin{frame}{Optimistic Initial Values: Details}
+    \textbf{Implementation:}
+    \[
+       Q(s,a)\bigl|_{\text{init}} = M, \quad \text{(a large constant)}
+    \]
+    \begin{itemize}
+        \item The agent believes every action yields reward \(\approx M\).
+        \item \textbf{Forces exploration}: each action is tried to see if it truly delivers the inflated reward.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Advantages and Caveats:}
+    \begin{itemize}
+        \item \textbf{Easy to implement}, no parameter like \(\epsilon\).
+        \item May \textbf{over-explore} if \(M\) is set too high.
+        \item Works well for smaller-scale problems or when we want guaranteed coverage of actions.
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% UCB Slide 1
+\begin{frame}{Upper Confidence Bounds (UCB): Overview}
+    \textbf{Motivation:}
+    \begin{itemize}
+        \item \(\epsilon\)-greedy, Boltzmann, or optimism do not explicitly handle \emph{uncertainty} in \(Q(s,a)\).
+        \item UCB ensures actions with \textbf{fewer trials} get an extra \textbf{exploration bonus}.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Multi-Armed Bandit Origin:}
+    \begin{itemize}
+        \item In a bandit setting, UCB picks the arm that maximizes:
+        \[
+            \hat{Q}(a) + \alpha \sqrt{\frac{\ln t}{N(a)}},
+        \]
+        \item \(\hat{Q}(a)\) = average reward, \(N(a)\) = number of pulls of arm \(a\).
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+% UCB Slide 2
+\begin{frame}{Upper Confidence Bounds (UCB): Details}
+    \textbf{Why This Matters:}
+    \begin{itemize}
+        \item \(\alpha \sqrt{\frac{\ln t}{N(a)}}\) \(\rightarrow\) \textbf{exploration bonus} for less-tried actions.
+        \item As \(N(a)\) grows, the bonus shrinks, pushing selection toward truly profitable actions.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Economic Example:}
+    \begin{itemize}
+        \item \textbf{Evaluating new markets}: A firm expands into different regions. Early data is sparse, so a \emph{confidence bonus} encourages trying each region enough times to reduce uncertainty.
+        \item Once one region shows superior profitability, the firm invests heavily there.
+    \end{itemize}
+\end{frame}
+
+%----------------------------------------------
+\begin{frame}{Comparison of Exploration Approaches}
+    \small
+    \begin{center}
+    \begin{tabular}{|l|c|l|}
+        \hline
+        \textbf{Method} & \textbf{Exploration} & \textbf{Example in Economics} \\
+        \hline
+        \(\epsilon\)-Greedy 
+        & With probability \(\epsilon\), pick random 
+        & Randomly test discount rates in e-commerce \\
+        \hline
+        \textbf{Boltzmann} 
+        & Weighted by \(\exp(Q/\tau)\) 
+        & Ads budget allocated by estimated ROI \\
+        \hline
+        \textbf{Optimistic Init} 
+        & Start \(Q\) large 
+        & Startup invests in each product idea early on \\
+        \hline
+        \textbf{UCB} 
+        & Uncertainty bonus 
+        & Firm tries underexplored markets to reduce risk \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.3cm}
+    \textbf{Key Takeaways:}
+    \begin{itemize}
+        \item No single approach is \textbf{universally best}.
+        \item Problem context (cost, risk, complexity) often guides the choice of method.
+    \end{itemize}
+\end{frame}
+
+
+
+\section{Temporal-Difference and Q-Learning}
+
+
+
+%---------------------------------------------------
+\begin{frame}{Motivation: Monte Carlo vs. Temporal-Difference}
+    \textbf{Monte Carlo (MC):}
+    \begin{itemize}
+        \item Waits until the \textbf{end of an episode} to update value estimates.
+        \item Can be slow if episodes are long or do not terminate often.
+        \item Analogy: Estimating a mean by collecting a \textbf{batch} of data points before computing the average.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Temporal-Difference (TD):}
+    \begin{itemize}
+        \item Updates \textbf{incrementally}, after \emph{each} time step.
+        \item Suitable for both episodic and \textbf{continuing} (non-terminating) tasks.
+        \item Analogy: \textbf{Incremental mean update} after each new data point arrives.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{Non-Incremental vs. Incremental Learning}
+    \textbf{Mean Estimation Example:}
+    \begin{itemize}
+        \item \textbf{Non-incremental (MC)}: 
+        \[
+            \hat{\mu}_n = \frac{1}{n}\sum_{i=1}^n X_i
+        \]
+        \(\quad\rightarrow\) Collect \(n\) samples, then update once.
+        \item \textbf{Incremental (TD-like)}:
+        \[
+            \hat{\mu}_{k+1}
+            = \hat{\mu}_{k} 
+            + \alpha_{k+1}\,
+            (X_{k+1} - \hat{\mu}_{k})
+        \]
+        \(\quad\rightarrow\) Update after every sample, no need to store all past data.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Reinforcement Learning Analogy:}
+    \begin{itemize}
+        \item MC must observe a \textbf{full return} (episode).
+        \item TD updates from partial, \textbf{one-step} returns at each step.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{From \(Q(s,a)\) to \(V(s)\), and Why It Matters}
+    \textbf{Recap:} 
+    \begin{itemize}
+        \item \(Q^\pi(s,a)\) = expected return taking action \(a\) in state \(s\) under policy \(\pi\).
+        \item \(V^\pi(s)\) = expected return from state \(s\) under policy \(\pi\), i.e., \(V^\pi(s) = \sum_{a} \pi(a|s) Q^\pi(s,a)\).
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Economic Perspective:}
+    \begin{itemize}
+        \item Economists often focus on \(\textbf{aggregate value}\) or \(\textbf{welfare}\) in a given state—hence \(V(s)\) is a natural object (e.g., utility of having certain capital stocks).
+        \item Traditional dynamic programming in economics typically solves Bellman equations directly for \(V(s)\).
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{Why Engineering Often Emphasizes \(Q(s,a)\)}
+    \textbf{Engineering / RL / Robotics:}
+    \begin{itemize}
+        \item Action \(\textbf{selection}\) is central: which \emph{action} to execute at each step?
+        \item \(Q^\pi(s,a)\) can be used \emph{directly} to pick best actions (greedy or \(\epsilon\)-greedy w.r.t. \(Q\)).
+        \item No full model needed; we learn action-values \textbf{incrementally} from environment feedback.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Growing Use in Economics:}
+    \begin{itemize}
+        \item Complex, \emph{partially known} environments (e.g., financial markets, dynamic pricing).
+        \item \(\textbf{Q-learning}\) is model-free and handles high-dimensional states \& actions.
+        \item Economists can still \textbf{recover a policy} from \(Q^*(s,a)\) if optimal actions are chosen for each state.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{TD(0) for Policy Evaluation}
+    \textbf{Recall:} We can learn the state-value function \(V^\pi(s)\) under policy \(\pi\).
+    \begin{itemize}
+        \item \textbf{Monte Carlo}:
+        \[
+            V(s_t) \leftarrow V(s_t) 
+            + \alpha \bigl(G_t - V(s_t)\bigr),
+            \quad G_t = \text{full return from } t.
+        \]
+        \item \textbf{TD(0)}:
+        \[
+            V(s_t) \leftarrow V(s_t) 
+            + \alpha \Bigl(r_{t+1} + \gamma\,V(s_{t+1}) - V(s_t)\Bigr).
+        \]
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Key Difference:}
+    \begin{itemize}
+        \item \textbf{TD(0)} uses a one-step target \(\bigl(r_{t+1} + \gamma V(s_{t+1})\bigr)\).
+        \item Learns \textbf{online} each step, no need to wait for episode termination.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{Advantages of TD(0) over MC}
+    \textbf{Immediate Feedback:}
+    \begin{itemize}
+        \item Updates happen at \textbf{every time step}.
+        \item Helpful in \textbf{long or ongoing} processes (economic planning, infinite-horizon models).
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Lower Variance, But Biased:}
+    \begin{itemize}
+        \item TD target uses \textbf{bootstrapped} $V(s_{t+1})$, leading to a bias.
+        \item \textbf{Variance} is often lower than the full-return approach of MC.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{In Economics:}
+    \begin{itemize}
+        \item Many real-world data streams do \textbf{not} have clear episodes.
+        \item Online adaptation to ever-changing conditions (e.g., daily price data).
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{MC vs. TD(0): Quick Comparison}
+    \begin{center}
+    \small
+    \begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{Feature} 
+        & \textbf{Monte Carlo (MC)} 
+        & \textbf{TD(0)} \\
+    \hline
+    \textbf{Update Frequency} 
+        & End of episode / subepisode 
+        & Every time step \\
+    \hline
+    \textbf{Target} 
+        & Full return \(G_t\) 
+        & \(r_{t+1} + \gamma V(s_{t+1})\) \\
+    \hline
+    \textbf{Variance vs. Bias} 
+        & Unbiased but higher variance 
+        & Lower variance, slight bias \\
+    \hline
+    \textbf{Learning Speed} 
+        & Slower, batch-like 
+        & Faster, more online \\
+    \hline
+    \textbf{Applicability} 
+        & Mainly episodic 
+        & Episodic or continuing \\
+    \hline
+    \end{tabular}
+    \end{center}
+    
+    \vspace{0.3cm}
+    \textbf{Key Takeaway:} TD(0) often \textbf{learns faster} and handles \textbf{non-terminating} tasks with ease.
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{Practical Implications for Economics}
+    \textbf{Why TD is Gaining Popularity:}
+    \begin{itemize}
+        \item Many \textbf{economic environments} are \emph{large} or \emph{continuous}, making full episodes expensive.
+        \item \textbf{Online data} (e.g., streaming financial or macro data) suits incremental updates.
+        \item TD-based \textbf{Q-Learning} is model-free: learn a near-optimal policy without knowing transitions.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Examples in Research:}
+    \begin{itemize}
+        \item \textbf{Dynamic Pricing:} Continuously updating prices based on new sales data.
+        \item \textbf{Macro Policy}: Real-time interest rate adjustments using incoming economic indicators.
+        \item \textbf{Finance}: Incremental portfolio rebalancing as the market evolves, no need for a fixed “episode.”
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------------
+\begin{frame}{TD(0) Policy Evaluation in the Classical Growth Model}
+  \textbf{Recall the Growth Model:}
+  \begin{itemize}
+    \item \textbf{State:} $s_t = k_t$ (or $(k_t, z_t)$ with shocks).
+    \item \textbf{Action:} $a_t = c_t$, chosen via some policy $\pi$.
+    \item \textbf{Reward:} $r_{t+1} = u(c_t)$ each period.
+    \item \textbf{Transition:}
+      \[
+        k_{t+1} \;=\; F(k_t,z_t) - c_t, 
+        \quad
+        z_{t+1}\text{ from some process}.
+      \]
+  \end{itemize}
+
+  \vspace{0.4cm}
+  \textbf{Goal:} Evaluate $V^\pi(s)$ under a fixed policy $\pi$, i.e.\ 
+  \[
+    V^\pi(s) \;=\; 
+    \mathbb{E}\Bigl[\sum_{k=0}^\infty \gamma^k\,r_{t+k+1}\,\Big|\,
+    s_t=s,\, a_\tau \sim \pi(\cdot \mid s_\tau)\Bigr].
+  \]
+  \textbf{Key Question:} How do we learn $V^\pi$ \emph{online}, step by step?
+\end{frame}
+
+
+%---------------------------------------------------
+\begin{frame}{TD(0) for Policy Evaluation}
+    \textbf{Two Approaches to Learning $V^\pi(s)$:}
+    \begin{itemize}
+      \item \textbf{Monte Carlo:}
+      \[
+          V(s_t) \leftarrow V(s_t) 
+          + \alpha \bigl(G_t - V(s_t)\bigr), 
+          \quad G_t = \sum_{k=0}^{T-1}\gamma^k\,r_{t+k+1}.
+      \]
+      \begin{itemize}
+        \item Requires a \textbf{full episode} to finish before updating.
+        \item $G_t$ is the total return from time $t$ to the end of the episode.
+      \end{itemize}
+
+      \item \textbf{TD(0):}
+      \[
+          V(s_t) \leftarrow V(s_t) 
+          + \alpha \Bigl(r_{t+1} + \gamma\,V(s_{t+1}) - V(s_t)\Bigr).
+      \]
+      \begin{itemize}
+        \item Uses a \textbf{one-step} lookahead: $r_{t+1} + \gamma\,V(s_{t+1})$.
+        \item Updates \textbf{each step}, does not wait until episode terminates.
+      \end{itemize}
+    \end{itemize}
+
+   \end{frame}
+
+%--------------------------------------------------------
+\begin{frame}{Relation to Classical DP}
+  \textbf{Similarities:}
+  \begin{itemize}
+    \item Both follow \textbf{Bellman's Principle} of optimality.
+    \item Aim to find or evaluate a \(\textit{value function}\) that satisfies the Bellman equation.
+    \item Under ideal conditions, both converge to the same solution.
+  \end{itemize}
+
+  \vspace{0.2cm}
+
+  \textbf{Differences:}
+  \begin{itemize}
+    \item \textbf{Model-based (DP) vs.\ Model-free (TD/RL):}
+      \begin{itemize}
+        \item DP needs full knowledge of transition laws.
+        \item TD(0)/RL learns from sampled trajectories; no explicit model required.
+      \end{itemize}
+    \item \textbf{Computation:}
+      \begin{itemize}
+        \item DP often iterates over all states in each cycle.
+        \item TD(0) updates \textit{online} each step, reducing dimensionality issues.
+      \end{itemize}
+    \item \textbf{Scalability:}
+      \begin{itemize}
+        \item DP struggles with large state spaces (curse of dimensionality).
+        \item RL methods handle high-dimensional environments via sampling and function approximation.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Comparison of RL Approaches: Monte Carlo, TD, and DP}
+\footnotesize
+\begin{table}
+    \centering
+    \begin{tabular}{p{2cm} p{3cm} p{3cm} p{3cm}}
+    \toprule
+    \textbf{Feature} & \textbf{Monte Carlo (MC)} & \textbf{Temporal Difference (TD)} & \textbf{Dynamic Programming (DP)} \\
+    \midrule
+    \textbf{Update Type} & Sample-based & Sample-based & Expected update using $P(s' \mid s,a)$ \\
+    \textbf{When to Update} & End of episode & After each step & Every iteration \\
+    \textbf{Uses Model?} & Not necessary & Not necessary & Yes (requires $P(s' \mid s,a)$) \\
+    \textbf{Bootstrapping?} & No & Yes & Yes \\
+    \textbf{Exploration Requirement} & Requires full episodes & Learns online & Not needed (model-based) \\
+    \textbf{Efficiency} & Slow convergence (high variance) & Faster (lower variance) & Computation-heavy \\
+    \textbf{Suitability} & Episodic tasks & Both episodic and continuous tasks & Best for model-based scenarios \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+\end{frame}
+
+
+
+
+
+\section{Q-Learning}
+
+%---------------------------------------------
+\begin{frame}{On-Policy vs. Off-Policy Learning}
+    \begin{itemize}
+        \item \textbf{On-Policy}: 
+        \begin{itemize}
+            \item The \emph{behavior policy} (collects data) 
+                  = the \emph{target policy} (being evaluated).
+            \item Examples: SARSA, in which the agent updates $Q$ based on 
+                  \textbf{actual next actions} it takes.
+        \end{itemize}
+        \item \textbf{Off-Policy}:
+        \begin{itemize}
+            \item The \emph{behavior policy} can differ from the \emph{target policy}.
+            \item Example: Q-Learning, in which the update target assumes 
+                  \textbf{greedy} next actions, even if the agent acts $\epsilon$-greedy.
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Economic Insight:}
+    \begin{itemize}
+        \item Off-policy = learn about an \textbf{optimal strategy} while exploring with a different behavior.
+        \item On-policy = updates reflect how the agent \textbf{actually behaves}, balancing exploration and exploitation in real time.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{SARSA: On-Policy TD Control}
+    \textbf{State--Action--Reward--State--Action (SARSA)}:
+    \[
+      Q(s_t, a_t) \leftarrow Q(s_t,a_t) 
+      + \alpha \Bigl[
+        r_{t+1} + \gamma\,Q(s_{t+1}, a_{t+1})
+        - Q(s_t,a_t)
+      \Bigr].
+    \]
+    \begin{itemize}
+        \item The \textbf{next action} \(a_{t+1}\) is drawn from the \textbf{same policy} the agent is learning.
+        \item Ensures the agent’s updates match its \emph{real} (possibly $\epsilon$-greedy) behavior.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{When to Use SARSA?}
+    \begin{itemize}
+        \item When \textbf{risk} or \textbf{safety} matters—learning the \emph{actual} returns from one’s true behavior can be safer.
+        \item If you need \textbf{consistency} between exploration policy and learning targets.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{Q-Learning: Off-Policy TD Control}
+    \textbf{Update Rule}:
+    \[
+      Q(s_t, a_t) \leftarrow Q(s_t,a_t)
+      + \alpha \Bigl[
+        r_{t+1} 
+        + \gamma \max_{a'} Q(s_{t+1}, a')
+        - Q(s_t,a_t)
+      \Bigr].
+    \]
+    \textbf{Key Point}:
+    \begin{itemize}
+        \item The target uses the \textbf{max} over $a'$, ignoring the actual $a_{t+1}$ taken by the behavior policy.
+        \item This means the agent effectively “\textbf{learns as if}” it were behaving greedily, even if it is not.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Pros and Cons:}
+    \begin{itemize}
+        \item \textbf{Pro}: Converges to $Q^*$ under sufficient exploration, letting you learn an \textbf{optimal} policy while still exploring.
+        \item \textbf{Con}: More \textbf{delicate to tune}, as the difference between behavior and target policy can cause instability in some cases.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{Comparing SARSA and Q-Learning}
+    \begin{center}
+    \small
+    \begin{tabular}{|l|c|c|}
+    \hline
+    \textbf{Feature} & \textbf{SARSA (On-Policy)} & \textbf{Q-Learning (Off-Policy)} \\
+    \hline
+    \textbf{Update Target} 
+        & $r_{t+1} + \gamma\,Q(s_{t+1}, a_{t+1})$ 
+        & $r_{t+1} + \gamma\,\max_{a'} Q(s_{t+1}, a')$ \\
+    \hline
+    \textbf{Behavior vs. Target} 
+        & Same policy 
+        & Behavior can differ from target \\
+    \hline
+    \textbf{Convergence} 
+        & To $Q^\pi$ under the \emph{same} policy 
+        & To $Q^*$ if behavior is exploring all actions \\
+    \hline
+    \textbf{Safety / Risk} 
+        & Reflects real agent actions 
+        & Might plan for “optimal” next steps not actually taken \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.3cm}
+    \textbf{Which to Choose?}
+    \begin{itemize}
+        \item \textbf{SARSA}: If you must ensure behavior matches learning (e.g., uncertain or risky tasks).
+        \item \textbf{Q-Learning}: If you want \textbf{optimal} policy directly and can handle the off-policy mismatch.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{Monte Carlo, TD(0), and Q-Learning}
+    \textbf{Monte Carlo (MC)}:
+    \begin{itemize}
+        \item Uses \textbf{full returns} from episode’s end.
+        \item Unbiased but \textbf{can be slow} or infeasible for continuing tasks.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{TD(0)}:
+    \begin{itemize}
+        \item Updates \textbf{incrementally} each time step using $r_{t+1} + \gamma \, V(s_{t+1})$ or $Q(s_{t+1}, a_{t+1})$.
+        \item Lower variance but \emph{biased} because it bootstraps from its own estimates.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Q-Learning (TD Control)}:
+    \begin{itemize}
+        \item Similarly incremental, but \textbf{off-policy}—targets $\max_{a'} Q(s_{t+1}, a')$.
+        \item Converges to $Q^*(s,a)$ with adequate exploration.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{Multi-Step Extensions}
+    \textbf{n-Step or TD(\(\lambda\)) Methods:}
+    \begin{itemize}
+        \item Combine \textbf{partial returns} over $n$ steps with \textbf{bootstrapping} from $Q(s_{t+n}, a_{t+n})$.
+        \item \(\quad\)When $n = 1$, recovers TD(0). 
+        \(\quad\)When $n = T-t$, recovers MC.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Benefit:}
+    \begin{itemize}
+        \item Potentially \textbf{faster learning} than pure MC or single-step TD alone.
+        \item Balances the high-variance returns of MC with the low-variance but biased TD approach.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Practical Note:}
+    \begin{itemize}
+        \item For large-scale economic tasks, multi-step or eligibility trace methods like TD(\(\lambda\)) can improve convergence times.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Q-Learning in the Growth Model (High-Level)}
+  \begin{itemize}
+    \item \textbf{Action-Value Function:} 
+      \[
+        Q(k,c) \;=\; u(c) \;+\; \beta \,\mathbb{E}\bigl[V(k') \mid k,c\bigr].
+      \]
+    \item \textbf{Optimal Policy:} 
+      \[
+        \pi^*(k) \;=\; \arg\max_c Q^*(k,c).
+      \]
+    \item \textbf{Q-Learning Update (online TD):}
+      \[
+        \hat{Q}_{m+1}(k_t,c_t)
+        \;=\;
+        \hat{Q}_m(k_t,c_t)
+        + \alpha \Bigl[\,r_t + \beta \max_{c'}\hat{Q}_m(k_{t+1},c') 
+        - \hat{Q}_m(k_t,c_t)\Bigr].
+      \]
+    \item \textbf{Advantages:} 
+      \begin{itemize}
+        \item Works with stochastic or unknown transitions (sample-based).
+        \item Can approximate $Q(\cdot)$ with flexible functions (NNs, polynomials, etc.).
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+
+
+\section{Actor-Critic}
+
+
+%------------------------------------
+\begin{frame}{Motivation: Beyond Tabular Methods}
+    \textbf{Tabular RL:}
+    \begin{itemize}
+        \item Stores a value for each \emph{discrete} state (or state–action) pair.
+        \item Becomes infeasible in \textbf{large or continuous} state spaces.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Function Approximation:}
+    \begin{itemize}
+        \item Replaces giant tables with \textbf{parameterized models} (e.g., neural networks).
+        \item Generalizes from observed experiences to unseen states.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Continuous Action Spaces:}
+    \begin{itemize}
+        \item No longer pick discrete actions, but \textbf{sample} from a continuous distribution.
+        \item \(\pi_\theta(a \mid s)\) could be a Gaussian or other parameterized distribution.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------
+\begin{frame}{Actor-Critic Overview}
+    \textbf{Parameters:}
+    \begin{itemize}
+        \item \(\theta\) for the \textbf{policy}, \(\pi_\theta(a \mid s)\).
+        \item \(\phi\) for the \textbf{value function}, e.g.\ \(V^\pi(s;\phi)\).
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Actor (Policy \(\pi_\theta\)):}
+    \begin{itemize}
+        \item Produces actions \(a\) given states \(s\).
+        \item Learns a \textbf{policy} directly, often via gradient-based methods.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Critic (Value Function \(\phi\)):}
+    \begin{itemize}
+        \item Estimates a \textbf{value function}: \(V^\pi(s;\phi)\), \(Q^\pi(s,a;\phi)\), or \(A^\pi(s,a;\phi)\).
+        \item Provides feedback (\emph{“critique”}) to guide the actor’s updates, reducing variance.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Why Combine Them?}
+    \begin{itemize}
+        \item \textbf{Policy-based} methods handle \emph{continuous} actions naturally.
+        \item \textbf{Value-based} methods reduce learning variance and help stabilize updates.
+        \item Actor-Critic merges both for \textbf{efficient} learning in large or continuous state spaces.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------
+\begin{frame}{Policy Gradient Theorem}
+    \textbf{Objective (Policy Parameters \(\theta\)):}
+    \[
+      J(\theta) 
+      = 
+      \mathbb{E}_{\pi_\theta} 
+      \Bigl[
+        \sum_{t=0}^{\infty} \gamma^t\,r_t
+      \Bigr],
+    \]
+    where \(r_t\) is the reward at time \(t\), under policy \(\pi_\theta\).
+
+    \vspace{0.4cm}
+    \textbf{Policy Gradient Theorem:}
+    \[
+      \nabla_\theta\,J(\theta)
+      = 
+      \mathbb{E}_{s \sim d^{\pi_\theta},\, a \sim \pi_\theta}
+      \Bigl[
+         \nabla_\theta \log\pi_\theta(a \mid s)\,Q^{\pi_\theta}(s,a)
+      \Bigr].
+    \]
+    \begin{itemize}
+        \item In practice, the critic approximates \(Q^{\pi_\theta}(s,a)\) (or \(V^{\pi_\theta}(s)\)) with parameters \(\phi\). 
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Key Insight:}
+    \begin{itemize}
+        \item The \emph{log-derivative trick} means we only differentiate \(\log \pi_\theta(a \mid s)\).
+        \item Multiplying by \(Q^{\pi_\theta}(s,a)\) (or an advantage function) emphasizes actions with higher returns.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------
+\begin{frame}{Actor Update (Simplified)}
+    \textbf{Gradient Ascent Step (Update \(\theta\)):}
+    \[
+      \theta 
+      \;\gets\; 
+      \theta 
+      \;+\; 
+      \beta \sum_{t}
+      \Bigl[
+         \nabla_\theta \log \pi_\theta(a_t \mid s_t)\,
+         \hat{Q}(s_t,a_t)
+      \Bigr].
+    \]
+    \textbf{Interpretation:}
+    \begin{itemize}
+        \item If \(\hat{Q}(s_t,a_t)\) is \textbf{positive}, increase the probability of \((s_t,a_t)\).
+        \item If \(\hat{Q}(s_t,a_t)\) is \textbf{negative}, decrease the probability of \((s_t,a_t)\).
+        \item \(\hat{Q}(s_t,a_t)\) can be estimated by the critic (with parameters \(\phi\)) 
+              or via Monte Carlo returns.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Reducing Variance:}
+    \begin{itemize}
+        \item Often replace \(Q^\pi(s,a)\) with \(\bigl[Q^\pi(s,a) - V^\pi(s)\bigr]\) to form an \emph{advantage} function \(A^\pi(s,a)\).
+        \item Subtracting the baseline \(V^\pi(s)\) keeps the estimate unbiased but lowers variance.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------
+\begin{frame}{Critic Update (Value Function \(\phi\))}
+    \textbf{Critic’s Role:}
+    \begin{itemize}
+        \item Provide an estimate of \(Q^\pi(s,a;\phi)\), \(V^\pi(s;\phi)\), or \(A^\pi(s,a;\phi)\).
+        \item Guides the actor’s gradient steps, \emph{reducing variance}.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{Temporal-Difference (TD) Update:}
+    \[
+      V^\pi(s_t;\phi) 
+      \;\gets\;
+      V^\pi(s_t;\phi) 
+      + 
+      \alpha 
+      \Bigl[
+         r_{t+1} + \gamma \,V^\pi(s_{t+1};\phi)
+         - V^\pi(s_t;\phi)
+      \Bigr].
+    \]
+    \textbf{TD Error:} 
+    \[
+      \delta_t 
+      = 
+      r_{t+1} + \gamma \,V^\pi(s_{t+1};\phi) 
+        - V^\pi(s_t;\phi).
+    \]
+
+    \vspace{0.3cm}
+    \textbf{Why TD?}
+    \begin{itemize}
+        \item \textbf{Incremental} update each step—handles continuing tasks effectively.
+        \item Often faster than waiting for full returns (Monte Carlo).
+    \end{itemize}
+\end{frame}
+
+%------------------------------------
+\begin{frame}{Actor-Critic Algorithm (High-Level)}
+\textbf{Loop over episodes (or continuously):}
+\begin{enumerate}
+    \item \textbf{Actor} selects action 
+          \(
+            a_t \sim \pi_\theta(\cdot \mid s_t).
+          \)
+    \item Environment returns \((r_{t+1}, s_{t+1})\).
+    \item \textbf{Critic Update (parameters \(\phi\))}:
+    \[
+        \delta_t = r_{t+1} + \gamma\,V^\pi(s_{t+1};\phi) 
+                   - V^\pi(s_t;\phi)
+    \]
+    \[
+       \phi 
+       \;\gets\;
+       \phi + \alpha\,\delta_t\,
+       \nabla_\phi V^\pi(s_t;\phi)
+    \]
+    \item \textbf{Actor Update (parameters \(\theta\))}:
+    \[
+       \theta 
+       \;\gets\; 
+       \theta + \beta\,\delta_t\,
+       \nabla_\theta \log \pi_\theta(a_t \mid s_t)
+    \]
+    \item Move on: \(s_{t+1} \to s_t\).
+\end{enumerate}
+
+\vspace{0.2cm}
+\textbf{Where do we get \(Q^\pi\) or \(V^\pi\)?}
+\begin{itemize}
+    \item \textbf{Critic} uses TD learning (or other approximators) to learn value parameters \(\phi\).
+    \item Substitutes real-time samples for the unknown environment expectations.
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------
+\begin{frame}{Why Actor-Critic for Economics?}
+    \textbf{Large/Continuous State Spaces:}
+    \begin{itemize}
+        \item Many economic models involve high-dimensional variables (capital stocks, prices, etc.).
+        \item \textbf{Function approximation} with neural nets or other parametric forms is essential.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Continuous Action Spaces:}
+    \begin{itemize}
+        \item Monetary policy, consumption levels, or continuous investment amounts.
+        \item Actor-critic handles continuous actions by learning a \textbf{continuous} policy $\pi_\theta(a \mid s)$.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Efficiency and Stability:}
+    \begin{itemize}
+        \item Critic’s value estimates reduce \textbf{variance} in policy updates.
+        \item More \textbf{data efficient} than pure policy gradient or pure value-based methods alone.
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+
+\frametitle{Krusell-Smith Model, given $\left\{ \Theta^{C^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}}},\Theta^{V^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}}}\right\} $}
+\begin{enumerate}
+\item {\small Prepare the stationary distribution $\mu(\mathcal{C}^{(k-1)})$
+according to the policy $\mathcal{C}^{(k-1)}$:
+}{\small\textbf{\textit{\textcolor{red}{numerical simulation}}}}{\small\textcolor{red}{.}}{\small\par}
+\item {\small Given policy $\Theta^{C^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}}}$,
+update the value function by solving 
+\[
+\min_{\Theta^{V^{\mathopen{\color{magenta}(}{\color{magenta}k}\mathclose{\color{magenta})}}}}\underbrace{\mathbb{E}_{\mu(\mathcal{C}^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}})}\left[V_{\text{NN}}(s_{i};\Theta^{V^{\mathopen{\color{magenta}(}{\color{magenta}k}\mathclose{\color{magenta})}}})-\widehat{V}_{i}\right]^{2}}_{\text{{\color{red}curve fitting for \ensuremath{\Theta^{V^{(k)}}}}}},
+\]
+where $\widehat{V}_{i}=\underbrace{\sum_{\tau=0}^{T_{v}}\beta^{\tau}u(c_{\tau}^{i})}_{\text{{\color{red}operate over \ensuremath{\Theta^{C^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}}}}}}}$
+is truncated lifetime utility with large $T_{v}$: }{\small\textbf{\textit{\textcolor{red}{Monte
+Carlo Estimation to avoid the curse of dim. (uncertainty}}}}\textbf{\textit{\textcolor{red}{).}}}
+\item {\small Given value $\Theta^{V^{\mathopen{\color{magenta}(}{\color{magenta}k}\mathclose{\color{magenta})}}}$,
+optimize the policy function by solving 
+\[
+\max_{\Theta^{C^{(k)}}}\underbrace{\mathbb{E}_{\mu(\mathcal{C}^{\mathopen{\color{magenta}(}{\color{magenta}k-1}\mathclose{\color{magenta})}})}\left[\sum_{t=0}^{T}\beta^{t}u(c_{i,t})+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V^{\mathopen{\color{magenta}(}{\color{magenta}k}\mathclose{\color{magenta})}}})\right]}_{{\color{red}\text{learning on \ensuremath{\Theta^{C^{(k)}}}}}}
+\]
+}{\small\textbf{\textit{\textcolor{red}{learning from the current
+step and improving via iterations. }}}}{\small\par}
+\end{enumerate}
+\end{frame}
+
+
+
+
+
+\section{Advanced Actor-Critic Algorithms}
+
+%---------------------------------------------
+\begin{frame}{A2C/A3C: Advantage Actor-Critic}
+    \textbf{Key Idea: Advantage Function}
+    \[
+      A(s,a) = Q(s,a) - V(s)
+    \]
+    \begin{itemize}
+        \item \textbf{Intuition:} Advantage measures how much better taking action $a$ in state $s$ is compared to the average expected performance from state $s$.
+        \item \textbf{Implementation:} Typically estimated via Temporal-Difference (TD) residuals:
+        \[
+        A_t = r_t + \gamma V(s_{t+1}) - V(s_t)
+        \]
+        \item \textbf{Usage in Policy Updates:} The advantage $A_t$ is multiplied by the gradient of the log-probability of the action when updating the policy (actor). Formally:
+        \[
+          \nabla_\theta J(\theta) \approx \sum_t A_t \, \nabla_\theta \log \pi_\theta(a_t \mid s_t).
+        \]
+        \item \textbf{Why Important?} Reduces variance in policy updates compared to vanilla policy gradients.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Advantage Actor-Critic (A2C/A3C) Continued}
+    \textbf{Comparing A2C vs. A3C:}
+    \begin{itemize}
+        \item \textbf{A2C (Advantage Actor-Critic):} 
+            \begin{itemize}
+                \item Multiple \textbf{workers} (parallel processes) each run an environment instance. 
+                \item After a fixed number of steps, these workers synchronously send gradients to a central learner.
+                \item This is efficient for GPU-based computations.
+            \end{itemize}
+
+        \item \textbf{A3C (Asynchronous Advantage Actor-Critic):} 
+            \begin{itemize}
+                \item Similar \textbf{workers} each run an environment in parallel, but they update asynchronously.
+                \item Asynchronous updates can be faster, although gradients might become stale.
+            \end{itemize}
+
+        \item \textbf{Note on “Workers” vs. Mini-Batches:}
+            \begin{itemize}
+                \item In typical mini-batch gradient methods, a single environment or dataset is sampled in batches.
+                \item In A2C/A3C, each worker is effectively a separate environment instance collecting data. 
+                \item The collected data (or gradients) from each worker are then combined for learning.
+            \end{itemize}
+
+    \end{itemize}
+\end{frame}
+
+
+%---------------------------------------------
+\begin{frame}{DDPG: Deep Deterministic Policy Gradient}
+    \textbf{Why a Deterministic Policy?}
+    \begin{itemize}
+        \item In many RL algorithms, the policy is denoted by \(\pi_\theta(a \mid s)\) and is \textbf{stochastic}, meaning it outputs a probability distribution over actions.
+        \item \textbf{Deterministic} policies, written as \(\mu_\theta(s)\), always return the same action for a given state.
+        \item This can simplify gradient calculations in continuous action spaces, since we do not integrate over a distribution; we only differentiate w.r.t.\ the single output action.
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Core Components of DDPG:}
+    \begin{itemize}
+        \item \textbf{Actor (Policy) \(\mu_\theta(s)\):} 
+              A deterministic function mapping each state \(s\) to an action \(a\).
+        \item \textbf{Critic (Value) \(Q_\phi(s,a)\):}
+              Approximates the expected return for the state-action pair \((s,a)\).
+        \item Often implemented with deep neural networks for both actor and critic.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{DDPG: Gradient Computation}
+    \textbf{Policy Gradient for Deterministic Policies:}
+    \[
+      \nabla_\theta J(\theta) 
+      \approx 
+      \frac{1}{N} \sum_{i=1}^{N}
+      \Bigl[
+         \nabla_a\,Q_\phi\bigl(s_i,a\bigr)\big\vert_{a=\mu_\theta(s_i)}
+      \Bigr]
+      \,\nabla_\theta \mu_\theta(s_i),
+    \]
+    where:
+    \begin{itemize}
+        \item \(s_i\) are sampled states (e.g.\ from a replay buffer).
+        \item The critic \(Q_\phi\) is updated to approximate the return for given \((s,a)\).
+        \item Gradients of \(Q_\phi\) w.r.t.\ the action are then chained with the actor’s parameters \(\theta\).
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Why is This Useful?}
+    \begin{itemize}
+        \item Avoids summing or integrating over all possible actions in a continuous space.
+        \item Reduces variance in gradient estimates compared to purely stochastic policies.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{DDPG: Exploration and Applications}
+    \textbf{Exploration for Deterministic Policies:}
+    \begin{itemize}
+        \item Since \(\mu_\theta(s)\) is deterministic, we need \textbf{external noise} for exploration.
+        \item Common approach: add \textbf{Ornstein-Uhlenbeck noise} to actions:
+              \[
+                a_t = \mu_\theta(s_t) + \text{noise}.
+              \]
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Example Applications:}
+    \begin{itemize}
+        \item \textbf{Robotics:} Continuous control of joints and actuators.
+        \item \textbf{Economics:} Continuous portfolio allocation adjustments.    \end{itemize}
+\end{frame}
+
+
+
+%---------------------------------------------
+%---------------------------------------------
+\begin{frame}{PPO: Proximal Policy Optimization (1/3)}
+    \textbf{Motivation and Goal:}
+    \begin{itemize}
+        \item \textbf{Stabilize On-Policy Updates:} Prevent drastic changes in the policy after each update.
+        \item \textbf{Balance Exploration and Exploitation:} Prevent the policy from collapsing or becoming too diffuse.
+    \end{itemize}
+
+    \vspace{0.3cm}
+    \textbf{Clipped Surrogate Objective (the “\(L\)” we Optimize):}
+    \[
+      L^{\text{clip}}(\theta)
+      \;=\;
+      \mathbb{E}_t
+      \Bigl[
+        \min\!\bigl(
+          \text{ratio}_t \cdot A_t,\,
+          \text{clip}(\text{ratio}_t, 1-\epsilon, 1+\epsilon) \cdot A_t
+        \bigr)
+      \Bigr],
+    \]
+    \begin{itemize}
+        \item \(\textbf{Why “\(L\)”?}\)  
+              In optimization, we often use \(L\) (for “loss” or “objective”) to describe the function we want to \emph{maximize} or \emph{minimize}. 
+              Here, we \emph{maximize} \(L^{\text{clip}}(\theta)\).
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{PPO: Proximal Policy Optimization (2/3)}
+    \textbf{Key Definitions:}
+    \begin{itemize}
+        \item \(\text{ratio}_t \equiv \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}\):
+              Compares the \(\textbf{new}\) vs.\ \(\textbf{old}\) policy’s probability of action \(a_t\).
+        \item \(\text{clip}(\text{ratio}_t, 1-\epsilon, 1+\epsilon)\):
+              Restricts \(\text{ratio}_t\) to the interval \([1-\epsilon, 1+\epsilon]\) to prevent extreme policy updates.
+        \item \(A_t\): Advantage of taking action \(a_t\) in state \(s_t\) relative to a baseline value; positive \(A_t\) indicates a beneficial action.
+        \item \(\epsilon\): A hyperparameter (often \(0.2\)) bounding the size of updates.
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Why Clipping Helps:}
+    \begin{itemize}
+        \item \(\textbf{Controlled Updates:}\) Prevents the new policy from deviating excessively from the old policy.
+        \item \(\textbf{Stable Learning:}\) Large, abrupt changes can destabilize on-policy methods; clipping keeps improvements gradual.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{PPO: Proximal Policy Optimization (3/3)}
+    \textbf{Visualization and Rationale:}
+    \begin{itemize}
+        \item If \(A_t > 0\), the action is \textbf{better than baseline}:
+              \(\text{ratio}_t > 1\) indicates increased probability for that action, but \(\textbf{upper bound clipping}\) caps how large this increase can be.
+        \item If \(A_t < 0\), the action is \textbf{worse than baseline}:
+              \(\text{ratio}_t < 1\) decreases its probability, but \(\textbf{lower bound clipping}\) keeps that decrease from being too extreme.
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Algorithmic Notes:}
+    \begin{itemize}
+        \item \(\textbf{On-Policy}: \) PPO typically collects data using the \(\pi_{\theta_{\text{old}}}\) policy and then updates \(\theta\) based on that same data.
+        \item \(\textbf{Multiple Epochs}: \) Each batch of data can be used for several mini-batch gradient steps, but not indefinitely (to remain on-policy).
+        \item \(\textbf{Early Stopping}: \) Often used when the policy updates begin to exceed the clipping range consistently.
+    \end{itemize}
+\end{frame}
+
+
+%---------------------------------------------
+\begin{frame}{SAC: Soft Actor-Critic (1/3)}
+    \textbf{Entropy Regularization (The “Soft” Part)}
+    \[
+      \mathcal{H}\bigl(\pi(\cdot \mid s)\bigr) 
+      \;=\; 
+      - \sum_{a} \pi(a \mid s)\,\log\!\bigl(\pi(a \mid s)\bigr).
+    \]
+    \begin{itemize}
+        \item \(\textbf{Interpretation:}\) 
+              This term \(\mathcal{H}\) \emph{measures} how \textbf{spread out} or \emph{uncertain} the policy \(\pi\) is over actions.
+              \begin{itemize}
+                \item \(\mathcal{H} = 0\) if the policy chooses the same action with \(\textbf{100\%}\) probability (fully deterministic).
+                \item \(\mathcal{H}\) is larger when the policy \emph{mixes} among multiple actions more evenly (more stochastic).
+              \end{itemize}
+        \item \(\textbf{Why “Spread” Matters:}\) 
+              A high-entropy policy \(\pi(a\mid s)\) devotes probability mass to \textbf{several} actions, avoiding early commitment to a single choice.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{SAC: Soft Actor-Critic (2/3)}
+    \textbf{Entropy-Weighted Objective:}
+    \[
+      J_{\text{SAC}} 
+      \;=\; 
+      \mathbb{E}[\text{return}] 
+      \;+\; 
+      \alpha \,\mathbb{E}\bigl[\mathcal{H}(\pi(\cdot\mid s))\bigr].
+    \]
+    \begin{itemize}
+        \item \(\textbf{Adaptive Temperature} \alpha:\)
+            Balances maximizing reward vs.\ maximizing entropy.
+            \begin{itemize}
+                \item Larger \(\alpha\) \(\implies\) more emphasis on exploration.
+                \item Smaller \(\alpha\) \(\implies\) more emphasis on exploiting known good actions.
+            \end{itemize}
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Why Encourage Entropy?}
+    \begin{itemize}
+        \item \(\textbf{Robust Exploration:}\) In large or continuous action spaces, naive \emph{\(\epsilon\)-greedy} methods may fail.
+        \item \(\textbf{Avoid Deterministic Traps:}\) Overly deterministic policies can converge quickly to local optima and miss better strategies.
+        \item \(\textbf{Adaptation:}\) High entropy keeps the policy flexible, enabling adjustments when the environment changes.
+    \end{itemize}
+\end{frame}
+
+%---------------------------------------------
+\begin{frame}{SAC: Soft Actor-Critic (3/3)}
+    \textbf{Core Features in Practice:}
+    \begin{itemize}
+        \item \(\textbf{Twin Q-Networks:}\)
+              \begin{itemize}
+                  \item Two separate critics \(Q_{\phi_1}\) and \(Q_{\phi_2}\) reduce overestimation bias by taking the minimum of their predictions.
+              \end{itemize}
+        \item \(\textbf{Soft Updates (Target Networks):}\)
+              \begin{itemize}
+                  \item Improves stability by updating target parameters slowly via polyak averaging.
+              \end{itemize}
+        \item \(\textbf{Stochastic Policy} \(\pi_\theta\):\)
+              \begin{itemize}
+                  \item Actions sampled via a learned distribution (using the reparameterization trick).
+                  \item Ensures end-to-end differentiability and stable gradient flow.
+              \end{itemize}
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \textbf{Takeaway:}  
+    SAC combines \(\textbf{reward maximization}\) with \(\textbf{entropy maximization}\), leveraging \(\alpha\) to maintain a \emph{soft}, exploratory policy.
+\end{frame}
+
+
+
+%---------------------------------------------
+\begin{frame}{Summary: Choosing an Advanced Algorithm}
+    \textbf{A2C/A3C}
+    \begin{itemize}
+        \item \textbf{Advantage-based}, parallel updates. 
+        \item Great if you can run \textbf{multiple simulations} simultaneously.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{DDPG}
+    \begin{itemize}
+        \item \textbf{Deterministic} policy for continuous actions.
+        \item Good if a single best action at each state is desired.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{PPO}
+    \begin{itemize}
+        \item Uses \textbf{clipped} updates to ensure stability.
+        \item Ideal for tasks where \textbf{safe, steady improvements} are needed.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \textbf{SAC}
+    \begin{itemize}
+        \item \textbf{Entropy-regularized} approach for robust exploration.
+        \item Suitable for uncertain environments requiring \textbf{high exploration}.
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    \textbf{Practical Tip:}
+    \begin{itemize}
+        \item Method choice depends on \textbf{action space} (discrete vs.\ continuous), 
+              \textbf{model scale}, \textbf{risk tolerance}, and \textbf{parallelization}.
+    \end{itemize}
+\end{frame}
+
+
+
+
+\section{Case Study: Alpha Manager}
+
+\begin{frame}
+
+\frametitle{Research Question}
+\begin{itemize}
+\item Campello, Cong and Zhou (2023) develop an AI-assisted, data-driven-robust-control (DDRC) framework
+to complement reduced-form models, and structural estimations in corporate
+finance research. 
+\begin{itemize}
+\item the curse of dimensionality: managers' decisions exist in a high-dimensional
+action space, often conditional on numerous state variables;
+\item dynamic feedback: managerial decisions frequently interact with the
+economic environment, and market reactions feed back into agents'
+decision-making;
+\item evolving economic environment: data distributions shift as financial
+markets and systems rapidly evolve.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Research Question}
+\begin{itemize}
+\item Their solutions: reframe managerial decision-making as robust control
+problems subject to an estimated market environment (Predictive Environment
+Module, PEM);
+\begin{itemize}
+\item using historical data to estimate the PEM with deep neural network;
+\item offline reinforcement learning (subject to PEM) to solve optimal managerial
+decisions (Policy Module);
+\item introduce ambiguity aversion to mitigate the overfitting and address
+data shifts.\medskip{}
+\end{itemize}
+\item Their framework offers the versatility to tackle a broad spectrum
+of macroeconomic challenges without relying on a predetermined structural
+model.
+\end{itemize}
+\end{frame}
+
+%
+\begin{frame}
+
+\frametitle{Policy Gradient Algorithm}
+\begin{itemize}
+\item The manager solves the following optimization problem by choosing
+$g(X_{t})$
+
+\[
+\begin{aligned} & \max_{g(X_{t}|\theta)}\mathbb{J}(\theta)=\mathbb{E}_{t_{0}}\sum_{t=t_{0}}^{t_{0}+T}r(X_{t},u_{t})\\
+s.t. & \Delta X_{t+1}=f(X_{t},u_{t})+\varepsilon_{t+1}, & \varepsilon_{t+1}\sim N(0,\Sigma)\\
+ & u_{t}=g(X_{t}|\theta).
+\end{aligned}
+\]
+where $g(X_{t}|\theta)$ is approximated by a deep neural network
+parameterized by $\theta$; and $\theta$ is updated via iteration
+\[
+\theta\leftarrow\theta+\alpha\nabla\mathbb{J}(\theta)
+\]
+\medskip{}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Policy Gradient Algorithm}
+\begin{itemize}
+\item The function $f$, PEM, is estimated from the historical data:
+\begin{itemize}
+\item reflect our understanding of the economic environment;
+\item the structure may change due to evolving fundamental, as well as agents'
+actions;
+\item doesn't cover all relevant action/state space.\medskip{}
+\end{itemize}
+\item This paper takes a offline reinforcement learning approach, that takes
+the estimated $f$ as given, and solve for $g$ via policy gradient
+algorithm in RL. \medskip{}
+\item It also introduce ambiguity aversion to address the issue that trained
+model based on historical data may not work on a new (unseen) dataset.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Boosting to Find the Best Model}
+\begin{itemize}
+\item \textbf{Multiple Model Training (Boosting):} 
+\begin{itemize}
+\item Train a set of neural network models $\{f^{i}(X_{t},u_{t})\}_{i=1}^{I}$
+to approximate the environment dynamics: 
+\[
+\Delta X_{t+1}=f(X_{t},u_{t})+\varepsilon_{t+1}
+\]
+\item Each model $f^{i}$ is trained under the same loss function but with
+different initializations or slight variations in architecture. 
+\end{itemize}
+\item \textbf{Estimating Ambiguity through Boosting Error:} 
+\begin{itemize}
+\item Calculate the boosting error to measure the disagreement among the
+models: 
+\[
+\text{BoostingError}(X_{t},u_{t})=\frac{1}{D}\sum_{d=1}^{D}\left(\max_{i=1,2,\ldots,I}\hat{X}_{t+1,d}^{i}-\min_{i=1,2,\ldots,I}\hat{X}_{t+1,d}^{i}\right)^{2}
+\]
+where $D$ is the dimensionality of the state vector $X$, and $\hat{X}_{t+1,d}^{i}$
+is the prediction of the $d$-th dimension of $X_{t+1}$ by model
+$i$. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Boosting to Find the Best Model}
+\begin{itemize}
+\item \textbf{Incorporating Ambiguity into the Loss Function:} 
+\begin{itemize}
+\item When training the policy module $g(X_{t})$, include an additional
+term in the loss function to penalize for ambiguity: 
+\item The agent seeks to maximize the cumulative expected reward while penalizing
+actions that lead to high model ambiguity: 
+\[
+\sum_{t=t_{0}}^{t_{0}+T}\min_{i=1,2,...,I}r^{i}\left(X_{t},g(X_{t})\right)-\delta\cdot\max\left\{ 0,\max_{t=t_{0},...,t_{0}+T}\text{BoostingError}\left(X_{t},g(X_{t})\right)-\theta(X_{t_{0}})\right\} 
+\]
+
+subject to the environment dynamics and the policy.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Boosting to Find the Best Model}
+\begin{itemize}
+\item \textbf{Purpose of the Additional Term:} 
+\begin{itemize}
+\item The additional term $\delta\cdot\text{BoostingError}(X_{t},u_{t})$
+in the loss function penalizes actions leading to high uncertainty
+in predictions. 
+\item This encourages the policy to choose actions where the model ensemble
+agrees more, reflecting ambiguity aversion. 
+\item When $\delta\to\infty$, the agent becomes infinitely ambiguity-averse,
+prioritizing the minimization of ambiguity over maximizing the reward. 
+\item The policy avoids exploring new actions or regions with high model
+disagreement, which could lead to suboptimal exploration. 
+\item Instead of a fixed $\delta$, consider making it state-dependent or
+action-dependent.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Consistency}
+\begin{itemize}
+\item The AlphaManager estimate the law of motion of endogenous state variables:
+\[
+\Delta X_{t+1}=f(X_{t},u_{t})+\varepsilon_{t+1},\varepsilon_{t+1}\thicksim N(0,\Sigma)
+\]
+\medskip{}
+\item The optimization problem takes as given $f(X_{t},u_{t})$, and solve
+for $g(X_{t})$, which implies a new $\hat{f}(X_{t},u_{t})$.\medskip{}
+\item Will $f(X_{t},u_{t})$ be consistent with $\hat{f}(X_{t},u_{t})$?
+Or will $\hat{g}(X_{t})$ (implied by $f(X_{t},u_{t})$) be consistent
+with $g(X_{t})$?
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Consistency}
+\begin{itemize}
+\item The approach is data driven, and estimates $f$ based on historical
+data.\medskip{}
+\item It also has the ability to make out-of-sample predictions and counterfactual
+analysis:
+\begin{itemize}
+\item The stochastic control problem finds the optimal $g^{*}$ conditional
+on the estimated $f$.
+\end{itemize}
+\end{itemize}
+\medskip{}
+
+\begin{itemize}
+\item Maybe move one step further in the direction of RL:
+\begin{itemize}
+\item use the solved $g(X|f)$, to generate some data via bootstrap;
+\item mix these new data (out of sample) with existing historical data;
+\item reestimate $\hat{f}$, with some given learning rate associated with
+new data;
+\item repeat the step above until $f$ and $\hat{f}$ are sufficiently close;
+\item improve the robustness and generalization of the environment model
+$f(X)$;
+\item lead to the discovery of better policies that may not have been evident
+from historical data alone.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\end{document}

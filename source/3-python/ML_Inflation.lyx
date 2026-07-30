@@ -1,0 +1,5236 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass beamer
+\begin_preamble
+\AtBeginDocument{%
+   \let\origtableofcontents=\tableofcontents
+   \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+   \def\gobbletableofcontents#1{\origtableofcontents}
+ }%\beamerdefaultoverlayspecification{<+->}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\usepackage{amsfonts}
+\usepackage{aecompl}
+\usepackage{epstopdf}
+\usepackage{times}
+\setcounter{MaxMatrixCols}{10}
+%TCIDATA{OutputFilter=LATEX.DLL}
+%TCIDATA{Version=5.50.0.2953}
+%TCIDATA{<META NAME="SaveForMode" CONTENT="1">}
+%TCIDATA{BibliographyScheme=Manual}
+%TCIDATA{LastRevised=Friday, August 05, 2011 11:41:55}
+%TCIDATA{<META NAME="GraphicsSave" CONTENT="32">}
+
+\pagenumbering{arabic}
+\setbeamertemplate{footline}[page number]
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+\usepackage{multicol}
+
+
+
+\newtheorem{proposition}{Proposition}
+
+
+
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\mode<presentation> {
+  \usetheme{boxes}
+  \setbeamercovered{transparent}
+} \subject{Economics}
+\newcommand{\hilight}[1]{\colorbox{yellow}{#1}}
+
+
+
+\usepackage{babel}
+
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamertemplate{itemize subsubitem}[star]
+\setbeamertemplate{itemize subsubsubitem}[square]
+
+\usepackage{amsthm,amsmath,amssymb}
+\usepackage{mathrsfs}
+
+\setbeamertemplate{footline}[frame number]
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding iso8859-1
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Inflation Dynamics and Market Structure, 
+\begin_inset Newline newline
+\end_inset
+
+Insights via AI and Machine Learning
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+This research is sponsored by 2022 UCRCA and CBA Summer Research Fellowship.
+ This talk is partly based on a joint work with Qingyuan Du (Monash University).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Institute
+CBA, UNO
+\end_layout
+
+\begin_layout Date
+Oct.
+ 11, 2022
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Outline
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+A dynamic equilibrium model for Inflation dynamics and market structure.
+ 
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Numerical methods based on AI, machine learning and deep neural networks.
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Quantitative analysis and implications on monetary policies: dual mandate,
+ inflation targeting, Taylor rule.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Inflation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Graphics
+	filename inflation.pdf
+	width 12cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Inflation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Inflation is calculated by aggregating price changes across firms.
+ 
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Firms adjust prices to respond to economic shocks.
+ 
+\begin_inset VSpace defskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+In the standard literature, firms are identical and infinitely small such
+ that individual firms’ price decisions will not affect the aggregate price
+ level.
+ That is, there exists no 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+color{blue}
+\end_layout
+
+\end_inset
+
+strategic complementarity
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+color{black}
+\end_layout
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Heterogeneous Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Is the assumption that all firms are identically small realistic? 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+No
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Empirical facts:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+In 2000, Nokia contributed 1.6 percentage points of Finland’s gross domestic
+ product (GDP) growth 
+\end_layout
+
+\begin_layout Itemize
+In Korea, the top two firms (Samsung and Hyundai) together account for 35%
+ of exports, and the sales of those two firms account for 22% of Korean
+ GDP 
+\end_layout
+
+\begin_layout Itemize
+In Japan, the top 10 firms account for 35% of exports
+\end_layout
+
+\begin_layout Itemize
+In US, the sales of the top 50 firms are 24% of GDP, while the sales of
+ the top 100 firms are 29% of GDP 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+There exist huge heterogeneities across firms and large firms may play important
+ roles in the economy.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Heterogeneous Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Why the assumption of heterogeneous firms may be important? 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Both theoretically and empirically, there exist large variations in firms’
+ markups.
+ More specifically, larger firms are more likely to be associated with higher
+ markups.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+With higher markups, firms are usually less sensitive to adjust prices in
+ responding to small shocks (if the adjustments in their prices are costly).
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Hence, firms’ heterogeneities may yield different price change behaviors
+ across firms which in turn leads to different inflation dynamics.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+The Role of Monetary Policy
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+How should monetary policy (say interest rate) be conducted in order to
+ affect the inflation dynamics? 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+This paper aim at answering this question.
+\end_layout
+
+\begin_layout Itemize
+Solve the model using artificial intelligence and machine learning.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Literature
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Monetary policy: Woodford (2003)
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The granular economy: Gabaix (2011), Gaubert and Itskhoki (2021) and others
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Machine learning: E, Han and Yang (2022), Maliar and Maliar (2022)
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Model
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Model Setup
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Households: standard setup (as in the literature).
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Households consume and purchase one-period bond.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+There is no investment.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Firms: heterogeneous firms that differ in their long-run average productivities.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Sticky price: Rotemberg price adjustment cost 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Households
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Utility
+\begin_inset Formula 
+\[
+\sum_{t=0}^{∞}\beta^{t}\left[\frac{C_{t}^{1-\sigma}}{1-\sigma}-\chi\frac{L_{t}^{1+1/\phi}}{1+1/\phi}\right]
+\]
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The optimal conditions derived from households' utility maximization problem
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Euler equation:
+\begin_inset Formula 
+\begin{equation}
+1=\mathbb{E}_{t}\left[Q_{t,t+1}R_{t}\right]\label{euler}
+\end{equation}
+
+\end_inset
+
+where SDF is
+\begin_inset Formula 
+\[
+Q_{t,t+1}\equiv\beta\frac{C_{t+1}^{-\sigma}}{C_{t}^{-\sigma}}\Pi_{t+1}^{-1}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Labor supply:
+\begin_inset Formula 
+\begin{equation}
+w_{t}=\chi L_{t}^{1/\phi}C_{t}^{\sigma}\label{labor_supply}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Aggregate Demand
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Final good: an aggregation over a finite number of varieties
+\begin_inset Formula 
+\[
+C_{t}\left(i\right)=\left(\sum_{i=1}^{N}C_{t}\left(i\right)^{\frac{\theta-1}{\theta}}\right)^{\frac{\theta}{\theta-1}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Individual demand for good 
+\begin_inset Formula $i$
+\end_inset
+
+ in industry 
+\begin_inset Formula $\omega$
+\end_inset
+
+ is
+\begin_inset Formula 
+\[
+C_{t}\left(i\right)=\left(\frac{P_{t}\left(i\right)}{P_{t}}\right)^{-\theta}\frac{\mathcal{Y}_{t}}{P_{t}}
+\]
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathcal{Y}_{t}$
+\end_inset
+
+ is the aggregate nominal expenditure on final goods.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Profit maximization problem:
+\begin_inset Formula 
+\[
+\underset{P_{t}\left(i\right)}{\max}\mathbb{E}_{t}\sum_{s=t+1}^{\infty}\beta^{s-t}\frac{C_{s}^{-\sigma}}{C_{t}^{-\sigma}}d_{s}\left(i\right)
+\]
+
+\end_inset
+
+where the real profit is
+\begin_inset Formula 
+\[
+d\left(i\right)\equiv\left(\frac{P_{t}\left(i\right)}{P_{t}}-\frac{MC_{t}\left(i\right)}{P_{t}}-\frac{\kappa}{2}\left(\frac{P_{t}\left(i\right)}{P_{t-1}\left(i\right)}-1\right)^{2}\frac{P_{t}\left(i\right)}{P_{t}}\right)Y_{t}\left(i\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Marginal cost:
+\begin_inset Formula 
+\[
+MC_{t}\left(i\right)=\frac{W_{t}}{Z_{t}A_{t}\left(i\right)}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Sticky price: Rotemberg price adjustment
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Observing the aggregate demand in the economy as well as other firms' behaviors
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Optimal prices set by firms: assuming that the aggregate nominal expenditure
+ 
+\begin_inset Formula $\mathcal{Y}_{t}$
+\end_inset
+
+ is determined by the central bank (for instance, the CIA constraint implies
+ that 
+\begin_inset Formula $\mathcal{Y}_{t}$
+\end_inset
+
+ is equal to money supply) 
+\begin_inset Formula 
+\begin{equation}
+p_{t}\left(i\right)=\mu_{t}\left(i\right)\frac{w_{t}}{A_{t}\left(i\right)Z_{t}}\label{price}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $p_{t}\left(i\right)=P_{t}\left(i\right)/P_{t}$
+\end_inset
+
+ is the relative price of firm 
+\begin_inset Formula $i$
+\end_inset
+
+, and 
+\begin_inset Formula $\mu_{t}\left(i\right)$
+\end_inset
+
+ is the markup
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Markup
+\begin_inset Formula 
+\begin{align}
+\mu_{t}\left(i\right) & \equiv\frac{\Theta_{t}\left(i\right)}{\left(\Theta_{t}\left(i\right)-1\right)\left(1-\frac{\kappa}{2}\left(\frac{p_{t}\left(i\right)}{p_{t-1}\left(i\right)}-1\right)^{2}\right)+\kappa\Gamma_{t}\left(i\right)}\label{markup}\\
+ & \Theta_{t}\left(i\right)\equiv\theta\left(1-s_{t}\left(i\right)\right)+s_{t}\left(i\right)
+\end{align}
+
+\end_inset
+
+
+\begin_inset Formula $s_{t}\left(i\right)$
+\end_inset
+
+ is the market share and
+\begin_inset Formula 
+\begin{align*}
+\Gamma_{t}\left(i\right) & \equiv\left(\Pi_{t}\left(i\right)-1\right)\Pi_{t}\left(i\right)\\
+ & -\mathbb{E}_{t}\left[\beta\frac{C_{t+1}^{-\sigma}}{C_{t}^{-\sigma}}\frac{\left(\Pi_{t+1}\left(i\right)-1\right)\Pi_{t+1}\left(i\right)^{2}}{\Pi_{t+1}}\frac{Y_{t}\left(i\right)}{Y_{t+1}\left(i\right)}\right]
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Firms
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Cost structure: marginal cost (from production) and price adjustment cost
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Marginal cost: higher 
+\begin_inset Formula $A$
+\end_inset
+
+ 
+\begin_inset Formula $\rightarrow$
+\end_inset
+
+lower marginal cost
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Larger firms (higher 
+\begin_inset Formula $A$
+\end_inset
+
+)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The price adjustment cost represents a larger share in the total cost
+\end_layout
+
+\begin_layout Itemize
+Higher markup (
+\begin_inset Formula $\mu\left(i\right)$
+\end_inset
+
+) due to higher market share
+\end_layout
+
+\begin_layout Itemize
+Less likely to adjust prices (the magnitude of price adjustment is small)
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Smaller firms (lower 
+\begin_inset Formula $A$
+\end_inset
+
+)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The price adjustment cost represents a smaller share in the total cost
+\end_layout
+
+\begin_layout Itemize
+Lower markup (
+\begin_inset Formula $\mu\left(i\right)$
+\end_inset
+
+) due to lower market share
+\end_layout
+
+\begin_layout Itemize
+More likely to respond the changes in marginal cost
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+color{blue}
+\end_layout
+
+\end_inset
+
+Strategic complementarity
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+color{black}
+\end_layout
+
+\end_inset
+
+: large firms pricing decision will affect prices set by small firms
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Aggregate Price
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Aggregate price: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Largely driven by the prices set by large firms
+\end_layout
+
+\begin_layout Itemize
+Granular origin 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Economy-wide shocks: productivity shock 
+\begin_inset Formula $Z$
+\end_inset
+
+ or other demand shocks
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Smaller magnitude in aggregate price adjustment compared to the standard
+ model (homogeneous firms and no strategic complementarity)
+\end_layout
+
+\begin_layout Itemize
+Greater changes in aggregate output 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Idiosyncratic shocks:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Idiosyncratic shocks on large firms may drive fluctuations in aggregate
+ price and output
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+General Equilibrium
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Inflation:
+\begin_inset Formula 
+\[
+\Pi_{t}=\left(\sum_{i=1}^{N}p_{t-1}\left(i\right)^{1-\theta}\Pi_{t}\left(i\right)^{1-\theta}\right)^{\frac{1}{1-\theta}}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Aggregate output:
+\begin_inset Formula 
+\[
+Y_{t}=C_{t}+PAC_{t}
+\]
+
+\end_inset
+
+where the aggregate cost on price adjustment is
+\begin_inset Formula 
+\[
+PAC_{t}\equiv\sum_{i=1}^{N}\frac{\kappa}{2}\left(\frac{p_{t}\left(i\right)}{p_{t-1}\left(i\right)}-1\right)^{2}p_{t}\left(i\right)Y_{t}\left(i\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Aggregate labor input:
+\begin_inset Formula 
+\[
+L_{t}=\sum_{i=1}^{N}\frac{Y_{t}\left(i\right)}{Z_{t}A_{t}\left(i\right)}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+General Equilibrium
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+Let denote 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ the joint distribution of 
+\begin_inset Formula $\left(p_{-}(i),A(i)\right)$
+\end_inset
+
+.
+ The equilibrium under a given monetary policy (characterized by 
+\begin_inset Formula $R$
+\end_inset
+
+) is defined as pricing function 
+\begin_inset Formula $\phi_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right)$
+\end_inset
+
+, 
+\begin_inset Formula $\hat{\phi}_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right)$
+\end_inset
+
+, and aggregate demand function 
+\begin_inset Formula $\phi_{Y}\left(R,Z,\Gamma\right)$
+\end_inset
+
+ such that:
+\end_layout
+
+\begin_layout Enumerate
+given the aggregate demand function 
+\begin_inset Formula $\phi_{Y}\left(R,Z,\Gamma\right)$
+\end_inset
+
+, and all other firm's pricing functions 
+\begin_inset Formula $\phi_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right)$
+\end_inset
+
+, individual firm 
+\begin_inset Formula $\left(i,\omega\right)$
+\end_inset
+
+ optimal price 
+\begin_inset Formula $\hat{\phi}_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right)$
+\end_inset
+
+ satisfies equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "price"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+);
+\end_layout
+
+\begin_layout Enumerate
+given all firm's pricing decisions, the aggregate demand function yields
+ household's consumption choice which satisfies Euler equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "euler"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+);
+\end_layout
+
+\begin_layout Enumerate
+firms have similar optimization problems: 
+\begin_inset Formula 
+\begin{equation}
+\hat{\phi}_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right)=\phi_{p}\left(p_{-}(i),A(i),R,Z,\Gamma\right).\label{eq:price_consistency}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Computation
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Equilibrium Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+There are two equilibrium functions to be determined:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+pricing function: 
+\begin_inset Formula $\phi_{p}\left(p_{-}(i,\omega),A(i,\omega),R,Z,\Gamma\right)$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+aggregate demand function: 
+\begin_inset Formula $\phi_{Y}\left(R,Z,\Gamma\right)$
+\end_inset
+
+.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+There are two equilibrium conditions that need to be satisfied: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+pricing function (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "price"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) is consistent and satisfies (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:price_consistency"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+);
+\end_layout
+
+\begin_layout Itemize
+household's behavior is competitive and satisfies (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "euler"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Equilibrium Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+The algorithm works as follows:
+\end_layout
+
+\begin_layout Enumerate
+Begin with some initial guess for the equilibrium functions 
+\begin_inset Formula $\phi_{P}^{(0)}$
+\end_inset
+
+, 
+\begin_inset Formula $\phi_{Y}^{(0)}$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Enumerate
+In each step 
+\begin_inset Formula $k$
+\end_inset
+
+, 
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+simulate the economy to generate the ergodic state, which yields the input
+ 
+\begin_inset Formula $X^{(k+1)*}=\left\{ \Gamma^{(k)*},R^{(k)*},Z^{(k)*}\right\} $
+\end_inset
+
+ for the equilibrium functions in the next step;
+\end_layout
+
+\begin_layout Enumerate
+compute 
+\begin_inset Formula $\hat{\phi}_{P}^{(k)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+, 
+\begin_inset Formula $\hat{\phi}_{Y}^{(k)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+ based on equations (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "euler"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), and (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "price"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) using functions 
+\begin_inset Formula $\phi_{P}^{(k)}$
+\end_inset
+
+, 
+\begin_inset Formula $\phi_{Y}^{(k)}$
+\end_inset
+
+ in previous iteration;
+\end_layout
+
+\begin_layout Enumerate
+generate 
+\begin_inset Formula $\tilde{\phi}_{P}^{(k+1)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+, 
+\begin_inset Formula $\tilde{\phi}_{Y}^{(k+1)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+ based on conditon (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:price_consistency"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), and equations (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "euler"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+);
+\end_layout
+
+\begin_layout Enumerate
+use machine learning to find 
+\begin_inset Formula $\phi_{P}^{(k+1)}$
+\end_inset
+
+ and 
+\begin_inset Formula $\phi_{Y}^{(k+1)}$
+\end_inset
+
+ that approximate the mapping 
+\begin_inset Formula $X^{(k+1)^{*}}\rightarrow\tilde{\phi}_{P}^{(k+1)}$
+\end_inset
+
+, and 
+\begin_inset Formula $X^{(k+1)^{*}}\rightarrow\tilde{\phi}_{Y}^{(k+1)}$
+\end_inset
+
+;
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+Iterates until 
+\begin_inset Formula $\phi^{(k)}$
+\end_inset
+
+ and 
+\begin_inset Formula $\phi^{(k+1)}$
+\end_inset
+
+ are sufficiently close.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical Algorithm–step 1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+In step 
+\begin_inset Formula $k$
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Itemize
+Simulate the economy based on 
+\begin_inset Formula $\phi_{p}^{(k)}\left(p_{-}(i,\omega),A(i,\omega),R,Z,\Gamma\right)$
+\end_inset
+
+, and 
+\begin_inset Formula $\phi_{Y}^{(k)}\left(R,Z,\Gamma\right)$
+\end_inset
+
+;
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Simulated data yield ergodic distribution for the firms 
+\begin_inset Formula $\Gamma^{(k)*}$
+\end_inset
+
+, and 
+\begin_inset Formula $R^{(k)*},Z^{(k)*}$
+\end_inset
+
+;
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+The above steps will produce 
+\begin_inset Formula $X^{(k+1)*}=\left\{ \Gamma^{(k)*},R^{(k)*},Z^{(k)*}\right\} $
+\end_inset
+
+, which will be used as inputs for Machine Learning Algorithm in the next
+ steps.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical Algorithm–step 2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Taking 
+\begin_inset Formula $\phi_{p}^{(k)}\left(p_{-}(i,\omega),A(i,\omega),R,Z,\Gamma\right)$
+\end_inset
+
+ as given, 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+assume that future household demand is given by 
+\begin_inset Formula $\phi_{Y}^{(k)}$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+compute 
+\begin_inset Formula $\hat{\phi}_{Y}^{(k)}$
+\end_inset
+
+ such that the household's Euler equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "euler"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) (when evaluated at 
+\begin_inset Formula $X^{(k+1)*}$
+\end_inset
+
+) are satisfied;
+\end_layout
+
+\begin_layout Itemize
+let 
+\begin_inset Formula $\tilde{\phi}_{Y}^{(k+1)}\left(X^{(k+1)*}\right)=\gamma_{Y}\phi_{Y}^{(k)}\left(X^{(k+1)*}\right)+(1-\gamma_{Y})\hat{\phi}_{Y}^{(k)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+, where 
+\begin_inset Formula $\gamma_{Y}$
+\end_inset
+
+ is the learning rate;
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical Algorithm–step 2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Taking 
+\begin_inset Formula $\phi_{Y}^{(k)}\left(R,Z,\Gamma\right)$
+\end_inset
+
+ as given, consider the firm 
+\begin_inset Formula $i$
+\end_inset
+
+:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+assume that all other firms play with pricing function 
+\begin_inset Formula $\phi_{p}^{(k)}\left(p_{-}(i,\omega),A(i,\omega),R,Z,\Gamma\right)$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+calculate firm 
+\begin_inset Formula $\left(i,\omega\right)$
+\end_inset
+
+ pricing decision 
+\begin_inset Formula $\hat{\phi}_{p}^{(k)}\left(p_{-}(i,\omega),A(i,\omega),R,Z,\Gamma\right)$
+\end_inset
+
+ based on equation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "price"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+);
+\end_layout
+
+\begin_layout Itemize
+based on conditon (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:price_consistency"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+), let 
+\begin_inset Formula $\tilde{\phi}_{p}^{(k+1)}\left(X^{(k+1)*}\right)=\gamma_{P}\phi_{p}^{(k)}\left(X^{(k+1)*}\right)+(1-\gamma_{P})\hat{\phi}_{p}^{(k)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Numerical Algorithm–step 3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Find 
+\begin_inset Formula $\phi_{Y}^{(k+1)}$
+\end_inset
+
+ that approximates the mapping 
+\begin_inset Formula $\phi_{Y}^{(k+1)}:X^{(k)*}\rightarrow\tilde{\phi}_{Y}^{(k+1)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+ via 
+\shape italic
+\color blue
+Machine Learning
+\shape default
+\color inherit
+.
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Find 
+\begin_inset Formula $\phi_{P}^{(k+1)}$
+\end_inset
+
+ that approximates the mapping 
+\begin_inset Formula $\phi_{P}^{(k+1)}:X^{(k)*}\rightarrow\tilde{\phi}_{P}^{(k+1)}\left(X^{(k+1)*}\right)$
+\end_inset
+
+ via 
+\shape italic
+\color blue
+Machine Learning
+\shape default
+\color inherit
+.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Machine Learning
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Modern macroeconomic theory rests on the idea of Rational Expectation:
+\end_layout
+
+\begin_layout Itemize
+Representative agents:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Characterized by: 
+\begin_inset Formula $V(k,K)$
+\end_inset
+
+, 
+\begin_inset Formula $g(k,K)$
+\end_inset
+
+, 
+\begin_inset Formula $K_{+}=G(K)$
+\end_inset
+
+, and 
+\begin_inset Formula $k=K$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Fixed point, contraction mapping, monotonic operators
+\end_layout
+
+\begin_layout Itemize
+Projection, perturbation, etc.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Heterogenous agents:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+No aggregate uncertainty and existence of stationary distribution.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+a fixed point for prices: 
+\begin_inset Formula $V\left(k,\epsilon;r(\Gamma)\right)$
+\end_inset
+
+, 
+\begin_inset Formula $g\left(k,\epsilon;r(\Gamma)\right)$
+\end_inset
+
+, and 
+\begin_inset Formula $\Gamma_{+}=\Gamma=\Gamma^{*}$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+with aggregate uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+distribution enters the state space: 
+\begin_inset Formula $V\left(k,\epsilon,Z;r(\Gamma)\right)$
+\end_inset
+
+, 
+\begin_inset Formula $g\left(k,\epsilon,Z;r(\Gamma)\right)$
+\end_inset
+
+, and 
+\begin_inset Formula $\Gamma_{+}=\mathcal{H}(\Gamma,Z)$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+the evolution of distribution 
+\begin_inset Formula $\mathcal{H}$
+\end_inset
+
+ summarizes each individual's 
+\begin_inset Formula $i$
+\end_inset
+
+ behavior 
+\begin_inset Formula $g^{i}$
+\end_inset
+
+, 
+\end_layout
+
+\begin_layout Itemize
+while individual's behavior rests on: their expectations on other's actions
+ 
+\begin_inset Formula $g^{-i}$
+\end_inset
+
+, and hence the distribution and its evolution.
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1: dimension of state space
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $k\rightarrow\left\{ k,a,h,...\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is an infinite dimensional object
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2: unfolding of uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $\mathbb{E}$
+\end_inset
+
+ over future contigencies.
+\end_layout
+
+\begin_layout Itemize
+the space for 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is unknown
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1: dimension of state space
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+sparse grids, local approximation, etc.
+\end_layout
+
+\begin_layout Itemize
+construct grids to generate informations and to solve parameters 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+neural network, grid free
+\end_layout
+
+\begin_layout Itemize
+recover the equilibrium functions via Monte Carlo sampling
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename ../4-5-linerization pertubation projection/smoyak_1.pdf
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2: unfolding of uncertainty
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+discretization and reduction of shock process
+\end_layout
+
+\begin_layout Itemize
+impose Markovian
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+re-produce the ergodic state via direct simulation Monte Carlo
+\end_layout
+
+\begin_layout Itemize
+recover the equilibrium functions based on the ergodic state
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename ../7-aiyagari incomplete market/history.bmp
+	lyxscale 50
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AI and ML via Example
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename Screen Shot 2022-06-13 at 12.48.12 PM.png
+	lyxscale 20
+	width 12cm
+	height 7cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Neuron
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename Screen Shot 2022-06-13 at 1.18.48 PM.png
+	lyxscale 20
+	width 12cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename Screen Shot 2022-06-13 at 12.39.14 PM.png
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Layers
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename Screen Shot 2022-06-13 at 12.39.44 PM.png
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Hidden layers
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename layers.jpeg
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename activation.png
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename relu1.png
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset Graphics
+	filename relu2.png
+	lyxscale 50
+	width 12cm
+	height 8cm
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The equilibrium conditions for the canonical optimal growth model can be
+ characterized by the generalized Euler equation.
+\begin_inset Formula 
+\begin{equation}
+u'(c)=\beta\cdot\left[u'(c')\cdot(1-\delta_{k}+f'(k'))\right],\label{eq:euler_eq}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\frac{\partial K(k')}{\partial k'}$
+\end_inset
+
+ is the derivative of saving function.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+In order to recast it as a machine learning problem, we will define a slightly
+ modified one as follows:
+\size scriptsize
+
+\begin_inset Formula 
+\begin{equation}
+\min_{g^{k}}\mathcal{L}\left(g^{k}\right)\equiv\frac{1}{N}\sum_{i=0}^{N}\left\{ \left[u'(c_{i})-\beta\cdot u'(c_{i}')\cdot(1-\delta_{k}+f'(k_{i}'))\right]-0\right\} ^{2},\label{eq:euler_nn}
+\end{equation}
+
+\end_inset
+
+
+\size default
+where 
+\begin_inset Formula $i$
+\end_inset
+
+ indexes different initial condition 
+\begin_inset Formula $k_{i}$
+\end_inset
+
+ coming from the stationary distribution, 
+\begin_inset Formula $\mathcal{L}\left(g^{k}\right)$
+\end_inset
+
+ is the loss function and 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ is the unknown (to-be-determined) equilibrium policy function.
+ This boils down to find 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ such that 
+\begin_inset Formula 
+\begin{equation}
+\frac{d\mathcal{L}\left(g^{k}\right)}{dg^{k}}=0,\label{eq:euler_nn_foc}
+\end{equation}
+
+\end_inset
+
+where the derivative is with respect to functional equation and hence it
+ is Frechet derivative.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+The function 
+\begin_inset Formula $g^{k}(\cdot)$
+\end_inset
+
+ will be approximated by 
+\begin_inset Formula $2N$
+\end_inset
+
+ layer neural network
+\begin_inset Formula 
+\begin{equation}
+k\rightarrow\varGamma_{\gamma}(k)=\sigma_{N}\left(\mathbf{W}_{N}\cdot\left[...\sigma_{2}\left(\mathbf{W}_{2}\cdot\sigma_{1}\left(\mathbf{W}_{1}\cdot k+b_{1}\right)+b_{2}\right)...+b_{N}\right]\right),\label{eq:euler_nn_func-1-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mathbf{W}_{n}$
+\end_inset
+
+ are weight matrixes and 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+ are bias vectors.
+ They are used to do linear adjustments.
+ While 
+\begin_inset Formula $\sigma_{n}$
+\end_inset
+
+ are nonlinear activation functions.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model--Euler Equation
+\end_layout
+
+\begin_layout Itemize
+Next, we will use 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+ and find the optimal 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ to minimize the loss function via gradient descent.
+ 
+\begin_inset Formula 
+\begin{equation}
+\min_{\varGamma_{\gamma}}\mathcal{L}\left(\varGamma_{\gamma}\right).\label{eq:euler_nn_loss-1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Universal Approximation Theorem: Whenever the activation function is bounded
+ and non-constant, a standard multilayer feedforward network can approximate
+ any (Borel) measurable function arbitrarily well, given that sufficiently
+ many hidden units are considered.
+\end_layout
+
+\begin_layout Itemize
+It implies that we can find 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+ by finding the optimal 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ minimizing the loss function, and the corresponding 
+\begin_inset Formula $\varGamma_{\gamma}^{*}$
+\end_inset
+
+ will uniformly approximate 
+\begin_inset Formula $g^{k}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Itemize
+We find 
+\begin_inset Formula $\gamma^{*}$
+\end_inset
+
+ via an iterative procedure.
+ Given 
+\begin_inset Formula $\gamma^{(j)}$
+\end_inset
+
+, 
+\begin_inset Formula $\gamma^{(j+1)}$
+\end_inset
+
+ will be updated as follows:
+\begin_inset Formula 
+\begin{equation}
+\gamma^{(j+1)}=\gamma^{(j)}-\alpha^{learning}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma},\label{eq:euler_nn_update-1}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\alpha^{learning}$
+\end_inset
+
+ is the learning rate.
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\begin_layout Itemize
+Stochastic batch gradient descent (BGD) method is a popular approach to
+ reduce the cost of computing 
+\begin_inset Formula $\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}$
+\end_inset
+
+
+\begin_inset Formula 
+\[
+\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}\approx\frac{1}{n}\sum_{i=1}^{n}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)}{d\gamma}
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset Formula $n=1$
+\end_inset
+
+: stochastic gradient (SGD) method which approximates the expectation function
+ with the value of such a function in one randomly chosen data point;
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Formula $n=N$
+\end_inset
+
+: the conventional gradient descent (GD) method in which all data points
+ are used for constructing the gradient.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: algorithm
+\end_layout
+
+\begin_layout Itemize
+Make an initial guess on the parameters vector
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $n=1,2,...$
+\end_inset
+
+, do the following: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+draw a random realization for 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+compute a stochastic vector of gradients 
+\begin_inset Formula $g(b_{n};\gamma_{n})$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+choose a learning rate 
+\begin_inset Formula $\lambda_{n}>0$
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+compute the new parameters vector as 
+\begin_inset Formula $\theta_{n+1}\leftarrow\theta_{n}-\lambda_{n}g(b_{n};\gamma_{n})$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+End iterations when convergence is achieved.
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: convergence
+\end_layout
+
+\begin_layout Itemize
+Assumption 1: the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ is continuously differentiable; the gradient of 
+\begin_inset Formula $F$
+\end_inset
+
+ is Lipschitz continuous with a constant 
+\begin_inset Formula $L>0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+Assumption 2: the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ and the algorithm satisfies the following three properties:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The sequence 
+\begin_inset Formula $\theta_{n}$
+\end_inset
+
+ is in an open set where the objective function is bounded from below by
+ a scalar 
+\begin_inset Formula $F_{inf}$
+\end_inset
+
+ for all 
+\begin_inset Formula $n$
+\end_inset
+
+;
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $\mu_{G}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mu$
+\end_inset
+
+ such that 
+\begin_inset Formula $\mu_{G}\geq\mu>0$
+\end_inset
+
+ and for all 
+\begin_inset Formula $n$
+\end_inset
+
+, we have
+\begin_inset Formula 
+\begin{align*}
+\nabla F(\theta_{n})\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right] & \geq\mu||\nabla F(\theta_{n})||^{2}\\
+||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]|| & \leq\mu_{G}||\nabla F(\theta_{n})||
+\end{align*}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $H\geq0$
+\end_inset
+
+ and 
+\begin_inset Formula $H_{V}\geq0$
+\end_inset
+
+ such that for all 
+\begin_inset Formula $n$
+\end_inset
+
+, we have 
+\begin_inset Formula 
+\[
+\mathbb{E}_{b_{n}}\left[||g(b_{n};\theta_{n})||^{2}\right]-||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]||^{2}\leq H+H_{v}||\nabla F(\theta_{n})||^{2}.
+\]
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: convergence
+\end_layout
+
+\begin_layout Itemize
+Theorem (Nonconvex objective and a diminishing learning rate): Suppose Assumptio
+ns 1 and 2 hold.
+ Assume that a sequence 
+\begin_inset Formula $\left\{ \lambda_{n}\right\} $
+\end_inset
+
+ satisfies 
+\begin_inset Formula 
+\[
+\triangle_{n}\equiv\sum_{n=1}^{N}\lambda_{n}=\infty,\sum_{n=1}^{N}\lambda_{n}^{2}<\infty
+\]
+
+\end_inset
+
+then the expected sum of squares of the gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+, weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+, satisfies
+\begin_inset Formula 
+\[
+\mathbb{E}\left[\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\right]<\infty
+\]
+
+\end_inset
+
+and the expected average squared gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+, weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+, satisfies
+\begin_inset Formula 
+\[
+\mathbb{E}\left[\frac{1}{\triangle_{n}}\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\underrightarrow{N\rightarrow\infty}0\right].
+\]
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Bottou, L., Curtis, F., Nocedal, J., 2018.
+ Optimization methods for large-scale machine learning.
+ Manuscript.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Optimal Growth Model
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+\begin_inset Graphics
+	filename optgrowth_sto.jpg
+	lyxscale 50
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation: Pseudo Code
+\end_layout
+
+\begin_layout Enumerate
+define parameters;
+\end_layout
+
+\begin_layout Enumerate
+define Neural Network;
+\end_layout
+
+\begin_layout Enumerate
+simulate the economy and generate the stationary distribution (ergodic set);
+\end_layout
+
+\begin_layout Enumerate
+define the objective functions: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Euler equation, market clearing;
+\end_layout
+
+\begin_layout Itemize
+consistency between perceived and the actual equilibrium functions.
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+training the NN by minimizing the loss function.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+generate data based on the ergodic set from step 3: initial condition and
+ equilibrium functions;
+\end_layout
+
+\begin_layout Itemize
+feed with minibatchs (within one Epoch) via Dataloader, and train the system
+ to update the NN;
+\end_layout
+
+\begin_layout Itemize
+repeat the process for many Episodes;
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation: Neural Network
+\end_layout
+
+\begin_layout Standard
+# construction of neural network 
+\end_layout
+
+\begin_layout Standard
+n1, n2 = 50, 50
+\end_layout
+
+\begin_layout Standard
+decision_rule = nn.Sequential(nn.Linear(1, n1), 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.ReLU(), 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Linear(n1, n2), 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.ReLU(), 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Linear(n2, 1), 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+nn.Sigmoid()) 
+\end_layout
+
+\begin_layout Standard
+decision_rule = decision_rule.to(device) 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation: Dataloader
+\end_layout
+
+\begin_layout Standard
+# define dataloader:
+\end_layout
+
+\begin_layout Standard
+class Set_data(Dataset):
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __init__(self, Dataset): 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+self.data = Dataset 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __len__(self) -> int: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+return len(self.data[:, 0]) # find the size of row
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+def __getitem__(self, idx: int): 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+
+\begin_inset space \qquad{}
+\end_inset
+
+return self.data[idx, :] # draw samples by row
+\begin_inset VSpace bigskip
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+# load dataset: 
+\end_layout
+
+\begin_layout Standard
+ds = Set_data(x_sim_data) 
+\end_layout
+
+\begin_layout Standard
+dl = torch.utils.data.DataLoader(ds, batch_size=x_batch_size, shuffle=True)
+\end_layout
+
+\begin_layout Standard
+for batch_idx, sample in enumerate(dl): 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_data_minibatch = sample
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation: Training of the NN
+\end_layout
+
+\begin_layout Standard
+losses_p_func = [ ] 
+\end_layout
+
+\begin_layout Standard
+optimizer_foc = torch.optim.Adam(decision_rule.parameters(), lr=v_lr)
+\end_layout
+
+\begin_layout Standard
+x_loss_p, x_p1_nn = obj_p_func(decision_rule, x_x0_p, x_p1_fit)
+\end_layout
+
+\begin_layout Standard
+optimizer_foc.zero_grad()
+\end_layout
+
+\begin_layout Standard
+x_loss_p.backward(retain_graph=True) 
+\end_layout
+
+\begin_layout Standard
+optimizer_foc.step() 
+\end_layout
+
+\begin_layout Standard
+x_decision_p.state_dict()
+\end_layout
+
+\begin_layout Standard
+losses_p_func.append(x_loss_p.detach().cpu().numpy())
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Implementation: loss function
+\end_layout
+
+\begin_layout Standard
+def obj_p_func(x_decision_p, x_x0_p, x_p1_fit): 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_x0_p = torch.tensor(np.array(x_x0_p), device=device) 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_p1_fit = torch.tensor(np.array(x_p1_fit), device=device)
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+x_p1_nn = torch.sigmoid(x_decision_p(x_x0_p)) * (p_max - p_min) + p_min
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+loss_function = torch.nn.MSELoss(reduction='mean') 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+loss_p_func = loss_function(x_p1_nn, x_p1_fit) 
+\end_layout
+
+\begin_layout Standard
+\begin_inset space \qquad{}
+\end_inset
+
+return loss_p_func, x_p1_nn.detach().cpu().numpy()
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Section
+Results
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Parameters
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Parameters from households and firms 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newline
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{center}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="4" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Value
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Value
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\beta$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $0.99$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\varphi$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $0.5$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\theta$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $6$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\sigma$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\kappa$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\chi$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{center}
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Economy-wide labor productivity shock
+\begin_inset Formula 
+\[
+\log\left(Z_{t}\right)=0.7\log\left(Z_{t}\right)+\epsilon_{t}
+\]
+
+\end_inset
+
+ where 
+\begin_inset Formula $\epsilon_{t}\sim N\left(0,\sigma_{Z}^{2}\right)$
+\end_inset
+
+ and 
+\begin_inset Formula $\sigma_{Z}=0.007$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Parameters
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Four types of firms
+\begin_inset Formula 
+\[
+\log\left(A_{1}\right)=0.10,\log\left(A_{2}\right)=0.37,\log\left(A_{3}\right)=0.54,\log\left(A_{4}\right)=0.75
+\]
+
+\end_inset
+
+
+\begin_inset Formula 
+\[
+N_{1}=187,N_{2}=10,N_{3}=2,N_{4}=1
+\]
+
+\end_inset
+
+or equal sized firms with 
+\begin_inset Formula $N=200,\log\left(A\right)=1$
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Aggregate level
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Aggregate volatility 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newline
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{center}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="4">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Inflation
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="1" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Output
+\end_layout
+
+\end_inset
+</cell>
+<cell multicolumn="2" alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Equal
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Heterogeneous
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Equal
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Heterogeneous
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.010
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.007
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.022
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.022
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{center}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Persistence 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+newline
+\end_layout
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{center}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="7">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $t$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $t+1$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $t+2$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $t+3$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $t+4$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell multirow="3" alignment="center" valignment="middle" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $\Pi$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Equal
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.60
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.51
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.34
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.26
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell multirow="4" alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Heterogeneous
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.75
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.55
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.39
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.28
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell multirow="3" alignment="center" valignment="middle" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+\begin_inset Formula $Y$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Equal
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.76
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.68
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.54
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.45
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell multirow="4" alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+Heterogeneous
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.87
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.70
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.56
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\size scriptsize
+0.44
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{center}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Impulse Responses, Positive Z Shock
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename /Users/zfeng/Dropbox/Research/Ongoing projects/Monetary_Policy/Output/IR curves/Graphs/F2_pos_z_agg.eps
+	scale 38
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Impulse Responses, Positive Z Shock
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename /Users/zfeng/Dropbox/Research/Ongoing projects/Monetary_Policy/Output/IR curves/Graphs/F2_pos_z_ind.eps
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Impulse Responses, Positive 
+\begin_inset Formula $\Xi$
+\end_inset
+
+ Shock
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename /Users/zfeng/Dropbox/Research/Ongoing projects/Monetary_Policy/Output/IR curves/Graphs/F4_pos_xi_agg.eps
+	scale 38
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Impulse Responses, Positive 
+\begin_inset Formula $\Xi$
+\end_inset
+
+ Shock
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename /Users/zfeng/Dropbox/Research/Ongoing projects/Monetary_Policy/Output/IR curves/Graphs/F4_pos_xi_ind.eps
+	scale 25
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Summary
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Equilibrium Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Aggregate volatility: 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+with heterogeneous firms: the relative volatility of inflation (
+\begin_inset Formula $\sigma_{\pi}/\sigma_{y}$
+\end_inset
+
+) is lower.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Intuition: large firms do not wish adjust prices much and they represent
+ higher market shares than small firms.
+ Hence, lower degree of price adjustment.
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Persistence: 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+with heterogeneous firms: the adjustments of inflation and output are both
+ more persistent 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+\begin_inset Argument 4
+status open
+
+\begin_layout Plain Layout
+Summary
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Inflation dynamics:
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Firm dispersion matters for inflation dynamics
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+On monetary policies:
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Granular firms in NK framework –> flatter Phillips curve (inflation less
+ responsive to shocks than output) 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Inflation targetting vs stabilizations on output
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Optimal simple rule: the optimal coefficient on inflation in Taylor rule
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+bigskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Methodology: 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Applies to heterogeneous agent models: firm dynamics, oligopolistic competitions
+ among banks, dynamic Melitz model in trade and etc
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+medskip
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_body
+\end_document

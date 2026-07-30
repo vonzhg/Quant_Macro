@@ -1,0 +1,1087 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{listings}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+
+\makeatother
+
+\begin{document}
+\title{Quantitative Macroeconomics w/ AI and ML\\ Lec. 8: Advanced Numerical Methods and Accuracy Assessment}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Feb., 2026  }
+
+\makebeamertitle
+
+\begin{frame}{Motivation}
+\begin{itemize}
+\item Standard VFI and time iteration are reliable but can be slow.
+\item Sources of computational cost:
+\begin{itemize}
+\item Many iterations needed (especially when $\beta$ close to 1)
+\item Maximization or root-finding at each grid point per iteration
+\item Fine grids required for accuracy
+\end{itemize}
+\item This lecture: techniques to accelerate convergence and avoid costly operations.
+\item Also: rigorous framework for assessing accuracy of numerical solutions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Model Environment}
+\begin{itemize}
+\item We work with the deterministic optimal growth model:
+\[
+\max_{\{c_t, k_{t+1}\}_{t \geq 0}} \sum_{t=0}^{\infty} \beta^t u(c_t) \quad \text{s.t. } c_t + k_{t+1} = f(k_t) + (1-\delta)k_t
+\]
+\item $f(k) = Ak^\alpha$: production function
+\item $\delta$: depreciation rate
+\item State variable: $k_t$ (capital)
+\item Control: $c_t$ (consumption) or equivalently $k_{t+1}$
+\item Policy function: $k' = g(k)$
+\item For stochastic extensions with productivity $z_t$:
+\[
+\max \mathbb{E}_0 \sum_{t=0}^{\infty} \beta^t u(c_t) \quad \text{s.t. } c_t + k_{t+1} = z_t f(k_t) + (1-\delta)k_t
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equation and Optimality}
+\begin{itemize}
+\item The Euler equation characterizes optimal consumption:
+\[
+u'(c_t) = \beta u'(c_{t+1}) \left[ f'(k_{t+1}) + 1 - \delta \right]
+\]
+\item Define gross return: $R(k') = f'(k') + 1 - \delta = \alpha A (k')^{\alpha-1} + 1 - \delta$
+\item In terms of policy function $g(k)$:
+\[
+u'(f(k) + (1-\delta)k - g(k)) = \beta u'(f(g(k)) + (1-\delta)g(k) - g(g(k))) R(g(k))
+\]
+\item This is a functional equation in $g(\cdot)$.
+\item All methods (VFI, time iteration, EGM) seek $g^*$ satisfying this condition.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Handling Inequality Constraints: Fischer-Burmeister Approach}
+\begin{itemize}
+\item Many problems have \textbf{inequality constraints} (e.g., $k' \geq 0$, borrowing limits).
+\item KKT conditions involve complementary slackness:
+\[
+\lambda \geq 0, \quad g(x) \geq 0, \quad \lambda \cdot g(x) = 0
+\]
+\item Problem: system has inequalities---hard to solve numerically.
+\item \textbf{Fischer-Burmeister (FB) function}: converts complementarity into equality:
+\[
+\phi(a, b) = a + b - \sqrt{a^2 + b^2}
+\]
+\item Key property: $\phi(a, b) = 0 \Leftrightarrow a \geq 0, \ b \geq 0, \ ab = 0$.
+\item Replace KKT complementarity $\lambda \geq 0, g(x) \geq 0, \lambda g(x) = 0$ with:
+\[
+\phi(\lambda, g(x)) = 0
+\]
+\item Now we have a system of \textbf{equalities}---use standard root-finding (Newton's method).
+\item Widely used in computational economics for constrained dynamic programming.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Numerical Representation}
+\begin{itemize}
+\item Capital grid: $\mathbb{K} = \{k_1, k_2, \ldots, k_M\}$ with $k_1 = \underline{k}$, $k_M = \bar{k}$
+\item Policy represented as array: $g_m = g(k_m)$ for $m = 1, \ldots, M$
+\item Resource constraint at grid point $k_m$:
+\[
+c_m = f(k_m) + (1-\delta)k_m - g_m
+\]
+\item Interpolation extends policy to continuous domain:
+\[
+g(k; \mathbb{K}, \{g_m\}) \quad \text{(linear, cubic spline, etc.)}
+\]
+\item Goal: find $\{g_m^*\}$ such that Euler equation holds at all grid points.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Recap: Standard VFI Algorithm}
+\begin{itemize}
+\item \textbf{Initialize:} Value function $V^{(0)}(k_m)$ for all $m$ (e.g., $V^{(0)} = 0$).
+\item \textbf{Iterate:} For $n = 0, 1, 2, \ldots$
+\begin{enumerate}
+\item At each grid point $k_m$, solve:
+\[
+V^{(n+1)}(k_m) = \max_{k' \in \mathbb{K}} \left[ u(f(k_m) + (1-\delta)k_m - k') + \beta V^{(n)}(k') \right]
+\]
+\item Record optimal choice: $g^{(n+1)}(k_m) = \arg\max$
+\end{enumerate}
+\item \textbf{Stop:} When $\|V^{(n+1)} - V^{(n)}\|_\infty < \text{tol}$.
+\item \textbf{Cost per iteration:} $O(M^2)$ operations (search over $M$ choices at $M$ points).
+\item \textbf{Number of iterations:} $O\left(\frac{\log(\text{tol})}{\log(\beta)}\right)$ --- slow when $\beta \approx 1$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Standard VFI: Computational Bottlenecks}
+\begin{itemize}
+\item Two main sources of computational cost:
+\begin{enumerate}
+\item \textbf{Many iterations:} Convergence rate $\beta^n$ is slow for $\beta = 0.96$--$0.99$.
+\item \textbf{Costly per iteration:} Full maximization at every grid point, every iteration.
+\end{enumerate}
+\item Example: $\beta = 0.96$, tolerance $10^{-6}$
+\[
+n \geq \frac{\log(10^{-6})}{\log(0.96)} \approx 339 \text{ iterations}
+\]
+\item With $M = 500$ grid points: $339 \times 500^2 \approx 85$ million comparisons.
+\item Acceleration techniques target both bottlenecks.
+\end{itemize}
+\end{frame}
+
+\section{Acceleration Techniques}
+
+\begin{frame}{Acceleration: Overview}
+\begin{itemize}
+\item Three main approaches to speed up convergence:
+\begin{enumerate}
+\item \textbf{Howard's policy improvement}: reduce iterations by exploiting policy stability
+\item \textbf{MacQueen-Porteus bounds}: tighter error bounds for early termination
+\item \textbf{Exploiting structure}: use monotonicity and concavity to speed up optimization
+\end{enumerate}
+\item These techniques can be combined.
+\item Potential speedups: 10x--100x over naive VFI.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Policy Improvement Algorithm}
+\begin{itemize}
+\item Key observation: policy function often converges faster than value function.
+\item Idea: hold policy fixed, iterate on value function (cheap), then update policy.
+\item Standard VFI: maximize at every iteration.
+\item Howard's improvement: maximize only every $H$ iterations.
+\item Between policy updates, compute value given fixed policy:
+\[
+V^{(n+1)}(k_m) = u(f(k_m) + (1-\delta)k_m - g^{(n)}(k_m)) + \beta V^{(n)}(g^{(n)}(k_m))
+\]
+\item No maximization $\Rightarrow$ $O(M)$ instead of $O(M^2)$ per iteration.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Algorithm: Implementation}
+\begin{enumerate}
+\item \textbf{Initialize:} $V^{(0)}$, policy $g^{(0)}$, parameter $H$ (e.g., $H = 20$).
+\item \textbf{Policy evaluation} (repeat $H$ times):
+\[
+V^{(n+1)}(k_m) = u(c_m) + \beta V^{(n)}(g^{(n)}(k_m))
+\]
+where $c_m = f(k_m) + (1-\delta)k_m - g^{(n)}(k_m)$.
+\item \textbf{Policy improvement:}
+\[
+g^{(n+1)}(k_m) = \arg\max_{k' \in \mathbb{K}} \left[ u(f(k_m) + (1-\delta)k_m - k') + \beta V^{(n+H)}(k') \right]
+\]
+\item \textbf{Check convergence:} If $\|g^{(n+1)} - g^{(n)}\|_\infty < \text{tol}$, stop.
+\item Return to step 2.
+\end{enumerate}
+\textbf{Note:} Here $k' \in \mathbb{K}$ restricts choices to grid points for simplicity. With interpolation, $k'$ can be continuous and we use $V^{(n)}(k'; \mathbb{K}, \{V_m\})$.
+\end{frame}
+
+\begin{frame}{Howard's Algorithm: Why It Works}
+\begin{itemize}
+\item Policy evaluation is a linear fixed point problem.
+\item Given policy $g$, the value function satisfies:
+\[
+V_g = u_g + \beta P_g V_g \quad \Rightarrow \quad V_g = (I - \beta P_g)^{-1} u_g
+\]
+where $P_g$ is the transition matrix induced by policy $g$.
+\item Can solve exactly (matrix inversion) or iterate (fast convergence).
+\item Policy improvement guarantees $V^{g^{(n+1)}} \geq V^{g^{(n)}}$ pointwise.
+\item Finite number of possible policies on discrete grid $\Rightarrow$ terminates in finite steps.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Algorithm: Fixed Point Interpretation}
+\begin{itemize}
+\item \textbf{Key insight:} The $H$ iterations in policy evaluation are seeking a \textbf{fixed point}.
+\item For a \textit{fixed} policy $g$, the Bellman equation becomes:
+\[
+V(k) = u(f(k) + (1-\delta)k - g(k)) + \beta V(g(k))
+\]
+\item This is a \textbf{contraction mapping} in $V$ (with $g$ held fixed).
+\item Iterating $H$ times: $V^{(n+H)} \approx V_g$ (the fixed point for policy $g$).
+\item Why it works:
+\begin{itemize}
+\item Contraction factor is still $\beta$, so convergence is geometric.
+\item After $H$ steps, $V^{(n+H)}$ is within $\beta^H \|V^{(n)} - V_g\|$ of $V_g$.
+\item Large $H$ $\Rightarrow$ better approximation to true value of policy $g$.
+\end{itemize}
+\item Trade-off: more iterations improve $V_g$ estimate but delay policy update.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Algorithm: Exploration vs. Exploitation}
+\begin{itemize}
+\item Howard's algorithm embodies a fundamental trade-off: \textbf{exploration vs. exploitation}.
+\item \textbf{Exploitation} (policy evaluation, $H$ iterations):
+\begin{itemize}
+\item Fully evaluate the current policy $g^{(n)}$
+\item Learn precisely how good this policy is
+\item ``Exploit'' knowledge of current policy
+\end{itemize}
+\item \textbf{Exploration} (policy improvement step):
+\begin{itemize}
+\item Search for a better policy
+\item ``Explore'' alternative actions at each state
+\item Maximization step considers all possible $k'$
+\end{itemize}
+\item Choosing $H$:
+\begin{itemize}
+\item Small $H$: more exploration, frequent policy updates (like standard VFI)
+\item Large $H$: more exploitation, better value estimates before changing policy
+\end{itemize}
+\item \textbf{Connection to Reinforcement Learning:} This trade-off is central to RL algorithms (Q-learning, policy gradient methods). We will revisit this concept later in the course.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Howard's Algorithm: Performance}
+\begin{itemize}
+\item Typical results for growth model ($\beta = 0.96$, $M = 500$):
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Method & Policy Updates & Time (relative) \\
+\hline
+Standard VFI & 1,500+ & 1.0 \\
+Howard ($H = 10$) & 150 & 0.15 \\
+Howard ($H = 20$) & 80 & 0.10 \\
+Howard ($H = 50$) & 40 & 0.08 \\
+\hline
+\end{tabular}
+\end{center}
+\item Diminishing returns: very large $H$ adds evaluation cost without much benefit.
+\item Rule of thumb: $H \in [10, 50]$ works well for most problems.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MacQueen-Porteus Bounds: Motivation}
+\begin{itemize}
+\item Standard stopping criterion: $\|V^{(n+1)} - V^{(n)}\|_\infty < \text{tol}$
+\item Problem: this bounds change between iterates, not distance to true $V^*$.
+\item We want to know: $\|V^{(n)} - V^*\|_\infty \leq ?$
+\item MacQueen (1966), Porteus (1971): exploit contraction structure to get tighter bounds.
+\item Key insight: if changes are uniform across states, we are close to convergence.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MacQueen-Porteus Bounds: Theory}
+\begin{itemize}
+\item After iteration $n$, compute:
+\begin{align*}
+d^{(n)}_{\min} &= \min_{m} \left[ V^{(n+1)}(k_m) - V^{(n)}(k_m) \right] \\
+d^{(n)}_{\max} &= \max_{m} \left[ V^{(n+1)}(k_m) - V^{(n)}(k_m) \right]
+\end{align*}
+\item \textbf{Theorem:} The true value function $V^*$ satisfies:
+\[
+V^{(n+1)}(k_m) + \frac{\beta}{1-\beta} d^{(n)}_{\min} \leq V^*(k_m) \leq V^{(n+1)}(k_m) + \frac{\beta}{1-\beta} d^{(n)}_{\max}
+\]
+\item Error bound:
+\[
+\|V^{(n+1)} - V^*\|_\infty \leq \frac{\beta}{1-\beta} \left( d^{(n)}_{\max} - d^{(n)}_{\min} \right)
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MacQueen-Porteus Bounds: Implementation}
+\begin{itemize}
+\item \textbf{Stopping criterion:} Stop when
+\[
+\frac{\beta}{1-\beta} \left( d^{(n)}_{\max} - d^{(n)}_{\min} \right) < \text{tol}
+\]
+\item This is tighter than $\|V^{(n+1)} - V^{(n)}\|_\infty < \text{tol}$ in many cases.
+\item \textbf{Acceleration:} Use bounds to ``center'' the approximation:
+\[
+\tilde{V}^{(n+1)}(k_m) = V^{(n+1)}(k_m) + \frac{\beta}{1-\beta} \cdot \frac{d^{(n)}_{\min} + d^{(n)}_{\max}}{2}
+\]
+\item This shifts $V^{(n+1)}$ toward the middle of the error bounds.
+\item Combines well with Howard's improvement for further speedup.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{MacQueen-Porteus: Intuition and Error Exploitation}
+\begin{itemize}
+\item \textbf{Core intuition:} We exploit knowledge about \textit{how wrong} our current estimate is.
+\item At each iteration, we know $V^{(n)}$ is ``off'' by some amount---but how much?
+\item Key observation: the \textbf{contraction property} tells us the error shrinks predictably:
+\[
+\|V^{(n)} - V^*\| \leq \frac{\beta}{1-\beta} \|V^{(n)} - V^{(n-1)}\|
+\]
+\item The bounds $d_{\min}^{(n)}$ and $d_{\max}^{(n)}$ capture \textit{where} we're headed:
+\begin{itemize}
+\item If all states improve by similar amounts ($d_{\min} \approx d_{\max}$), we're close.
+\item Large spread ($d_{\max} - d_{\min}$) means different states converging at different rates.
+\end{itemize}
+\item \textbf{Exploitation:} Instead of waiting for full convergence, \textit{use the error bounds} to:
+\begin{enumerate}
+\item Stop early when bounds are tight enough.
+\item Shift $V^{(n)}$ toward $V^*$ using the midpoint correction.
+\end{enumerate}
+\item This is like predicting where you'll land and jumping there directly.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exploiting Monotonicity}
+\begin{itemize}
+\item Many economic problems have monotone policy functions.
+\item In growth model: $g(k)$ is increasing in $k$.
+\item Standard VFI: search over all $k' \in \mathbb{K}$ at each grid point.
+\item With monotonicity: if optimal $k'$ at $k_m$ is $k_{j^*}$, then optimal $k'$ at $k_{m+1} \geq k_{j^*}$.
+\item Search only over $\{k_{j^*}, k_{j^*+1}, \ldots, k_M\}$ for next grid point.
+\item Reduces search from $O(M^2)$ to $O(M)$ per iteration.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Exploiting Monotonicity: Implementation}
+\begin{enumerate}
+\item Order capital grid: $k_1 < k_2 < \cdots < k_M$.
+\item Initialize lower bound index: $j_{\min} = 1$.
+\item For $m = 1, \ldots, M$:
+\begin{itemize}
+\item Search for optimal $k'$ over $\{k_{j_{\min}}, \ldots, k_M\}$ only.
+\item Let $j^*$ be the index of optimal choice.
+\item Set $g(k_m) = k_{j^*}$.
+\item Update: $j_{\min} \leftarrow j^*$.
+\end{itemize}
+\end{enumerate}
+\vspace{0.3cm}
+\textbf{Speedup:} From $O(M^2)$ to $O(M)$ comparisons per iteration.
+\end{frame}
+
+\begin{frame}{Exploiting Concavity}
+\begin{itemize}
+\item Value function is concave $\Rightarrow$ objective in maximization is concave in $k'$.
+\item \textbf{Why concavity matters:} Concavity guarantees \textbf{unimodality} (single peak).
+\item With unimodality, we can safely use efficient optimization algorithms:
+\begin{itemize}
+\item \textbf{Golden section search}: guaranteed to find global max, no derivatives needed
+\item \textbf{Brent's method}: combines bisection with inverse quadratic interpolation
+\item \textbf{Newton's method}: fast quadratic convergence if derivatives available
+\end{itemize}
+\item \textbf{Without concavity:} These methods might converge to local optima or wrong answers.
+\item Concavity + monotonicity: combine both speedups.
+\item With continuous choice and interpolation: $O(\log M)$ per grid point.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Golden Section Search in VFI}
+\begin{itemize}
+\item \textbf{Recall Lecture 4:} We covered golden section search for univariate optimization.
+\item Key requirement: the objective must be \textbf{unimodal} (single peak).
+\item \textbf{In VFI:} At each grid point $k_m$, we maximize:
+\[
+\max_{k' \in [\underline{k}, \bar{k}]} \left[ u(f(k_m) + (1-\delta)k_m - k') + \beta V^{(n)}(k') \right]
+\]
+\item Concave $u$ + concave $V^{(n)}$ $\Rightarrow$ objective is concave in $k'$ $\Rightarrow$ unimodal.
+\item \textbf{This is why golden section works here:} Concavity provides the unimodality guarantee.
+\item \textbf{Computational gain:}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Method & Operations & $M = 1000$ \\
+\hline
+Grid search & $O(M)$ & 1000 evaluations \\
+Golden section & $O(\log M)$ & $\approx 24$ evaluations \\
+\hline
+\end{tabular}
+\end{center}
+\item \textbf{Combined with monotonicity:} Use monotonicity to set initial bounds $[a, b]$, then golden section within those bounds.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Combining Acceleration Techniques}
+\begin{itemize}
+\item Best practice: combine multiple techniques.
+\item Recommended approach:
+\begin{enumerate}
+\item Use monotonicity to restrict search range
+\item Use concavity for efficient optimization (golden section)
+\item Apply Howard's improvement ($H = 20$)
+\item Use MacQueen-Porteus for early stopping
+\end{enumerate}
+\item Typical combined speedup: 50x--200x over naive VFI.
+\item Code complexity increases; worth it for repeated solutions (estimation, simulation).
+\end{itemize}
+\end{frame}
+
+\section{Endogenous Grid Method (EGM)}
+
+\begin{frame}{Time Iteration: The Bottleneck}
+\begin{itemize}
+\item Recall time iteration: given $g^{(i)}$, find $g^{(i+1)}$ satisfying Euler equation.
+\item At each grid point $k_m$, solve for $k'$:
+\[
+u'(f(k_m) + (1-\delta)k_m - k') = \beta u'(c(k'; g^{(i)})) R(k')
+\]
+where $c(k'; g^{(i)}) = f(k') + (1-\delta)k' - g^{(i)}(k')$.
+\item Problem: $k'$ appears on both sides of the equation.
+\item Requires \textbf{root-finding} at each grid point, each iteration.
+\item Computationally expensive with many grid points.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: The Key Insight}
+\begin{itemize}
+\item Standard approach: fix today's state $k$, solve for tomorrow's $k'$.
+\item \textbf{EGM insight} (Carroll 2006): fix tomorrow's state $k'$, solve for today's $k$.
+\item Treat the capital grid $\mathbb{K}$ as \textbf{tomorrow's} capital values.
+\item For each $k' \in \mathbb{K}$:
+\begin{enumerate}
+\item Use Euler equation to solve for current consumption $c$ \textbf{explicitly}.
+\item Use budget constraint to back out current capital $k$.
+\end{enumerate}
+\item No root-finding required!
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Step 1 --- Solve for Current Consumption}
+\begin{itemize}
+\item Fix tomorrow's capital at grid point: $k' = k_{m'}$ for some $m' \in \{1, \ldots, M\}$.
+\item Given current policy guess $g^{(i)}$, tomorrow's consumption is:
+\[
+c' = f(k_{m'}) + (1-\delta)k_{m'} - g^{(i)}(k_{m'})
+\]
+\item Euler equation:
+\[
+u'(c) = \beta u'(c') R(k_{m'})
+\]
+\item Solve explicitly by inverting marginal utility:
+\[
+\tilde{c}_{m'}^{(i+1)} = (u')^{-1}\left( \beta u'(c') R(k_{m'}) \right)
+\]
+\item For CRRA utility $u(c) = \frac{c^{1-\sigma}}{1-\sigma}$: $(u')^{-1}(x) = x^{-1/\sigma}$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Step 2 --- Recover Current Capital}
+\begin{itemize}
+\item Budget constraint: $c + k' = f(k) + (1-\delta)k$
+\item With $k' = k_{m'}$ and $c = \tilde{c}_{m'}^{(i+1)}$, solve for $k$:
+\[
+\tilde{k}_{m'}^{(i+1)} + \tilde{c}_{m'}^{(i+1)} = f(\tilde{k}_{m'}^{(i+1)}) + (1-\delta)\tilde{k}_{m'}^{(i+1)}
+\]
+\item This gives the \textbf{endogenous} current capital $\tilde{k}_{m'}^{(i+1)}$.
+\item Key observation: $k_{m'}$ (tomorrow) is on the grid $\mathbb{K}$, but $\tilde{k}_{m'}^{(i+1)}$ (today) is \textbf{not} on the grid.
+\item We have pairs: $(\tilde{k}_{m'}^{(i+1)}, k_{m'})$ for $m' = 1, \ldots, M$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Step 3 --- Interpolate to Exogenous Grid}
+\begin{itemize}
+\item Have: policy $k' = k_{m'}$ at endogenous points $\tilde{k}_{m'}^{(i+1)}$.
+\item Want: policy $g^{(i+1)}(k_m)$ at exogenous grid points $k_m \in \mathbb{K}$.
+\item For each $k_m$:
+\begin{itemize}
+\item Find $m'$ such that $\tilde{k}_{m'}^{(i+1)} \leq k_m \leq \tilde{k}_{m'+1}^{(i+1)}$
+\item Interpolate:
+\[
+\lambda = \frac{k_m - \tilde{k}_{m'}^{(i+1)}}{\tilde{k}_{m'+1}^{(i+1)} - \tilde{k}_{m'}^{(i+1)}}, \quad g^{(i+1)}(k_m) = (1-\lambda) k_{m'} + \lambda k_{m'+1}
+\]
+\end{itemize}
+\item This maps the endogenous grid back to the exogenous grid.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Visual Illustration}
+\begin{itemize}
+\item Standard time iteration:
+\[
+\text{Given } k \in \mathbb{K} \xrightarrow{\text{root-finding}} k' = g(k)
+\]
+\item EGM:
+\[
+\text{Given } k' \in \mathbb{K} \xrightarrow{\text{explicit}} (c, k) \xrightarrow{\text{interpolate}} g(k) \text{ on } \mathbb{K}
+\]
+\item The ``endogenous grid'' refers to the computed values $\{\tilde{k}_{m'}\}$ which depend on the current policy guess.
+\item After interpolation, we have $g^{(i+1)}$ defined on the original exogenous grid $\mathbb{K}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Pseudocode}
+\textbf{Initialize:} Grid $\mathbb{K} = \{k_1, \ldots, k_M\}$; initial policy $g^{(0)}(k_m) = k_m$ (or steady state).
+
+\textbf{Iterate} for $i = 0, 1, \ldots$:
+\begin{enumerate}
+\item For each $m' = 1, \ldots, M$:
+\begin{itemize}
+\item $c' = f(k_{m'}) + (1-\delta)k_{m'} - g^{(i)}(k_{m'})$
+\item $\tilde{c}_{m'}^{(i+1)} = (u')^{-1}\left( \beta u'(c') R(k_{m'}) \right)$
+\item Solve for $\tilde{k}_{m'}^{(i+1)}$ from: $\tilde{c}_{m'}^{(i+1)} + k_{m'} = f(\tilde{k}_{m'}^{(i+1)}) + (1-\delta)\tilde{k}_{m'}^{(i+1)}$
+\end{itemize}
+\item Interpolate $\{(\tilde{k}_{m'}^{(i+1)}, k_{m'})\}$ to get $g^{(i+1)}(k_m)$ on $\mathbb{K}$.
+\item If $\max_m |g^{(i+1)}(k_m) - g^{(i)}(k_m)| < \epsilon$: stop.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{EGM: Handling the Budget Constraint Inversion}
+\begin{itemize}
+\item Step 2 requires solving for $\tilde{k}$ from:
+\[
+\tilde{c} + k' = f(\tilde{k}) + (1-\delta)\tilde{k}
+\]
+\item Rearranging: $\tilde{k}$ solves $f(\tilde{k}) + (1-\delta)\tilde{k} - \tilde{c} - k' = 0$
+\item For Cobb-Douglas $f(k) = Ak^\alpha$: this requires numerical root-finding.
+\item However, this is a \textbf{one-dimensional} problem with known structure.
+\item Alternative: for simpler budget constraints (e.g., $c + k' = Rk + w$), inversion is explicit:
+\[
+\tilde{k} = \frac{k' + \tilde{c} - w}{R}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM vs. Time Iteration: Comparison}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+& Time Iteration & EGM \\
+\hline
+Grid interpretation & Today's states & Tomorrow's states \\
+Euler equation & Implicit in $k'$ & Explicit in $c$ \\
+Main computation & Root-finding & Function inversion \\
+Per-iteration cost & High & Low \\
+Implementation & More complex & Simpler \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+\textbf{Typical speedup:} EGM is 5x--20x faster than standard time iteration.
+\end{frame}
+
+\begin{frame}{EGM: Computational Gains}
+\begin{itemize}
+\item Main gain: eliminates root-finding in Euler equation.
+\item Time iteration: root-finding at each of $M$ grid points per iteration.
+\item EGM: explicit formula + interpolation.
+\item Root-finding typically requires 10--50 function evaluations per point.
+\item Additional benefits:
+\begin{itemize}
+\item Operations are vectorizable (element-wise utility inversion)
+\item Naturally parallelizable across grid points
+\item Can leverage modern numerical libraries
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: Extensions}
+\begin{itemize}
+\item \textbf{Stochastic models:} Add expectation over future shocks; EGM still applies.
+\item \textbf{Borrowing constraints:} Handled via interpolation (constrained region identified automatically).
+\item \textbf{Multiple assets:} Partial EGM still beneficial; some dimensions require root-finding.
+\item \textbf{Non-convex problems:} Upper envelope methods (Fella 2014) handle discrete choices.
+\item \textbf{Life-cycle models:} EGM particularly efficient for finite-horizon backward induction.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{EGM: When It Works and When It Doesn't}
+\begin{itemize}
+\item \textbf{EGM works well when:}
+\begin{itemize}
+\item Marginal utility $u'(c)$ is \textbf{invertible} (CRRA, CARA, quadratic utility)
+\item Budget constraint allows solving for current state from $(c, k')$
+\item One continuous control variable (consumption)
+\item Policy function is \textbf{monotonic} (endogenous grid stays ordered)
+\end{itemize}
+\item \textbf{EGM struggles or fails when:}
+\begin{itemize}
+\item \textbf{Non-invertible marginal utility:} e.g., utility with satiation points
+\item \textbf{Multiple control variables:} cannot invert system of FOCs easily
+\item \textbf{Non-convex choice sets:} discrete choices, integer constraints
+\item \textbf{Binding constraints create kinks:} endogenous grid may become non-monotonic
+\item \textbf{Complex state transitions:} when $k'$ doesn't map cleanly back to $k$
+\end{itemize}
+\item \textbf{Key restriction:} EGM requires a \textbf{one-to-one mapping} from $(k', c)$ back to $k$.
+\item When EGM fails, fall back to time iteration or VFI with root-finding.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Method Comparison: Speed vs. Robustness}
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Method & Speed & Robustness & Complexity \\
+\hline
+Standard VFI & Slow & High & Low \\
+VFI + Howard & Fast & High & Medium \\
+Time Iteration & Moderate & High & Medium \\
+EGM & Fast & High & Medium \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+\textbf{Recommendation:}
+\begin{itemize}
+\item Development/debugging: Standard VFI (reliable baseline)
+\item Production: EGM or VFI + Howard (speed + robustness)
+\item Complex constraints: Time iteration with complementarity formulation
+\end{itemize}
+\end{frame}
+
+\section{Convergence and Error Analysis}
+
+\begin{frame}{Theoretical Framework: Assumptions}
+\begin{itemize}
+\item Following Santos (1998), assume:
+\begin{itemize}
+\item State space is compact, feasible set for $(k, k')$ is convex.
+\item Return function $u$ is continuous, $C^2$ with bounded derivatives.
+\item Strong concavity: $\exists \eta > 0$ such that $u(c) + \frac{1}{2}\eta c^2$ is concave.
+\end{itemize}
+\item Implications:
+\begin{itemize}
+\item Optimal paths are interior (away from boundaries).
+\item True value function $V^*$ is $C^2$.
+\item True policy function $g^*$ is $C^1$.
+\end{itemize}
+\item These regularity conditions enable sharp error bounds.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Convergence of VFI}
+\begin{itemize}
+\item \textbf{Lemma (Convergence):} Under stated assumptions, numerical VFI has unique limit $V^{h}\in\mathcal{W}^{h}$. This limit can be approached to arbitrary precision in finite iterations.
+\item Rate of convergence:
+\[
+\|V^{(n)} - V^h\| \leq \beta^n \|V^{(0)} - V^h\|
+\]
+\item Number of iterations to achieve tolerance $\epsilon$:
+\[
+n \geq \frac{\log(\epsilon) - \log(\|V^{(0)} - V^h\|)}{\log(\beta)}
+\]
+\item Slow convergence when $\beta$ close to 1 (typical in macro: $\beta \approx 0.96$--$0.99$).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Error Bounds: Santos (1998)}
+\begin{itemize}
+\item \textbf{Theorem:} Let $V, g$ be true value and policy functions, and $V^h, g^h$ be numerical solutions on grid with mesh size $h$. Then:
+\[
+\|V - V^h\| \leq \frac{M}{1-\beta} h^2
+\]
+\[
+\|g(k_m) - g^h(k_m)\| \leq \left(\frac{M}{1-\beta}\right)^{1/2} h \quad \text{for all grid points } k_m
+\]
+\item $M$ is a constant depending on model primitives (bounds on second derivatives).
+\item Key insight:
+\begin{itemize}
+\item Value function error: quadratic in mesh size $h$
+\item Policy function error: linear in mesh size $h$
+\item Halving grid spacing $\Rightarrow$ 4x better value, 2x better policy
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Intuition for Error Bounds}
+\begin{itemize}
+\item Let $T, T^h$ denote exact and discretized Bellman operators.
+\item Triangle inequality:
+\[
+\|V - V^h\| = \|TV - T^h V^h\| \leq \|TV - T^h V\| + \|T^h V - T^h V^h\|
+\]
+\item By contraction property:
+\[
+\|T^h V - T^h V^h\| \leq \beta \|V - V^h\|
+\]
+\item Rearranging:
+\[
+\|V - V^h\| \leq \frac{\|TV - T^h V\|}{1-\beta}
+\]
+\item The term $\|TV - T^h V\|$ is the one-step approximation error, bounded by $\gamma h^2/2$ where $\gamma$ bounds second derivative of $V$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Practical Convergence Criteria}
+\begin{itemize}
+\item \textbf{Sup norm:} $\|V^{(n+1)} - V^{(n)}\|_\infty = \max_{m} |V^{(n+1)}(k_m) - V^{(n)}(k_m)| < \text{tol}$
+\begin{itemize}
+\item Most common criterion
+\item Directly related to theory
+\end{itemize}
+\item \textbf{Relative difference:} $\max_{m} \frac{|V^{(n+1)}(k_m) - V^{(n)}(k_m)|}{|V^{(n)}(k_m)|} < \text{tol}$
+\begin{itemize}
+\item Scale-invariant
+\item Better for problems with large value function magnitudes
+\end{itemize}
+\item \textbf{Policy function convergence:} $\|g^{(n+1)} - g^{(n)}\|_\infty < \text{tol}$
+\begin{itemize}
+\item Often converges faster than value function
+\item Directly relevant for simulation
+\end{itemize}
+\item Typical tolerance: $10^{-6}$ to $10^{-8}$.
+\end{itemize}
+\end{frame}
+
+\section{Accuracy Assessment}
+
+\begin{frame}{Why Accuracy Assessment Matters}
+\begin{itemize}
+\item Numerical solutions are approximations---how good?
+\item Sources of error:
+\begin{itemize}
+\item Discretization (finite grid, mesh size $h$)
+\item Interpolation scheme
+\item Convergence tolerance
+\item Floating-point arithmetic
+\end{itemize}
+\item Need metrics to:
+\begin{itemize}
+\item Validate solutions against theoretical bounds
+\item Compare methods on equal footing
+\item Choose appropriate grid density
+\item Report accuracy in publications
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The Evaluation Principle: Separation of Grids}
+\begin{itemize}
+\item \textbf{Key principle:} Evaluate accuracy on a \textbf{different grid} than the solution grid.
+\item Analogy to machine learning:
+\begin{itemize}
+\item Solution grid $\mathbb{K} = \{k_1, \ldots, k_M\}$ $\leftrightarrow$ Training set
+\item Evaluation grid $\mathbb{K}^{\text{test}} = \{k_1^{\text{test}}, \ldots, k_L^{\text{test}}\}$ $\leftrightarrow$ Test set
+\end{itemize}
+\item Why separation matters:
+\begin{itemize}
+\item Solution is constructed to satisfy conditions \textit{at grid points}
+\item Errors at grid points may be artificially small
+\item True test: does solution generalize to off-grid points?
+\end{itemize}
+\item Evaluation grid should be finer (e.g., $L = 10M$) and not overlap with $\mathbb{K}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Connection to ML: Data Contamination and Leakage}
+\begin{itemize}
+\item In machine learning, a fundamental principle: \textbf{never evaluate on training data}.
+\item \textbf{Data contamination:} Test set overlaps with or is influenced by training set.
+\item \textbf{Data leakage:} Information from test set ``leaks'' into training process.
+\item Both lead to \textbf{overly optimistic} performance estimates.
+\item \textbf{Same issue in numerical methods:}
+\begin{itemize}
+\item VFI/EGM construct solutions to satisfy Euler equation \textit{at grid points}
+\item Evaluating at those same points $\Rightarrow$ artificially small errors
+\item This is analogous to reporting training accuracy instead of test accuracy
+\end{itemize}
+\item \textbf{Solution in both contexts:}
+\begin{itemize}
+\item ML: Strict train/validation/test splits, no peeking
+\item Numerical methods: Evaluate on separate, non-overlapping grid
+\end{itemize}
+\item \textbf{Lesson:} True generalization requires out-of-sample evaluation.
+\item We will revisit this principle extensively when studying ML methods later.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Equation Errors: Definition}
+\begin{itemize}
+\item At the true solution, Euler equation holds exactly:
+\[
+u'(c) = \beta u'(c') R(k')
+\]
+\item For approximate policy $\hat{g}$, define residual at \textbf{off-grid} point $k$:
+\[
+\mathcal{E}(k) = u'(\hat{c}) - \beta u'(\hat{c}') R(\hat{g}(k))
+\]
+where:
+\begin{itemize}
+\item $\hat{c} = f(k) + (1-\delta)k - \hat{g}(k)$ (interpolated policy)
+\item $\hat{c}' = f(\hat{g}(k)) + (1-\delta)\hat{g}(k) - \hat{g}(\hat{g}(k))$
+\end{itemize}
+\item Residual $\mathcal{E}(k) \neq 0$ measures approximation error at $k$.
+\item Connection to theory: small $\mathcal{E}$ implies small policy error (Santos 2000).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Unit-Free Euler Equation Errors}
+\begin{itemize}
+\item Raw residual $\mathcal{E}$ depends on units; hard to interpret.
+\item \textbf{Unit-free error} (Judd 1992):
+\[
+\text{EE}(k) = \left| 1 - \frac{c^*}{\hat{c}} \right|
+\]
+where $c^*$ is the consumption that would exactly satisfy the Euler equation.
+\item Alternative formulation:
+\[
+\text{EE}(k) = \left| 1 - \frac{\beta u'(\hat{c}') R(\hat{g}(k))}{u'(\hat{c})} \right|
+\]
+\item Interpretation: fraction of consumption the agent would adjust if re-optimizing.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Euler Errors: Interpretation and Standards}
+\begin{itemize}
+\item $\text{EE}(k) = 10^{-3}$: agent would change consumption by 0.1\%.
+\item $\text{EE}(k) = 10^{-5}$: agent would change consumption by 0.001\%.
+\item Typical reporting standards:
+\begin{center}
+\begin{tabular}{lc}
+\hline
+$\log_{10}(\max \text{EE})$ & Assessment \\
+\hline
+$> -2$ & Poor \\
+$-3$ to $-2$ & Acceptable \\
+$-5$ to $-3$ & Good \\
+$-7$ to $-5$ & Very good \\
+$< -7$ & Excellent \\
+\hline
+\end{tabular}
+\end{center}
+\item Report both $\max$ and $\text{mean}$ across evaluation grid.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Computing Euler Errors: Algorithm}
+\begin{enumerate}
+\item \textbf{Construct evaluation grid:} $\mathbb{K}^{\text{test}} = \{k_1^{\text{test}}, \ldots, k_L^{\text{test}}\}$
+\begin{itemize}
+\item Finer than solution grid (e.g., $L = 10M$)
+\item Points should \textbf{not} coincide with $\mathbb{K}$
+\end{itemize}
+\item \textbf{For each} $k^{\text{test}}_j \in \mathbb{K}^{\text{test}}$:
+\begin{itemize}
+\item Interpolate: $\hat{k}' = \hat{g}(k^{\text{test}}_j; \mathbb{K}, \{g_m\})$
+\item Compute: $\hat{c} = f(k^{\text{test}}_j) + (1-\delta)k^{\text{test}}_j - \hat{k}'$
+\item Interpolate: $\hat{k}'' = \hat{g}(\hat{k}')$
+\item Compute: $\hat{c}' = f(\hat{k}') + (1-\delta)\hat{k}' - \hat{k}''$
+\item Error: $\text{EE}_j = |1 - \beta u'(\hat{c}') R(\hat{k}') / u'(\hat{c})|$
+\end{itemize}
+\item \textbf{Report:} $\max_j \text{EE}_j$ and $\text{mean}_j \text{EE}_j$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Euler Errors: Visualization}
+\begin{itemize}
+\item Plot $\log_{10}(\text{EE}(k))$ across the evaluation grid.
+\item Typical patterns:
+\begin{itemize}
+\item Errors larger near boundaries of state space
+\item Errors larger in regions of high curvature
+\item Errors may spike at kinks (e.g., borrowing constraints)
+\end{itemize}
+\item Use visualization to:
+\begin{itemize}
+\item Identify problematic regions requiring finer grids
+\item Diagnose interpolation issues
+\item Verify constraint handling
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Den Haan-Marcet Statistics}
+\begin{itemize}
+\item Euler errors: point-wise accuracy on evaluation grid.
+\item \textbf{Den Haan-Marcet (1994):} simulation-based accuracy test.
+\item Idea: if solution is correct, Euler equation holds on average along simulated paths.
+\item Construct test statistic from simulated data:
+\[
+B_T = \frac{1}{T} \sum_{t=1}^{T} \mathcal{E}(k_t) \cdot h(k_t)
+\]
+where $h(\cdot)$ is a vector of instruments (e.g., $[1, k, k^2]'$).
+\item Under correct solution: $\mathbb{E}[B_T] = 0$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Den Haan-Marcet: Implementation}
+\begin{itemize}
+\item Simulate long path $\{k_t, c_t\}_{t=1}^{T}$ using approximate policy.
+\item Compute Euler residuals along path:
+\[
+e_t = u'(c_t) - \beta u'(c_{t+1}) R(k_{t+1})
+\]
+\item Choose instruments: $h_t = [1, k_t, k_t^2, \ldots]'$
+\item Form statistic:
+\[
+J = T \cdot B_T' \hat{\Omega}^{-1} B_T
+\]
+where $\hat{\Omega}$ is HAC estimator of variance.
+\item Under null (correct solution): $J \sim \chi^2(\dim(h))$.
+\item Reject if $J$ too large $\Rightarrow$ solution inaccurate.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Den Haan-Marcet: Interpretation}
+\begin{itemize}
+\item Advantages over Euler errors:
+\begin{itemize}
+\item Tests accuracy where economy actually spends time (ergodic distribution)
+\item Weights errors by how often states are visited
+\item Formal statistical test with p-values
+\end{itemize}
+\item Disadvantages:
+\begin{itemize}
+\item Requires long simulation
+\item May miss errors in rarely visited regions
+\item Sensitive to instrument choice
+\end{itemize}
+\item Best practice: report \textbf{both} Euler errors and DH-M statistics.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Grid Sensitivity Analysis}
+\begin{itemize}
+\item Verify convergence predicted by theory (Santos 1998).
+\item Sensitivity analysis procedure:
+\begin{enumerate}
+\item Solve with grids of increasing density: $M$, $2M$, $4M$, $8M$.
+\item Compute Euler errors on \textbf{fixed evaluation grid} for each.
+\item Check convergence rates.
+\end{enumerate}
+\item Expected rates:
+\begin{itemize}
+\item Linear interpolation: errors $\propto h^2$ (quadratic in mesh size)
+\item Cubic spline: errors $\propto h^4$
+\end{itemize}
+\item If errors don't decrease at expected rate: check implementation, constraint handling, interpolation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Method Comparison: Accuracy Benchmarks}
+\begin{itemize}
+\item Compare methods on same problem (Aruoba, Fernández-Villaverde, Rubio-Ramírez 2006):
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Method & $\log_{10}(\max \text{EE})$ & Time & Grid \\
+\hline
+VFI (linear) & $-3.0$ & 10s & 500 \\
+VFI (cubic) & $-5.0$ & 12s & 500 \\
+Time Iteration & $-5.2$ & 8s & 500 \\
+EGM & $-5.1$ & 2s & 500 \\
+EGM (fine) & $-7.0$ & 5s & 2000 \\
+\hline
+\end{tabular}
+\end{center}
+\item EGM achieves comparable accuracy in less time.
+\item Fine grid with EGM approaches machine precision limits.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Reporting Standards for Publications}
+\begin{itemize}
+\item When publishing numerical results, report:
+\begin{enumerate}
+\item Solution method and implementation details
+\item Grid specification (number of points, spacing, bounds)
+\item Convergence tolerance used
+\item Maximum and mean Euler equation errors \textbf{on evaluation grid}
+\item Den Haan-Marcet test results (if applicable)
+\item Sensitivity to grid density (verify theoretical rates)
+\item Computation time and hardware
+\end{enumerate}
+\item Enables replication and comparison across studies.
+\item Standard reference: Aruoba, Fernández-Villaverde, Rubio-Ramírez (2006).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{itemize}
+\item \textbf{Acceleration techniques:}
+\begin{itemize}
+\item Howard's improvement: reduce iterations via policy evaluation
+\item MacQueen-Porteus: tighter error bounds for early stopping
+\item Monotonicity/concavity: faster per-iteration optimization
+\end{itemize}
+\item \textbf{Endogenous Grid Method:}
+\begin{itemize}
+\item Fix tomorrow's capital $k' \in \mathbb{K}$, solve backward for today's $(c, k)$
+\item Eliminates root-finding; 5x--20x speedup
+\end{itemize}
+\item \textbf{Accuracy assessment:}
+\begin{itemize}
+\item Evaluate on separate grid (like ML train/test split)
+\item Santos (1998): theoretical bounds ($O(h^2)$ for value, $O(h)$ for policy)
+\item Euler errors: unit-free, interpretable
+\item Den Haan-Marcet: simulation-based statistical test
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

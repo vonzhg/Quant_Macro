@@ -1,0 +1,2011 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+\usepackage{hyperref}
+
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Define Python syntax highlighting
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+\makeatother
+
+\begin{document}
+\title{Quantitative Macroeconomics w/ AI and ML\\ Lec. 4: Programming Basics for Economists}
+\author{Zhigang Feng \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+
+
+\makebeamertitle
+%
+\begin{frame}
+
+\frametitle{Introduction to Python}
+\begin{itemize}
+\item High-level, general-purpose programming language 
+\begin{itemize}
+\item High-level languages are closer to human language and further from
+machine code, which is the language of computer hardware. This makes
+Python more understandable and readable for humans. High-level languages
+use abstraction to hide the complex details of hardware functions,
+memory management, and other low-level operations.
+\item Python can be used to develop various types of software applications.
+You can use Python for web development, data analysis, artificial
+intelligence, machine learning, natural language processing, complex
+mathematical computations, and more.
+\end{itemize}
+\item Simple and easy to learn syntax 
+\begin{itemize}
+\item Python's syntax is clear, intuitive, and similar to English, which
+makes it a popular choice for beginners learning to code.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction to Python}
+\begin{itemize}
+\item Large ecosystem of libraries and frameworks. Python has a rich standard
+library that includes modules for a wide variety of tasks, from handling
+files, web protocols, and operating system interfaces, to text processing,
+data analytics, and more.
+\begin{itemize}
+\item datetime: Enables manipulation of dates and times, including creating,
+formatting, and performing arithmetic operations on dates and times. 
+\item math: Provides mathematical functions and operations, including basic
+arithmetic, trigonometry, logarithmic, and exponential functions. 
+\item random: Allows generating random numbers and selecting random elements
+from lists, along with other randomization functionalities.
+\item json: Offers functions for working with JavaScript Object Notation
+(JSON) data, including encoding and decoding JSON strings.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction to Python}
+\begin{itemize}
+\item Active and supportive community. Python has a large and active community
+of developers who contribute to an extensive selection of libraries
+and frameworks, making it possible to implement virtually any functionality
+you need.
+\item NumPy: NumPy is a fundamental library for scientific computing in
+Python. It provides powerful tools for handling large multi-dimensional
+arrays and performing mathematical operations efficiently. 
+\item Pandas: Pandas is a library that provides data manipulation and analysis
+tools. It introduces the DataFrame object, which allows easy handling
+and analysis of structured data. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction to Python}
+\begin{itemize}
+\item Matplotlib: Matplotlib is a plotting library that enables the creation
+of various types of visualizations, including line plots, scatter
+plots, histograms, and more. It offers a wide range of customization
+options to create publication-quality plots.
+\item TensorFlow: TensorFlow is a popular open-source library for machine
+learning and deep learning. It provides a flexible framework for building
+and training neural networks, and it supports deployment on various
+platforms. 
+\item PyTorch: PyTorch is another widely used library for machine learning
+and deep learning. It offers dynamic computational graphs and is known
+for its ease of use and flexibility.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Installing Python}
+\begin{itemize}
+\item Download Python from the official website: https://www.python.org/downloads/ 
+\item Choose the appropriate version for your operating system (Windows,
+macOS, or Linux) 
+\item Follow the installation instructions 
+\item Verify the installation by running 
+
+\textit{\textcolor{blue}{python -{}-version}} 
+
+or 
+
+\textit{\textcolor{blue}{python3 -{}-version }}
+
+\textit{\textcolor{blue}{in the command prompt or terminal}}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Setting Up a Python Environment with PyCharm}
+\begin{itemize}
+\item PyCharm: Popular integrated development environment (IDE) for Python 
+\item Developed by JetBrains 
+\item Available in two editions: Community (free) and Professional (paid) 
+\item Step 1: Download and Install PyCharm 
+\begin{itemize}
+\item Visit the PyCharm website: \textit{\textcolor{blue}{https://www.jetbrains.com/pycharm/download/ }}
+\item Choose the appropriate edition and download for your operating system
+(Windows, macOS, or Linux) 
+\item Install PyCharm by following the installation instructions
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Setting Up a Python Environment with PyCharm}
+\begin{itemize}
+\item Step 2: Create a New Project 
+\begin{itemize}
+\item Open PyCharm and click on \textquotedbl Create New Project\textquotedbl{} 
+\item Choose a location for your project and enter a name 
+\item Under \textquotedbl Interpreter,\textquotedbl{} select \textquotedbl New
+environment using\textquotedbl{} and choose \textquotedbl Virtualenv,\textquotedbl{}
+\textquotedbl Pipenv,\textquotedbl{} or \textquotedbl Conda\textquotedbl{}
+(Virtualenv is recommended for most users) 
+\item Select the Python interpreter you want to use (Python 3.x is recommended) 
+\item Click \textquotedbl Create\textquotedbl{} to start the project 
+\end{itemize}
+\item Step 3: Install Packages 
+\begin{itemize}
+\item Open the \textquotedbl Terminal\textquotedbl{} or \textquotedbl Python
+Console\textquotedbl{} in PyCharm 
+\item Use pip to install packages:
+
+pip install package\_name
+\end{itemize}
+\item Step 4: Develop Your Python Project 
+\begin{itemize}
+\item Use PyCharm's features such as code completion, debugging, refactoring,
+and version control integration to develop your project
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Integers, Floats, Strings, Booleans: 
+\begin{itemize}
+\item These are basic data types in Python. 
+\item Integers represent whole numbers, floats represent decimal numbers,
+strings represent text, and booleans represent True or False values. 
+\item In PyTorch, these data types can be used to create tensors or as inputs
+to PyTorch functions and operations.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Lists, Tuples, Sets, Dictionaries: 
+\begin{itemize}
+\item These are data structures in Python used to store collections of elements. 
+\item Lists are ordered, mutable sequences of elements. 
+\item Tuples are ordered, immutable sequences of elements. 
+\item Sets are unordered collections of unique elements. 
+\item Dictionaries are unordered collections of key-value pairs.
+\item In PyTorch, these data structures can be used to organize and manipulate
+data before converting them into tensors.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Tensors: 
+\begin{itemize}
+\item Tensors are the fundamental data structure in PyTorch, similar to
+NumPy arrays. 
+\item They are multi-dimensional arrays that can hold elements of a specific
+data type (e.g., integers, floats).
+\item Tensors are used to store and operate on numerical data in PyTorch. 
+\item PyTorch provides a wide range of functions and operations that can
+be applied to tensors, such as mathematical operations, indexing,
+slicing, and more.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensor, List and Array}
+\begin{itemize}
+\item Tensors in PyTorch are conceptually similar to NumPy arrays, as they
+both represent multi-dimensional arrays of numerical values. 
+\item Tensors offer additional functionality compared to NumPy arrays, such
+as GPU acceleration and automatic differentiation, which are crucial
+for deep learning tasks. 
+\item Lists in Python are more general-purpose and can hold elements of
+different data types, while tensors and NumPy arrays are homogeneous
+and optimized for numerical computations. 
+\item Lists can be converted to tensors in PyTorch using torch.tensor(),
+allowing data to be transferred from general-purpose Python data structures
+to PyTorch's specialized data structure. 
+\item NumPy arrays can be seamlessly converted to PyTorch tensors using
+torch.from\_numpy(), enabling interoperability between NumPy and PyTorch.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Integers: Integers are whole numbers without decimal points. 
+\begin{itemize}
+\item They can be positive or negative, and their range is limited by the
+available memory. 
+\item Integers are represented using the int data type in Python. 
+\item They can be used for arithmetic operations such as addition, subtraction,
+multiplication, and division. 
+\item Example: x = 42 
+\end{itemize}
+\item Floats: Floats, also known as floating-point numbers, represent decimal
+numbers. 
+\begin{itemize}
+\item They can be positive or negative and can have a fractional part. Floats
+are represented using the float data type in Python. 
+\item Floats can be used for various calculations involving real numbers,
+including mathematical operations and scientific computations. 
+\item Example: pi = 3.14 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Strings: Strings represent textual data and are enclosed in either
+single quotes ' ' or double quotes \textquotedbl{} \textquotedbl . 
+\begin{itemize}
+\item They can contain letters, digits, symbols, and whitespace. Strings
+are represented using the str data type in Python. 
+\item They support various string operations, such as concatenation, slicing,
+and formatting. 
+\item Example: message = \textquotedbl Hello, World!\textquotedbl{}
+\end{itemize}
+\item Booleans:
+\begin{itemize}
+\item Booleans represent either true or false values. 
+\item They are useful for logical operations and conditional statements. 
+\item The boolean type in Python is represented by the bool data type. 
+\item Example: is\_true = True
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Lists: Lists are mutable, ordered collections of elements enclosed
+in square brackets {[} {]}. 
+\begin{itemize}
+\item They can contain elements of different data types (e.g., integers,
+strings, objects) and allow duplicates. 
+\item Elements in a list are indexed and can be accessed using their position
+(index) within the list. 
+\item Lists can be modified by adding, removing, or changing elements. 
+\item Example: my\_list = {[}1, 2, 3, \textquotedbl hello\textquotedbl ,
+True{]} 
+\end{itemize}
+\item Tuples: Tuples are immutable, ordered collections of elements enclosed
+in parentheses ( ). 
+\begin{itemize}
+\item Like lists, they can contain elements of different data types and
+allow duplicates. 
+\item Tuples are similar to lists but cannot be modified once created. 
+\item They are often used to represent a collection of related values that
+should not change. 
+\item Example: my\_tuple = (1, 2, 3, \textquotedbl hello\textquotedbl ,
+True) 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Variables, Data Types}
+\begin{itemize}
+\item Sets: Sets are mutable, unordered collections of unique elements enclosed
+in curly braces \{ \}. 
+\begin{itemize}
+\item They contain only unique elements, and duplicates are automatically
+removed. 
+\item Sets do not maintain the order of elements and do not support indexing. 
+\item Sets provide various operations like union, intersection, difference,
+and membership testing. 
+\item Example: my\_set = \{1, 2, 3, 4, 5\} 
+\end{itemize}
+\item Dictionaries: Dictionaries are mutable, unordered collections of key-value
+pairs enclosed in curly braces \{ \}. 
+\begin{itemize}
+\item Each element in a dictionary is a key-value pair, where the key is
+unique and associated with a value. 
+\item Dictionaries provide efficient lookup based on keys rather than indexing. 
+\item Keys can be of immutable types (strings, numbers, tuples) and values
+can be of any type. 
+\item Example: my\_dict = \{\textquotedbl name\textquotedbl : \textquotedbl John\textquotedbl ,
+\textquotedbl age\textquotedbl : 30, \textquotedbl city\textquotedbl :
+\textquotedbl New York\textquotedbl\} 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Operation over Lists}
+\begin{itemize}
+\item Accessing Elements: Retrieve individual elements from a list using
+indexing. For example: \\
+my\_list = {[}1, 2, 3, 4, 5{]} \\
+print(my\_list{[}0{]}) \# Output: 1 
+\item Slicing: Extract a portion of a list using slicing. For example: \\
+my\_list = {[}1, 2, 3, 4, 5{]} \\
+print(my\_list{[}1:4{]}) \# Output: {[}2, 3, 4{]} 
+\item Modifying Elements: Change the value of an element in a list. For
+example: \\
+my\_list = {[}1, 2, 3, 4, 5{]} my\_list{[}2{]} = 10 \\
+print(my\_list) \# Output: {[}1, 2, 10, 4, 5{]}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Operation over Tuples}
+\begin{itemize}
+\item Accessing Elements: Retrieve individual elements from a tuple using
+indexing. For example: \\
+my\_tuple = (1, 2, 3, 4, 5) \\
+print(my\_tuple{[}0{]}) \# Output: 1 
+\item Slicing: Extract a portion of a tuple using slicing. For example:
+\\
+my\_tuple = (1, 2, 3, 4, 5)\\
+print(my\_tuple{[}1:4{]}) \# Output: (2, 3, 4)
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Operation over Sets}
+\begin{itemize}
+\item Adding Elements: Add elements to a set using the add() method. For
+example: \\
+my\_set = \{1, 2, 3\} my\_set.add(4) \\
+print(my\_set) \# Output: \{1, 2, 3, 4\} 
+\item Removing Elements: Remove elements from a set using the remove() method.
+For example: \\
+my\_set = \{1, 2, 3, 4\} my\_set.remove(3) \\
+print(my\_set) \# Output: \{1, 2, 4\}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Operation over Dictionaries}
+\begin{itemize}
+\item Accessing Values: Retrieve values from a dictionary using keys. For
+example: \\
+my\_dict = \{\textquotedbl name\textquotedbl : \textquotedbl John\textquotedbl ,
+\textquotedbl age\textquotedbl : 30, \textquotedbl city\textquotedbl :
+\textquotedbl New York\textquotedbl\} \\
+print(my\_dict{[}\textquotedbl name\textquotedbl{]}) \# Output:
+\textquotedbl John\textquotedbl{} 
+\item Modifying Values: Update the value of a specific key in a dictionary.
+For example: \\
+my\_dict = \{\textquotedbl name\textquotedbl : \textquotedbl John\textquotedbl ,
+\textquotedbl age\textquotedbl : 30, \textquotedbl city\textquotedbl :
+\textquotedbl New York\textquotedbl\} my\_dict{[}\textquotedbl age\textquotedbl{]}
+= 35 \\
+print(my\_dict) \# Output: \{\textquotedbl name\textquotedbl : \textquotedbl John\textquotedbl ,
+\textquotedbl age\textquotedbl : 35, \textquotedbl city\textquotedbl :
+\textquotedbl New York\textquotedbl\}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Arithmetic and Logical Operators}
+\begin{itemize}
+\item Arithmetic
+\begin{itemize}
+\item + (addition), - (subtraction), {*} (multiplication), / (division),
+{*}{*} (exponent)
+\item // (floor division): The division of operands where the result is
+the quotient in which the digits after the decimal point are removed.
+$17//4=4$
+\item $\%$(module): Returns the remainder of the division. $17\%4=1$
+\end{itemize}
+\item Logical Operators 
+\begin{itemize}
+\item and, or, not;
+\item $==$, $!=$;
+\item $>,<,\geq,\leq$.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Control Structures}
+\begin{itemize}
+\item If, Elif, Else 
+\begin{itemize}
+\item They are used to test for specific conditions and execute a specific
+section of code if the condition is true.
+\item The if statement is used to test a specific condition. If the condition
+is true, a block of code (if-block) will be executed.
+\item The elif statement, short for 'else if', allows us to check multiple
+expressions for true and execute a block of code as soon as one of
+the conditions evaluates to true.
+\item The else statement catches anything which isn't caught by the preceding
+conditions.
+\item Example: 
+\end{itemize}
+\textit{\textcolor{blue}{if x > 0: }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(\textquotedbl Positive\textquotedbl ) }}
+
+\textit{\textcolor{blue}{elif x < 0: }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(\textquotedbl Negative\textquotedbl ) }}
+
+\textit{\textcolor{blue}{else: }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(\textquotedbl Zero\textquotedbl )}}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Control Structures}
+\begin{itemize}
+\item Python provides several structures for looping, which allows you to
+repeatedly execute a block of code. The most common types are the
+for loop and the while loop.
+\item A for loop in Python is used to iterate over a sequence (like a list,
+tuple, string, or range) or other iterable objects. Iterating over
+a sequence is called traversal.
+
+\textit{\textcolor{blue}{for i in range(5): }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(i)}}
+\item A while loop in Python repeatedly executes a target statement as long
+as a given condition is true.
+
+\textit{\textcolor{blue}{count = 0 }}
+
+\textit{\textcolor{blue}{while count < 5: }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(count) count += 1}}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Functions}
+\begin{itemize}
+\item Defining and Calling Functions 
+\begin{itemize}
+\item Functions encapsulate reusable code 
+\item Example:
+
+\textit{\textcolor{blue}{def greet(name): }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(\textquotedbl Hello, \textquotedbl{}
++ name) }}
+
+\textit{\textcolor{blue}{greet(\textquotedbl John\textquotedbl )}}
+\end{itemize}
+\item Arguments and Return Values 
+\begin{itemize}
+\item Functions can take input arguments and return values 
+\item Example:
+
+\textit{\textcolor{blue}{def add(a, b): }}
+
+\textit{\textcolor{blue}{\ \ \ \ return a + b }}
+
+\textit{\textcolor{blue}{result = add(1, 2) }}
+
+\textit{\textcolor{blue}{print(result) \# Output: 3}}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classes vs Functions}
+\begin{itemize}
+\item Encapsulation and Modularity: 
+\begin{itemize}
+\item Classes facilitate encapsulation by bundling data and related functions
+into a single entity. This allows for better organization and modular
+design of code. By encapsulating related data and behavior within
+a class, you can create reusable and self-contained components that
+promote code maintainability. 
+\end{itemize}
+\item Object-Oriented Programming (OOP) Principles: 
+\begin{itemize}
+\item Classes are the foundation of object-oriented programming in Python.
+They enable you to apply principles like inheritance, polymorphism,
+and encapsulation. Through inheritance, classes can inherit attributes
+and behaviors from parent classes, promoting code reuse and extending
+functionality. Polymorphism allows objects of different classes to
+be used interchangeably, providing flexibility and abstraction. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classes vs Functions}
+\begin{itemize}
+\item State Management: 
+\begin{itemize}
+\item Classes can maintain state, i.e., the data associated with an instance
+of a class. By storing data as attributes within a class, you can
+ensure that the data remains associated with specific objects and
+can be accessed or modified as needed. This enables the creation of
+complex data structures and models. 
+\end{itemize}
+\item Instance-specific Behavior: 
+\begin{itemize}
+\item Classes allow the definition of methods that operate on the data stored
+within an instance. This enables instance-specific behavior, allowing
+objects to perform operations based on their internal state. Methods
+can modify the object's data or perform specific tasks related to
+the object's purpose. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classes vs Functions}
+\begin{itemize}
+\item Code Organization and Readability: 
+\begin{itemize}
+\item Classes contribute to code organization and readability by providing
+a clear structure and hierarchy. With classes, you can group related
+functions and data together, making it easier to understand and navigate
+the codebase. This is especially beneficial for larger projects with
+many components and interactions. 
+\end{itemize}
+\item Multiple Instances: 
+\begin{itemize}
+\item Classes enable the creation of multiple instances (objects) based
+on the same blueprint (class). Each instance can have its own unique
+state and behavior, allowing you to work with multiple entities that
+share common characteristics.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classes and Objects}
+\begin{itemize}
+\item Classes: A class is like a blueprint for creating objects in OOP.
+It defines a set of attributes (variables) and methods (functions)
+that the created objects can have. 
+
+\textit{\textcolor{blue}{class Dog: }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_init\_\_(self, name): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ self.name = name}}
+
+\textit{\textcolor{blue}{\ \ \ \ def bark(self): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ print("Woof!")}}
+
+\textit{\textcolor{blue}{\ \ \ \ def fetch(self, toy): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ print(f"{self.name} fetched the {toy}!")}}
+\item Objects: An object (also called an instance) is a specific realization
+of a class. If you think of the class as the blueprint, the object
+would be a single house built from that blueprint.
+
+\textit{\textcolor{blue}{my\_dog = Dog("Buddy") }}
+
+\textit{\textcolor{blue}{print(my\_dog.name) \# Prints: Buddy }}
+
+\textit{\textcolor{blue}{my\_dog.bark() \# Prints: Woof!}}
+
+\textit{\textcolor{blue}{my\_dog.fetch("ball") \# Prints: Buddy fetched the ball!}}
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Classes and Objects}
+\begin{itemize}
+\item Inheritance: Inheritance is a way to create new classes using classes
+that have already been defined. The newly formed classes are called
+derived or child classes, and the classes that we derive from are
+called base or parent classes. Derived classes (children) inherit
+the attributes and methods of the base class (parent), but can also
+redefine or extend them.
+
+\textit{\textcolor{blue}{class Retriever(Dog): \# Inherits from the
+Dog class }}
+
+\textit{\textcolor{blue}{\ \ \ \ def fetch(self, thing): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ return f\textquotedbl\{self.name\}
+goes to fetch \{thing\}\textquotedbl}}
+
+\textit{\textcolor{blue}{my\_retriever = Retriever(\textquotedbl Goldie\textquotedbl ) }}
+
+\textit{\textcolor{blue}{print(my\_retriever.fetch('ball')) \# Prints:
+Goldie goes to fetch ball }}
+
+\textit{\textcolor{blue}{print(my\_retriever.bark()) \# Prints: Woof! }}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classes and Objects}
+\begin{itemize}
+\item Encapsulation: Encapsulation is the practice of keeping the attributes
+and methods of a class private (i.e., inaccessible from outside the
+class) so that they can only be modified through the class's own methods.
+This helps maintain the integrity of the data and the methods in the
+class. In Python, you can denote private attributes with a double
+underscore (\_\_) before the attribute's name:
+
+\textit{\textcolor{blue}{class Cat: }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_init\_\_(self, name): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ self.\_\_name = name
+\# This is a private attribute}}
+
+\textit{\textcolor{blue}{\ \ \ \ def get\_name(self): \# This
+is a getter method for the private attribute }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ return self.\_\_name }}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Modules and Packages}
+\begin{itemize}
+\item Importing and Using Modules and Packages 
+\begin{itemize}
+\item Modules: files containing Python code (functions, classes, etc.) 
+\item Packages: collections of modules organized in directories 
+\item Example:
+
+\textit{\textcolor{blue}{import math }}
+
+\textit{\textcolor{blue}{print(math.sqrt(4)) \# Output: 2.0}}
+\end{itemize}
+\item Creating and Organizing Custom Modules 
+\begin{itemize}
+\item Save your code in a .py file and import it as a module 
+\item Example:
+
+\textit{\textcolor{blue}{\# my\_module.py }}
+
+\textit{\textcolor{blue}{def custom\_function(x): }}
+
+\textit{\textcolor{blue}{\ \ \ \ return x {*} x}}
+
+\textit{\textcolor{blue}{\# main.py }}
+
+\textit{\textcolor{blue}{import my\_module }}
+
+\textit{\textcolor{blue}{print(my\_module.custom\_function(5)) \#
+Output: 25}}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Pytorch}
+
+
+\begin{frame}
+
+\frametitle{Basic PyTorch Concepts}
+\begin{itemize}
+\item Open-source:
+\begin{itemize}
+\item PyTorch is an open-source deep learning library widely used for developing
+and training neural networks. 
+\item It provides a rich set of tools and functionalities for building and
+optimizing deep learning models.
+\item PyTorch's open-source nature allows developers to access the source
+code, modify it if necessary, and contribute to the community.
+\end{itemize}
+\item Applications: 
+\begin{itemize}
+\item PyTorch is a versatile library that supports a wide range of applications
+in various domains. 
+\item It is commonly used in computer vision tasks such as image classification,
+object detection, and image segmentation. 
+\item PyTorch also finds extensive use in natural language processing (NLP)
+tasks, including text classification, language generation, and machine
+translation. 
+\item Additionally, PyTorch has gained popularity in reinforcement learning,
+a field focused on training agents to interact with environments and
+maximize rewards.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Basic PyTorch Concepts}
+\begin{itemize}
+\item Advantages: 
+\begin{itemize}
+\item Dynamic Computation Graph: One of PyTorch's key advantages is its
+dynamic computation graph. This feature allows for dynamic and flexible
+graph construction during runtime, enabling more intuitive debugging
+and easier model customization compared to static graph frameworks. 
+\item GPU Acceleration: PyTorch provides seamless GPU acceleration, allowing
+computations to be offloaded to the GPU for faster training and inference
+on large datasets. This GPU support significantly speeds up deep learning
+computations. 
+\item Active Community: PyTorch benefits from a large and active community
+of developers, researchers, and enthusiasts. The community actively
+contributes to the development of new features, extensions, and libraries.
+This vibrant ecosystem ensures ongoing support, bug fixes, and a wealth
+of resources, including tutorials and forums.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+\begin{itemize}
+\item Multi-dimensional arrays: Tensors in PyTorch can have any number of
+dimensions, allowing for flexible representation of data. Commonly
+used tensor dimensions include 1D (vectors), 2D (matrices), and higher-dimensional
+tensors. \medskip{}
+\item Uniform data type: Tensors hold elements of a single data type, such
+as float, int, or bool. This ensures consistent and efficient computation
+across the tensor. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+
+import torch
+
+\# Create a 1D tensor (vector) \\
+tensor\_1d = torch.tensor({[}1, 2, 3, 4, 5{]}) \\
+print(tensor\_1d) \\
+\# Output: tensor({[}1, 2, 3, 4, 5{]})\medskip{}
+\medskip{}
+
+\# Create a 2D tensor (matrix) \\
+tensor\_2d = torch.tensor({[}{[}1, 2, 3{]}, {[}4, 5, 6{]}{]}) \\
+print(tensor\_2d) \\
+\# Output: \\
+\# tensor({[}{[}1, 2, 3{]}, \\
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}4,
+5, 6{]}{]})
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+
+\# Create a tensor with specific data type 
+
+tensor\_float = torch.tensor({[}1.0, 2.0, 3.0{]}, dtype=torch.float32) 
+
+print(tensor\_float) 
+
+\# Output: tensor({[}1., 2., 3.{]})\medskip{}
+\medskip{}
+
+\# Create a tensor of zeros 
+
+tensor\_zeros = torch.zeros((3, 4)) 
+
+print(tensor\_zeros) 
+
+\# Output: 
+
+\# tensor({[}{[}0., 0., 0., 0.{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}0.,
+0., 0., 0.{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}0.,
+0., 0., 0.{]}{]})
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+
+\includegraphics[width=12cm]{tensor}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+\begin{itemize}
+\item Similarity to NumPy: PyTorch tensors share similarities with NumPy
+arrays. 
+\begin{itemize}
+\item They can be converted back and forth, enabling easy integration with
+existing NumPy-based code. 
+\item Both allow element-wise operations, reshaping, indexing, etc. 
+\item Tensors can be easily transferred between CPU and GPU 
+\end{itemize}
+\item Efficient computation: Tensors in PyTorch are designed to leverage
+hardware acceleration, such as GPUs, for efficient numerical computations.
+This makes them suitable for training large-scale deep learning models.
+\begin{itemize}
+\item Multi-dimensional arrays with a uniform data type 
+\item Similar to NumPy arrays but optimized for GPU computation 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors}
+\begin{itemize}
+\item Tensor Operations and Manipulation 
+\begin{itemize}
+\item Creating tensors: torch.tensor(), torch.zeros(), torch.ones() 
+\item Element-wise operations: +, -, {*}, / 
+\item Reshaping: view(), reshape(), concatenation, transpose();
+\item Indexing and slicing: tensor{[}i{]}, tensor{[}:, i{]}, tensor{[}start:end{]}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: view()}
+
+import torch
+
+\# Reshape a tensor using view() 
+
+x = torch.arange(1, 10) 
+
+print(x) 
+
+\# Output: tensor({[}1, 2, 3, 4, 5, 6, 7, 8, 9{]})
+
+y = x.view(3, 3) 
+
+print(y) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2, 3{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}4,
+5, 6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}7,
+8, 9{]}{]})
+
+\# Reshape a tensor with -1 to infer the dimension 
+
+z = x.view(3, -1) 
+
+print(z) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2, 3{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}4,
+5, 6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}7,
+8, 9{]}{]}) 
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: reshape()}
+
+import torch
+
+\# Reshape a tensor using reshape() 
+
+x = torch.arange(1, 10) 
+
+print(x) 
+
+\# Output: tensor({[}1, 2, 3, 4, 5, 6, 7, 8, 9{]})
+
+y = x.reshape(3, 3) 
+
+print(y) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2, 3{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}{[}4,
+5, 6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}{[}7,
+8, 9{]}{]})
+
+\# Reshape a tensor with -1 to infer the dimension 
+
+z = x.reshape(3, -1) print(z) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2, 3{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}{[}4,
+5, 6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}{[}7,
+8, 9{]}{]}) 
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: view() vs reshape()}
+\begin{itemize}
+\item Memory Sharing:
+\begin{itemize}
+\item view(): The view() method creates a new view of the original tensor
+without changing the underlying data. The new view shares the same
+memory as the original tensor. 
+\item reshape(): The reshape() method also creates a new tensor but may
+allocate new memory if needed. It does not guarantee memory sharing
+with the original tensor. 
+\end{itemize}
+\item Contiguousness:
+\begin{itemize}
+\item view(): The view() method requires the tensor to be contiguous (i.e.,
+its elements are laid out in a single, contiguous block of memory,
+which facilitate efficient element-wise operations, slicing, and accessing
+consecutive elements in memory.) for certain operations to work correctly.
+If the tensor is not contiguous, view() will return a new tensor with
+contiguous memory. 
+\item reshape(): The reshape() method does not have a strict requirement
+for contiguousness. It will return a new tensor with the desired shape,
+even if the original tensor is non-contiguous. However, if the new
+shape is incompatible with the current memory layout, reshape() will
+allocate new contiguous memory.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: view() vs reshape()}
+\begin{itemize}
+\item In the above example, both view() and reshape() create a new tensor
+with the desired shape. However, view() shares the same memory as
+the original tensor x, while reshape() allocates new memory.
+\item It's important to note that when using view() or reshape(), the resulting
+tensor should have the same number of elements as the original tensor.
+Otherwise, an error will occur. Additionally, due to memory sharing,
+modifying the data in the viewed tensor will also affect the original
+tensor, and vice versa.
+\item In most cases, view() is preferred for reshaping tensors because it
+provides better performance by avoiding memory allocation and maintaining
+contiguousness whenever possible. However, if you explicitly need
+a new tensor with a specific shape, regardless of memory sharing or
+contiguousness, you can use reshape().
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors:cat() vertically}
+
+import torch
+
+\# Concatenate tensors 
+
+x = torch.tensor({[}{[}1, 2{]}, {[}3, 4{]}{]}) 
+
+y = torch.tensor({[}{[}5, 6{]}, {[}7, 8{]}{]}) 
+
+concatenated = torch.cat((x, y), dim=0) \# Concatenate vertically
+(along rows) 
+
+print(concatenated) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}3,
+4{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}5,
+6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}7,
+8{]}{]})
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors:cat() horizontally}
+
+\# Concatenate tensors 
+
+x = torch.tensor({[}{[}1, 2{]}, {[}3, 4{]}{]}) 
+
+y = torch.tensor({[}{[}5, 6{]}, {[}7, 8{]}{]}) 
+
+concatenated = torch.cat((x, y), dim=1) \# Concatenate horizontally
+(along columns) 
+
+print(concatenated) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 2, 5, 6{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}3,
+4, 7, 8{]}{]}) 
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: Element-wise Operations}
+
+import torch
+
+\# Element-wise operations 
+
+x = torch.tensor({[}1, 2, 3{]}) 
+
+y = torch.tensor({[}4, 5, 6{]})
+
+sum\_result = x + y \# Element-wise addition 
+
+print(sum\_result) 
+
+\# Output: tensor({[}5, 7, 9{]})
+
+product\_result = x {*} y \# Element-wise multiplication 
+
+print(product\_result) 
+
+\# Output: tensor({[}4, 10, 18{]}) 
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Tensors: transpose()}
+
+import torch
+
+\# Transpose a tensor x = torch.tensor({[}{[}1, 2, 3{]}, {[}4, 5,
+6{]}{]}) 
+
+transposed = torch.transpose(x, dim0=1, dim1=0) \# Swap dimensions
+0 and 1 
+
+print(transposed) 
+
+\# Output: 
+
+\# tensor({[}{[}1, 4{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}2,
+5{]}, 
+
+\# \textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ }}{[}3,
+6{]}{]}) 
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Autograd}
+\begin{itemize}
+\item Automatic Differentiation in PyTorch 
+\begin{itemize}
+\item PyTorch's automatic differentiation system, called Autograd, enables
+efficient computation of gradients for any function with respect to
+its inputs. It automates the process of calculating derivatives, a
+critical component in many optimization algorithms used for training
+deep neural networks.
+\end{itemize}
+\item Autograd system calculates gradients automatically 
+\begin{itemize}
+\item In PyTorch, the Autograd system automatically tracks operations performed
+on tensors and builds a computational graph. This graph represents
+the operations and dependencies among tensors. When computations are
+performed on tensors with the requires\_grad=True attribute, Autograd
+keeps track of the operations and allows the calculation of gradients.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Autograd}
+\begin{itemize}
+\item Efficiently computes the gradient of any function with respect to
+its inputs 
+\begin{itemize}
+\item Autograd efficiently computes gradients using the chain rule of calculus.
+It dynamically creates and evaluates the backward pass through the
+computational graph to calculate the gradients. The gradients indicate
+the rate of change of a function with respect to its inputs and are
+used in optimization algorithms, such as gradient descent, to update
+model parameters.
+\end{itemize}
+\item The gradients obtained through Autograd allow you to optimize model
+parameters using techniques like gradient descent or more advanced
+optimization algorithms. 
+\begin{itemize}
+\item By automating the process of computing gradients, PyTorch simplifies
+the implementation of backpropagation and gradient-based optimization
+in deep learning tasks.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computing Gradients for Optimization }
+\begin{itemize}
+\item Enable gradient tracking with requires\_grad=True 
+\begin{itemize}
+\item When creating tensors, you can specify requires\_grad=True to indicate
+that you want to track gradients for those tensors. 
+\item This enables Autograd to automatically track operations on these tensors
+and build the computational graph.
+\end{itemize}
+\item Perform Computations: 
+\begin{itemize}
+\item Perform computations on tensors that have gradient tracking enabled.
+The operations can include basic arithmetic operations, matrix multiplications,
+activation functions, and more. 
+\item The computational graph is dynamically constructed as the operations
+are executed.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computing Gradients for Optimization }
+\begin{itemize}
+\item Compute Gradients with .backward(): 
+\begin{itemize}
+\item To compute gradients, call the .backward() method on the output tensor(s)
+of interest. 
+\item This triggers the automatic differentiation process, where gradients
+are calculated for all tensors that had requires\_grad=True.
+\end{itemize}
+\item Access Gradients via the .grad Attribute: 
+\begin{itemize}
+\item The gradients can be accessed using the .grad attribute of the input
+tensors. 
+\item This attribute stores the calculated gradients after the .backward()
+operation.
+\item Example:
+
+\textit{\textcolor{blue}{x = torch.tensor(2.0, requires\_grad=True) }}
+
+\textit{\textcolor{blue}{y = x {*} x }}
+
+\textit{\textcolor{blue}{y.backward() }}
+
+\textit{\textcolor{blue}{print(x.grad) \# Output: tensor(4.0)}}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+
+\includegraphics[width=12cm]{gradient_descent}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+
+\includegraphics[width=12cm]{batches}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Optimizers}
+\begin{itemize}
+\item PyTorch Optimization Algorithms 
+\begin{itemize}
+\item Stochastic Gradient Descent (SGD): simple and widely used 
+\item Adam: adaptive learning rate, faster convergence 
+\end{itemize}
+\item torch.optim Module 
+\begin{itemize}
+\item Provides implementations of popular optimization algorithms 
+\item Example:
+
+\textit{\textcolor{blue}{import torch.optim as optim }}
+
+\textit{\textcolor{blue}{optimizer = optim.SGD(model.parameters(),
+lr=0.01)}}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Training Loops}
+\begin{itemize}
+\item Creating a Basic Training Loop 
+\begin{itemize}
+\item Load and preprocess data 
+\item Forward pass: compute output given input 
+\item Calculate loss 
+\item Backward pass: compute gradients 
+\item Update model weights using optimizer 
+\item Evaluate model performance on validation/test data 
+\end{itemize}
+\item Example:
+
+\textit{\textcolor{blue}{for epoch in range(num\_epochs): }}
+
+\textit{\textcolor{blue}{\ \ \ \ for batch\_x, batch\_y in data\_loader: }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ output = model(batch\_x) }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ loss = loss\_function(output,
+batch\_y) }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ optimizer.zero\_grad() }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ loss.backward() }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ optimizer.step() }}
+
+\textit{\textcolor{blue}{\# Evaluate model performance and print results }}
+
+\textit{\textcolor{blue}{validation\_loss, validation\_accuracy =
+evaluate(model, validation\_loader) }}
+
+\textit{\textcolor{blue}{print(\textquotedbl Epoch: \{\}, Validation
+Loss: \{:.4f\}, Validation Accuracy: \{:.2f\}\%\textquotedbl .format(epoch,
+validation\_loss, validation\_accuracy))}}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{GPU Acceleration}
+\begin{itemize}
+\item Leveraging GPU Acceleration in PyTorch 
+\begin{itemize}
+\item GPUs can perform parallel computations faster than CPUs 
+\item PyTorch provides seamless GPU integration 
+\end{itemize}
+\item Moving Tensors and Models to GPU 
+\begin{itemize}
+\item Use .to() or .cuda() methods 
+\item Example:
+
+\textit{\textcolor{blue}{device = torch.device(\textquotedbl cuda\textquotedbl{}
+if torch.cuda.is\_available() else \textquotedbl cpu\textquotedbl ) }}
+
+\textit{\textcolor{blue}{model = model.to(device) }}
+
+\textit{\textcolor{blue}{input\_tensor = input\_tensor.to(device)}}
+\end{itemize}
+\item Faster Training and Inference 
+\begin{itemize}
+\item Training and inference times can be significantly reduced by utilizing
+GPU acceleration
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch- Summary}
+\begin{itemize}
+\item 1. Import Libraries: 
+\begin{itemize}
+\item Import PyTorch, NumPy, and other necessary libraries for building
+and training the neural network. 
+\end{itemize}
+\item 2. Prepare Data: 
+\begin{itemize}
+\item Generate or load your data (x and y), and convert them into PyTorch
+tensors. 
+\end{itemize}
+\item 3. Custom Dataset Class: 
+\begin{itemize}
+\item Create a custom dataset class that inherits from PyTorch's Dataset
+class, and define the required methods (\_\_init\_\_, \_\_len\_\_,
+and \_\_getitem\_\_). 
+\end{itemize}
+\item 4. DataLoader: 
+\begin{itemize}
+\item Instantiate a DataLoader object, which will handle data batching and
+shuffling during training. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch- Summary}
+\begin{itemize}
+\item 5. Neural Network Model: 
+\begin{itemize}
+\item Define the neural network architecture by creating a class that inherits
+from nn.Module, and implement the \_\_init\_\_ and forward methods. 
+\end{itemize}
+\item 6. Loss Function and Optimizer: 
+\begin{itemize}
+\item Choose an appropriate loss function (e.g., Mean Squared Error) and
+optimizer (e.g., Adam) for your problem. 
+\end{itemize}
+\item 7. Model Training: 
+\begin{itemize}
+\item Iterate over the data for a specified number of epochs, perform forward
+and backward passes, and update the model's weights using the optimizer. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch}
+\begin{itemize}
+\item Step 1: Import necessary libraries:
+
+\textit{\textcolor{blue}{import torch }}
+
+\textit{\textcolor{blue}{import torch.nn as nn }}
+
+\textit{\textcolor{blue}{import torch.optim as optim }}
+
+\textit{\textcolor{blue}{from torch.utils.data import Dataset, DataLoader }}
+
+\textit{\textcolor{blue}{import numpy as np }}
+\item Step 2: Prepare data (x and y):
+
+\textit{\textcolor{blue}{\# Example: Generate random data }}
+
+\textit{\textcolor{blue}{x = np.random.rand(1000, 10) }}
+
+\textit{\textcolor{blue}{y = np.random.rand(1000, 1)}}
+
+\textit{\textcolor{blue}{\# Convert to PyTorch tensors }}
+
+\textit{\textcolor{blue}{x = torch.from\_numpy(x).float() }}
+
+\textit{\textcolor{blue}{y = torch.from\_numpy(y).float()}}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch}
+\begin{itemize}
+\item Step 3: Define custom dataset class:
+
+\textit{\textcolor{blue}{class CustomDataset(Dataset): }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_init\_\_(self, x, y): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ self.x = x }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ self.y = y }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_len\_\_(self): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ return len(self.x) }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_getitem\_\_(self, idx): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ return self.x{[}idx{]},
+self.y{[}idx{]} }}
+\item Step 4: Create DataLoader:
+
+\textit{\textcolor{blue}{dataset = CustomDataset(x, y) }}
+
+\textit{\textcolor{blue}{data\_loader = DataLoader(dataset, batch\_size=32,
+shuffle=True)}}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch}
+\begin{itemize}
+\item Step 5: Define neural network model:
+
+\textit{\textcolor{blue}{class DNN(nn.Module): }}
+
+\textit{\textcolor{blue}{\ \ \ \ def \_\_init\_\_(self): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ super(DNN, self).\_\_init\_\_() }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ self.layers = nn.Sequential( }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nn.Linear(10,
+64), }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nn.ReLU(), }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nn.Linear(64,
+32), }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nn.ReLU(), }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ nn.Linear(32,
+1) }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ ) }}
+
+\textit{\textcolor{blue}{\ \ \ \ def forward(self, x): }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ return self.layers(x)}}
+
+\textit{\textcolor{blue}{model = DNN() }}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Fitting Data using DNN with PyTorch}
+\begin{itemize}
+\item Step 6: Set loss function and optimizer:
+
+\textit{\textcolor{blue}{criterion = nn.MSELoss() }}
+
+\textit{\textcolor{blue}{optimizer = optim.Adam(model.parameters(),
+lr=0.001)}} 
+\item Step 7: Train the model:
+
+\textit{\textcolor{blue}{num\_epochs = 100}}
+
+\textit{\textcolor{blue}{for epoch in range(num\_epochs): }}
+
+\textit{\textcolor{blue}{\ \ \ \ for batch\_x, batch\_y in data\_loader: }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \# Forward pass }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ output = model(batch\_x) }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ loss = criterion(output,
+batch\_y) }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ \# Backward pass
+and optimization }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ optimizer.zero\_grad() }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ loss.backward() }}
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ optimizer.step() }}
+
+\textit{\textcolor{blue}{\ \ \ \ print(f\textquotedbl Epoch {[}\{epoch+1\}/\{num\_epochs\}{]},
+Loss: \{loss.item():.4f\}\textquotedbl ) }}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+\begin{itemize}
+\item Example:
+
+class equm\_nn(nn.Module): 
+
+\textit{\textcolor{blue}{\ \ \ \ }}def \_\_init\_\_(self, n1,
+n2, dropout\_prob=0.0): 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}super(equm\_nn,
+self).\_\_init\_\_() 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}self.fc1 = nn.Linear(n1,
+64) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}self.dropout1 =
+nn.Dropout(p=dropout\_prob) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}self.fc2 = nn.Linear(64,
+32) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}self.dropout2 =
+nn.Dropout(p=dropout\_prob) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}self.fc3 = nn.Linear(32,
+n2)
+
+\textit{\textcolor{blue}{\ \ \ \ }}def forward(self, x): 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}x = nn.functional.relu(self.fc1(x)) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}x = self.dropout1(x) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}x = nn.functional.relu(self.fc2(x)) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}x = self.dropout2(x) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}x = self.fc3(x) 
+
+\textit{\textcolor{blue}{\ \ \ \ \ \ \ \ }}return x
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+\begin{itemize}
+\item The input layer has n1 input features, represented by the vector x. 
+\item The first fully connected (FC) layer applies the following transformation:
+y1 = ReLU(W1 {*} x + b1), where W1 is a 64 x n1 weight matrix, b1
+is a 64-dimensional bias vector, and ReLU is the Rectified Linear
+Unit activation function. 
+\item Dropout is applied to y1 with a probability dropout\_prob. This step
+is omitted in the mathematical representation because it is only used
+during training. 
+\item The second FC layer applies the following transformation: y2 = ReLU(W2
+{*} y1 + b2), where W2 is a 32 x 64 weight matrix, b2 is a 32-dimensional
+bias vector, and ReLU is the Rectified Linear Unit activation function. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+\begin{itemize}
+\item Dropout is applied to y2 with a probability dropout\_prob. This step
+is omitted in the mathematical representation because it is only used
+during training. 
+\item The third FC layer applies the following transformation: y3 = W3 {*}
+y2 + b3, where W3 is a n2 x 32 weight matrix and b3 is an n2-dimensional
+bias vector. 
+\item The output of the network is the vector y3, which has n2 output features. 
+\item In summary, the forward pass of the equm\_nn can be represented mathematically
+as:
+
+y3 = W3 {*} ReLU(W2 {*} ReLU(W1 {*} x + b1) + b2) + b3
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%-------------------------------------------------
+% Slide 1: DataLoader in PyTorch
+%-------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{DataLoader in PyTorch}
+
+\begin{itemize}
+    \item The \texttt{torch.utils.data.DataLoader} is used for efficient batch loading.
+    \item It enables \textbf{mini-batch training}, \textbf{shuffling}, and \textbf{parallel loading}.
+    \item Typical workflow:
+    \begin{itemize}
+        \item Define a dataset using \texttt{torch.utils.data.Dataset}.
+        \item Wrap it with \texttt{DataLoader} for batch processing.
+        \item \texttt{iterate} through batches during training.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{Properties of DataLoader in PyTorch}
+
+\begin{itemize}
+    \item \textbf{Shuffling:} When \texttt{shuffle=True}, DataLoader randomly permutes the data indices at the start of every epoch, ensuring that batches differ across epochs.
+    \item \textbf{Exhaustion of Data:} DataLoader iterates over the entire dataset, ensuring that all data points are used exactly once per epoch (if \texttt{drop\_last=False}).
+    \item \textbf{Batching:} DataLoader groups data into mini-batches, which improves training stability and allows for efficient vectorized operations.
+    \item \textbf{Parallel Data Loading:} Using the \texttt{num\_workers} parameter, data loading can be parallelized to reduce the I/O bottleneck.
+    \item \textbf{Custom Sampling:} With the \texttt{sampler} or \texttt{batch\_sampler} parameters, one can define custom sampling strategies (e.g., weighted sampling).
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]
+\frametitle{DataLoader in PyTorch}
+
+\begin{lstlisting}[style=pythonstyle]
+from torch.utils.data import DataLoader, Dataset
+import torch
+
+class CustomDataset(Dataset):
+    def __init__(self, data, labels):
+        self.data = data
+        self.labels = labels
+
+    def __len__(self):
+        return len(self.data)
+
+    def __getitem__(self, idx):
+        return self.data[idx], self.labels[idx]
+
+# Create dataset and DataLoader
+dataset = CustomDataset(torch.randn(1000, 10), torch.randint(0, 2, (1000,)))
+dataloader = DataLoader(dataset, batch_size=32, shuffle=True)
+
+# Iterate through batches
+for batch_data, batch_labels in dataloader:
+    print(batch_data.shape, batch_labels.shape)
+\end{lstlisting}
+
+\end{frame}
+
+%-------------------------------------------------
+% Slide 2: TQDM for Progress Monitoring
+%-------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Using TQDM for Progress Monitoring}
+
+\begin{itemize}
+    \item \texttt{tqdm} is a Python library for displaying \textbf{progress bars}.
+    \item It is useful for tracking \textbf{training progress} in deep learning.
+    \item PyTorch’s \texttt{DataLoader} works with \texttt{tqdm} to track \textbf{epoch progression}.
+\end{itemize}
+
+
+\end{frame}
+
+%-------------------------------------------------
+% Slide 2: TQDM for Progress Monitoring
+%-------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Using TQDM for Progress Monitoring}
+
+
+\begin{lstlisting}[style=pythonstyle]
+from tqdm import tqdm
+import torch.optim as optim
+import torch.nn as nn
+import torch
+
+# Define a simple model
+model = nn.Sequential(nn.Linear(10, 1))
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+loss_fn = nn.MSELoss()
+
+# Training loop with tqdm
+num_epochs = 5
+for epoch in range(num_epochs):
+    progress_bar = tqdm(dataloader, desc=f"Epoch {epoch+1}/{num_epochs}")
+    for batch_data, batch_labels in progress_bar:
+        optimizer.zero_grad()
+        preds = model(batch_data.float())
+        loss = loss_fn(preds.squeeze(), batch_labels.float())
+        loss.backward()
+        optimizer.step()
+        progress_bar.set_postfix({"loss": loss.item()})  # FIXED
+\end{lstlisting}
+
+\end{frame}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Optimal Growth Model: Case Study}
+
+\begin{frame}{Classical Optimal Growth Model: Basic Setup}
+   \begin{itemize}
+        \item \textbf{Objective:} Maximize the discounted sum of utilities:
+        \[
+        \max_{\{k_{t+1}\}} \sum_{t=0}^{\infty} \beta^t u\Big( f(k_t) - k_{t+1} \Big)
+        \]
+        \item \textbf{Production Function:} \( f(k_t) = k_t^\alpha \)
+        \item \textbf{Resource Constraint:} Consumption is given by
+        \[
+        c_t = f(k_t) - k_{t+1}
+        \]
+        \item \textbf{Depreciation:} The model includes a depreciation parameter \(\delta\), which in our code is set to \(\delta=1\) (full depreciation) but can be adjusted for more general cases.
+        \item \textbf{Steady State:} Capital converges to a steady state \( k_{ss} \), computed as:
+        \[
+        k_{ss} = \left( \frac{1}{\alpha \beta} \right)^{\frac{1}{\alpha - 1}}
+        \]
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Note:} In this model, the parameter \(\delta\) is explicitly part of the configuration. Future extensions could incorporate partial depreciation (\(\delta < 1\)) for a more realistic setting.
+ 
+ \end{frame}
+
+
+\begin{frame}{Value Function Iteration (VFI) Algorithm}
+   \begin{itemize}
+        \item \textbf{Bellman Equation:} The recursive formulation is:
+        \[
+        V(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V(k') \Big\}
+        \]
+        \item \textbf{Iterative Procedure:}
+        \begin{itemize}
+            \item Start with an initial guess \( V^0(k) \).
+            \item Update using the Bellman operator \( T \) as:
+            \[
+            V^{n+1}(k) = T V^n(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V^n(k') \Big\}
+            \]
+            \item Repeat until \(\| V^{n+1} - V^n \| < \text{tolerance}\).
+        \end{itemize}
+        \item \textbf{Contraction Mapping:} Under standard assumptions, the Bellman operator \( T \) is a contraction with modulus \(\beta\) on the space of bounded functions, ensuring convergence to a unique fixed point \( V^* \).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Enhancements to the VFI Algorithm}
+    \begin{itemize}
+        \item \textbf{Concavity Exploitation:}
+        \begin{itemize}
+            \item Since the utility function \(u\) and production function \(f\) yield a concave objective, one can stop the inner search loop early when a decrease in value is detected. 
+            \item This is enabled via the option \texttt{use\_concavity\_stop}.
+        \end{itemize}
+        \item \textbf{Numerical Solver:} 
+        \begin{itemize}
+            \item Instead of checking every point on the grid, a golden-section search (implemented in \texttt{golden\_section\_search}) can find the optimal \( k' \) more efficiently.
+            \item Activated with \texttt{use\_numerical\_solver}.
+        \end{itemize}
+        
+         \end{itemize}
+\end{frame}
+
+\begin{frame}{Enhancements to the VFI Algorithm}
+    \begin{itemize}
+        \item \textbf{Howard Improvement:}
+        \begin{itemize}
+            \item Once the policy function is near convergence, performing several iterations without re-solving the maximization problem can accelerate convergence.
+            \item Controlled by the parameter \texttt{howard\_iterations}.
+        \end{itemize}
+        
+        \item \textbf{Exploiting Monotonicity:}
+        \begin{itemize}
+            \item Economic theory often implies that the optimal policy \( k'(k) \) is monotonic (non-decreasing) in the state \( k \).
+            \item \textbf{Improvement Insight:} Use the optimal decision from the previous state as a lower bound for the current state's search. For example, if \( k'^{*}(k_i) \) is optimal for state \( k_i \), then for the next state \( k_{i+1} \), search only over \( k' \ge k'^{*}(k_i) \).
+            \item This can significantly reduce the computational burden by narrowing the grid search region.
+        \end{itemize}
+        
+         \item Sample codes: 
+            \href{https://www.dropbox.com/scl/fi/6ufmluulzg9z8cjyxze8z/opt_growth_vfi.py?rlkey=i967nbv9wbd8pcyuazuygajiu&dl=0}{opt\_growth\_vfi.py}; 
+            \href{https://www.dropbox.com/scl/fi/9yjtwr36cvh6hwutjsfmu/opt_growth_nn_4.py?rlkey=svfkpiq7ei5d07336tvkkyk9m&dl=0}{opt\_growth\_nn\_4.py}
+    \end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}[fragile]{Key Code Highlights: Steady State and Grid Creation}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+def compute_steady_state(self):
+    """
+    Calculate the steady-state capital.
+    Here, delta is implicitly set to 1.
+    For delta < 1, the formulation would adjust the resource constraint.
+    """
+    return (1 / (self.alpha * self.beta)) ** (1 / (self.alpha - 1))
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Key Code Highlights: Linear Interpolation}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+@staticmethod
+def interp_linear(x_grid, y_vals, x_point):
+    """
+    Piecewise linear interpolation with boundary clamping.
+    Returns the interpolated value of y at x_point.
+    """
+    if x_point <= x_grid[0]:
+        return y_vals[0]
+    if x_point >= x_grid[-1]:
+        return y_vals[-1]
+    i = np.searchsorted(x_grid, x_point) - 1
+    x0, x1 = x_grid[i], x_grid[i+1]
+    y0, y1 = y_vals[i], y_vals[i+1]
+    weight = (x_point - x0) / (x1 - x0)
+    return (1 - weight) * y0 + weight * y1
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Key Code Highlights: VFI Iteration Loop}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+for iteration in range(self.max_iter):
+    V_new, policy_new = np.zeros_like(V), np.zeros_like(policy)
+    for i, k in enumerate(self.grid_k):
+        # Evaluate the objective for each feasible next-period capital
+        for j in feasible:
+            val = objective(self.grid_k[j], i)
+            if val > best_val:
+                best_val, best_kp = val, self.grid_k[j]
+            elif use_concavity_stop and val < prev_val:
+                break  # Early stopping due to concavity
+            prev_val = val
+        V_new[i], policy_new[i] = best_val, best_kp
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Case Study: Configurations Comparison}
+    \begin{itemize}
+        \item Three configurations are implemented:
+        \begin{enumerate}
+            \item \textbf{Basic VFI:} Standard brute-force search.
+            \item \textbf{Concavity Stop:} Exploits concavity for early termination in the search.
+            \item \textbf{Golden Section + Howard:} Uses the golden-section search and applies Howard improvement for faster convergence.
+        \end{enumerate}
+        \item The configurations are run as:
+    \end{itemize}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+for cfg in configurations:
+    label = cfg.pop("label")
+    print(f"Running configuration: {label}")
+    V, policy = model.value_function_iteration(**cfg)
+    results.append((V, policy, label))
+    \end{lstlisting}
+\end{frame}
+
+
+\begin{frame}{Summary}
+    \begin{itemize}
+        \item Python is an effective tool for solving dynamic programming problems in economics.
+        \item The case study demonstrated:
+        \begin{itemize}
+            \item The basic setup of the classical optimal growth model, including depreciation.
+            \item How the VFI algorithm iteratively solves the Bellman equation using contraction mapping.
+            \item Enhancements such as concavity-based early stopping, golden-section search, and Howard improvement.
+            \item Strategies to explore the monotonicity of the policy function.
+        \end{itemize}
+        
+         \end{itemize}
+        
+\end{frame}
+
+
+\begin{frame}{Exercise}
+       \begin{itemize}
+            \item Extend the model to include partial depreciation (\(\delta < 1\)).
+            \item Implement and compare alternative numerical methods like the endogenous grid method.
+            \item Analyze stochastic versions of the growth model.
+        \end{itemize}
+        \begin{itemize}
+        \item \textbf{Hint on Endogenous Grids:}
+        \begin{itemize}
+            \item Instead of using a fixed grid for future capital, use the model's optimal policy to generate an endogenous grid.
+            \item The endogenous grid method solves for optimal consumption directly, and then inverts the resource constraint to obtain the corresponding capital.
+            \item This approach avoids the costly maximization step at every grid point and can significantly speed up the solution process.
+            \item Consider reading \emph{Carroll (2006)} for a detailed discussion of the method.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\end{document}

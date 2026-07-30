@@ -1,0 +1,275 @@
+
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+% Use appropriate fonts and encoding
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{tikz} % Added for diagrams
+
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+
+% Set section numbering and TOC depth
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Mathematics and graphics
+\usepackage{amsmath, amssymb, algorithm, algorithmicx, algpseudocode, graphicx}
+\usepackage{multirow}
+\usetikzlibrary{automata, positioning} % Added for state diagrams
+
+% Added packages for code listings
+\usepackage{listings} % Provides the lstlisting environment
+\usepackage{xcolor}
+
+% Hyperref setup (LyX style)
+\usepackage{hyperref}
+\hypersetup{bookmarks=false, breaklinks=false, pdfborder={0 0 1}, backref=section, colorlinks=false}
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% LyX specific LaTeX commands.
+\providecommand{\tabularnewline}{\\}
+
+%% Textclass specific LaTeX commands.
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}%
+}
+\makeatother
+
+% Beamer theme and font settings
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}
+\definecolor{RedTitle}{RGB}{0,0,200}
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+
+% Set the title color to blue
+\setbeamercolor{title}{fg=blue}
+
+% Title page and slide color settings
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Merged title information
+\title[Workshop on AI \& ML for Economists]{Workshop on AI, Machine Learning for Economists\\
+13: LLMs and Prompt Engineering for Economists\\[0.5em]
+}
+\author{Zhigang Feng}
+\date{\today}
+
+
+\begin{document}
+
+% --- Title Slide ---
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+
+% --- Section 1: What is an LLM? ---
+\section{What is an LLM?}
+
+\begin{frame}
+\frametitle{What is an LLM and How Does it Work?}
+
+\begin{itemize}
+    \item \textbf{Core Function:} A sophisticated next-word prediction (NWP) model that calculates the probability of the next word in a sequence.
+    
+    \item \textbf{Beyond Autocomplete:} It is a popular misconception that LLMs are simply "stochastic parrots" that mimic training data.
+    
+    \item \textbf{A Better Analogy:} A vast neural network of small "experts" on individual concepts. When given a prompt, it uses a complex web of interactions between these experts to understand semantics. It does not recall memorized text, as models don't have enough parameters to memorize the massive training set.
+\end{itemize}
+\end{frame}
+
+
+% --- Section 2: How is it Trained? ---
+\section{How is it Trained?}
+
+\begin{frame}
+\frametitle{Training: From Primary School to College}
+
+\begin{block}{Phase 1: Pre-training (Primary School)}
+\begin{itemize}
+    \item The model learns from massive datasets (\textasciitilde20 trillion words) by trying to minimize prediction errors (cross-entropy).
+    \item Data is intentionally mixed (e.g., code, literature) because certain types, like code, can improve general reasoning skills.
+\end{itemize}
+\end{block}
+
+\begin{block}{Phase 2: Post-training (High School \& College)}
+\begin{itemize}
+    \item \textbf{Fine-tuning on Q\&A Data:} Trained on high-quality question-answer pairs to improve helpfulness.
+    \item \textbf{Reinforcement Learning:} Human (or LLM) graders rate model-generated answers to reinforce good responses.
+    \item \textbf{Safety Training:} A specialized form of reinforcement learning focused on ethics.
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+% --- Section 3: Capabilities ---
+\section{Capabilities}
+
+\begin{frame}
+\frametitle{What Can an LLM Achieve?}
+
+\begin{itemize}
+    \item \textbf{Originality \& Reasoning:} LLMs can combine abstract skills in novel ways to create text that was not in the training data.
+    
+    \item \textbf{Metacognition:} They show an ability for "thinking about thinking," such as automatically creating a taxonomy of skills to solve a problem.
+    
+    \item \textbf{Multimodality:} Modern models can process and integrate language, vision, audio, and motion. This is highly promising for fields like robotics, helping them adapt to changed environments.
+    
+    \item \textbf{Self-Improvement:} Models can generate high-quality synthetic data to train future models. They also use their own correct answers to reinforce good "reasoning patterns".
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why Can It Do So Much? (The "Magic" Explained)}
+
+\begin{itemize}
+    \item \textbf{It’s Not Memorization:} The models do not have enough parameters to simply memorize their vast training sets.
+    
+    \item \textbf{The Power of Scale:} A key lesson from AI research is that general methods leveraging massive data and computation are most effective. Performance demonstrably improves with model size according to empirical "scaling laws".
+    
+    \item \textbf{Procedural Skill Acquisition:} The model learns concepts and procedures (like "metaphor") and can then combine them on command, even if the specific combination is entirely new.
+\end{itemize}
+\end{frame}
+
+
+% --- Section 4: LLMs for Economists ---
+\section{LLMs for Economists}
+
+\begin{frame}
+\frametitle{Analogies to Econometrics}
+LLM methods have direct parallels to the econometric and statistical frameworks economists use.
+
+\begin{itemize}
+    \item \textbf{Overfitting:} LLMs use "shrinkage" to combat overfitting, just as economists use in- and out-of-sample validation and shrinkage on regressors.
+    
+    \item \textbf{Synthetic Data:} Using LLM-generated data is analogous to \textbf{bootstrapping} or the \textbf{simulated method of moments}.
+    
+    \item \textbf{Model Stacking:} Small models preparing data for larger models is similar to \textbf{overidentified moment matching}.
+    
+    \item \textbf{Metacognition:} The AI's ability to reason about its own process is conceptually linked to \textbf{basis function discovery} in complex economic decision problems.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Applications in Economics and Business}
+
+\begin{itemize}
+    \item \textbf{Data Cleaning and Structuring:} Assisting in preprocessing raw data, such as fixing formatting issues.
+    \item \textbf{Literature Review and Summarization:} Rapidly condensing academic papers and financial reports.
+    \item \textbf{Drafting and Communication:} Generating initial drafts of reports, memos, and policy briefs.
+    \item \textbf{Code Generation:} Creating code snippets in Python, R, or Stata for analysis.
+    \item \textbf{Sentiment Analysis:} Evaluating news articles or earnings calls to gauge market confidence.
+    \item \textbf{Hypothesis Generation:} Brainstorming theoretical model structures, analogous to basis function discovery.
+    \item \textbf{Simulation and Data Generation:} Creating synthetic datasets for model testing, similar to bootstrapping.
+\end{itemize}
+\end{frame}
+
+
+% --- Section 5: Prompt Engineering ---
+\section{Prompt Engineering Techniques}
+
+\begin{frame}
+\frametitle{Beginner Level: The Fundamentals}
+
+\begin{exampleblock}{Technique 1: Assign a Persona}
+\textbf{Bad Prompt:} "Explain quantitative easing."\\
+\textbf{Good Prompt:} "Act as a central banker explaining quantitative easing to university students. Keep the language accessible but accurate."
+\end{exampleblock}
+
+\begin{exampleblock}{Technique 2: Provide Specific Context}
+\textbf{Bad Prompt:} "What are the effects of tariffs?"\\
+\textbf{Good Prompt:} "Analyze the economic effects of the US tariffs on Chinese goods from 2018-2020, focusing on the US agricultural sector."
+\end{exampleblock}
+
+\begin{exampleblock}{Technique 3: Define the Output Format}
+\textbf{Bad Prompt:} "Tell me about the pros and cons of UBI."\\
+\textbf{Good Prompt:} "Discuss the pros and cons of UBI. Present your answer in a markdown table with two columns: 'Arguments For' and 'Arguments Against'."
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Intermediate Level: Guiding the Reasoning}
+
+\begin{exampleblock}{Technique 4: Few-Shot Prompting (Provide Examples)}
+This technique mirrors the principle that high-quality Q\&A data is crucial for model training.
+\begin{semiverbatim}
+I will provide news headlines, and you will classify the 
+sentiment as 'Positive', 'Negative', or 'Neutral'.
+
+Headline 1: 'Fed announces unexpected interest rate cut.'
+Sentiment 1: Positive
+
+Headline 2: 'Manufacturing PMI comes in below expectations.'
+Sentiment 2: Negative
+---
+Now, classify this headline: 'Breakthrough in battery 
+technology promises to double EV range.'
+\end{semiverbatim}
+\end{exampleblock}
+
+\begin{exampleblock}{Technique 5: Chain-of-Thought (CoT) Prompting}
+This forces a logical sequence, tapping into the model's procedural reasoning capabilities.
+\begin{semiverbatim}
+What is the likely impact on a country's currency if its 
+central bank raises interest rates? Explain your reasoning 
+step-by-step, starting from the effect on foreign 
+investment inflows.
+\end{semiverbatim}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+\frametitle{Expert Level: Advanced Capabilities}
+
+\begin{alertblock}{Technique 6: Leveraging Metacognition (Self-Critique)}
+Engages the model's ability for "thinking about thinking" to refine the output.
+\begin{semiverbatim}
+Step 1: Analyze the economic impact of immigration 
+on the host country's labor market.
+
+Step 2: Now, critique your answer from Step 1. 
+Identify two underlying assumptions you made and explain 
+how a different school of thought might challenge them.
+\end{semiverbatim}
+\end{alertblock}
+
+\begin{alertblock}{Technique 7: Dynamic Skill Combination}
+Research shows models can combine multiple skills in novel ways.
+\begin{semiverbatim}
+You are a senior analyst. Using the attached prospectus: 
+1) extract the key covenants, 2) identify three primary 
+risk factors, and 3) write a 250-word summary with a 
+recommendation.
+\end{semiverbatim}
+\end{alertblock}
+\end{frame}
+
+
+
+\end{document}

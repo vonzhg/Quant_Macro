@@ -1,0 +1,851 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} June, 2025  }
+
+\makeatother
+
+\begin{document}
+% Title page
+
+\begin{frame}
+\titlepage % Generate title page
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item Pioneers like Alan Turing introduced foundational concepts such as
+the \textquotedbl universal machine\textquotedbl{} and the famous
+\textquotedbl Turing test,\textquotedbl{} laying the theoretical
+groundwork for AI, Turing (1950). \medskip{}
+\item In 1956, John McCarthy coined the term \textquotedbl Artificial Intelligence\textquotedbl{}
+at the Dartmouth Conference, marking the official birth of AI as an
+independent academic field, Mccarthy (2006).
+
+\medskip{}
+
+\item The widespread adoption of deep learning, large language models (LLMs),
+and advanced algorithms has enabled AI to process vast amounts of
+information, achieving unprecedented levels of sophistication, Lecun
+(2015).
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item Artificial intelligence (AI) has become increasingly significant in
+the social sciences.
+\begin{itemize}
+\item Psychologists utilize machine learning algorithms to predict individual
+behavioral outcomes, such as mental health risks, academic performance,
+and consumer habits, Yarkoni (2017). 
+\item Sociologists increasingly apply AI and machine learning to social
+network analysis, gaining insights into how social relationships form
+and shape behavior. For instance, Bail et al. (2018) used machine
+learning to analyze large-scale social media data, exploring how exposure
+to opposing political views influences political polarization. 
+\item Anthropologists employ data mining to identify cultural patterns and
+investigate cultural transmission and change, Acerbi (2019). In political
+science, predictive models help forecast election outcomes and assess
+policy impacts, Chatsiou \& Mikhaylov (2024). 
+\item AI is also widely applied to large social datasets to identify crime
+patterns Perry (2013) and health trends Miotto (2018).
+\end{itemize}
+\medskip{}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Introduction}
+\begin{itemize}
+\item AI as a Powerful Tool Complementing Existing Methods:
+\begin{itemize}
+\item how AI enhances the effectiveness of traditional research methods,
+provides new perspectives, and raises new research questions.\medskip{}
+\end{itemize}
+\item The Impact of AI Integration into Socioeconomic Life:
+\begin{itemize}
+\item the significant effects of AI on automation, data control, and cultural
+change, exploring how these developments challenge existing social
+structures and introduce new research questions.\medskip{}
+\end{itemize}
+\item Information, truth, power, wisdom, etc. see \textit{\textcolor{blue}{``Nexus
+A Brief History of Information Networks from the Stone Age to AI'',
+by Yuval Noah Harari.}}
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}Intelligence}}
+
+\begin{frame}
+
+\frametitle{What is intelligence}
+\begin{itemize}
+\item \textbf{Problem-Solving}: The capacity to identify problems and devise
+effective solutions. \medskip{}
+\item \textbf{Adaptability}: The ability to adjust behavior in response
+to changes in the environment. \medskip{}
+\item \textbf{Learning}: Acquiring new knowledge or skills through experience
+and education. \medskip{}
+\item \textbf{Reasoning}: Drawing conclusions based on available information,
+including logical reasoning and inference. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classification and Categorization in Human Cognition}
+\begin{itemize}
+\item This review focuses on the abilities to \textbf{categorize}, \textbf{find
+patterns}, and \textbf{generalize.}\medskip{}
+\item ``\textit{The first step in wisdom is to know the things themselves;
+this notion consists in having a true idea of the objects; objects
+are distinguished and known by classifying them methodically and giving
+them appropriate names. Therefore, classification and name-giving
+will be the foundation of our science.}'' -- Linnaeus (1758)\medskip{}
+\item Rosch (1975): people categorize objects and ideas not by rigid definitions
+but by comparing them to an idealized example within a category.\medskip{}
+\item Chomsky (1965): all human languages share a common underlying structure
+rooted in our biological makeup.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{itemize}
+\item Sargent (2023): the methodologies employed by scientists like \textbf{Galileo
+Galilei} and \textbf{Charles Darwin} can be viewed as early examples
+of what we now refer to as classical machine learning: 
+\begin{itemize}
+\item collecting data, 
+\item identifying patterns, 
+\item generalizing findings into theories.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{center}
+\includegraphics[width=15cm]{figures/Galilei}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Human Intelligence Processes to AI}
+\begin{itemize}
+\item In AI, machine learning algorithms categorize data, recognize patterns
+within large datasets, and make predictions based on learned models.
+This parallels how humans naturally classify information and derive
+insights from their surroundings.
+\item Fei-Fei Li’s work on the ImageNet project, which developed a large-scale
+structured dataset with over 14 million images spanning approximately
+22,000 categories, Deng et al. (2009).
+\begin{itemize}
+\item inspired by Irving Biederman (1987) estimate that humans can recognize
+around 30,000 basic object categories.\medskip{}
+\end{itemize}
+\item A key distinction between human intelligence and AI
+\begin{itemize}
+\item Humans excel at \textbf{abductive reasoning}
+\item AI excels in \textbf{inductive reasoning}
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}Artificial Intelligence}}
+
+\begin{frame}
+
+\frametitle{Artificial Intelligence}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/machine_learning}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Machine Learning}
+\begin{itemize}
+\item Supervised learning is one of the most widely used approaches in machine
+learning, where algorithms are trained on \textit{labeled data}. \medskip{}
+\item Unsupervised learning operates on unlabeled data, aiming to uncover
+latent patterns or structures without predefined outputs.\medskip{}
+\item Reinforcement Learning (RL) differs from supervised and unsupervised
+learning by focusing on how agents learn to make sequential decisions
+through interactions with their environment.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Supervised Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=8cm]{figures/supervised}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=8cm]{figures/unsupervised}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Unsupervised Learning--Latent Dirichlet Allocation}
+\begin{center}
+\includegraphics[width=15cm,totalheight=8cm]{figures/lda}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reinforcement Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/rl}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Deep Learning}
+\begin{itemize}
+\item Deep Learning is a subset of machine learning that uses neural networks
+with multiple layers (deep neural networks) to model complex patterns
+in data.\medskip{}
+\item A neural network consists of layers of interconnected nodes (neurons),
+where each neuron computes a weighted sum of its inputs and applies
+a non-linear activation function. The basic operation of a neuron
+is given by:
+
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+where $x_{i}$ are the inputs, $w_{i}$ are the weights, $b$ is the
+bias, and $\sigma$ is the activation function (e.g., sigmoid, ReLU).\medskip{}
+
+\item Deep neural networks stack multiple such layers to capture complex
+relationships.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Network}
+\begin{center}
+\includegraphics[width=15cm]{figures/dnn}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Natural Language Processing (NLP)}
+\begin{itemize}
+\item Natural Language Processing focuses on enabling computers to understand,
+interpret, and generate human language. 
+\begin{itemize}
+\item the Bag-of-Words model: represents text as a vector of word counts,
+disregarding grammar and word order but capturing word frequency;
+\item Term Frequency-Inverse Document Frequency: weights words by their
+frequency in a document relative to their frequency across all documents;
+\item Word embeddings: map words to continuous vectors in a high-dimensional
+space, capturing semantic relationships. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Bag-of-Words}
+\begin{center}
+\includegraphics[width=15cm]{figures/bag_of_words}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Term Frequency-Inverse Document Frequency}
+\begin{center}
+\includegraphics[width=15cm]{figures/tf-idf-eq}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Term Frequency-Inverse Document Frequency}
+\begin{center}
+\includegraphics[width=15cm]{figures/tf-idf}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{NLP--Word Embedding}
+\begin{center}
+\includegraphics[width=15cm,totalheight=8cm]{figures/word-embedding}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Large Language Models (LLMs)}
+\begin{itemize}
+\item Large Language Models are advanced NLP models that utilize deep learning
+architectures, particularly Transformers Vaswani et al. (2017), to
+understand and generate human-like text. \medskip{}
+\item Mathematically, an LLM models the probability distribution of word
+sequences.
+\begin{itemize}
+\item embeddings: Each word or token $w_{i}$ is mapped to an embedding
+vector $\mathbf{e}_{i}$ in a continuous vector space, capturing semantic
+meaning.
+\item positional encoding: added to embeddings to retain information about
+the position of words in a sequence, essential for understanding context. 
+\item the Transformer architecture: employs self-attention mechanisms to
+weigh the relevance of different words in a sequence, allowing the
+model to capture long-range dependencies.
+\item decoding, the model generates text by predicting the next word based
+on the previous context.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision}
+\begin{itemize}
+\item Computer Vision enables machines to interpret and understand visual
+information from images or videos, emulating the human visual system.\medskip{}
+\item Mathematically, an image is represented as a matrix $I\in\mathbb{R}^{H\times W\times C}$,
+where $H$ is the height, $W$ is the width, and $C$ is the number
+of channels (e.g., RGB color channels).\medskip{}
+\item Convolutional Neural Networks (CNNs) process this input through layers
+that apply convolution operations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision--AlexNet}
+\begin{center}
+\includegraphics[width=15cm]{figures/alexnet}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{center}
+\includegraphics[width=15cm]{figures/nvidia}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{itemize}
+\item The token growth that comes from companies finding practical uses
+for increasingly complex models: meaning yet more chip demand.\medskip{}
+\item Data centre construction already added 1 percentage point to US GDP
+in the first quarter of 2025, based on Apollo Global Management. \medskip{}
+\item Nvidia's Huang argues that the launch of “reasoning” bots that think,
+check and double-check before answering can end up using 1,000 times
+as many chunks of data per query than in simpler, earlier AI models.
+\end{itemize}
+
+\end{frame}
+
+\section{{\LARGE{}{}AI and Economics Research}}
+
+\begin{frame}
+
+\frametitle{AI--Data Analysis and Big Data Integration}
+\begin{itemize}
+\item AI's ability to process and integrate big data has significantly advanced
+economic research by enabling the analysis of large, complex datasets
+that often include high-dimensional and unstructured information.\medskip{}
+\item Khandani et al. (2010) used ML algorithms to improve credit risk modeling
+by analyzing extensive consumer credit data.\medskip{}
+\item Einav and Levin (2014) highlight the transformative impact of big
+data on economic research, emphasizing how large-scale datasets from
+online markets provide granular views of consumer behavior, pricing
+strategies, and market dynamics.\medskip{}
+\item Athey and Imbens (2017) discuss how machine learning is reshaping
+the field of economics by enabling the integration of diverse datasets---including
+traditional numerical data, as well as text, images, and network data.
+\medskip{}
+\item Dell (2024) introduces deep learning techniques to economists, providing
+practical guidance on the use of classifiers, regression models, generative
+AI, and embedding models.
+\end{itemize}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Forecasting and Predictive Analytics}
+\begin{itemize}
+\item AI, particularly machine learning (ML) and deep learning models, reshapes
+predictive analytics by offering more flexible, data-driven approaches
+that can capture intricate patterns and dependencies without heavily
+relying on these assumptions.\medskip{}
+\item Machine learning models have also greatly enhanced nowcasting---the
+prediction of the present or very near future state of key economic
+indicators like GDP, inflation, or unemployment rates.\medskip{}
+\item AI is expanding the types of data that can be used for economic forecasts.
+While traditional models typically rely on structured, time-series
+data, AI methods can integrate unstructured data sources such as text,
+images, and social media activity.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Causal Inference with AI Tools}
+\begin{itemize}
+\item A significant contribution in this area is the development of causal
+forests, an extension of random forests designed for estimating heterogeneous
+treatment effects (HTEs).\medskip{}
+\item Athey et al. (2019) developed generalized random forests, extending
+causal forests to estimate a wider range of quantities, such as quantile
+treatment effects and instrumental variable estimates.\medskip{}
+\item Double machine learning (DML), Chernozhukov (2018), integrates machine
+learning algorithms into the estimation of causal parameters while
+controlling for high-dimensional confounders. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Solving DSGE Models}
+\begin{itemize}
+\item AI techniques, especially deep learning, offer promising solutions
+by representing complex functions and solving optimization problems
+within these abstract economic spaces, making it feasible to analyze
+more nuanced and detailed models.\medskip{}
+\item AI also shows potential in simulating economic agents' behavior directly.
+For instance, Horton (2022) explore large language models (LLMs) as
+simulated economic agents, presenting an innovative framework for
+understanding decision-making processes within economic environments.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Text Analysis and LLMs}
+\begin{itemize}
+\item NLP techniques allow economists to systematically process and quantify
+these text sources, uncovering patterns, sentiments, and relationships
+that were previously difficult to measure.
+\item LLMs have demonstrated remarkable potential not only in analyzing
+text data but also in assisting with various stages of the research
+process.
+\begin{itemize}
+\item idea generation
+\item writing and editing
+\item retrieve and synthesize relevant literature
+\item data analysis and cleaning
+\item solving equations
+\item enhance teaching
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Agent Bank}
+\begin{itemize}
+\item In ``Generative Agent Simulations of 1,000 People'', Park et al
+(2024) present a novel agent architecture that simulates the attitudes
+and behaviors of 1,052 real individuals
+\begin{itemize}
+\item applying large language models to qualitative interviews about their
+lives;
+\item the generative agents replicate participants' responses on the General
+Social Survey w/ 85\% accuracy;
+\item provides a foundation for new tools that can help investigate individual
+and collective behavior.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Labor Markets}
+\begin{itemize}
+\item Artificial Intelligence (AI) is significantly transforming labor markets
+by automating tasks and displacing routine and middle-skill jobs.\medskip{}
+\item The ability of LLMs to perform tasks across a wide range of professions---including
+those requiring advanced education and specialized skills---underscores
+the pervasive potential of AI to transform work.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}AI and Social Economic Life}}
+
+\begin{frame}
+
+\frametitle{AI--Concentration of Economic Power}
+\begin{itemize}
+\item Artificial Intelligence (AI) also contributes to widening income inequality
+and the concentration of economic power. \medskip{}
+\item Firms like Google, Amazon, and Facebook leverage AI to dominate markets,
+creating barriers to entry for smaller competitors.\medskip{}
+\item As high-skill workers command higher wages due to increased productivity
+facilitated by AI, low-skill workers face stagnant or declining wages.\medskip{}
+\item Contrasting impacts on worker productivity:
+\begin{itemize}
+\item Noy and Zhang (2023): ChatGPT made writers 40\% faster while improving
+output quality and disproportionately helping writers with weaker
+skills;
+\item Manning (2024): high-skilled, high-income workers are most likely
+to benefit from AI in the short term. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Altering Power Dynamics}
+\begin{itemize}
+\item AI Enhances Surveillance and Alters Power Dynamics: 
+\begin{itemize}
+\item The deployment of AI in surveillance technologies allows governments
+and corporations to monitor individuals and groups more extensively. 
+\item This shift leads to asymmetries of knowledge and power, as described
+by Zuboff's concept of ``surveillance capitalism.''\medskip{}
+\end{itemize}
+\item Biases in AI Systems Perpetuate Discrimination: 
+\begin{itemize}
+\item AI technologies like facial recognition and predictive policing algorithms
+often exhibit biases against marginalized communities.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Altering Power Dynamics}
+\begin{itemize}
+\item Lack of Transparency and Accountability in AI Decision-Making: 
+\begin{itemize}
+\item the opacity of AI algorithms in areas such as law enforcement, credit
+scoring, and welfare services can result in unfair outcomes without
+avenues for recourse. 
+\item ``black box'' systems lack fairness and transparency, necessitating
+regulatory oversight to prevent unintended harm and ensure ethical
+AI deployment.\medskip{}
+\end{itemize}
+\item Concentration of AI Power Requires Ethical Frameworks: 
+\begin{itemize}
+\item The monopolization of AI capabilities by a few entities amplifies
+concerns about control and governance. 
+\item There is a critical need for frameworks that promote algorithmic transparency,
+accountability, and fairness
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reflections on AI Technologies}
+\begin{itemize}
+\item Sensitivity to Hyperparameters and Initial Conditions.\medskip{}
+\item Local Minima and Saddle Points.\medskip{}
+\item Algorithmic Monoculture and Systemic Errors.\medskip{}
+\item Data Leakage and Overestimation of Performance.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Creative Collaboration and Hypothesis Generation}
+\begin{itemize}
+\item AI as a Creative Collaborator: AI enhances human potential by generating
+novel ideas and solutions.\medskip{}
+\item Transformative Role in Hypothesis Generation: In social sciences,
+AI acts as an \textquotedbl intelligent guess machine,\textquotedbl{}
+identifying patterns and correlations in complex datasets.\medskip{}
+\item Interdisciplinary Data Integration: AI's ability to process and synthesize
+diverse datasets fosters comprehensive understandings of societal
+dynamics. \medskip{}
+\item Ensuring Scientific Robustness: While AI-generated hypotheses offer
+significant potential, they also risk producing spurious correlations. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Facilitating Interdisciplinary Research}
+\begin{itemize}
+\item Catalyst for Interdisciplinary Innovation: AI integrates diverse datasets
+across fields, enabling advancements in areas like bioinformatics,
+precision medicine, and urban planning by fostering holistic models
+and optimizing complex systems.\medskip{}
+\item Transformative Impact in Social Sciences: AI tools like sentiment
+analysis and natural language processing enhance economic forecasting,
+reveal societal dynamics, and uncover historical trends, enabling
+more comprehensive interdisciplinary research.\medskip{}
+\item Advancing Sustainability and Policy Insights: AI combines ecological,
+psychological, and economic data to assess the sustainability of activities
+and societal impacts of policies, driving new methodologies and frameworks.\medskip{}
+\item Challenges in Interdisciplinary AI: Risks like epistemic drift and
+methodological conflicts highlight the need for transparency, interpretability,
+and collaboration between AI experts and domain specialists to ensure
+ethical, robust, and socially aligned outcomes.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}The Middle-intelligence Trap}}
+
+\begin{frame}
+
+\frametitle{Information Dynamics Shifts}
+\begin{itemize}
+\item Internet era: information became abundant while deep explanation stayed
+scarce; cognitive cost moved to finding good explanations.\medskip{}
+\item Generative\nobreakdash-AI era: marginal cost of explanation collapses---LLMs
+deliver instant, customized interpretations.\medskip{}
+\item The scarce resource flips to meta\nobreakdash-explanation ability:
+questioning, calibrating, and validating the narratives machines produce.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Recursive Feedback Loop}
+\begin{itemize}
+\item Micro level: individuals outsource filtering, synthesis, and expression
+to AI assistants.\medskip{}
+\item Macro level: model outputs reshape user beliefs; those beliefs feed
+back as future training data, continuously tuning the model.\medskip{}
+\item Risk / Opportunity: without transparency and oversight, local biases
+can snowball into systemic distortions; with auditing and provenance,
+the same loop can drive bias correction.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The \emph{Middle-intelligence Trap}}
+\begin{itemize}
+\item \textbf{Limited Understanding of Human Intelligence}: 
+\begin{itemize}
+\item AI systems are built on an incomplete understanding of human cognition. 
+\item This limitation constrains their ability to replicate the transformative
+and exploratory power of human intelligence.\medskip{}
+\end{itemize}
+\item \textbf{Influence of Initial Conditions and Randomness}: 
+\begin{itemize}
+\item AI models, particularly large language models (LLMs), rely on initial
+conditions such as parameter settings and prompt design.
+\item Moreover, their outputs often depend on probabilistic sampling from
+statistical distributions. \medskip{}
+\end{itemize}
+\item \textbf{Over\nobreakdash-outsourcing the Explanation\nobreakdash-to\nobreakdash-Action
+Chain:}
+\begin{itemize}
+\item excessive automation dulls human meta\nobreakdash-cognition and critical
+thinking, locking in stagnation.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key Indicators}
+\begin{itemize}
+\item \textbf{AI Utilization Metrics}: Assess the depth and breadth of AI
+use across industries, particularly in critical decision-making and
+innovation processes. Identify potential over-reliance and its implications
+for traditional workflows and human creativity. \medskip{}
+\item \textbf{Model Complexity and Effectiveness Metrics}: Evaluate the
+complexity, performance, and generalization capacity of AI models
+to measure their potential to complement or replace human expertise.
+\medskip{}
+\item \textbf{Innovation Source Diversity Metrics}: Analyze the contributions
+of humans, AI, and human-AI collaboration to innovation. Tracking
+this diversity helps ensure that innovation processes remain dynamic
+and multidimensional. \medskip{}
+\item \textbf{Human Cognitive Engagement Metrics}: Quantify the extent of
+human involvement in creative thinking, problem-solving, and decision-making
+to understand how AI affects cognitive effort and human participation.
+\medskip{}
+\item \textbf{Breakthrough Innovation Frequency Metrics}: Monitor the occurrence
+of major theoretical advancements and disruptive technologies, evaluating
+whether AI dependence impacts the dynamism of innovation. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Looking Forward}
+\begin{itemize}
+\item \textbf{Expanding Understanding of Human Cognition}: Invest in interdisciplinary
+research integrating cognitive science, neuroscience, and AI to better
+understand human intelligence. Insights from this research can guide
+the development of AI systems capable of simulating a broader range
+of human cognitive traits, enhancing their capacity for innovation.\medskip{}
+\item \textbf{Optimizing Initial Conditions and Reducing Randomness}: Develop
+advanced optimization techniques and robust prompts to minimize the
+influence of initial conditions and randomness on AI outputs, improving
+reliability and effectiveness.\medskip{}
+\item \textbf{Promoting Human-AI Collaborative Innovation}: Foster human-AI
+collaboration by building platforms that integrate AI’s computational
+strengths with human creativity and insight. This approach ensures
+mutual reinforcement and prevents over-reliance on AI alone.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Looking Forward}
+\begin{itemize}
+\item \textbf{Revamping Education and Skill Development}: Adapt educational
+systems to emphasize critical thinking, creativity, emotional intelligence,
+and problem-solving skills. These uniquely human abilities are essential
+for maintaining a competitive edge in an AI-driven world.\medskip{}
+\item \textbf{Continuous Monitoring and Policy Adaptation}: Use the identified
+metrics to evaluate the societal and economic impacts of AI regularly.
+Policymakers should design adaptive strategies to prevent stagnation,
+promote equitable progress, and encourage sustainable human-AI collaboration.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}Conclusion}}
+
+\begin{frame}
+
+\frametitle{Conclusion}
+\begin{itemize}
+\item The integration of artificial intelligence (AI) into social science
+research represents a profound shift, offering both opportunities
+and challenges.\medskip{}
+\item As AI transforms research paradigms, it also introduces ethical challenges.
+Issues of bias, privacy, and the potential for algorithmic discrimination
+require careful attention. \medskip{}
+\item The synergy between human creativity and AI’s computational power
+offers immense potential for scientific discovery. 
+\end{itemize}
+
+\end{frame}
+
+\end{document}

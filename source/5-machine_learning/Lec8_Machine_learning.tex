@@ -1,0 +1,2409 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+\usepackage{hyperref}
+
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Define Python syntax highlighting
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\lstset{
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{gray},
+  deletekeywords={...},
+  escapeinside={\%*}{*)},
+  firstnumber=1,
+  frame=lines,
+  keywordstyle=\color{blue},
+  morekeywords={align, align*, equation, equation*, itemize, enumerate},
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\tiny\color{gray},
+  rulecolor=\color{black},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  stepnumber=1,
+  stringstyle=\color{red},
+  tabsize=2,
+  title=\lstname
+}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+%% A simple dot to overcome graphicx limitations
+\newcommand{\lyxdot}{.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+
+\makeatother
+
+\begin{document}
+\title{Workshop on AI, Machine Learning for Economists\\
+8: Machine Learning Basics}
+\author{Zhigang Feng}
+\date{\today}
+
+\makebeamertitle
+%
+%
+%
+
+\section{Why AI/ML for Economists}
+
+\begin{frame}
+\frametitle{Harnessing the Power of Unstructured Data}
+\begin{itemize}
+\item Economics has traditionally relied on structured, tabular data. However, a wealth of economic information is locked away in unstructured formats like text, images, and satellite imagery.
+\item ML algorithms, particularly from the field of deep learning, provide the tools to systematically process and quantify this unstructured data, turning it into valuable economic indicators.
+\item \textbf{Applications for Economists:}
+\begin{itemize}
+\item Measuring economic sentiment and uncertainty from financial news articles and social media.
+\item Analyzing satellite images to track economic activity, such as nighttime light intensity as a proxy for GDP or the number of ships in ports for trade flows.
+\item Using image recognition on product pictures to understand non-standardized product features and competition.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Extracting Insights from Textual Data}
+\begin{itemize}
+\item A significant portion of unstructured data is in the form of text. Natural Language Processing (NLP), a subfield of ML, offers powerful techniques to analyze and extract meaning from large volumes of text.
+\item These methods allow economists to move beyond simple word counts and capture nuanced information from documents like central bank statements, corporate filings, and political speeches.
+\item \textbf{Applications for Economists:}
+\begin{itemize}
+\item Gauging the dovish or hawkish stance of central bankers from their public communications.
+\item Identifying key risk factors for businesses from the text of their annual reports.
+\item Quantifying the evolution of economic policy uncertainty by analyzing news articles.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Enhancing Causal Inference and Program Evaluation}
+\begin{itemize}
+\item A central goal of economics is to identify the causal effects of policies and interventions. ML offers new methods to improve the credibility and precision of causal estimates.
+\item Techniques like "Double Machine Learning" allow for the flexible inclusion of many control variables (high-dimensional controls) to reduce the risk of omitted variable bias, a common challenge in econometric studies.
+\item ML is particularly powerful for identifying heterogeneous treatment effects, revealing how the impact of a policy or program varies across different subgroups of the population.
+\item \textbf{Applications for Economists:}
+\begin{itemize}
+\item More accurately estimating the causal effect of a job training program by controlling for a vast number of individual characteristics.
+\item Discovering for which types of students a new educational intervention is most effective.
+\item Improving the selection of instrumental variables in complex economic settings.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Improving Economic Forecasting and Nowcasting}
+\begin{itemize}
+\item While economists have long been in the business of forecasting, ML models can often improve predictive accuracy by capturing complex, non-linear relationships in the data that traditional time-series models might miss.
+\item ML excels at incorporating a massive number of predictors (the "kitchen sink" approach) without suffering from the same degree of overfitting as classical models, thanks to techniques like regularization (e.g., LASSO).
+\item "Nowcasting" involves predicting the state of the economy in the present or very near future. ML is adept at processing a high-frequency mix of data (e.g., credit card transactions, web searches, satellite imagery) to provide real-time economic indicators.
+\item \textbf{Applications for Economists:}
+\begin{itemize}
+\item Developing more accurate forecasts of inflation or GDP growth by drawing on hundreds or even thousands of data series.
+\item Creating real-time measures of unemployment or consumer spending by analyzing large, alternative datasets.
+\item Building early warning systems for financial crises or economic recessions.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Solving Large-Scale Macro and Finance Models}
+\begin{itemize}
+\item Many cutting-edge macroeconomic and finance models, especially those featuring heterogeneous agents, are characterized by high dimensionality and complex, non-linear dynamics that make them difficult to solve with traditional methods.
+\item ML techniques, particularly deep learning and reinforcement learning, provide powerful new numerical methods to approximate the solutions to these complex models.
+\item \textbf{Applications for Economists:}
+\begin{itemize}
+\item \textbf{Optimal Policies in Heterogeneous Agent Models:} Determining the optimal design of fiscal or monetary policy when considering the diverse circumstances of individual households and firms.
+\item \textbf{Household Portfolio Choice over the Life Cycle:} Solving for the optimal savings and investment decisions of households facing realistic income uncertainty and a wide array of assets.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+
+\frametitle{Machine Learning}
+
+\begin{center}
+\includegraphics[width=8cm]{ai} 
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+
+\begin{center}
+\includegraphics[width=12cm]{ml_overview} 
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning \& Deep Learning}
+
+\begin{center}
+\includegraphics[width=12cm]{MLvsDL} 
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning (ML)}
+\begin{itemize}
+\item ML is a subset of artificial intelligence that focuses on teaching
+computers to learn from data and improve their performance on a specific
+task without being explicitly programmed. 
+\item It includes various techniques such as linear regression, logistic
+regression, decision trees, random forests, support vector machines,
+and more. 
+\item ML algorithms learn from structured data and often require manual
+feature engineering to extract relevant features from raw data. 
+\item They can handle smaller datasets and require less computational power
+compared to Deep Learning (DL). 
+\item ML models are generally more interpretable and easier to understand
+than DL models.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Learning (DL)}
+\begin{itemize}
+\item DL is a subset of machine learning that uses artificial neural networks
+with multiple layers to learn from data. 
+\item It can automatically learn and extract features from unstructured
+data like images, audio, and text. 
+\item DL models consist of hierarchical layers that learn increasingly abstract
+representations of the input data. 
+\item They require large amounts of data and significant computational power,
+often utilizing GPUs for training. 
+\item DL excels in tasks such as image recognition, speech recognition,
+and natural language processing. 
+\item DL models are often more complex and harder to interpret compared
+to traditional ML models.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key differences between ML and DL}
+\begin{itemize}
+\item DL can handle unstructured data and automatically learn features,
+while ML often requires structured data and manual feature engineering. 
+\item DL requires larger datasets and more computational power than ML. 
+\item DL models are typically more complex and less interpretable than ML
+models. 
+\item ML is suitable for problems that require transparency and interpretability,
+while DL is better suited for complex tasks like image and speech
+recognition.
+\item ML and DL are both subfields of AI, with deep learning being a more
+advanced and complex subset of machine learning. They differ in terms
+of the types of data they can handle, the amount of data and computational
+power required, and the interpretability of the resulting models.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning and Macroeconomics}
+\begin{itemize}
+\item Curse of Dimensionality (CoD) \# 1: dimension of state space
+\begin{itemize}
+\item $k\rightarrow\left\{ k,a,h,...\right\} $ 
+\item $\Gamma$ is an infinite dimensional object
+\end{itemize}
+\item Curse of Dimensionality (CoD) \# 2: unfolding of uncertainty
+\begin{itemize}
+\item $\mathbb{E}$ over future contingencies.
+\item the space for $\Gamma$ is unknown
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning and Macroeconomics}
+\begin{itemize}
+\item Curse of Dimensionality (CoD) \# 1: dimension of state space
+\begin{itemize}
+\item Traditional methods
+\begin{itemize}
+\item sparse grids, local approximation, etc.
+\item construct grids to generate informations and to solve parameters 
+\end{itemize}
+\item Machine learning
+\begin{itemize}
+\item neural network, grid free
+\item recover the equilibrium functions via Monte Carlo sampling
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning and Macroeconomics}
+\begin{itemize}
+\item Curse of Dimensionality (CoD) \# 2: unfolding of uncertainty
+\begin{itemize}
+\item Traditional methods
+\begin{itemize}
+\item discretization and reduction of shock process, 
+\item impose Markovian
+\end{itemize}
+\item Machine learning
+\begin{itemize}
+\item focus on the ergodic state
+\item direct simulation Monte Carlo
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+\section{How ML Works?}
+
+
+\begin{frame}
+
+\frametitle{Example: Pattern Recognition}
+
+\begin{center}
+\includegraphics[width=12cm,height=7cm]{3.png}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Hand-Written Digit Recognition as a Mathematical Problem}
+
+\begin{itemize}
+  \item \textbf{Dataset}  
+        \(\bigl\{(\mathbf{x}_i, y_i)\bigr\}_{i=1}^N\) with images \(\mathbf{x}_i \in [0,1]^{784}\)  
+        and labels \(y_i \in \{0,\dots,9\}\)
+
+  \item \textbf{Signal Extraction}  
+        \begin{itemize}
+            \item Raw \(28 \times 28\) grayscale image \(\mathbf{x}\)  
+            \item Optional preprocessing: centering, scaling, deskewing
+        \end{itemize}
+
+  \item \textbf{Input--Output Mapping}  
+        \[
+          f_{\theta} \colon \mathbf{x} \longmapsto \hat{\mathbf{p}} \in \Delta^{9},
+          \qquad
+          \hat{y} = \arg\max_{k} \hat{p}_k
+        \]
+        where \(\Delta^{9}\) is the 10-D probability simplex
+
+  \item \textbf{Learning Objective (Empirical Risk + Reg.)}  
+        \[
+          \min_{\theta} \;
+          \frac{1}{N}\sum_{i=1}^{N}
+          \underbrace{\mathcal{L}\bigl(f_{\theta}(\mathbf{x}_i), y_i\bigr)}_{\text{cross-entropy}}
+          + \lambda \lVert\theta\rVert_{p}
+        \]
+
+  \item \textbf{Search Strategy}  
+        \begin{itemize}
+          \item Stochastic gradient descent \& variants (Adam, RMSProp)  
+          \item Early stopping, learning-rate schedules, weight decay
+        \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+%
+\begin{frame}
+
+\frametitle{Anatomical Constraints in Handwritten Digits}
+\begin{itemize}
+\item The anatomy of the human hand and the biomechanics of handwriting
+influence the way digits are written 
+\item Muscles, tendons, and joints in the hand and arm dictate the possible
+movements and strokes 
+\item These anatomical constraints lead to certain patterns and variations
+in the strokes used to create each digit 
+\begin{itemize}
+\item For example, the natural curvature of the fingers and wrist can result
+in curved strokes, while the limited range of motion can affect the
+size and orientation of the digits 
+\end{itemize}
+\item Machine learning algorithms can learn these anatomically-driven patterns
+to better recognize and classify handwritten digits
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Geometric Properties of Handwritten Digits}
+\begin{itemize}
+\item Each handwritten digit has specific geometric properties that define
+its appearance 
+\begin{itemize}
+\item These properties include the presence of loops, lines, and curves,
+which create a set of constraints that limit the possible variations
+of each digit 
+\item For instance, the digit '0' is typically characterized by a closed
+loop, while the digit '1' is often represented by a single vertical
+stroke 
+\item The digit '8' combines two loops, one above the other, whereas the
+digit '7' is composed of a horizontal stroke followed by a diagonal
+line 
+\end{itemize}
+\item By learning these geometric properties, machine learning algorithms
+can effectively distinguish between different digits and handle variations
+within each class
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Spatial Relationships in Handwritten Digits}
+\begin{itemize}
+\item The spatial relationships between the components of a digit contribute
+to its recognizable structure 
+\begin{itemize}
+\item These relationships include the relative positions, sizes, and orientations
+of lines, curves, and loops within a digit 
+\item For example, in the digit '5', the vertical stroke is typically positioned
+to the left of the curved portion 
+\item In the digit '9', the loop on the top is usually smaller than the
+curved line on the bottom 
+\end{itemize}
+\item Consistency in these spatial relationships helps maintain the identity
+of the digit, even with individual variations 
+\item Machine learning algorithms can capture these spatial relationships
+to improve their robustness and accuracy in recognizing handwritten
+digits
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Leveraging Constraints for Improved Pattern Recognition}
+\begin{itemize}
+\item Understanding the anatomical constraints, geometric properties, and
+spatial relationships in handwritten digits is crucial for developing
+effective machine learning models 
+\begin{itemize}
+\item By incorporating this knowledge into the design and training of the
+algorithms, we can improve their performance and generalization abilities 
+\item Techniques such as data augmentation (e.g., applying transformations
+to the images) can help the models learn these constraints and variations 
+\item Regularization methods, like dropout or weight decay, can prevent
+the models from overfitting to noise or irrelevant features 
+\end{itemize}
+\item Exploiting the inherent structure and constraints of the data leads
+to more efficient and accurate pattern recognition of handwritten
+digits
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reframing Handwritten Digit Recognition as Input-Output Function}
+\begin{itemize}
+\item Input-Output Framework: 
+\begin{itemize}
+\item Handwritten digit recognition as an input-output function in the pixel
+space. 
+\item Input: Grayscale image of a handwritten digit, represented as a pixel
+intensity matrix. 
+\item Output: Class label (0-9) indicating the recognized digit. 
+\end{itemize}
+\item Dimensionality Reduction: 
+\begin{itemize}
+\item Leveraging anatomical constraints, geometric properties, and spatial
+relationships. 
+\item Applying techniques like feature extraction and dimensionality reduction
+to capture the most relevant information.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+%---------------- Manifold Slide --------------------------------------------
+\begin{frame}
+\frametitle{From 784 Dimensions to a Low–Dimensional Manifold}
+
+
+\begin{itemize}
+  \item \textbf{Manifold Hypothesis}  
+        Natural digit images occupy a smooth, \emph{d}-dimensional manifold  
+        \(\mathcal{M}\subset\mathbb{R}^{784}\) with \(d\ll784\).
+
+  \item \textbf{Two–Stage Model}  
+        \[
+          \mathbf{x}
+          \xrightarrow{\;\pi\,:\;\mathbb{R}^{784}\!\!\to\mathbb{R}^{d}\;}\;
+          \mathbf{z}
+          \xrightarrow{\;g_{\phi}\,:\;\mathbb{R}^{d}\!\!\to\Delta^{9}\;}\;
+          \hat{\mathbf{p}}
+          ,\qquad
+          \hat y=\arg\max_k\hat p_k
+        \]
+        \begin{itemize}
+          \item \(\pi\): \textit{projection / encoder} that flattens the manifold  
+                to a latent code \(\mathbf z\in\mathbb{R}^{d}\).
+          \item \(g_{\phi}\): \textit{classifier head} (1–2 fully-connected layers  
+                + soft-max) producing class probabilities \(\hat{\mathbf p}\).
+        \end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+%---------------- Manifold Slide --------------------------------------------
+\begin{frame}
+\frametitle{From 784 Dimensions to a Low–Dimensional Manifold}
+
+\begin{itemize}
+
+  \item \textbf{Typical Choices for \(\pi\)}
+        \begin{itemize}
+          \item \textbf{Linear:} Principal Component Analysis (PCA),  
+                Singular Value Decomposition (SVD), random projections.
+          \item \textbf{Non-linear:} Auto-encoder encoder,  
+                t-Distributed Stochastic Nbr. Emb. (t-SNE),  
+                Uniform Manifold Approx. \& Projection (UMAP),  
+                first layers of a CNN.
+        \end{itemize}
+
+  \item \textbf{Why Bother?}
+        \begin{itemize}
+          \item Decision boundaries become simpler in \(\mathbb{R}^{d}\).
+          \item Improves generalisation and optimisation speed.
+          \item Makes the geometry of digit classes (loops, strokes, etc.) explicit.
+        \end{itemize}
+\end{itemize}
+
+
+\end{frame}
+%---------------------------------------------------------------------------%
+
+
+
+
+\begin{frame}
+
+\frametitle{Defining a Deep Neural Network for Digit Recognition}
+\begin{itemize}
+\item Network Architecture: 
+\begin{itemize}
+\item Input Layer: Neurons corresponding to pixel intensities of the digit
+image. 
+\item Hidden Layers: Multiple layers applying nonlinear transformations
+to learn complex patterns. 
+\item Output Layer: 10 neurons, each representing one digit class (0-9).
+\end{itemize}
+\item Activation Functions: 
+\begin{itemize}
+\item Nonlinear activation functions (e.g., ReLU, sigmoid) between layers. 
+\item Customizable number of hidden layers and neurons per layer based on
+task complexity and computational resources.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%
+
+\section{CNN in Nutshell}
+
+
+\begin{frame}
+
+\frametitle{AlexNet}
+\begin{center}
+\includegraphics[width=15cm]{alexnet}
+\par\end{center}
+
+\end{frame}
+%
+
+
+
+%---------------- AlexNet – Step 1 ------------------------------------------
+\begin{frame}
+\frametitle{Step 1: Input $\to$ 1\textsuperscript{st} Convolution (11$\times$11, stride 4)}
+
+\begin{itemize}
+  \item \textbf{Raw input tensor}  
+        \[
+          227 \times 227 \times 3
+        \]
+        \begin{itemize}
+          \item $227 \times 227$: spatial pixels
+          \item $3$: RGB colour channels
+        \end{itemize}
+
+  \item \textbf{Conv-1 hyper-parameters}  
+        \[
+          \text{kernel } F=11,\quad
+          \text{stride } S=4,\quad
+          \text{padding } P=0,\quad
+          \text{filters } K=96
+        \]
+
+  \item \textbf{Output size calculation}  
+        \[
+          W_{\text{out}}
+          = \left\lfloor \frac{W_{\text{in}} - F + 2P}{S} \right\rfloor + 1
+          = \left\lfloor \frac{227 - 11}{4} \right\rfloor + 1
+          = 55
+        \]
+        \[
+          \implies \quad
+          55 \times 55 \times 96
+        \]
+
+  \item \textbf{Intuition}  
+        Large \(11\times11\) receptive fields sampled every 4 pixels aggressively
+        down-sample the image while each of the 96 filters learns a distinct
+        low-level pattern (edge, colour blob, \dots).
+\end{itemize}
+\end{frame}
+%---------------------------------------------------------------------------%
+
+%---------------- AlexNet – Step 2 ------------------------------------------
+\begin{frame}
+\frametitle{Step 2: After Pooling $\to$ ``Same'' Convolution (5$\times$5, stride 1)}
+
+\begin{itemize}
+  \item \textbf{Input tensor (after $2\times2$ max-pool)}  
+        \[
+          27 \times 27 \times 96
+        \]
+
+  \item \textbf{Conv-2 hyper-parameters}  
+        \[
+          F=5,\quad S=1\;(\text{default}),\quad
+          \text{padding } P=2\;(\textit{same}),\quad
+          K=256
+        \]
+
+  \item \textbf{Why ``same'' padding?}  
+        Choosing \(P = \tfrac{F-1}{2} = 2\) keeps borders intact:
+        \[
+          W_{\text{out}}
+          = \left\lfloor \frac{27 - 5 + 2 \times 2}{1} \right\rfloor + 1
+          = 27,
+        \]
+        preserving spatial size while deepening the feature stack.
+
+  \item \textbf{Resulting tensor}  
+        \[
+          27 \times 27 \times 256
+        \]
+
+  \item \textbf{Interpretation}  
+        \emph{256} different $5\times5$ filters scan every pixel  
+        ($S=1$) to capture mid-level motifs—corners, textures, small shapes.
+\end{itemize}
+
+\vspace{2mm}
+\scriptsize
+``Same'' $\Rightarrow$ output width $\approx$ input width when $S=1$;  
+formula: $W_{\text{out}} = \lceil W_{\text{in}} / S \rceil$.
+\end{frame}
+%---------------------------------------------------------------------------%
+
+
+\begin{frame}
+\frametitle{Image Classification:Network Architecture}
+
+
+    \begin{itemize}
+        \item \textit{Input Layer:} 
+        \begin{itemize}
+            \item Receives raw image pixels (e.g., \(224 \times 224\) for AlexNet).
+            \item Think of each pixel as an “observable data point.”
+        \end{itemize}
+
+        \item \textit{Convolutional Layers:}
+        \begin{itemize}
+            \item \textit{Strides \((s)\):} Controls how far the filter moves each step.
+            \item \textit{Padding \((p)\):} Adds zeros around the image to preserve spatial size.
+            \item Captures local patterns (like local economic multipliers).
+        \end{itemize}
+
+        \item \textit{Max Pooling Layer:}
+        \begin{itemize}
+            \item Reduces spatial dimension by taking the maximum over a small region.
+            \item Analogous to summarizing localized data points into a single “max” indicator.
+        \end{itemize}
+
+        \item \textit{Fully Connected Layers:}
+        \begin{itemize}
+            \item Flatten the output of convolutions and poolings into a single vector.
+            \item Combine learned features for final classification.
+        \end{itemize}
+
+        \item \textit{Output Layer:} 
+        \begin{itemize}
+            \item Predicts probabilities for each class (e.g., 1000 categories in ImageNet).
+            \item Each output neuron \(\rightarrow\) one class, like categories in an economic dataset.
+        \end{itemize}
+    \end{itemize}
+  
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Image Classification}
+\begin{itemize}
+    \item \textbf{Activation Functions:}
+    \begin{itemize}
+        \item \textit{Nonlinear Mapping:} 
+        \[
+           \text{ReLU}(x) = \max(0, x),
+        \]
+        \item \textit{Economist Perspective:} 
+        Think of ReLU as a “shock function” that only activates if \(x > 0\). 
+        Similar to thresholds or kinked demand curves where effects “turn on” past a boundary.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%-------------------------------------------------
+% Slide 2: Mathematical Core & Classification + Training
+%-------------------------------------------------
+\begin{frame}
+\frametitle{Image Classification – Feature Extraction}
+
+\begin{itemize}
+%------------ Convolution ---------------------------------------------------
+  \item \textbf{Convolution (learned filter):}
+        \[
+          Y(i,j) = \sum_{m}\sum_{n} X(i-m,\;j-n)\;W(m,n)
+        \]
+        \begin{itemize}
+          \item \textit{Intuition:} Slide a small "stamp" \(W\) over the picture;     
+                at every location multiply-and-add to test \emph{how much that pattern is present}.
+          \item \textbf{Stride} \(S\): How many pixels the filter jumps per step (e.g., every 1st, 2nd, 4th pixel).
+          \item \textbf{Padding} \(P\): Add a border of zeros so edge pixels get equal attention.
+        \end{itemize}
+
+%------------ Pooling -------------------------------------------------------
+  \item \textbf{Pooling (spatial summary):}
+        \[
+          \text{MaxPool}(i,j) = \max_{(m,n) \in R(i,j)} X(m,n)
+        \]
+        \begin{itemize}
+          \item \textit{Intuition:} Within each local region \(R\), keep only the strongest signal –   
+                similar to reporting "highest value in each neighborhood".
+          \item Reduces spatial dimensions and provides \emph{translation invariance} 
+                (small shifts \(\approx\) same maximum response).
+        \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Image Classification – Decision Stage}
+
+\begin{itemize}
+%------------ Softmax -------------------------------------------------------
+  \item \textbf{Softmax layer:}
+        \[
+          P(\text{class} = i) = \frac{\exp(z_i)}{\sum_{j=0}^{K-1} \exp(z_j)}
+        \]
+        \begin{itemize}
+          \item \textit{Intuition:} Convert raw scores \(z_i\) (logits) into    
+                probability distribution that sums to 1.
+          \item Amplifies differences between scores: highest score dominates.
+        \end{itemize}
+
+%------------ Cross-Entropy -------------------------------------------------
+  \item \textbf{Cross-Entropy loss:}
+        \[
+          \mathcal{L} = -\sum_{k=0}^{9} y_k \log(\hat{y}_k)
+        \]
+        \begin{itemize}
+          \item \(y_k\) = one-hot ground truth (1 for correct class, 0 otherwise)
+          \item \(\hat{y}_k\) = predicted probability for class \(k\)
+          \item \textit{Intuition:} Measures prediction quality:  
+                \begin{itemize}
+                  \item \textcolor{green}{\(\nearrow\)} when confident and correct 
+                  \item \textcolor{red}{\(\nearrow\) sharply} when confident but wrong
+                \end{itemize}
+        \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}
+
+\frametitle{Training the Neural Network with Backpropagation}
+
+
+\begin{itemize}
+\item Training Process: 
+\begin{itemize}
+	\item Using a labeled dataset of handwritten digits.
+	\item Repeatedly feed forward batches of data, compute losses, backpropagate errors, and update weights.
+	\item Adjusting weights and biases to minimize prediction error. 
+	\item Over time, the network “converges” to capture underlying patterns.
+\end{itemize}
+\item Backpropagation: 
+\begin{itemize}
+\item Calculating gradients of the loss function w.r.t weights and biases via the chain rule (backpropagation). 
+\item Updating parameters using optimization techniques (e.g., SGD, Adam). 
+\end{itemize}
+\item Learning Rate and Regularization: 
+\begin{itemize}
+\item Adjusting learning rate for speed and stability of convergence. 
+\item Applying regularization techniques (e.g., L1/L2 regularization, dropout)
+to prevent overfitting.
+\end{itemize}
+\item PyTorch's torch.nn Module 
+\begin{itemize}
+\item Provides building blocks for creating neural networks 
+\item Predefined layers, activation functions, and loss functions
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+\section{Neural Networks}
+
+\begin{frame}
+
+\frametitle{Neural Networks}
+\begin{itemize}
+\item Artificial Neural Networks Basics 
+\begin{itemize}
+\item Inspired by biological neural networks 
+\item Composed of interconnected neurons organized in layers 
+\item Learn by adjusting weights based on training data 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Neural Networks}
+\begin{itemize}
+\item Neuron: The basic unit of a neural network, inspired by neurons in
+the human brain. It receives inputs, applies a function (the activation
+function) to them, and produces an output. 
+\item Activation Function: The function applied by a neuron to its inputs
+to produce an output. 
+\begin{itemize}
+\item Common examples include the sigmoid, tanh, and ReLU functions. 
+\end{itemize}
+\item Loss Function: A measure of how well the model's predictions match
+the true values. The goal of training a machine learning model is
+to minimize the loss function. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Networks: single hidden-layer}
+\begin{itemize}
+\item Let's represent the input as $x\in\mathbb{R}^{M}$ and the output
+as $y\in\mathbb{R}^{N}$. \medskip{}
+\item The $i$-th output of $y$, can be computed as a function of the input
+$x$ as follows:
+
+\begin{align}
+h_{j}^{(1)} & =f_{j}^{(1)}(x)=\sigma\left(b_{j}^{(1)}+\sum_{m=1}^{M}w_{j,m}^{(1)}x_{m}\right),\;j=1,\dots,U_{1}.\label{eq:hidden_unit_1}\\
+y_{i} & =\sum_{j=1}^{U_{1}}\tilde{w}_{i,j}h_{j}^{(1)}+\tilde{b}_{i},\;i=1,\dots,N.\label{eq:dnn_1}
+\end{align}
+where $\sigma$ is a nonlinear activation function.\medskip{}
+
+\item Common activation functions include: $\sigma(x)=\tanh(x)$, $\sigma(x)=\max(0,x)$,
+and $\sigma(x)=\frac{1}{1+e^{-x}}$.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Networks: two hidden-layer}
+\begin{itemize}
+\item We take the linear combination of $h^{(1)}$ and pass the result through
+a nonlinear activation function.
+\begin{align}
+h_{j}^{(2)} & =f_{j}^{(2)}(x)=\sigma\left(b_{j}^{(2)}+\sum_{k=1}^{U_{1}}w_{j,k}^{(2)}f_{k}^{(1)}(x)\right),\;j=1,\dots,U_{2}.\label{eq:hidden_unit_2}\\
+y_{i} & =\sum_{j=1}^{U_{2}}\tilde{w}_{i,j}h_{j}^{(2)}+\tilde{b}_{i},\;i=1,\dots,N.\label{eq:dnn_2}
+\end{align}
+
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Networks:}
+\begin{center}
+\includegraphics[scale=0.6]{neuron.png}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Hidden layers}
+
+\begin{center}
+\includegraphics[width=12cm]{dnn} 
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Activation functions}
+
+\begin{center}
+\includegraphics[width=12cm]{activation} 
+\par\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Function Approximation with ReLU}
+  \begin{itemize}
+    \item \textbf{Goal:} Approximate arbitrary nonlinear functions using simple building blocks.
+    \item \textbf{Key Idea:} To use a linear combination of shifted ReLU functions approximate a continuous function.
+    \item \textbf{ReLU Function:} 
+      \[
+      \text{ReLU}(x) = \max(0, x)
+      \]
+      \begin{itemize}
+        \item Zero for negative inputs.
+        \item Linear (identity) for positive inputs.
+      \end{itemize}
+    \item \textbf{Interpretation:}
+      \begin{itemize}
+        \item \emph{Shifts:} Define the activation (kink) points capturing changes in marginal slope.
+        \item \emph{Coefficients:} Scale the contribution of each ReLU to approximate the local slope.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}[fragile]{Example: Approximating $\sin(x)$ with ReLU Functions}
+\begin{itemize}
+  \item \textbf{Target Function:} $\sin(x)$ on $[-\pi, \pi]$
+  \item \textbf{Design:} Use a linear combination of shifted ReLU functions:
+    \[
+    \hat{y}(x) = a_0 + \sum_{i=1}^{N} a_i\,\text{ReLU}(x-b_i)
+    \]
+  \item \textbf{Implementation:} 
+  \begin{itemize}
+    \item Generate data points for $x$ and $\sin(x)$.
+    \item Choose shifts $b_i$ evenly over the domain.
+    \item Form a design matrix with columns $\text{ReLU}(x-b_i)$ and a bias term.
+    \item Solve a least-squares problem to obtain the coefficients $a_i$.
+  \end{itemize}
+  \item \textbf{Result:} The approximation closely follows $\sin(x)$, demonstrating the power of even simple ReLU functions.
+\end{itemize}
+
+\end{frame}
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Activation functions}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{relu1}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Activation functions}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{relu2}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Activation functions}
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{relu3}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Networks:}
+\begin{itemize}
+\item DNN is a combination of linear transformation followed by a non-linear
+activation function.
+\item Linear Transformation:
+\begin{itemize}
+\item each neuron performs a linear transformation on the input data using
+its weights and biases.
+\item akin to projecting the input data onto a new axis (but not necessarily
+orthogonal as standard approximation);
+\item the set of linear transformations (weighted sums) across all neurons
+in a layer collectively creates a transformed space, or a new representation
+of the data.
+\begin{itemize}
+\item Flexibility in Feature Representation;
+\item compressing information, distilling the input into a more manageable
+set of features;
+\item capture interactions between inputs in a much more flexible manner. 
+\end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Deep Neural Networks:}
+\begin{itemize}
+\item Non-Linear Activation Function:
+\begin{itemize}
+\item non-linear activation functions allow neural networks to capture non-linearity;
+\item each neuron can now represent more complex patterns than a simple
+projection;
+\item can be thought of as creating a more complex, curved space in which
+the relationships between data points can be more intricately represented;
+\item the non-linearity is essential for the universal approximation property
+of neural networks. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Some theories}
+
+Let us consider the two-layer neural network hypothesis space: 
+\[
+\mathcal{H}_{m}=\left\{ f_{m}(\mathbf{x})=\sum_{j=1}^{m}a_{j}\sigma\left(w_{j}^{T}\mathbf{x}\right)\right\} 
+\]
+where $m$ is the number of free parameters, $\sigma$ is activation
+function. $\gamma$ will encapsulate all free parameters that characterize
+$\varGamma_{\gamma}$. 
+
+\begin{theorem}{[}Universal approximation theorem, Cybenko (1989),
+Theorem 5{]} If $\sigma$ is sigmoidal, in the sense that $\lim_{z\rightarrow-\infty}\sigma(z)=0$,
+$\lim_{z\rightarrow+\infty}\sigma(z)=1$, then any function in $C([0,1]^{d})$
+can be approximated uniformly by two layer neural network functions.\footnote{George Cybenko. Approximation by superpositions of a sigmoidal function.
+Mathematics of control, signals and systems, 2(4):303--314, 1989.}
+
+\end{theorem}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Some theories}
+
+\begin{theorem}{[}Breaking the curse of dimensionality, Barron (1993){]}
+A one-layer neural network achieves integrated square errors of order
+$O(1/M)$, where $M$ is the number of nodes. In comparison, for series
+approximations, the integrated square error is of order $O(1/(M^{2/N}))$
+where $N$ is the dimensions of the function to be approximated.\footnote{A. R. Barron. Universal approximation bounds for superpositions of
+a sigmoidal function. IEEE Transactions on Information Theory, 39(3):930--945,
+1993.}
+
+\end{theorem}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Feed-Forward}
+\begin{itemize}
+\item Feedforward and Backpropagation Algorithms 
+\begin{itemize}
+\item Feedforward: compute output given input through network layers 
+\item Backpropagation: compute gradients to update the weights and biases
+of a neural network by propagating the loss backwards through the
+network. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Feed-Forward}
+
+\begin{center}
+\includegraphics[width=12cm]{nn_working1}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Back-Propagation}
+
+\begin{center}
+\includegraphics[width=12cm]{nn_working3}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent}
+\begin{itemize}
+\item Stochastic batch gradient descent (BGD) method is a popular approach
+to reduce the cost of computing $\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}$
+\[
+\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}\approx\frac{1}{n}\sum_{i=1}^{n}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)}{d\gamma}
+\]
+
+\begin{itemize}
+\item $n=1$: stochastic gradient (SGD) method which approximates the expectation
+function with the value of such a function in one randomly chosen
+data point;
+\item $n=N$: the conventional gradient descent (GD) method in which all
+data points are used for constructing the gradient.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent}
+\begin{itemize}
+\item Root Mean Square Propagation, RMSProp: the learning rates of all parameters
+are adjusted individually by making a step that is inversely proportional
+to the square root of the exponentially moving average of the previous
+squared values $g_{k}\odot g_{k}$ of the gradient $g_{k}$.
+\begin{align*}
+g_{k} & \leftarrow\frac{1}{n}\sum_{i=1}^{n}\nabla\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)\\
+r_{k+1} & \leftarrow\rho r_{k}+(1-\rho)g_{k}\odot g_{k}\\
+\triangle\theta_{k+1} & =-\frac{\lambda}{\sqrt{\delta+r_{k+1}}}\odot g_{k}\\
+\theta_{k+1} & \leftarrow\theta_{k}+\triangle\theta_{k+1}
+\end{align*}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent}
+\begin{itemize}
+\item In a momentum algorithm, there are two additional parameters, a velocity
+vector $v$ and a hyperparameter $\alpha\in[0,1)$; the latter determines
+how quickly the effect of the previous gradients $g_{k}$ decreases.
+\item Adaptive Moments (ADAM) calculates an exponential moving average of
+the gradient and the squared gradient, and use two parameters $\rho_{1}$
+and $\rho_{2}$ to control the decay rates of these moving averages.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent: algorithm}
+\begin{itemize}
+\item Make an initial guess on the parameters vector
+\item For $n=1,2,...$, do the following: 
+\begin{itemize}
+\item draw a random realization for $b_{n}$
+\item compute a stochastic vector of gradients $g(b_{n};\gamma_{n})$
+\item choose a learning rate $\lambda_{n}>0$
+\item compute the new parameters vector as $\theta_{n+1}\leftarrow\theta_{n}-\lambda_{n}g(b_{n};\gamma_{n})$
+\end{itemize}
+\item End iterations when convergence is achieved.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent: convergence}
+\begin{itemize}
+\item Assumption 1: the objective function $F$ is continuously differentiable;
+the gradient of $F$ is Lipschitz continuous with a constant $L>0$.
+\item Assumption 2: the objective function $F$ and the algorithm satisfies
+the following three properties:
+\begin{itemize}
+\item The sequence $\theta_{n}$ is in an open set where the objective function
+is bounded from below by a scalar $F_{inf}$ for all $n$;
+\item There exists scalars $\mu_{G}$ and $\mu$ such that $\mu_{G}\geq\mu>0$
+and for all $n$, we have
+\begin{align*}
+\nabla F(\theta_{n})\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right] & \geq\mu||\nabla F(\theta_{n})||^{2}\\
+||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]|| & \leq\mu_{G}||\nabla F(\theta_{n})||
+\end{align*}
+\item There exists scalars $H\geq0$ and $H_{V}\geq0$ such that for all
+$n$, we have 
+\[
+\mathbb{E}_{b_{n}}\left[||g(b_{n};\theta_{n})||^{2}\right]-||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]||^{2}\leq H+H_{v}||\nabla F(\theta_{n})||^{2}.
+\]
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient descent: convergence}
+\begin{itemize}
+\item Theorem (Nonconvex objective and a diminishing learning rate): Suppose
+Assumptions 1 and 2 hold. Assume that a sequence $\left\{ \lambda_{n}\right\} $
+satisfies 
+\[
+\triangle_{n}\equiv\sum_{n=1}^{N}\lambda_{n}=\infty,\sum_{n=1}^{N}\lambda_{n}^{2}<\infty
+\]
+then the expected sum of squares of the gradients of $F(\theta_{n})$,
+weighted by $\lambda_{n}$, satisfies
+\[
+\mathbb{E}\left[\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\right]<\infty
+\]
+and the expected average squared gradients of $F(\theta_{n})$, weighted
+by $\lambda_{n}$, satisfies
+\[
+\mathbb{E}\left[\frac{1}{\triangle_{n}}\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\underrightarrow{N\rightarrow\infty}0\right].
+\]
+\item Bottou, L., Curtis, F., Nocedal, J., 2018. Optimization methods for
+large-scale machine learning. Manuscript.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Stopping Criteria for Training}
+\begin{itemize}
+\item When to Stop Training: 
+\begin{itemize}
+\item Fixed number of epochs. 
+\item Monitoring validation loss. 
+\item Early stopping when validation loss increases, indicating potential
+overfitting. 
+\end{itemize}
+\item Model Selection: 
+\begin{itemize}
+\item Choosing the model with the best performance on the validation set.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Training of NN}
+\begin{itemize}
+\item Automatic Differentiation: A set of techniques for computing derivatives
+efficiently, which are crucial for back-propagation. 
+\item Mini-Batch: A small subset of the training data. Instead of updating
+the model based on the entire dataset (batch gradient descent) or
+a single example (stochastic gradient descent), mini-batch gradient
+descent updates the model based on a mini-batch of examples. 
+\item Epoch: One complete pass through the entire training dataset during
+the training of a machine learning model. 
+\item Episodes: This term is often used in the context of reinforcement
+learning, where an agent interacts with an environment over a sequence
+of steps. An episode is one sequence of steps from the beginning to
+the end of the environment.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Local Optima vs. Global Optimum}
+\begin{itemize}
+\item Non-convex Loss Function:
+\begin{itemize}
+\item Neural network loss functions are typically non-convex with multiple
+local optima. 
+\end{itemize}
+\item Local vs. Global Optima: 
+\begin{itemize}
+\item Local Optima: Points where the loss is minimized locally but not globally. 
+\item Global Optimum: The absolute minimum point of the loss function. 
+\end{itemize}
+\item Mitigating Local Optima: 
+\begin{itemize}
+\item Random initialization of weights.
+\item Using momentum or adaptive learning rates. 
+\item Techniques like simulated annealing or genetic algorithms. 
+\end{itemize}
+\item Practical Considerations: 
+\begin{itemize}
+\item Finding a good local optimum that generalizes well is often sufficient
+for successful recognition.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Gradient Descent}
+
+\begin{center}
+\includegraphics[width=12cm]{nn_working6}
+\par\end{center}
+\begin{center}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Batch Gradient Descent}
+\begin{center}
+\includegraphics[width=12cm]{batch_1}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Stochastic Gradient Descent}
+\begin{center}
+\includegraphics[width=12cm]{batch_2}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Stochastic Gradient Descent}
+\begin{center}
+\includegraphics[width=12cm]{batch_3}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Mini-batches}
+
+\begin{center}
+\includegraphics[width=12cm,height=8cm]{minibatch} 
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Why mini-batch?}
+\begin{itemize}
+\item Computational efficiency: Using the entire dataset to compute the
+gradient at each iteration can be computationally expensive, especially
+for large datasets. By using mini-batches, we can update the model
+parameters more frequently, which can lead to faster convergence.
+Mini-batches allow for a balance between the speed of SGD and the
+stability of GD. 
+\item Memory limitations: When dealing with large datasets, it may not be
+possible to load the entire dataset into memory at once. Mini-batches
+allow us to process the data in smaller subsets that can fit into
+memory, making it possible to train models on large datasets that
+would otherwise be infeasible. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Why mini-batch?}
+\begin{itemize}
+\item Stochastic approximation: Mini-batches introduce a level of stochasticity
+in the gradient estimation, which can help the optimization process
+escape local minima and saddle points. This stochasticity is more
+pronounced than in GD but less than in SGD, providing a balance between
+exploration and exploitation in the parameter space. 
+\item Regularization effect: The noise introduced by mini-batches can have
+a regularizing effect on the model, helping to prevent overfitting.
+The stochasticity in the gradient estimation can act as a form of
+implicit regularization, similar to the effect of adding random noise
+to the input data or model parameters. 
+\item Parallelization: Mini-batch gradient descent is well-suited for parallelization
+across multiple CPUs or GPUs. Each mini-batch can be processed independently,
+allowing for efficient utilization of hardware resources and faster
+training times.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Sample code}
+
+n1, n2 = 100, 50 
+
+n\_input, n\_output = 1, 1 
+
+decision\_gk = nn.Sequential(nn.Linear(n\_input, n1), 
+
+\qquad{}\qquad{}\qquad{} nn.ReLU(), 
+
+\qquad{}\qquad{}\qquad{} nn.Linear(n1, n2), 
+
+\qquad{}\qquad{}\qquad{} nn.ReLU(), 
+
+\qquad{}\qquad{}\qquad{} nn.Linear(n2, n\_output), 
+
+\qquad{}\qquad{}\qquad{} nn.Sigmoid())
+
+\begin{center}
+\par\end{center}
+
+\end{frame}
+%
+
+\begin{frame}[fragile]
+\frametitle{Neural Network Model: Class-Based Implementation}
+
+\begin{itemize}
+    \item We define a **class-based neural network** using PyTorch's \texttt{nn.Module}.
+    \item The model consists of **three fully connected layers** with **ReLU activation** functions.
+    \item Using \texttt{nn.Sequential} simplifies the structure and makes the model modular.
+\end{itemize}
+
+\begin{lstlisting}[style=pythonstyle]
+import torch.nn as nn
+
+class KinkNet(nn.Module):
+    def __init__(self, input_dim, hidden_dim1, hidden_dim2, output_dim=1):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim1),
+            nn.ReLU(),
+            nn.Linear(hidden_dim1, hidden_dim2),
+            nn.ReLU(),
+            nn.Linear(hidden_dim2, output_dim)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+\end{lstlisting}
+
+\end{frame}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Case Study: Fitting Data}
+
+\begin{frame}{Problem Statement and Motivation}
+    \begin{itemize}
+        \item \textbf{Objective:} Approximate a given dataset using multiple methods:
+        \begin{itemize}
+            \item Deep Neural Networks (DNNs)
+            \item Traditional Polynomial Approximation
+            \item Chebyshev Polynomial Approximation
+        \end{itemize}
+        \item \textbf{Motivation:} Compare how modern machine learning methods (DNN) perform against classical techniques.
+        \item \textbf{Challenges:}
+        \begin{itemize}
+            \item Capturing nonlinearities and discontinuities.
+            \item Avoiding numerical issues such as the Gibbs phenomenon.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Workflow for Function Approximation}
+    \begin{enumerate}
+        \item \textbf{Data Generation and Loading:}
+        \begin{itemize}
+            \item Create a dataset with a ``kink'' (non-smooth behavior) to test approximation methods.
+            \item Load the data using PyTorch's \texttt{Dataset} and \texttt{DataLoader}.
+        \end{itemize}
+        \item \textbf{Method Implementation:}
+        \begin{itemize}
+            \item \textbf{DNN:} Define a neural network (\texttt{KinkNet}) and train it with MSE loss.
+            \item \textbf{Polynomial Approximation:} Use \texttt{np.polyfit} to fit a polynomial to the data.
+            \item \textbf{Chebyshev Approximation:} Construct Chebyshev basis functions and solve a least-squares problem.
+        \end{itemize}
+        \item \textbf{Training and Evaluation:}
+        \begin{itemize}
+            \item Train the DNN model with an AdamW optimizer and monitor convergence with a progress bar.
+            \item Compare the mean squared error (MSE) of all methods.
+        \end{itemize}
+        \item \textbf{Visualization:} Plot the approximated functions versus the true data.
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Discussion: Pros, Cons, and Gibbs Phenomenon}
+    \begin{itemize}
+                \item \textbf{Polynomial Approximation:}
+        \begin{itemize}
+            \item \textbf{Pros:} 
+            \begin{itemize}
+                \item Simple and fast to compute.
+                \item Closed-form solution via linear algebra.
+            \end{itemize}
+            \item \textbf{Cons:} 
+            \begin{itemize}
+                \item May exhibit \textbf{Gibbs phenomenon} near discontinuities or sharp kinks.
+                \item Higher-degree polynomials can lead to overfitting or oscillations.
+            \end{itemize}
+        \end{itemize}
+        \item \textbf{Chebyshev Approximation:}
+        \begin{itemize}
+            \item \textbf{Pros:} 
+            \begin{itemize}
+                \item Better numerical stability compared to ordinary polynomials.
+                \item Reduced oscillations due to optimal placement of Chebyshev nodes.
+            \end{itemize}
+            \item \textbf{Cons:} 
+            \begin{itemize}
+                \item Still susceptible to Gibbs phenomenon in the presence of discontinuities.
+                \item Requires transformation/scaling of input data.
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}{Discussion: Pros, Cons, and Gibbs Phenomenon}
+    \begin{itemize}
+        \item \textbf{DNNs:}
+        \begin{itemize}
+            \item \textbf{Pros:} 
+            \begin{itemize}
+                \item Highly flexible in capturing complex nonlinear relationships.
+                \item Robust to noise and can generalize well with enough data.
+            \end{itemize}
+            \item \textbf{Cons:} 
+            \begin{itemize}
+                \item Require careful tuning of hyperparameters.
+                \item Training can be computationally expensive.
+            \end{itemize}
+        \end{itemize}
+        
+    \item Sample codes: 
+            \href{https://www.dropbox.com/scl/fi/h469ascux8vonvuefdbcd/kink_approximate.py?rlkey=79c08z5wpw9yzh45vx0r0val8&dl=0}{kink\_approximate.py}; 
+            \href{https://www.dropbox.com/scl/fi/sprlehm4yno8v1dtanh8u/kink_3d_approximate.py?rlkey=2ijs6anwp05osr0y58chehy70&dl=0}{kink\_3d\_approximate.py}
+  
+
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}[fragile]
+\frametitle{Generate Data}
+
+
+\begin{lstlisting}[style=pythonstyle]
+def generate_kinked_data(x_size, alpha, beta, device):
+    """
+    Returns:
+      x: Tensor of shape (x_size, 1)
+      y: Kinked function values at each x
+    """
+    x = torch.linspace(0, 1.0, x_size, device=device).unsqueeze(1)
+    y = alpha * beta * x**alpha
+
+    # Apply a different function when x > 0.5
+    mask = (x > 0.5)
+    y[mask] = 2.0 * alpha * beta * x[mask]**alpha
+    return x, y
+\end{lstlisting}
+
+\end{frame}
+
+\begin{frame}[fragile]{Key Code: Data Loading and DNN}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+# Data Loading System
+class KinkedDataset(Dataset):
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __len__(self):
+        return len(self.x)
+
+    def __getitem__(self, idx):
+        return self.x[idx], self.y[idx]
+
+def create_dataloader(x, y, batch_size=256, shuffle=True):
+    dataset = KinkedDataset(x, y)
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
+\end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Key Code: Data Loading and DNN}
+   \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+# Neural Network Definition
+class KinkNet(nn.Module):
+    def __init__(self, input_dim, hidden_dim1, hidden_dim2, output_dim=1):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim1),
+            nn.BatchNorm1d(hidden_dim1),
+            nn.ReLU(),
+            nn.Linear(hidden_dim1, hidden_dim2),
+            nn.BatchNorm1d(hidden_dim2),
+            nn.ReLU(),
+            nn.Linear(hidden_dim2, output_dim)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+    \end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Key Code: Polynomial and Chebyshev Approximations}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+def polynomial_approx(x, y, degree):
+    x_np = x.cpu().numpy().flatten()
+    y_np = y.cpu().numpy().flatten()
+    coeffs = np.polyfit(x_np, y_np, degree)
+    poly_func = np.poly1d(coeffs)
+    y_pred = poly_func(x_np)
+    return coeffs, y_pred
+    
+\end{lstlisting}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Key Code: Polynomial and Chebyshev Approximations}
+   \begin{lstlisting}[style=pythonstyle, firstnumber=1]    
+
+def chebyshev_basis(x, degree):
+    x_scaled = 2 * (x - x.min()) / (x.max() - x.min()) - 1
+    basis = torch.zeros((x.shape[0], degree + 1), device=x.device)
+    basis[:, 0] = 1.0
+    if degree >= 1:
+        basis[:, 1] = x_scaled.squeeze()
+    for n in range(2, degree + 1):
+        basis[:, n] = 2 * x_scaled.squeeze() * basis[:, n - 1] - basis[:, n - 2]
+    return basis
+
+def chebyshev_approx(x, y, degree):
+    X = chebyshev_basis(x, degree)
+    XtX = X.T @ X
+    Xty = X.T @ y
+    coeffs = torch.linalg.lstsq(XtX, Xty).solution
+    y_pred = X @ coeffs
+    return coeffs, y_pred
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Training and Evaluation Workflow}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+def train_model(model, dataloader, config):
+    criterion = nn.MSELoss()
+    optimizer = optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=1e-4)
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', patience=50)
+    losses = []
+    model.train()
+ \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Training and Evaluation Workflow}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+    with tqdm(total=config["epochs"], desc="Training") as pbar:
+        for epoch in range(config["epochs"]):
+            epoch_loss = 0.0
+            for batch_x, batch_y in dataloader:
+                optimizer.zero_grad()
+                outputs = model(batch_x)
+                loss = criterion(outputs, batch_y)
+                loss.backward()
+                optimizer.step()
+                epoch_loss += loss.item()
+            epoch_loss /= len(dataloader)
+            losses.append(epoch_loss)
+            scheduler.step(epoch_loss)
+            pbar.set_postfix(loss=f"{epoch_loss:.6f}")
+            pbar.update(1)
+            if epoch_loss < config["tol"]:
+                print(f"Early stopping at epoch {epoch}")
+                break
+    return losses
+    \end{lstlisting}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Case Study: Optimal Growth Model}
+
+\begin{frame}{Classical Optimal Growth Model: Basic Setup}
+   \begin{itemize}
+        \item \textbf{Objective:} Maximize the discounted sum of utilities:
+        \[
+        \max_{\{k_{t+1}\}} \sum_{t=0}^{\infty} \beta^t u\Big( f(k_t) - k_{t+1} \Big)
+        \]
+        \item \textbf{Production Function:} \( f(k_t) = k_t^\alpha \)
+        \item \textbf{Resource Constraint:} Consumption is given by
+        \[
+        c_t = f(k_t) - k_{t+1}
+        \]
+        \item \textbf{Depreciation:} The model includes a depreciation parameter \(\delta\), which in our code is set to \(\delta=1\) (full depreciation) but can be adjusted for more general cases.
+        \item \textbf{Steady State:} Capital converges to a steady state \( k_{ss} \), computed as:
+        \[
+        k_{ss} = \left( \frac{1}{\alpha \beta} \right)^{\frac{1}{\alpha - 1}}
+        \]
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Note:} In this model, the parameter \(\delta\) is explicitly part of the configuration. Future extensions could incorporate partial depreciation (\(\delta < 1\)) for a more realistic setting.
+ 
+ \end{frame}
+
+
+\begin{frame}{Value Function Iteration (VFI) Algorithm}
+   \begin{itemize}
+        \item \textbf{Bellman Equation:} The recursive formulation is:
+        \[
+        V(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V(k') \Big\}
+        \]
+        \item \textbf{Iterative Procedure:}
+        \begin{itemize}
+            \item Start with an initial guess \( V^0(k) \).
+            \item Update using the Bellman operator \( T \) as:
+            \[
+            V^{n+1}(k) = T V^n(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V^n(k') \Big\}
+            \]
+            \item Repeat until \(\| V^{n+1} - V^n \| < \text{tolerance}\).
+        \end{itemize}
+        \item \textbf{Contraction Mapping:} Under standard assumptions, the Bellman operator \( T \) is a contraction with modulus \(\beta\) on the space of bounded functions, ensuring convergence to a unique fixed point \( V^* \).
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}{Monte Carlo Simulation with a Constrained Policy Network}
+    \begin{itemize}
+        \item \textbf{Policy Network:} A neural network whose output is constrained using a sigmoid layer and further scaled to lie within the feasible range.
+        \item \textbf{Monte Carlo Approach:} 
+        \begin{itemize}
+            \item Randomly generate initial capital values.
+            \item Simulate next-period capital decisions using the policy network.
+            \item Compute consumption and the Euler equation errors.
+        \end{itemize}
+        \item \textbf{Loss Function:} Formulated as the mean squared error (MSE) between the Euler equation error and zero.
+    \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Why Reframe as a Machine Learning Problem?}
+    \begin{itemize}
+        \item The optimal growth model can be recast as a learning problem where the decision rule (policy) is approximated by a neural network.
+        \item The first order conditions provide a natural loss function that guides the training.
+        \item This formulation allows us to use modern optimization methods (e.g., AdamW) and automatic differentiation.
+        \item \textbf{Note:} Detailed technical explanations and connections with reinforcement learning concepts will be explored in a future lecture.
+        
+        \item Sample codes: 
+            \href{https://www.dropbox.com/scl/fi/6ufmluulzg9z8cjyxze8z/opt_growth_vfi.py?rlkey=i967nbv9wbd8pcyuazuygajiu&dl=0}{opt\_growth\_vfi.py}; 
+            \href{https://www.dropbox.com/scl/fi/9yjtwr36cvh6hwutjsfmu/opt_growth_nn_4.py?rlkey=svfkpiq7ei5d07336tvkkyk9m&dl=0}{opt\_growth\_nn\_4.py}
+
+    \end{itemize}
+\end{frame}
+
+
+
+\begin{frame}[fragile]{Key Code: The Simulation Function}
+    \begin{lstlisting}[style=pythonstyle, firstnumber=1]
+def simulate(self, k0):
+    """Simulate capital path with numerical safeguards"""
+    k0 = k0.to(self.device)
+    
+    # Get constrained capital decision
+    k1 = self.decision_rule(k0)
+    
+    # Calculate consumption with clamping
+    c0 = torch.clamp(k0 ** self.alpha - k1, min=self.c_eps)
+    
+    # Next period decisions
+    k2 = self.decision_rule(k1)
+    c1 = torch.clamp(k1 ** self.alpha - k2, min=self.c_eps)
+    r1 = self.alpha * torch.clamp(k1, min=1e-6) ** (self.alpha - 1)
+    
+    # Euler equation with protected division
+    denominator = c0 * r1 * self.beta * self.delta + 1e-9
+    ee_errors = (c1 / denominator) - 1
+    
+    return k1, ee_errors
+    \end{lstlisting}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ------------------------------------------------------------
+% New Section: Structured Neural Networks for Equilibrium Models
+% Place this block before the \end{document} line of your main deck
+% ------------------------------------------------------------
+% ------------------------------------------------------------
+% Structured Neural Networks for Equilibrium Models
+% (Insert before \end{document})
+% ------------------------------------------------------------
+
+%------------------------------------------------------------
+\section{Structured Neural Networks for Equilibrium Models}
+
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Why Add \emph{Structure}?}
+\begin{itemize}
+\item \textbf{Nested optimisation is ubiquitous} in DSGE, OLG, IO, and finance models:
+    \begin{itemize}
+        \item \textit{DSGE}: Value function iteration with Bellman equation (inner utility maximization).
+        \item \textit{OLG}: Lifetime utility maximization of overlapping generations.
+        \item \textit{IO}: Firms' profit maximization given competitors' actions; market clearing.
+        \item \textit{Finance}: Portfolio optimization based on risk and return; equilibrium asset pricing.
+    \end{itemize}
+\item \textit{Vanilla feed-forward networks (FFNNs)} produce black-box functions:
+$\small y = f_\theta(x) = W_L\sigma(\dots\sigma(W_1x+b_1))$
+    \begin{itemize}
+        \item No guarantees on convexity, monotonicity, or contraction.
+        \item Inner problems stay \emph{non-convex}, potentially expensive to solve, and may have multiple local optima.
+    \end{itemize}
+\item \textbf{Structured nets} bake economic shape-restrictions \emph{into the architecture}, so inner problems become:
+\begin{tabular}{lll}
+$\blacktriangleright$ & \textbf{Convex} objective & unique global minimiser $\Rightarrow$ efficient optimization. \\
+$\blacktriangleright$ & \textbf{Monotone} mapping & well-behaved comparative statics $\Rightarrow$ predictable responses. \\
+$\blacktriangleright$ & \textbf{Contractive} operator & guaranteed fixed point $\Rightarrow$ convergence in iterative methods. \\
+$\blacktriangleright$ & \textbf{KKT-exact} layer & differentiable hard constraints $\Rightarrow$ direct handling of economic restrictions. \\
+\end{tabular}
+\item Empirically: $\times10$--$\times100$ speed-ups on large heterogeneous-agent models (Chen, 2024) because constraints guide learning and reduce the search space.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Standard FFNN: A Black Box Approach}
+\normalsize
+\textbf{Architecture:}
+\begin{itemize}
+    \item Consists of multiple layers of interconnected neurons.
+    \item Connections characterized by arbitrary weights ($W^{(l)} \in \mathbb{R}^{d_{l} \times d_{l-1}}$) and biases.
+    \item Each neuron applies a non-linear activation function to its weighted inputs.
+\end{itemize}
+\textbf{Key Characteristics:}
+\begin{itemize}
+    \item Flexible: Can approximate diverse functions
+    \item Learned function is complex/non-linear with \textbf{no structural guarantees}
+    \item Output $f(x)$ is typically \textbf{non-convex} and \textbf{multi-modal} (many local minima/maxima)
+\end{itemize}
+\textbf{Implication for Optimization:} FFNN-parameterized objectives yield \textbf{non-convex programmes}:
+\begin{itemize}
+    \item Computationally expensive to solve
+    \item Prone to local optima (no global optimum guarantee)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Input Convex Neural Network (ICNN): Embedding Convexity}
+\normalsize
+\textbf{Architecture (vs FFNN):}
+\begin{itemize}
+    \item \textbf{Weight Constraints:} Layer weights split into:
+        \begin{itemize}
+            \item $W^{(l)}_{+} \geq 0$ (non-negative, enforced via clamping)
+            \item $U^{(l)}$ (unconstrained)
+        \end{itemize}
+    \item \textbf{Skip Connections:} Direct links from input $x$ to all deeper layers
+\end{itemize}
+\textbf{Key Property: Output Convexity}
+\begin{itemize}
+    \item Guaranteed convex output $f_\theta(x)$ w.r.t input $x$
+    \item Achieved via non-negative weights and skip connections (provable via induction)
+\end{itemize}
+\textbf{Optimization Advantage:} Yields \textbf{convex Quadratic Programmes (QPs)}:
+\begin{itemize}
+    \item \textbf{Unique global solution} exists
+    \item Solvable efficiently with specialized algorithms
+\end{itemize}
+\centering
+\scriptsize Amos, Xu \& Kolter (ICML 2017) for proof
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: The Optimization Landscape}
+\normalsize
+Minimize 1D function $f(x)$:
+
+\textbf{Scenario 1: FFNN-Parameterized Objective}
+\begin{itemize}
+    \item $f_{\text{FFNN}}(x)$ resembles wavy curve (multiple hills/valleys)
+    \item Gradient descent may:
+        \begin{itemize}
+            \item Stuck in local minima (non-global valleys)
+            \item Convergence depends heavily on initialization
+        \end{itemize}
+    \item Landscape is \textbf{complex and non-convex}
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: The Optimization Landscape}
+
+\textbf{Scenario 2: ICNN-Parameterized Objective}
+\begin{itemize}
+    \item $f_{\text{ICNN}}(x)$ resembles bowl/U-shape
+    \item Gradient descent:
+        \begin{itemize}
+            \item Always finds unique global minimum
+            \item Convergence guaranteed (convexity)
+        \end{itemize}
+    \item Landscape is \textbf{simple and convex}
+\end{itemize}
+
+\textbf{Visual Analogy:}
+\begin{itemize}
+    \item FFNN: Mountain range with many valleys (local minima)
+    \item ICNN: Single bowl (lowest point = global minimum)
+\end{itemize}
+\vspace{2mm}
+{\footnotesize Solves inner optimization in economic models efficiently \& reliably}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: Standard FFNN Construction}
+\normalsize
+Simple network: 1 input ($x$), 1 hidden layer (2 neurons), 1 output ($y$). $\sigma =$ ReLU.
+
+\textbf{Layer-by-Layer Computation:}
+\begin{itemize}
+    \item \textbf{Hidden Layer ($\mathbf{z} \in \mathbb{R}^2$):}
+        \begin{align*}
+            z_1 &= \sigma(w_{11}^{(1)} x + b_1^{(1)}) \\
+            z_2 &= \sigma(w_{21}^{(1)} x + b_2^{(1)})
+        \end{align*}
+        Weights $W^{(1)} \in \mathbb{R}^{2 \times 1}$, bias $\mathbf{b}^{(1)} \in \mathbb{R}^2$ \textbf{unconstrained}
+    
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: Standard FFNN Construction}
+
+\begin{itemize}
+    \item \textbf{Output Layer ($y \in \mathbb{R}$):}
+        \begin{align*}
+            y_{\text{FFNN}} &= W^{(2)}\mathbf{z} + b^{(2)} \\
+            &= w_{11}^{(2)}z_1 + w_{12}^{(2)}z_2 + b^{(2)}
+        \end{align*}
+        Weights $W^{(2)} \in \mathbb{R}^{1 \times 2}$ \textbf{unconstrained}
+\end{itemize}
+\textbf{Result:}
+\begin{itemize}
+    \item Learned function $y_{\text{FFNN}}(x)$ is complex and \textbf{non-convex}
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: ICNN Construction}
+\normalsize
+Same architecture: 1 input ($x$), 1 hidden layer (2 neurons), 1 output ($y$)
+
+\textbf{Key Constraints:}
+\begin{itemize}
+    \item Neuron-to-neuron weights ($W_{+}^{(l)}$) \textbf{non-negative}
+    \item \textbf{Skip connections} from input $x$ to all layers
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Concrete Example: ICNN Construction}
+\textbf{Layer-by-Layer Computation:}
+\begin{itemize}
+    \item \textbf{Hidden Layer ($\mathbf{z} \in \mathbb{R}^2$):}
+        \begin{align*}
+            z_1 &= \sigma(u_{11}^{(1)} x + b_1^{(1)}) \\
+            z_2 &= \sigma(u_{21}^{(1)} x + b_2^{(1)})
+        \end{align*}
+        Weights $U^{(1)} \in \mathbb{R}^{2 \times 1}$ \textbf{unconstrained}
+    
+    \vspace{4mm}
+    \item \textbf{Output Layer ($y \in \mathbb{R}$):}
+        \begin{align*}
+            y_{\text{ICNN}} &= \underbrace{W_{+}^{(2)}\mathbf{z}}_{\text{non-negative weights}} + \underbrace{U^{(2)}x}_{\text{skip connection}} + b^{(2)} \\
+            &= (w_{+11}^{(2)}z_1 + w_{+12}^{(2)}z_2) + u^{(2)}x + b^{(2)}
+        \end{align*}
+        \begin{itemize}
+            \item $W_{+}^{(2)} \geq 0$ (enforced via clamping)
+            \item $U^{(2)} \in \mathbb{R}$ \textbf{unconstrained}
+        \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{ICNN: The Two Guarantees of Convexity}
+\normalsize
+For $y_{\text{ICNN}}(x)$ to be convex in $x$, two architectural conditions must hold:
+\vspace{4mm}
+\begin{enumerate}
+    \item \textbf{Activation Functions ($\sigma$):} Must be \textbf{convex and non-decreasing}
+    \begin{itemize}
+        \item[$\checkmark$] \textbf{Valid:} ReLU, Leaky ReLU, Softplus
+        \item[$\times$] \textbf{Invalid:} Sigmoid, Tanh (non-convex or decreasing regions)
+    \end{itemize}
+    
+    \vspace{4mm}
+    \item \textbf{Neuron-to-Neuron Weights ($W_{+}^{(l)}$):} Must be \textbf{non-negative}
+    \begin{itemize}
+        \item Enforced during training via clamping ($W_{+}^{(l)} \geq 0$)
+        \item Does not apply to skip connections or biases
+    \end{itemize}
+\end{enumerate}
+\vspace{4mm}
+\textbf{Note:} Skip connection weights ($U^{(l)}$) and biases ($b^{(l)}$) remain unconstrained.
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Why This Guarantees Convexity: Proof Sketch}
+\normalsize
+Convexity follows from composition properties applied layer-wise:
+
+\textbf{Step 1: Hidden Layer $z(x)$ is Convex}
+\begin{itemize}
+    \item Each neuron computes $z_i(x) = \sigma(\text{affine}(x))$
+    \item Composition of convex, non-decreasing $\sigma$ with affine function preserves convexity
+    \item $\therefore$ Each $z_i(x)$ is convex in $x$
+\end{itemize}
+\vspace{4mm}
+
+\textbf{Step 2: Output Layer $y(x)$ is Convex}
+\begin{itemize}
+    \item $y_{\text{ICNN}}(x) = \underbrace{\sum_i w_{+i}^{(2)} z_i(x)}_{\text{Part A}} + \underbrace{U^{(2)}x + b^{(2)}}_{\text{Part B}}$
+    \begin{itemize}
+        \item \textbf{Part A}: Non-negative weighted sum ($w_{+i}^{(2)} \geq 0$) of convex functions → convex
+        \item \textbf{Part B}: Affine function → convex
+    \end{itemize}
+    \item Sum of convex functions → convex
+\end{itemize}
+\end{frame}
+
+
+%------------------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{ICNN --- Minimal PyTorch Implementation}
+{\scriptsize
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny]
+import torch, torch.nn as nn, torch.nn.functional as F
+
+class ICNN(nn.Module):
+    def __init__(self, d_in, hidden):  # hidden: list of layer sizes
+        super().__init__()
+        # U: Input-to-hidden weights (unconstrained)
+        self.U = nn.ParameterList([nn.Parameter(torch.randn(h, d_in)) 
+                                  for h in hidden])
+        # W: Hidden-to-hidden weights (will be clamped >=0)
+        self.W = nn.ParameterList([nn.Parameter(torch.randn(h, hidden[i-1]))
+                                  for i, h in enumerate(hidden[1:], 1)])
+        # b: Biases
+        self.b = nn.ParameterList([nn.Parameter(torch.zeros(h, 1)) 
+                                  for h in hidden])
+
+    def forward(self, x):  # x: (B,d_in)
+        z = x.T  # (d_in,B)
+        for i, (W, U, b) in enumerate(zip(self.W, self.U, self.b)):
+            # Non-negative weights via clamping
+            linear = W.clamp(min=0) @ z + U @ x.T + b
+            # ReLU for hidden, linear for output
+            z = F.relu(linear) if i < len(self.W)-1 else linear
+        return z.sum(0)  # (B,) convex outputs
+\end{lstlisting}
+}
+\textit{Training}: Use standard optimizers. After each update, clamp weights: \texttt{W.data.clamp\_(0)}
+\end{frame}
+
+
+
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Monotonic Neural Networks: The Key Constraint}
+\normalsize
+To ensure $f(x)$ is monotonic non-decreasing in $x$, apply these constraints:
+
+\begin{enumerate}
+    \item \textbf{Non-Negative Weights:} 
+    \begin{itemize}
+        \item $W^{(l)} \geq 0$ for all layers $l$
+        \item Enforced via clamping/projection during training
+        \item Biases remain unconstrained
+    \end{itemize}
+    
+    \vspace{3mm}
+    \item \textbf{Monotonic Activation Functions:}
+    \begin{itemize}
+        \item $\sigma$ must be non-decreasing
+        \item[$\checkmark$] Valid: ReLU, Sigmoid, Tanh (all non-decreasing)
+    \end{itemize}
+\end{enumerate}
+\vspace{3mm}
+This combination guarantees monotonicity through composition.
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Monotonicity Guarantee: Proof}
+\normalsize
+$f(x)$ is non-decreasing iff $\frac{\partial f}{\partial x_i} \geq 0\ \forall i$
+
+\textbf{Consider a single neuron:} $z = \sigma(\mathbf{w}^\top \mathbf{x} + b)$
+\begin{itemize}
+    \item Partial derivative w.r.t. input component $x_i$:
+    \[
+    \frac{\partial z}{\partial x_i} = \underbrace{\sigma'(\mathbf{w}^\top \mathbf{x} + b)}_{\geq 0} \cdot \underbrace{w_i}_{\geq 0} \geq 0
+    \]
+\end{itemize}
+
+\textbf{Chain rule for multi-layer network:}
+\begin{itemize}
+    \item Network output $f(x) = (f_L \circ f_{L-1} \circ \cdots \circ f_1)(x)$
+    \item Jacobian of composition: $J_f = J_{f_L} \cdot J_{f_{L-1}} \cdots J_{f_1}$
+    \item All Jacobian matrices $J_{f_l}$ have non-negative entries
+    \item Product of non-negative matrices → Non-negative Jacobian $J_f$
+    \item $\therefore \frac{\partial f}{\partial x_i} \geq 0\ \forall i$
+\end{itemize}
+\vspace{2mm}
+\textbf{Conclusion:} Constrained network is provably monotonic.
+\end{frame}
+
+
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{What is Clamping?}
+\normalsize
+Clamping forces numerical values into a specific range. For neural networks, we clamp weights to enforce \textbf{non-negativity constraints}.
+
+\vspace{3mm}
+\textbf{Clamping Rule for Non-Negativity:}
+\begin{itemize}
+    \item Allowed range: $[0, \infty)$
+    \item Values $< 0$ reset to $0$
+\end{itemize}
+
+\vspace{3mm}
+\centering
+Mathematically: $W_{\text{clamped}} = \max(0, W)$
+
+\vspace{3mm}
+\begin{minipage}{0.9\textwidth}
+\begin{itemize}
+    \item Identity function for $w \geq 0$
+    \item Zero function for $w < 0$
+    \item Non-differentiable at zero
+\end{itemize}
+\end{minipage}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Clamping in the Training Loop}
+\normalsize
+Clamping occurs \textit{after} each weight update:
+
+\begin{enumerate}
+    \item \textbf{Forward/Backward Pass:}
+    \begin{itemize}
+        \item Compute loss $L(W)$
+        \item Calculate gradients $\nabla_W L$
+    \end{itemize}
+    
+    \vspace{2mm}
+    \item \textbf{Weight Update:}
+    \begin{itemize}
+        \item Optimizer step (e.g., Adam, SGD):
+        $W_{\text{interm}} = W - \eta \nabla_W L$
+    \end{itemize}
+    
+    \vspace{2mm}
+    \item \textbf{Apply Clamp:}
+    \begin{itemize}
+        \item Project weights to feasible set:
+        $W_{\text{new}} = \max(0, W_{\text{interm}})$
+    \end{itemize}
+\end{enumerate}
+
+\vspace{3mm}
+\textbf{Key:} Clamping is applied \textit{after} the optimizer step but \textit{before} the next forward pass.
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Clamping: Pros \& Cons}
+\normalsize
+\textbf{Advantages:}
+\begin{itemize}
+    \item \textbf{Simple \& Efficient:} Single $\max(0,\cdot)$ operation
+    \item \textbf{Hard Constraint:} Guarantees $W \geq 0$ always
+    \item \textbf{Optimizer-Agnostic:} Works with any optimizer
+\end{itemize}
+
+\vspace{3mm}
+\textbf{Limitations \& Alternatives:}
+\begin{itemize}
+    \item \textbf{Gradient Issues:}
+    \begin{itemize}
+        \item Dead weights: Consistently negative updates $\rightarrow$ stuck at 0
+        \item Non-differentiable at zero
+    \end{itemize}
+    
+    \vspace{2mm}
+    \item \textbf{Reparameterization:} Learn unconstrained $V$ where:
+    \begin{align*}
+        W &= \exp(V) \quad &&\text{(always positive)} \\
+        \text{or} \quad W &= V^2 \quad &&\text{(non-negative)}
+    \end{align*}
+    Avoids clamping but changes optimization dynamics
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Worked Example: Convex Consumer Expenditure}
+\scriptsize
+\textbf{Setup: Cost Minimization}
+\begin{align*}
+V(p,y) &= \min_{c\geq 0} f_\theta(p,c) \quad \text{s.t.} \quad p \cdot c = y \\
+&\text{ICNN learns the cost function } f_\theta(p,c) \text{ (convex in } c\text{).}
+\end{align*}
+Consumer minimizes cost $f_\theta$ (convex in consumption $c$) to achieve utility, subject to budget constraint $p \cdot c = y$. Convex cost implies standard convex preferences.
+
+\textbf{Algorithm}
+\begin{enumerate}
+    \item \textbf{Inner optimization (KKT):} Given $(p,y)$, solve for optimal $c$ using KKT conditions of the convex problem:
+    \begin{align*}
+        \nabla_c f_\theta &= \lambda p \\
+        p \cdot c &= y \\
+        c &\geq 0, \lambda \geq 0
+    \end{align*}
+    Solution yields optimal consumption $c$ and shadow cost of income $\lambda$. Often solvable as a convex QP.
+    \item \textbf{Implicit Differentiation:} Sensitivity of the optimal value $V$ to parameters $\theta$ is given by:
+    $$ \frac{\partial V}{\partial\theta} = -\lambda \frac{\partial f_\theta}{\partial\theta} $$
+    Used for training the ICNN.
+    \item \textbf{Outer Loss:} Compare model predictions (e.g., expenditure) to observed data. Minimize the difference to learn $\theta$.
+\end{enumerate}
+\textbf{Why it works}
+\begin{itemize}
+    \item \textbf{Convexity $\Rightarrow$ unique solution:} KKT conditions are sufficient and necessary, guaranteeing a unique global minimizer for the consumer's problem.
+    \item \textbf{Stable gradients:} Efficient QP solvers provide exact Jacobians, avoiding vanishing/exploding gradients and improving training stability and speed.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Dynamic Extension: Input Convex RNN (ICRNN)}
+\begin{itemize}
+\item Replace MLP with GRU-like cell ($W_{\text{vertical}}\geq0$)
+\item Guarantees value-to-go $V_t(k_t)$ convex in state each period
+\item \textbf{Example}: Convex MPC for climate-damage model -- emissions control via QP at each step
+\end{itemize}
+\textit{Code tip}: wrap ICNN in \texttt{torch.nn.RNNBase} with $W_+$ projection
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}[fragile]
+\frametitle{Monotone Networks \& Deep Lattice Nets (DLN)}
+\begin{itemize}
+\item \textbf{Property}: $f(x)$ non-decreasing in selected features
+\item \textbf{Mechanics}: sign-constrained weights (MNN) or lattice interpolation (DLN)
+\item \textbf{Economic use}: upward-sloping supply $\Rightarrow$ clear comparative statics
+\end{itemize}
+\textbf{Tiny DLN Example (TensorFlow)}
+\begin{lstlisting}[language=Python]
+calib = tfl.layers.PWLCalibration(
+    input_keypoints=[0.,1.], dtype=tf.float32)
+lat = tfl.layers.Lattice(lattice_sizes=[5])
+mon_net = tf.keras.Sequential([calib, lat])  # monotone in x
+\end{lstlisting}
+Layer guarantees monotonicity without post-hoc projection
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Implicit-Layer Models: DEQ and monDEQ}
+\begin{itemize}
+\item \textbf{DEQ}: hidden state $z^*=f_\theta(z^*,x)$
+\item \textbf{Back-prop}: Implicit Function Theorem (J-inverse product)
+\item \textbf{monDEQ}: $f_\theta$ monotone \& 1-Lipschitz $\Rightarrow$ contraction $\Rightarrow$ unique $z^*$
+\end{itemize}
+\textbf{Example}: RBC firms' factor demand -- solve $z=(k^*,l^*)$ via Anderson acceleration
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Optimisation Layers: OptNet / CVXPY-Layers}
+\begin{itemize}
+\item Embed convex programme as layer:
+\[
+z^*(\theta,x) = \arg\min_z \tfrac{1}{2} z^\top Q(\theta) z + q(\theta,x)^\top z \quad \text{s.t.} \quad A z \leq b
+\]
+\item Outputs $z^*$ and $\partial z^*/\partial\theta$ via KKT differentiation
+\item \textbf{Example}: Firm problem with adjustment costs
+\item PyPI: \texttt{cvxpylayers} (PyTorch/TensorFlow/JAX)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Putting It Together: End-to-End GE Estimation}
+\begin{enumerate}
+\item \emph{Households}: ICNN utility $u_\theta(c)$ (convex)
+\item \emph{Firms}: OptNet profit layer with technology $A$
+\item \emph{Market clearing}: Newton on prices $p$ using excess demand $z(p)$
+\item Back-prop through all layers to match micro/macro data
+\end{enumerate}
+Converges in seconds (4-good GE) vs hours (100-good)
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}
+\frametitle{Choosing the Right Tool}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Requirement} & \textbf{Recommended net} & \textbf{Solver burden} \\
+\midrule
+Convex objective        & ICNN / ICRNN & Convex QP (fast) \\
+Monotone mapping        & MNN / DLN    & Forward pass (fast) \\
+Unique fixed point      & monDEQ       & Root-find (medium) \\
+Hard KKT constraints    & OptNet / CVXPY & QP-dependent \\
+\bottomrule
+\end{tabular}
+\vspace{0.6em}
+\begin{itemize}
+\item \textbf{Guideline}: Impose only necessary structure
+\item Public repos: KolterLab/ICNN, cvxpylayers, lucidrains/monDEQ
+\end{itemize}
+\end{frame}
+
+
+
+
+\end{document}

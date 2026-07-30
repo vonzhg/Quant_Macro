@@ -1,0 +1,5033 @@
+#LyX file created by tex2lyx 2.4
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin /Users/zfeng/Library/CloudStorage/Dropbox/Teaching/AI_ML/Slides/Lecture_notes_2025/8-machine_learning/
+\textclass beamer
+\begin_preamble
+\usepackage{babel}
+\AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+
+\usepackage{multirow}
+\usepackage{amstext}
+
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2024  }
+
+
+
+
+\end_preamble
+\options aspectratio=169
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding T1
+\font_roman "ae" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 10
+\spacing single
+\use_hyperref true
+\pdf_bookmarks 0
+\pdf_bookmarksnumbered 0
+\pdf_bookmarksopen 0
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks 0
+\pdf_pdfborder 0
+\pdf_colorlinks 0
+\pdf_backref section
+\pdf_pdfusetitle 0
+\pdf_quoted_options "\\undefined"
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\use_lineno false
+\fontcolor #808080
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+Workshop on AI, Machine Learning for Economists
+\begin_inset Newline newline
+\end_inset
+
+ 8: Machine Learning Basics
+\end_layout
+
+\begin_layout Author
+Zhigang Feng
+\end_layout
+
+\begin_layout Date
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+today
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename ai.png
+	width 8cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename ml_overview
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning & Deep Learning
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename MLvsDL
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning (ML)
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+ML is a subset of artificial intelligence that focuses on teaching computers to learn from data and improve their performance on a specific task without being explicitly programmed. 
+\end_layout
+
+\begin_layout Itemize
+It includes various techniques such as linear regression, logistic regression, decision trees, random forests, support vector machines, and more. 
+\end_layout
+
+\begin_layout Itemize
+ML algorithms learn from structured data and often require manual feature engineering to extract relevant features from raw data. 
+\end_layout
+
+\begin_layout Itemize
+They can handle smaller datasets and require less computational power compared to Deep Learning (DL). 
+\end_layout
+
+\begin_layout Itemize
+ML models are generally more interpretable and easier to understand than DL models. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Learning (DL)
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+DL is a subset of machine learning that uses artificial neural networks with multiple layers to learn from data. 
+\end_layout
+
+\begin_layout Itemize
+It can automatically learn and extract features from unstructured data like images, audio, and text. 
+\end_layout
+
+\begin_layout Itemize
+DL models consist of hierarchical layers that learn increasingly abstract representations of the input data. 
+\end_layout
+
+\begin_layout Itemize
+They require large amounts of data and significant computational power, often utilizing GPUs for training. 
+\end_layout
+
+\begin_layout Itemize
+DL excels in tasks such as image recognition, speech recognition, and natural language processing. 
+\end_layout
+
+\begin_layout Itemize
+DL models are often more complex and harder to interpret compared to traditional ML models. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Key differences between ML and DL
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+DL can handle unstructured data and automatically learn features, while ML often requires structured data and manual feature engineering. 
+\end_layout
+
+\begin_layout Itemize
+DL requires larger datasets and more computational power than ML. 
+\end_layout
+
+\begin_layout Itemize
+DL models are typically more complex and less interpretable than ML models. 
+\end_layout
+
+\begin_layout Itemize
+ML is suitable for problems that require transparency and interpretability, while DL is better suited for complex tasks like image and speech recognition. 
+\end_layout
+
+\begin_layout Itemize
+ML and DL are both subfields of AI, with deep learning being a more advanced and complex subset of machine learning. They differ in terms of the types of data they can handle, the amount of data and computational power required, and the interpretability of the resulting models. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1: dimension of state space 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $k\rightarrow\left\{ k,a,h,...\right\} $
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is an infinite dimensional object 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2: unfolding of uncertainty 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $\mathbb{E}$
+\end_inset
+
+ over future contingencies. 
+\end_layout
+
+\begin_layout Itemize
+the space for 
+\begin_inset Formula $\Gamma$
+\end_inset
+
+ is unknown 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 1: dimension of state space 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+sparse grids, local approximation, etc. 
+\end_layout
+
+\begin_layout Itemize
+construct grids to generate informations and to solve parameters 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+neural network, grid free 
+\end_layout
+
+\begin_layout Itemize
+recover the equilibrium functions via Monte Carlo sampling 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Machine Learning and Macroeconomics
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Curse of Dimensionality (CoD) # 2: unfolding of uncertainty 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Traditional methods 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+discretization and reduction of shock process, 
+\end_layout
+
+\begin_layout Itemize
+impose Markovian 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+focus on the ergodic state 
+\end_layout
+
+\begin_layout Itemize
+direct simulation Monte Carlo 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Example: pattern recognition
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename 3.png
+	width 12cm
+	special height=7cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Anatomical Constraints in Handwritten Digits
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+The anatomy of the human hand and the biomechanics of handwriting influence the way digits are written 
+\end_layout
+
+\begin_layout Itemize
+Muscles, tendons, and joints in the hand and arm dictate the possible movements and strokes 
+\end_layout
+
+\begin_layout Itemize
+These anatomical constraints lead to certain patterns and variations in the strokes used to create each digit 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+For example, the natural curvature of the fingers and wrist can result in curved strokes, while the limited range of motion can affect the size and orientation of the digits 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Machine learning algorithms can learn these anatomically-driven patterns to better recognize and classify handwritten digits 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Geometric Properties of Handwritten Digits
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Each handwritten digit has specific geometric properties that define its appearance 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+These properties include the presence of loops, lines, and curves, which create a set of constraints that limit the possible variations of each digit 
+\end_layout
+
+\begin_layout Itemize
+For instance, the digit '0' is typically characterized by a closed loop, while the digit '1' is often represented by a single vertical stroke 
+\end_layout
+
+\begin_layout Itemize
+The digit '8' combines two loops, one above the other, whereas the digit '7' is composed of a horizontal stroke followed by a diagonal line 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+By learning these geometric properties, machine learning algorithms can effectively distinguish between different digits and handle variations within each class 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Spatial Relationships in Handwritten Digits
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+The spatial relationships between the components of a digit contribute to its recognizable structure 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+These relationships include the relative positions, sizes, and orientations of lines, curves, and loops within a digit 
+\end_layout
+
+\begin_layout Itemize
+For example, in the digit '5', the vertical stroke is typically positioned to the left of the curved portion 
+\end_layout
+
+\begin_layout Itemize
+In the digit '9', the loop on the top is usually smaller than the curved line on the bottom 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Consistency in these spatial relationships helps maintain the identity of the digit, even with individual variations 
+\end_layout
+
+\begin_layout Itemize
+Machine learning algorithms can capture these spatial relationships to improve their robustness and accuracy in recognizing handwritten digits 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Leveraging Constraints for Improved Pattern Recognition
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Understanding the anatomical constraints, geometric properties, and spatial relationships in handwritten digits is crucial for developing effective machine learning models 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+By incorporating this knowledge into the design and training of the algorithms, we can improve their performance and generalization abilities 
+\end_layout
+
+\begin_layout Itemize
+Techniques such as data augmentation (e.g., applying transformations to the images) can help the models learn these constraints and variations 
+\end_layout
+
+\begin_layout Itemize
+Regularization methods, like dropout or weight decay, can prevent the models from overfitting to noise or irrelevant features 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Exploiting the inherent structure and constraints of the data leads to more efficient and accurate pattern recognition of handwritten digits 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Reframing Handwritten Digit Recognition as Input-Output Function
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Input-Output Framework: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Handwritten digit recognition as an input-output function in the pixel space. 
+\end_layout
+
+\begin_layout Itemize
+Input: Grayscale image of a handwritten digit, represented as a pixel intensity matrix. 
+\end_layout
+
+\begin_layout Itemize
+Output: Class label (0-9) indicating the recognized digit. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Dimensionality Reduction: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Leveraging anatomical constraints, geometric properties, and spatial relationships. 
+\end_layout
+
+\begin_layout Itemize
+Applying techniques like feature extraction and dimensionality reduction to capture the most relevant information. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Defining a Deep Neural Network for Digit Recognition
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Network Architecture: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Input Layer: Neurons corresponding to pixel intensities of the digit image. 
+\end_layout
+
+\begin_layout Itemize
+Hidden Layers: Multiple layers applying nonlinear transformations to learn complex patterns. 
+\end_layout
+
+\begin_layout Itemize
+Output Layer: 10 neurons, each representing one digit class (0-9). 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Activation Functions: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Nonlinear activation functions (e.g., ReLU, sigmoid) between layers. 
+\end_layout
+
+\begin_layout Itemize
+Customizable number of hidden layers and neurons per layer based on task complexity and computational resources. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+AlexNet
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename alexnet.png
+	width 15cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%-------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+% Slide 1: Network Architecture & Activation Functions
+\end_layout
+
+\begin_layout Plain Layout
+%-------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Image Classification
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Network Architecture:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\shape italic
+Input Layer:
+\shape default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Receives raw image pixels (e.g., 
+\begin_inset Formula \(224 \times 224\)
+\end_inset
+
+ for AlexNet). 
+\end_layout
+
+\begin_layout Itemize
+Think of each pixel as an “observable data point.” 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\shape italic
+Convolutional Layers:
+\shape default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\shape italic
+Strides 
+\begin_inset Formula \((s)\)
+\end_inset
+
+:
+\shape default
+ Controls how far the filter moves each step. 
+\end_layout
+
+\begin_layout Itemize
+
+\shape italic
+Padding 
+\begin_inset Formula \((p)\)
+\end_inset
+
+:
+\shape default
+ Adds zeros around the image to preserve spatial size. 
+\end_layout
+
+\begin_layout Itemize
+Captures local patterns (like local economic multipliers). 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\shape italic
+Max Pooling Layer:
+\shape default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Reduces spatial dimension by taking the maximum over a small region. 
+\end_layout
+
+\begin_layout Itemize
+Analogous to summarizing localized data points into a single “max” indicator. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\shape italic
+Fully Connected Layers:
+\shape default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Flatten the output of convolutions and poolings into a single vector. 
+\end_layout
+
+\begin_layout Itemize
+Combine learned features for final classification. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\shape italic
+Output Layer:
+\shape default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Predicts probabilities for each class (e.g., 1000 categories in ImageNet). 
+\end_layout
+
+\begin_layout Itemize
+Each output neuron 
+\begin_inset Formula \(\rightarrow\)
+\end_inset
+
+ one class, like categories in an economic dataset. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Image Classification
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Activation Functions:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\shape italic
+Nonlinear Mapping:
+\shape default
+ 
+\begin_inset Formula \[
+           \text{ReLU}(x) = \max(0, x),
+        \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\shape italic
+Economist Perspective:
+\shape default
+ Think of ReLU as a “shock function” that only activates if 
+\begin_inset Formula \(x > 0\)
+\end_inset
+
+. Similar to thresholds or kinked demand curves where effects “turn on” past a boundary. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%-------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+% Slide 2: Mathematical Core & Classification + Training
+\end_layout
+
+\begin_layout Plain Layout
+%-------------------------------------------------
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Image Classification
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Mathematical Core:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\shape italic
+Convolution Operation:
+\shape default
+ 
+\begin_inset Formula \[
+            Y(i, j) = \sum_{m}\sum_{n} X(i - m, j - n)\, W(m, n),
+        \]
+\end_inset
+
+where 
+\begin_inset Formula \(X\)
+\end_inset
+
+ is the input (image/feature map) and 
+\begin_inset Formula \(W\)
+\end_inset
+
+ is the filter. 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Stride and padding adjust how indices 
+\begin_inset Formula \((i-m)\)
+\end_inset
+
+ and 
+\begin_inset Formula \((j-n)\)
+\end_inset
+
+ are selected. 
+\end_layout
+
+\begin_layout Itemize
+This parallels applying “localized multipliers” in different regions of economic data. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\shape italic
+Pooling:
+\shape default
+ 
+\begin_inset Formula \[
+           \text{MaxPool}(i,j) = \max_{(m,n)\in R(i,j)} X(m,n),
+        \]
+\end_inset
+
+extracting the most “prominent” feature in a region 
+\begin_inset Formula \(R\)
+\end_inset
+
+.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Image Classification
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Classification:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\shape italic
+Softmax Output:
+\shape default
+ 
+\begin_inset Formula \[
+          P(\text{class}=i) = \frac{e^{z_i}}{\sum_j e^{z_j}},
+        \]
+\end_inset
+
+mapping logits 
+\begin_inset Formula \(\{z_i\}\)
+\end_inset
+
+ to probabilities for each class.
+\end_layout
+
+\begin_layout Itemize
+
+\shape italic
+Loss Function (Cross-Entropy):
+\shape default
+ 
+\begin_inset Formula \[
+          L = -\sum_i y_i \log(\hat{y}_i),
+        \]
+\end_inset
+
+where 
+\begin_inset Formula \(y_i\)
+\end_inset
+
+ is the true label (e.g., one-hot for digit “5”), 
+\begin_inset Formula \(\hat{y}_i\)
+\end_inset
+
+ is the predicted probability.
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Training the Neural Network with Backpropagation
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Training Process: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Using a labeled dataset of handwritten digits. 
+\end_layout
+
+\begin_layout Itemize
+Repeatedly feed forward batches of data, compute losses, backpropagate errors, and update weights. 
+\end_layout
+
+\begin_layout Itemize
+Adjusting weights and biases to minimize prediction error. 
+\end_layout
+
+\begin_layout Itemize
+Over time, the network “converges” to capture underlying patterns. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Backpropagation: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Calculating gradients of the loss function w.r.t weights and biases via the chain rule (backpropagation). 
+\end_layout
+
+\begin_layout Itemize
+Updating parameters using optimization techniques (e.g., SGD, Adam). 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Learning Rate and Regularization: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Adjusting learning rate for speed and stability of convergence. 
+\end_layout
+
+\begin_layout Itemize
+Applying regularization techniques (e.g., L1/L2 regularization, dropout) to prevent overfitting. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+PyTorch's torch.nn Module 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Provides building blocks for creating neural networks 
+\end_layout
+
+\begin_layout Itemize
+Predefined layers, activation functions, and loss functions 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Neural Networks
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Artificial Neural Networks Basics 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Inspired by biological neural networks 
+\end_layout
+
+\begin_layout Itemize
+Composed of interconnected neurons organized in layers 
+\end_layout
+
+\begin_layout Itemize
+Learn by adjusting weights based on training data 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Neural Networks
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Neuron: The basic unit of a neural network, inspired by neurons in the human brain. It receives inputs, applies a function (the activation function) to them, and produces an output. 
+\end_layout
+
+\begin_layout Itemize
+Activation Function: The function applied by a neuron to its inputs to produce an output. 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Common examples include the sigmoid, tanh, and ReLU functions. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Loss Function: A measure of how well the model's predictions match the true values. The goal of training a machine learning model is to minimize the loss function. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Networks: single hidden-layer
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Let's represent the input as 
+\begin_inset Formula $x\in\mathbb{R}^{M}$
+\end_inset
+
+ and the output as 
+\begin_inset Formula $y\in\mathbb{R}^{N}$
+\end_inset
+
+. 
+\begin_inset VSpace medskip
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+The 
+\begin_inset Formula $i$
+\end_inset
+
+-th output of 
+\begin_inset Formula $y$
+\end_inset
+
+, can be computed as a function of the input 
+\begin_inset Formula $x$
+\end_inset
+
+ as follows:
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+
+\begin_inset Formula \begin{align}
+h_{j}^{(1)} & =f_{j}^{(1)}(x)=\sigma\left(b_{j}^{(1)}+\sum_{m=1}^{M}w_{j,m}^{(1)}x_{m}\right),\;j=1,\dots,U_{1}.\label{eq:hidden_unit_1}\\
+y_{i} & =\sum_{j=1}^{U_{1}}\tilde{w}_{i,j}h_{j}^{(1)}+\tilde{b}_{i},\;i=1,\dots,N.\label{eq:dnn_1}
+\end{align}
+\end_inset
+
+where 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ is a nonlinear activation function.
+\begin_inset VSpace medskip
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Common activation functions include: 
+\begin_inset Formula $\sigma(x)=\tanh(x)$
+\end_inset
+
+, 
+\begin_inset Formula $\sigma(x)=\max(0,x)$
+\end_inset
+
+, and 
+\begin_inset Formula $\sigma(x)=\frac{1}{1+e^{-x}}$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Networks: two hidden-layer
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+We take the linear combination of 
+\begin_inset Formula $h^{(1)}$
+\end_inset
+
+ and pass the result through a nonlinear activation function. 
+\begin_inset Formula \begin{align}
+h_{j}^{(2)} & =f_{j}^{(2)}(x)=\sigma\left(b_{j}^{(2)}+\sum_{k=1}^{U_{1}}w_{j,k}^{(2)}f_{k}^{(1)}(x)\right),\;j=1,\dots,U_{2}.\label{eq:hidden_unit_2}\\
+y_{i} & =\sum_{j=1}^{U_{2}}\tilde{w}_{i,j}h_{j}^{(2)}+\tilde{b}_{i},\;i=1,\dots,N.\label{eq:dnn_2}
+\end{align}
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Networks:
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename neuron.png
+	scale 60
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Hidden layers
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename dnn.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename activation.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Function Approximation with ReLU
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Goal:
+\series default
+ Approximate arbitrary nonlinear functions using simple building blocks. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Key Idea:
+\series default
+ To use a linear combination of shifted ReLU functions approximate a continuous function. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+ReLU Function:
+\series default
+ 
+\begin_inset Formula \[
+      \text{ReLU}(x) = \max(0, x)
+      \]
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Zero for negative inputs. 
+\end_layout
+
+\begin_layout Itemize
+Linear (identity) for positive inputs. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Interpretation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\emph on
+Shifts:
+\emph default
+ Define the activation (kink) points capturing changes in marginal slope. 
+\end_layout
+
+\begin_layout Itemize
+
+\emph on
+Coefficients:
+\emph default
+ Scale the contribution of each ReLU to approximate the local slope. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Example: Approximating 
+\begin_inset Formula $\sin(x)$
+\end_inset
+
+ with ReLU Functions
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Target Function:
+\series default
+ 
+\begin_inset Formula $\sin(x)$
+\end_inset
+
+ on 
+\begin_inset Formula $[-\pi, \pi]$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Design:
+\series default
+ Use a linear combination of shifted ReLU functions: 
+\begin_inset Formula \[
+    \hat{y}(x) = a_0 + \sum_{i=1}^{N} a_i\,\text{ReLU}(x-b_i)
+    \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Implementation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Generate data points for 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $\sin(x)$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+Choose shifts 
+\begin_inset Formula $b_i$
+\end_inset
+
+ evenly over the domain. 
+\end_layout
+
+\begin_layout Itemize
+Form a design matrix with columns 
+\begin_inset Formula $\text{ReLU}(x-b_i)$
+\end_inset
+
+ and a bias term. 
+\end_layout
+
+\begin_layout Itemize
+Solve a least-squares problem to obtain the coefficients 
+\begin_inset Formula $a_i$
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Result:
+\series default
+ The approximation closely follows 
+\begin_inset Formula $\sin(x)$
+\end_inset
+
+, demonstrating the power of even simple ReLU functions. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename relu1.png
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename relu2.png
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Activation functions
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename relu3.png
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Networks:
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+DNN is a combination of linear transformation followed by a non-linear activation function. 
+\end_layout
+
+\begin_layout Itemize
+Linear Transformation: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+each neuron performs a linear transformation on the input data using its weights and biases. 
+\end_layout
+
+\begin_layout Itemize
+akin to projecting the input data onto a new axis (but not necessarily orthogonal as standard approximation); 
+\end_layout
+
+\begin_layout Itemize
+the set of linear transformations (weighted sums) across all neurons in a layer collectively creates a transformed space, or a new representation of the data. 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Flexibility in Feature Representation; 
+\end_layout
+
+\begin_layout Itemize
+compressing information, distilling the input into a more manageable set of features; 
+\end_layout
+
+\begin_layout Itemize
+capture interactions between inputs in a much more flexible manner. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Deep Neural Networks:
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Non-Linear Activation Function: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+non-linear activation functions allow neural networks to capture non-linearity; 
+\end_layout
+
+\begin_layout Itemize
+each neuron can now represent more complex patterns than a simple projection; 
+\end_layout
+
+\begin_layout Itemize
+can be thought of as creating a more complex, curved space in which the relationships between data points can be more intricately represented; 
+\end_layout
+
+\begin_layout Itemize
+the non-linearity is essential for the universal approximation property of neural networks. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Some theories
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+Let us consider the two-layer neural network hypothesis space: 
+\begin_inset Formula \[
+\mathcal{H}_{m}=\left\{ f_{m}(\mathbf{x})=\sum_{j=1}^{m}a_{j}\sigma\left(w_{j}^{T}\mathbf{x}\right)\right\} 
+\]
+\end_inset
+
+where 
+\begin_inset Formula $m$
+\end_inset
+
+ is the number of free parameters, 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ is activation function. 
+\begin_inset Formula $\gamma$
+\end_inset
+
+ will encapsulate all free parameters that characterize 
+\begin_inset Formula $\varGamma_{\gamma}$
+\end_inset
+
+.
+\end_layout
+
+\begin_deeper
+\begin_layout Theorem
+[Universal approximation theorem, Cybenko (1989), Theorem 5] If 
+\begin_inset Formula $\sigma$
+\end_inset
+
+ is sigmoidal, in the sense that 
+\begin_inset Formula $\lim_{z\rightarrow-\infty}\sigma(z)=0$
+\end_inset
+
+, 
+\begin_inset Formula $\lim_{z\rightarrow+\infty}\sigma(z)=1$
+\end_inset
+
+, then any function in 
+\begin_inset Formula $C([0,1]^{d})$
+\end_inset
+
+ can be approximated uniformly by two layer neural network functions.
+\begin_inset Foot
+status collapsed
+
+
+\begin_layout Standard
+George Cybenko. Approximation by superpositions of a sigmoidal function. Mathematics of control, signals and systems, 2(4):303–314, 1989.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Some theories
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Theorem
+[Breaking the curse of dimensionality, Barron (1993)] A one-layer neural network achieves integrated square errors of order 
+\begin_inset Formula $O(1/M)$
+\end_inset
+
+, where 
+\begin_inset Formula $M$
+\end_inset
+
+ is the number of nodes. In comparison, for series approximations, the integrated square error is of order 
+\begin_inset Formula $O(1/(M^{2/N}))$
+\end_inset
+
+ where 
+\begin_inset Formula $N$
+\end_inset
+
+ is the dimensions of the function to be approximated.
+\begin_inset Foot
+status collapsed
+
+
+\begin_layout Standard
+A. R. Barron. Universal approximation bounds for superpositions of a sigmoidal function. IEEE Transactions on Information Theory, 39(3):930–945, 1993.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Feed-Forward
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Feedforward and Backpropagation Algorithms 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Feedforward: compute output given input through network layers 
+\end_layout
+
+\begin_layout Itemize
+Backpropagation: compute gradients to update the weights and biases of a neural network by propagating the loss backwards through the network. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Feed-Forward
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename nn_working1.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Back-Propagation
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename nn_working3.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Stochastic batch gradient descent (BGD) method is a popular approach to reduce the cost of computing 
+\begin_inset Formula $\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}$
+\end_inset
+
+ 
+\begin_inset Formula \[
+\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}}\right)}{d\gamma}\approx\frac{1}{n}\sum_{i=1}^{n}\frac{d\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)}{d\gamma}
+\]
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\begin_inset Formula $n=1$
+\end_inset
+
+: stochastic gradient (SGD) method which approximates the expectation function with the value of such a function in one randomly chosen data point; 
+\end_layout
+
+\begin_layout Itemize
+
+\begin_inset Formula $n=N$
+\end_inset
+
+: the conventional gradient descent (GD) method in which all data points are used for constructing the gradient. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Root Mean Square Propagation, RMSProp: the learning rates of all parameters are adjusted individually by making a step that is inversely proportional to the square root of the exponentially moving average of the previous squared values 
+\begin_inset Formula $g_{k}\odot g_{k}$
+\end_inset
+
+ of the gradient 
+\begin_inset Formula $g_{k}$
+\end_inset
+
+. 
+\begin_inset Formula \begin{align*}
+g_{k} & \leftarrow\frac{1}{n}\sum_{i=1}^{n}\nabla\mathcal{L}\left(\varGamma_{\gamma^{(j)}};b_{i}\right)\\
+r_{k+1} & \leftarrow\rho r_{k}+(1-\rho)g_{k}\odot g_{k}\\
+\triangle\theta_{k+1} & =-\frac{\lambda}{\sqrt{\delta+r_{k+1}}}\odot g_{k}\\
+\theta_{k+1} & \leftarrow\theta_{k}+\triangle\theta_{k+1}
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+In a momentum algorithm, there are two additional parameters, a velocity vector 
+\begin_inset Formula $v$
+\end_inset
+
+ and a hyperparameter 
+\begin_inset Formula $\alpha\in[0,1)$
+\end_inset
+
+; the latter determines how quickly the effect of the previous gradients 
+\begin_inset Formula $g_{k}$
+\end_inset
+
+ decreases. 
+\end_layout
+
+\begin_layout Itemize
+Adaptive Moments (ADAM) calculates an exponential moving average of the gradient and the squared gradient, and use two parameters 
+\begin_inset Formula $\rho_{1}$
+\end_inset
+
+ and 
+\begin_inset Formula $\rho_{2}$
+\end_inset
+
+ to control the decay rates of these moving averages. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: algorithm
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Make an initial guess on the parameters vector 
+\end_layout
+
+\begin_layout Itemize
+For 
+\begin_inset Formula $n=1,2,...$
+\end_inset
+
+, do the following: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+draw a random realization for 
+\begin_inset Formula $b_{n}$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+compute a stochastic vector of gradients 
+\begin_inset Formula $g(b_{n};\gamma_{n})$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+choose a learning rate 
+\begin_inset Formula $\lambda_{n}>0$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+compute the new parameters vector as 
+\begin_inset Formula $\theta_{n+1}\leftarrow\theta_{n}-\lambda_{n}g(b_{n};\gamma_{n})$
+\end_inset
+
+ 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+End iterations when convergence is achieved. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: convergence
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Assumption 1: the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ is continuously differentiable; the gradient of 
+\begin_inset Formula $F$
+\end_inset
+
+ is Lipschitz continuous with a constant 
+\begin_inset Formula $L>0$
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+Assumption 2: the objective function 
+\begin_inset Formula $F$
+\end_inset
+
+ and the algorithm satisfies the following three properties: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The sequence 
+\begin_inset Formula $\theta_{n}$
+\end_inset
+
+ is in an open set where the objective function is bounded from below by a scalar 
+\begin_inset Formula $F_{inf}$
+\end_inset
+
+ for all 
+\begin_inset Formula $n$
+\end_inset
+
+; 
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $\mu_{G}$
+\end_inset
+
+ and 
+\begin_inset Formula $\mu$
+\end_inset
+
+ such that 
+\begin_inset Formula $\mu_{G}\geq\mu>0$
+\end_inset
+
+ and for all 
+\begin_inset Formula $n$
+\end_inset
+
+, we have 
+\begin_inset Formula \begin{align*}
+\nabla F(\theta_{n})\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right] & \geq\mu||\nabla F(\theta_{n})||^{2}\\
+||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]|| & \leq\mu_{G}||\nabla F(\theta_{n})||
+\end{align*}
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+There exists scalars 
+\begin_inset Formula $H\geq0$
+\end_inset
+
+ and 
+\begin_inset Formula $H_{V}\geq0$
+\end_inset
+
+ such that for all 
+\begin_inset Formula $n$
+\end_inset
+
+, we have 
+\begin_inset Formula \[
+\mathbb{E}_{b_{n}}\left[||g(b_{n};\theta_{n})||^{2}\right]-||\mathbb{E}_{b_{n}}\left[g(b_{n};\theta_{n})\right]||^{2}\leq H+H_{v}||\nabla F(\theta_{n})||^{2}.
+\]
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient descent: convergence
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Theorem (Nonconvex objective and a diminishing learning rate): Suppose Assumptions 1 and 2 hold. Assume that a sequence 
+\begin_inset Formula $\left\{ \lambda_{n}\right\} $
+\end_inset
+
+ satisfies 
+\begin_inset Formula \[
+\triangle_{n}\equiv\sum_{n=1}^{N}\lambda_{n}=\infty,\sum_{n=1}^{N}\lambda_{n}^{2}<\infty
+\]
+\end_inset
+
+then the expected sum of squares of the gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+, weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+, satisfies 
+\begin_inset Formula \[
+\mathbb{E}\left[\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\right]<\infty
+\]
+\end_inset
+
+and the expected average squared gradients of 
+\begin_inset Formula $F(\theta_{n})$
+\end_inset
+
+, weighted by 
+\begin_inset Formula $\lambda_{n}$
+\end_inset
+
+, satisfies 
+\begin_inset Formula \[
+\mathbb{E}\left[\frac{1}{\triangle_{n}}\sum_{n=1}^{N}\lambda_{n}||F(\theta_{n})||^{2}\underrightarrow{N\rightarrow\infty}0\right].
+\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Bottou, L., Curtis, F., Nocedal, J., 2018. Optimization methods for large-scale machine learning. Manuscript. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stopping Criteria for Training
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+When to Stop Training: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Fixed number of epochs. 
+\end_layout
+
+\begin_layout Itemize
+Monitoring validation loss. 
+\end_layout
+
+\begin_layout Itemize
+Early stopping when validation loss increases, indicating potential overfitting. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Model Selection: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Choosing the model with the best performance on the validation set. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Training of NN
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Automatic Differentiation: A set of techniques for computing derivatives efficiently, which are crucial for back-propagation. 
+\end_layout
+
+\begin_layout Itemize
+Mini-Batch: A small subset of the training data. Instead of updating the model based on the entire dataset (batch gradient descent) or a single example (stochastic gradient descent), mini-batch gradient descent updates the model based on a mini-batch of examples. 
+\end_layout
+
+\begin_layout Itemize
+Epoch: One complete pass through the entire training dataset during the training of a machine learning model. 
+\end_layout
+
+\begin_layout Itemize
+Episodes: This term is often used in the context of reinforcement learning, where an agent interacts with an environment over a sequence of steps. An episode is one sequence of steps from the beginning to the end of the environment. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Local Optima vs. Global Optimum
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Non-convex Loss Function: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Neural network loss functions are typically non-convex with multiple local optima. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Local vs. Global Optima: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Local Optima: Points where the loss is minimized locally but not globally. 
+\end_layout
+
+\begin_layout Itemize
+Global Optimum: The absolute minimum point of the loss function. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Mitigating Local Optima: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Random initialization of weights. 
+\end_layout
+
+\begin_layout Itemize
+Using momentum or adaptive learning rates. 
+\end_layout
+
+\begin_layout Itemize
+Techniques like simulated annealing or genetic algorithms. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Practical Considerations: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Finding a good local optimum that generalizes well is often sufficient for successful recognition. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Gradient Descent
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename nn_working6.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Batch Gradient Descent
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename batch_1.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stochastic Gradient Descent
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename batch_2.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Stochastic Gradient Descent
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename batch_3.png
+	width 12cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Mini-batches
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+\align center
+
+\begin_inset Graphics 
+	filename minibatch.png
+	width 12cm
+	special height=8cm
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Why mini-batch?
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Computational efficiency: Using the entire dataset to compute the gradient at each iteration can be computationally expensive, especially for large datasets. By using mini-batches, we can update the model parameters more frequently, which can lead to faster convergence. Mini-batches allow for a balance between the speed of SGD and the stability of GD. 
+\end_layout
+
+\begin_layout Itemize
+Memory limitations: When dealing with large datasets, it may not be possible to load the entire dataset into memory at once. Mini-batches allow us to process the data in smaller subsets that can fit into memory, making it possible to train models on large datasets that would otherwise be infeasible. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Why mini-batch?
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+Stochastic approximation: Mini-batches introduce a level of stochasticity in the gradient estimation, which can help the optimization process escape local minima and saddle points. This stochasticity is more pronounced than in GD but less than in SGD, providing a balance between exploration and exploitation in the parameter space. 
+\end_layout
+
+\begin_layout Itemize
+Regularization effect: The noise introduced by mini-batches can have a regularizing effect on the model, helping to prevent overfitting. The stochasticity in the gradient estimation can act as a form of implicit regularization, similar to the effect of adding random noise to the input data or model parameters. 
+\end_layout
+
+\begin_layout Itemize
+Parallelization: Mini-batch gradient descent is well-suited for parallelization across multiple CPUs or GPUs. Each mini-batch can be processed independently, allowing for efficient utilization of hardware resources and faster training times. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Sample code
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+n1, n2 = 100, 50
+\end_layout
+
+\begin_layout Frame
+n_input, n_output = 1, 1
+\end_layout
+
+\begin_layout Frame
+decision_gk = nn.Sequential(nn.Linear(n_input, n1),
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+ nn.ReLU(),
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+ nn.Linear(n1, n2),
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+ nn.ReLU(),
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+ nn.Linear(n2, n_output),
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+
+\begin_inset space \qquad{}
+
+\end_inset
+
+ nn.Sigmoid())
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Neural Network Model: Class-Based Implementation
+\end_layout
+
+\end_deeper
+\begin_deeper
+\begin_layout Itemize
+We define a **class-based neural network** using PyTorch's 
+\family typewriter
+nn.Module
+\family default
+. 
+\end_layout
+
+\begin_layout Itemize
+The model consists of **three fully connected layers** with **ReLU activation** functions. 
+\end_layout
+
+\begin_layout Itemize
+Using 
+\family typewriter
+nn.Sequential
+\family default
+ simplifies the structure and makes the model modular. 
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\begin_inset listings
+lstparams "style=pythonstyle"
+inline false
+status open
+
+\begin_layout Plain Layout
+import torch.nn as nn
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+class KinkNet(nn.Module):
+\end_layout
+
+\begin_layout Plain Layout
+    def __init__(self, input_dim, hidden_dim1, hidden_dim2, output_dim=1):
+\end_layout
+
+\begin_layout Plain Layout
+        super().__init__()
+\end_layout
+
+\begin_layout Plain Layout
+        self.net = nn.Sequential(
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(input_dim, hidden_dim1),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.ReLU(),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(hidden_dim1, hidden_dim2),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.ReLU(),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(hidden_dim2, output_dim)
+\end_layout
+
+\begin_layout Plain Layout
+        )
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    def forward(self, x):
+\end_layout
+
+\begin_layout Plain Layout
+        return self.net(x)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Case Study: Fitting Data
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Problem Statement and Motivation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Objective:
+\series default
+ Approximate a given dataset using multiple methods: 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Deep Neural Networks (DNNs) 
+\end_layout
+
+\begin_layout Itemize
+Traditional Polynomial Approximation 
+\end_layout
+
+\begin_layout Itemize
+Chebyshev Polynomial Approximation 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Motivation:
+\series default
+ Compare how modern machine learning methods (DNN) perform against classical techniques. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Challenges:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Capturing nonlinearities and discontinuities. 
+\end_layout
+
+\begin_layout Itemize
+Avoiding numerical issues such as the Gibbs phenomenon. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Workflow for Function Approximation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Enumerate
+
+\series bold
+Data Generation and Loading:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Create a dataset with a 
+\begin_inset Quotes eld
+\end_inset
+
+kink
+\begin_inset Quotes erd
+\end_inset
+
+ (non-smooth behavior) to test approximation methods. 
+\end_layout
+
+\begin_layout Itemize
+Load the data using PyTorch's 
+\family typewriter
+Dataset
+\family default
+ and 
+\family typewriter
+DataLoader
+\family default
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Method Implementation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+DNN:
+\series default
+ Define a neural network (
+\family typewriter
+KinkNet
+\family default
+) and train it with MSE loss. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Polynomial Approximation:
+\series default
+ Use 
+\family typewriter
+np.polyfit
+\family default
+ to fit a polynomial to the data. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Chebyshev Approximation:
+\series default
+ Construct Chebyshev basis functions and solve a least-squares problem. 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Training and Evaluation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Train the DNN model with an AdamW optimizer and monitor convergence with a progress bar. 
+\end_layout
+
+\begin_layout Itemize
+Compare the mean squared error (MSE) of all methods. 
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+
+\series bold
+Visualization:
+\series default
+ Plot the approximated functions versus the true data. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Discussion: Pros, Cons, and Gibbs Phenomenon
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Polynomial Approximation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Pros:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Simple and fast to compute. 
+\end_layout
+
+\begin_layout Itemize
+Closed-form solution via linear algebra. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Cons:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+May exhibit 
+\series bold
+Gibbs phenomenon
+\series default
+ near discontinuities or sharp kinks. 
+\end_layout
+
+\begin_layout Itemize
+Higher-degree polynomials can lead to overfitting or oscillations. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Chebyshev Approximation:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Pros:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Better numerical stability compared to ordinary polynomials. 
+\end_layout
+
+\begin_layout Itemize
+Reduced oscillations due to optimal placement of Chebyshev nodes. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Cons:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Still susceptible to Gibbs phenomenon in the presence of discontinuities. 
+\end_layout
+
+\begin_layout Itemize
+Requires transformation/scaling of input data. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Discussion: Pros, Cons, and Gibbs Phenomenon
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+DNNs:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Pros:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Highly flexible in capturing complex nonlinear relationships. 
+\end_layout
+
+\begin_layout Itemize
+Robust to noise and can generalize well with enough data. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Cons:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Require careful tuning of hyperparameters. 
+\end_layout
+
+\begin_layout Itemize
+Training can be computationally expensive. 
+\end_layout
+
+\end_deeper
+\end_deeper
+\begin_layout Itemize
+Sample codes: 
+\begin_inset CommandInset href
+LatexCommand href
+name "kink_approximate.py"
+target "https://www.dropbox.com/scl/fi/h469ascux8vonvuefdbcd/kink_approximate.py?rlkey=79c08z5wpw9yzh45vx0r0val8&dl=0"
+literal "false"
+
+\end_inset
+
+; 
+\begin_inset CommandInset href
+LatexCommand href
+name "kink_3d_approximate.py"
+target "https://www.dropbox.com/scl/fi/sprlehm4yno8v1dtanh8u/kink_3d_approximate.py?rlkey=2ijs6anwp05osr0y58chehy70&dl=0"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout FrameTitle
+Generate Data
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\begin_inset listings
+lstparams "style=pythonstyle"
+inline false
+status open
+
+\begin_layout Plain Layout
+def generate_kinked_data(x_size, alpha, beta, device):
+\end_layout
+
+\begin_layout Plain Layout
+    """
+\end_layout
+
+\begin_layout Plain Layout
+    Returns:
+\end_layout
+
+\begin_layout Plain Layout
+      x: Tensor of shape (x_size, 1)
+\end_layout
+
+\begin_layout Plain Layout
+      y: Kinked function values at each x
+\end_layout
+
+\begin_layout Plain Layout
+    """
+\end_layout
+
+\begin_layout Plain Layout
+    x = torch.linspace(0, 1.0, x_size, device=device).unsqueeze(1)
+\end_layout
+
+\begin_layout Plain Layout
+    y = alpha * beta * x**alpha
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    # Apply a different function when x > 0.5
+\end_layout
+
+\begin_layout Plain Layout
+    mask = (x > 0.5)
+\end_layout
+
+\begin_layout Plain Layout
+    y[mask] = 2.0 * alpha * beta * x[mask]**alpha
+\end_layout
+
+\begin_layout Plain Layout
+    return x, y
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Key Code: Data Loading and DNN
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+# Data Loading System
+\end_layout
+
+\begin_layout Plain Layout
+class KinkedDataset(Dataset):
+\end_layout
+
+\begin_layout Plain Layout
+    def __init__(self, x, y):
+\end_layout
+
+\begin_layout Plain Layout
+        self.x = x
+\end_layout
+
+\begin_layout Plain Layout
+        self.y = y
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    def __len__(self):
+\end_layout
+
+\begin_layout Plain Layout
+        return len(self.x)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    def __getitem__(self, idx):
+\end_layout
+
+\begin_layout Plain Layout
+        return self.x[idx], self.y[idx]
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+def create_dataloader(x, y, batch_size=256, shuffle=True):
+\end_layout
+
+\begin_layout Plain Layout
+    dataset = KinkedDataset(x, y)
+\end_layout
+
+\begin_layout Plain Layout
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Key Code: Data Loading and DNN
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+# Neural Network Definition
+\end_layout
+
+\begin_layout Plain Layout
+class KinkNet(nn.Module):
+\end_layout
+
+\begin_layout Plain Layout
+    def __init__(self, input_dim, hidden_dim1, hidden_dim2, output_dim=1):
+\end_layout
+
+\begin_layout Plain Layout
+        super().__init__()
+\end_layout
+
+\begin_layout Plain Layout
+        self.net = nn.Sequential(
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(input_dim, hidden_dim1),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.BatchNorm1d(hidden_dim1),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.ReLU(),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(hidden_dim1, hidden_dim2),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.BatchNorm1d(hidden_dim2),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.ReLU(),
+\end_layout
+
+\begin_layout Plain Layout
+            nn.Linear(hidden_dim2, output_dim)
+\end_layout
+
+\begin_layout Plain Layout
+        )
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+    def forward(self, x):
+\end_layout
+
+\begin_layout Plain Layout
+        return self.net(x)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Key Code: Polynomial and Chebyshev Approximations
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+def polynomial_approx(x, y, degree):
+\end_layout
+
+\begin_layout Plain Layout
+    x_np = x.cpu().numpy().flatten()
+\end_layout
+
+\begin_layout Plain Layout
+    y_np = y.cpu().numpy().flatten()
+\end_layout
+
+\begin_layout Plain Layout
+    coeffs = np.polyfit(x_np, y_np, degree)
+\end_layout
+
+\begin_layout Plain Layout
+    poly_func = np.poly1d(coeffs)
+\end_layout
+
+\begin_layout Plain Layout
+    y_pred = poly_func(x_np)
+\end_layout
+
+\begin_layout Plain Layout
+    return coeffs, y_pred
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Key Code: Polynomial and Chebyshev Approximations
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+def chebyshev_basis(x, degree):
+\end_layout
+
+\begin_layout Plain Layout
+    x_scaled = 2 * (x - x.min()) / (x.max() - x.min()) - 1
+\end_layout
+
+\begin_layout Plain Layout
+    basis = torch.zeros((x.shape[0], degree + 1), device=x.device)
+\end_layout
+
+\begin_layout Plain Layout
+    basis[:, 0] = 1.0
+\end_layout
+
+\begin_layout Plain Layout
+    if degree >= 1:
+\end_layout
+
+\begin_layout Plain Layout
+        basis[:, 1] = x_scaled.squeeze()
+\end_layout
+
+\begin_layout Plain Layout
+    for n in range(2, degree + 1):
+\end_layout
+
+\begin_layout Plain Layout
+        basis[:, n] = 2 * x_scaled.squeeze() * basis[:, n - 1] - basis[:, n - 2]
+\end_layout
+
+\begin_layout Plain Layout
+    return basis
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+def chebyshev_approx(x, y, degree):
+\end_layout
+
+\begin_layout Plain Layout
+    X = chebyshev_basis(x, degree)
+\end_layout
+
+\begin_layout Plain Layout
+    XtX = X.T @ X
+\end_layout
+
+\begin_layout Plain Layout
+    Xty = X.T @ y
+\end_layout
+
+\begin_layout Plain Layout
+    coeffs = torch.linalg.lstsq(XtX, Xty).solution
+\end_layout
+
+\begin_layout Plain Layout
+    y_pred = X @ coeffs
+\end_layout
+
+\begin_layout Plain Layout
+    return coeffs, y_pred
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Training and Evaluation Workflow
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+def train_model(model, dataloader, config):
+\end_layout
+
+\begin_layout Plain Layout
+    criterion = nn.MSELoss()
+\end_layout
+
+\begin_layout Plain Layout
+    optimizer = optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=1e-4)
+\end_layout
+
+\begin_layout Plain Layout
+    scheduler = optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', patience=50)
+\end_layout
+
+\begin_layout Plain Layout
+    losses = []
+\end_layout
+
+\begin_layout Plain Layout
+    model.train()
+\end_layout
+
+\begin_layout Plain Layout
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Training and Evaluation Workflow
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+    with tqdm(total=config["epochs"], desc="Training") as pbar:
+\end_layout
+
+\begin_layout Plain Layout
+        for epoch in range(config["epochs"]):
+\end_layout
+
+\begin_layout Plain Layout
+            epoch_loss = 0.0
+\end_layout
+
+\begin_layout Plain Layout
+            for batch_x, batch_y in dataloader:
+\end_layout
+
+\begin_layout Plain Layout
+                optimizer.zero_grad()
+\end_layout
+
+\begin_layout Plain Layout
+                outputs = model(batch_x)
+\end_layout
+
+\begin_layout Plain Layout
+                loss = criterion(outputs, batch_y)
+\end_layout
+
+\begin_layout Plain Layout
+                loss.backward()
+\end_layout
+
+\begin_layout Plain Layout
+                optimizer.step()
+\end_layout
+
+\begin_layout Plain Layout
+                epoch_loss += loss.item()
+\end_layout
+
+\begin_layout Plain Layout
+            epoch_loss /= len(dataloader)
+\end_layout
+
+\begin_layout Plain Layout
+            losses.append(epoch_loss)
+\end_layout
+
+\begin_layout Plain Layout
+            scheduler.step(epoch_loss)
+\end_layout
+
+\begin_layout Plain Layout
+            pbar.set_postfix(loss=f"{epoch_loss:.6f}")
+\end_layout
+
+\begin_layout Plain Layout
+            pbar.update(1)
+\end_layout
+
+\begin_layout Plain Layout
+            if epoch_loss < config["tol"]:
+\end_layout
+
+\begin_layout Plain Layout
+                print(f"Early stopping at epoch {epoch}")
+\end_layout
+
+\begin_layout Plain Layout
+                break
+\end_layout
+
+\begin_layout Plain Layout
+    return losses
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Case Study: Optimal Growth Model
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Classical Optimal Growth Model: Basic Setup
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Objective:
+\series default
+ Maximize the discounted sum of utilities: 
+\begin_inset Formula \[
+        \max_{\{k_{t+1}\}} \sum_{t=0}^{\infty} \beta^t u\Big( f(k_t) - k_{t+1} \Big)
+        \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Production Function:
+\series default
+ 
+\begin_inset Formula \( f(k_t) = k_t^\alpha \)
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Resource Constraint:
+\series default
+ Consumption is given by 
+\begin_inset Formula \[
+        c_t = f(k_t) - k_{t+1}
+        \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Depreciation:
+\series default
+ The model includes a depreciation parameter 
+\begin_inset Formula \(\delta\)
+\end_inset
+
+, which in our code is set to 
+\begin_inset Formula \(\delta=1\)
+\end_inset
+
+ (full depreciation) but can be adjusted for more general cases. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Steady State:
+\series default
+ Capital converges to a steady state 
+\begin_inset Formula \( k_{ss} \)
+\end_inset
+
+, computed as: 
+\begin_inset Formula \[
+        k_{ss} = \left( \frac{1}{\alpha \beta} \right)^{\frac{1}{\alpha - 1}}
+        \]
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Frame
+
+\begin_inset VSpace 0.3cm
+\end_inset
+
+ 
+\series bold
+Note:
+\series default
+ In this model, the parameter 
+\begin_inset Formula \(\delta\)
+\end_inset
+
+ is explicitly part of the configuration. Future extensions could incorporate partial depreciation (
+\begin_inset Formula \(\delta < 1\)
+\end_inset
+
+) for a more realistic setting.
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Value Function Iteration (VFI) Algorithm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Bellman Equation:
+\series default
+ The recursive formulation is: 
+\begin_inset Formula \[
+        V(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V(k') \Big\}
+        \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Iterative Procedure:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Start with an initial guess 
+\begin_inset Formula \( V^0(k) \)
+\end_inset
+
+. 
+\end_layout
+
+\begin_layout Itemize
+Update using the Bellman operator 
+\begin_inset Formula \( T \)
+\end_inset
+
+ as: 
+\begin_inset Formula \[
+            V^{n+1}(k) = T V^n(k) = \max_{k'} \Big\{ u\big( f(k) - k' \big) + \beta V^n(k') \Big\}
+            \]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Repeat until 
+\begin_inset Formula \(\| V^{n+1} - V^n \| < \text{tolerance}\)
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Contraction Mapping:
+\series default
+ Under standard assumptions, the Bellman operator 
+\begin_inset Formula \( T \)
+\end_inset
+
+ is a contraction with modulus 
+\begin_inset Formula \(\beta\)
+\end_inset
+
+ on the space of bounded functions, ensuring convergence to a unique fixed point 
+\begin_inset Formula \( V^* \)
+\end_inset
+
+. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Monte Carlo Simulation with a Constrained Policy Network
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\series bold
+Policy Network:
+\series default
+ A neural network whose output is constrained using a sigmoid layer and further scaled to lie within the feasible range. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Monte Carlo Approach:
+\series default
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Randomly generate initial capital values. 
+\end_layout
+
+\begin_layout Itemize
+Simulate next-period capital decisions using the policy network. 
+\end_layout
+
+\begin_layout Itemize
+Compute consumption and the Euler equation errors. 
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+
+\series bold
+Loss Function:
+\series default
+ Formulated as the mean squared error (MSE) between the Euler equation error and zero. 
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Why Reframe as a Machine Learning Problem?
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+The optimal growth model can be recast as a learning problem where the decision rule (policy) is approximated by a neural network. 
+\end_layout
+
+\begin_layout Itemize
+The first order conditions provide a natural loss function that guides the training. 
+\end_layout
+
+\begin_layout Itemize
+This formulation allows us to use modern optimization methods (e.g., AdamW) and automatic differentiation. 
+\end_layout
+
+\begin_layout Itemize
+
+\series bold
+Note:
+\series default
+ Detailed technical explanations and connections with reinforcement learning concepts will be explored in a future lecture.
+\end_layout
+
+\begin_layout Itemize
+Sample codes: 
+\begin_inset CommandInset href
+LatexCommand href
+name "opt_growth_vfi.py"
+target "https://www.dropbox.com/scl/fi/6ufmluulzg9z8cjyxze8z/opt_growth_vfi.py?rlkey=i967nbv9wbd8pcyuazuygajiu&dl=0"
+literal "false"
+
+\end_inset
+
+; 
+\begin_inset CommandInset href
+LatexCommand href
+name "opt_growth_nn_4.py"
+target "https://www.dropbox.com/scl/fi/9yjtwr36cvh6hwutjsfmu/opt_growth_nn_4.py?rlkey=svfkpiq7ei5d07336tvkkyk9m&dl=0"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+
+\begin_inset Separator plain
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Frame
+
+\begin_inset Argument 3
+status collapsed
+
+
+\begin_layout Standard
+fragile
+\end_layout
+
+\end_inset
+
+
+\begin_inset Argument 4
+status collapsed
+
+
+\begin_layout Standard
+Key Code: The Simulation Function
+\end_layout
+
+\end_inset
+
+
+\begin_inset listings
+lstparams "style=pythonstyle,firstnumber=1"
+inline false
+status open
+
+\begin_layout Plain Layout
+def simulate(self, k0):
+\end_layout
+
+\begin_layout Plain Layout
+    """Simulate capital path with numerical safeguards"""
+\end_layout
+
+\begin_layout Plain Layout
+    k0 = k0.to(self.device)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    # Get constrained capital decision
+\end_layout
+
+\begin_layout Plain Layout
+    k1 = self.decision_rule(k0)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    # Calculate consumption with clamping
+\end_layout
+
+\begin_layout Plain Layout
+    c0 = torch.clamp(k0 ** self.alpha - k1, min=self.c_eps)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    # Next period decisions
+\end_layout
+
+\begin_layout Plain Layout
+    k2 = self.decision_rule(k1)
+\end_layout
+
+\begin_layout Plain Layout
+    c1 = torch.clamp(k1 ** self.alpha - k2, min=self.c_eps)
+\end_layout
+
+\begin_layout Plain Layout
+    r1 = self.alpha * torch.clamp(k1, min=1e-6) ** (self.alpha - 1)
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    # Euler equation with protected division
+\end_layout
+
+\begin_layout Plain Layout
+    denominator = c0 * r1 * self.beta * self.delta + 1e-9
+\end_layout
+
+\begin_layout Plain Layout
+    ee_errors = (c1 / denominator) - 1
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\begin_layout Plain Layout
+    return k1, ee_errors
+\end_layout
+
+\begin_layout Plain Layout
+    
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

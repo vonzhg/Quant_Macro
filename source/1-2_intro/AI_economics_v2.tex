@@ -1,0 +1,1179 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169,xcolor=svgnames]{beamer}
+\usepackage{ae,aecompl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\ifx\hypersetup\undefined
+  \AtBeginDocument{%
+    \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+  }
+\else
+  \hypersetup{bookmarks=false,
+ breaklinks=false,pdfborder={0 0 1},backref=section,colorlinks=false}
+\fi
+
+\makeatletter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+% this default might be overridden by plain title style
+\newcommand\makebeamertitle{\frame{\maketitle}}%
+% (ERT) argument for the TOC
+\AtBeginDocument{%
+  \let\origtableofcontents=\tableofcontents
+  \def\tableofcontents{\@ifnextchar[{\origtableofcontents}{\gobbletableofcontents}}
+  \def\gobbletableofcontents#1{\origtableofcontents}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+% Increased font size to 12pt for better space utilization
+\usepackage{aecompl}
+
+\usepackage{babel}
+\usepackage{multirow}
+\usepackage{amstext}
+\usepackage{graphicx}
+
+
+% Beamer theme and color settings
+\usetheme{metropolis}  % Use the Metropolis theme for a clean and modern look
+\usefonttheme{professionalfonts}  % Use standard fonts instead of Fira to avoid XeLaTeX requirement
+
+% Custom colors
+\definecolor{LightGray}{RGB}{230,230,230}  % Light gray for title backgrounds
+\definecolor{RedTitle}{RGB}{0,0,200}
+  % Red for the title on the first page
+\definecolor{VeryLightGray}{RGB}{245,245,245}  % Very light color for slide titles
+\definecolor{DarkText}{RGB}{0,0,0}  % Dark color for general text
+
+% Title page color settings
+\setbeamercolor{background canvas}{bg=LightGray}  % Light gray background for the title page
+\setbeamercolor{title}{fg=RedTitle}  % Red title text on the title page
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+% Slide settings (white background, light gray for frametitle)
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}  % Light gray background for all slide titles
+\setbeamercolor{background canvas}{bg=white}  % White background for all slides
+\setbeamercolor{normal text}{fg=DarkText}  % Dark text for readability
+
+% Adjust margins for left and right
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Reduce frame title padding (top and bottom)
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5em}}  % Reduces space below the title
+
+% Use \vspace to reduce top and bottom space on slides
+\newcommand{\reducevspace}{\vspace{-0.5cm}}  % Define a macro to reduce top and bottom space
+
+% Removing navigation symbols for cleaner look
+\setbeamertemplate{navigation symbols}{}
+
+% Custom footer with frame number
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+% Title slide setup
+\title{AI in Social Science: \\ Advancing Research and Transforming Socioeconomics}
+\author{Zhigang Feng \\ \textit{University of Nebraska-Omaha} \\ }
+\date{\vspace{0.5cm} Dec., 2025  }
+
+\makeatother
+
+\begin{document}
+% Title page
+
+\begin{frame}
+\titlepage % Generate title page
+\end{frame}
+%
+
+
+\begin{frame}
+\frametitle{The Evolution of Artificial Intelligence}
+\begin{itemize}
+    \item \textbf{Foundations (1950s)}: 
+    \begin{itemize}
+        \item Alan Turing introduces the ``universal machine'' and the ``Turing Test,'' establishing the theoretical bedrock (Turing, 1950).
+        \item John McCarthy coins ``Artificial Intelligence'' at the Dartmouth Conference, marking the field's academic birth (McCarthy et al., 2006; orig. 1955).
+    \end{itemize}
+    
+    \medskip
+    
+    \item \textbf{The Deep Learning Era (2010s)}: 
+    \begin{itemize}
+        \item Widespread adoption of neural networks and backpropagation enables processing of vast datasets, achieving superhuman performance in specific domains (LeCun, Bengio, \& Hinton, 2015).
+    \end{itemize}
+    
+    \medskip
+    
+    \item \textbf{The Generative Era (2017--Present)}:
+    \begin{itemize}
+        \item The introduction of the Transformer architecture (Vaswani et al., 2017) and Large Language Models (LLMs) shifts focus to general-purpose reasoning and generative capabilities (OpenAI, 2023; Anthropic, 2024).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{AI in Social Sciences}
+
+\begin{frame}
+\frametitle{AI in the Social Sciences: Methodological Shifts}
+\begin{itemize}
+    \item \textbf{Psychology \& "Silicon Sampling"}: 
+    \begin{itemize}
+        \item Beyond predicting behavior (Yarkoni, 2017), modern research uses LLMs to simulate human participants, replicating classic experiments with high fidelity (Horton, 2023; Grossmann et al., 2023).
+    \end{itemize}
+    
+    \item \textbf{Sociology \& Computational Polarization}: 
+    \begin{itemize}
+        \item Early work analyzed network formation (Bail et al., 2018).
+        \item Recent work uses generative agents to model the spread of misinformation and the dynamics of echo chambers in real-time (Tornberg, 2024).
+    \end{itemize}
+    
+    \item \textbf{Political Science \& Text-as-Data}: 
+    \begin{itemize}
+        \item Moving from keyword counting to contextual understanding of legislation and political rhetoric using Transformers (Chatsiou \& Mikhaylov, 2024).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Social Science: The Rise of ``Homo Silicus''}
+\begin{itemize}
+    \item \textbf{In Silico Sampling}:
+    \begin{itemize}
+        \item Researchers now use LLMs as ``silicon subjects'' to simulate human behavior, addressing reproducibility and cost issues.
+        \item \textbf{Algorithmic Fidelity:} Argyle et al. (2023) demonstrated that GPT-3 responses correlated ($>0.90$) with human voting patterns in the ANES survey, accurately simulating specific demographic subgroups.
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Methodological Risks}:
+    \begin{itemize}
+        \item \textbf{Sycophancy Bias:} Models tend to prioritize agreeableness over accuracy, mimicking user expectations rather than authentic beliefs.
+        \item \textbf{WEIRD Bias:} (Western, Educated, Industrialized, Rich, Democratic) Models struggle to represent non-Western, non-educated populations, reducing fidelity for marginalized groups.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Two Pillars of AI in Economics}
+\begin{columns}
+    \column{0.48\textwidth}
+    \textbf{1. The Economics of AI} \\
+    \textit{(AI as the Subject)}
+    \begin{itemize}
+        \item \textbf{Labor Markets}: The shift from "skill-biased" to "task-biased" technological change. Who gets automated? (Acemoglu \& Johnson, 2023).
+        \item \textbf{Productivity}: Assessing the impact of generative AI tools on worker efficiency and inequality (Brynjolfsson et al., 2023).
+        \item \textbf{Industrial Organization}: How algorithmic pricing affects competition and collusion.
+    \end{itemize}
+    
+    \column{0.48\textwidth}
+    \textbf{2. AI for Economics} \\
+    \textit{(AI as the Method)}
+    \begin{itemize}
+        \item \textbf{New Data}: Unlocking unstructured data (satellite imagery, text archives) for economic indicators.
+        \item \textbf{High-Dimensionality}: Using ML for variable selection in causal inference (Double Machine Learning), solving large scale dynamic equilibiurm models.
+        \item \textbf{Research Assistant}: AI automating literature reviews and coding (Korinek, 2023).
+    \end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}
+\frametitle{AI for Economics: The "AI for Science" Moment}
+\textit{Just as AI is transforming biology (e.g., AlphaFold) and material science, it is fundamentally altering economic research methods.}
+
+\begin{itemize}
+    \item \textbf{Integrating Unstructured Data}: 
+    \begin{itemize}
+        \item Traditionally, economists relied on tabular data (GDP, Census).
+        \item AI allows the "quantification of narrative," turning millions of news articles or corporate filings into usable economic indices (Gentzkow et al., 2019; Hansen et al., 2024).
+    \end{itemize}
+    
+    \item \textbf{Machine Learning for Causal Inference}:
+    \begin{itemize}
+        \item Traditional econometrics struggles with high-dimensional controls (more variables than observations).
+        \item \textit{Double Machine Learning} (Chernozhukov et al., 2018) and \textit{Causal Forests} (Athey \& Imbens, 2019) allow economists to isolate causal effects within massive, noisy datasets.
+    \end{itemize}
+    
+    \item \textbf{Hypothesis Generation}:
+    \begin{itemize}
+        \item LLMs acting as "RA agents" to brainstorm mechanisms, write code, and critique identification strategies (Cowen \& Tabarrok, 2024).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Economics of AI: Productivity and Inequality}
+\begin{itemize}
+    \item \textbf{The Productivity Paradox (Skill-Leveling):}
+    \begin{itemize}
+        \item Unlike previous automation waves, Generative AI disproportionately benefits \textit{novice} workers.
+        \item Brynjolfsson, Li \& Raymond (2025) found a \textbf{14\% productivity boost} in customer support, with novice workers seeing gains up to \textbf{34\%}, while experts saw minimal gains.
+        \item Mechanism: AI disseminates the \textbf{tacit knowledge} of experts to entry-level workers.
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Homo Silicus in Labor Markets:}
+    \begin{itemize}
+        \item Horton (2023) used LLMs to simulate economic agents, finding they exhibit classic behavioral biases (e.g., status quo bias) and engage in \textbf{labor-labor substitution} (shifting to higher-quality hires) rather than firing when facing minimum wage constraints.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{How People Use GPT}
+\begin{center}
+\includegraphics[width=12cm,totalheight=6cm]{figures/chatgpt}
+\par\end{center}
+
+\end{frame}
+
+
+
+
+\section{{\LARGE{}{}Intelligence}}
+
+\begin{frame}
+
+\frametitle{What is intelligence}
+\begin{itemize}
+\item \textbf{Problem-Solving}: The capacity to identify problems and devise
+effective solutions. \medskip{}
+\item \textbf{Adaptability}: The ability to adjust behavior in response
+to changes in the environment. \medskip{}
+\item \textbf{Learning}: Acquiring new knowledge or skills through experience
+and education. \medskip{}
+\item \textbf{Reasoning}: Drawing conclusions based on available information,
+including logical reasoning and inference. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Classification and Categorization in Human Cognition}
+\begin{itemize}
+\item This review focuses on the abilities to \textbf{categorize}, \textbf{find
+patterns}, and \textbf{generalize.}\medskip{}
+\item ``\textit{The first step in wisdom is to know the things themselves;
+this notion consists in having a true idea of the objects; objects
+are distinguished and known by classifying them methodically and giving
+them appropriate names. Therefore, classification and name-giving
+will be the foundation of our science.}'' -- Linnaeus (1758)\medskip{}
+\item Rosch (1975): people categorize objects and ideas not by rigid definitions
+but by comparing them to an idealized example within a category.\medskip{}
+\item Chomsky (1965): all human languages share a common underlying structure
+rooted in our biological makeup.
+\end{itemize}
+\end{frame}
+%
+
+\begin{frame}
+\frametitle{The Cognitive Debate: Intelligence vs. Mimicry}
+\begin{itemize}
+    \item \textbf{The Stochastic Parrot Hypothesis:}
+    \begin{itemize}
+        \item Bender (2024) argues LLMs produce ``ersatz fluency''—plausible text without communicative intent or world models. They remain valid simulators but not cognitive agents.
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Chomsky's Critique:}
+    \begin{itemize}
+        \item LLMs excel at \textbf{Description and Prediction} but fail at \textbf{Explanation}.
+        \item True intelligence requires distinguishing the ``possible'' from the ``impossible'' (causal reasoning), whereas LLMs rely on probabilistic correlation.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Reasoning Gap: Abduction and Generalization}
+\begin{itemize}
+    \item \textbf{Inductive vs. Abductive Reasoning:}
+    \begin{itemize}
+        \item AI excels at \textbf{Inductive Reasoning} (generalizing from massive data distributions).
+        \item Humans excel at \textbf{Abductive Reasoning} (inference to the best explanation from limited data).
+    \end{itemize}
+    \medskip{}
+    \item \textbf{Evaluation Crisis (ARC-AGI):}
+    \begin{itemize}
+        \item Chollet (2024) highlights that while LLMs dominate semantic benchmarks (MMLU), they struggle with the \textbf{ARC-AGI} benchmark, which tests adaptation to novel abstract rules (System 2 reasoning).
+        \item This suggests current architectures mimic reasoning patterns rather than possessing fluid intelligence.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Human Intelligence and the Scientific Method}
+\begin{itemize}
+    \item \textbf{Sargent (2023): Sources of Artificial Intelligence}
+    \begin{itemize}
+        \item The methodologies of \textbf{Galileo} and \textbf{Darwin} mirror modern machine learning:
+        \begin{itemize}
+            \item Collecting massive observational data (tables/specimens).
+            \item Reducing dimensionality (finding the hidden parameters).
+            \item Generalizing findings into predictive theories.
+        \end{itemize}
+        \item \textbf{Key Insight:} Modern AI compensates for human cognitive limitations (e.g., high-dimensional pattern matching) but lacks the human capacity for causal explanation.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\section{{\LARGE{}{}Artificial Intelligence}}
+
+\begin{frame}
+
+\frametitle{Artificial Intelligence}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Machine Learning}
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/machine_learning}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Machine Learning}
+\begin{itemize}
+\item Supervised learning is one of the most widely used approaches in machine
+learning, where algorithms are trained on \textit{labeled data}. \medskip{}
+\item Unsupervised learning operates on unlabeled data, aiming to uncover
+latent patterns or structures without predefined outputs.\medskip{}
+\item Reinforcement Learning (RL) differs from supervised and unsupervised
+learning by focusing on how agents learn to make sequential decisions
+through interactions with their environment.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Key AI Technologies--Deep Learning}
+\begin{itemize}
+\item Deep Learning is a subset of machine learning that uses neural networks
+with multiple layers (deep neural networks) to model complex patterns
+in data.\medskip{}
+\item A neural network consists of layers of interconnected nodes (neurons),
+where each neuron computes a weighted sum of its inputs and applies
+a non-linear activation function. The basic operation of a neuron
+is given by:
+
+\[
+z=\sigma\left(\sum_{i=1}^{n}w_{i}x_{i}+b\right),
+\]
+where $x_{i}$ are the inputs, $w_{i}$ are the weights, $b$ is the
+bias, and $\sigma$ is the activation function (e.g., sigmoid, ReLU).\medskip{}
+
+\item Deep neural networks stack multiple such layers to capture complex
+relationships.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Natural Language Processing (NLP)}
+\begin{itemize}
+\item Natural Language Processing focuses on enabling computers to understand,
+interpret, and generate human language. 
+\begin{itemize}
+\item the Bag-of-Words model: represents text as a vector of word counts,
+disregarding grammar and word order but capturing word frequency;
+\item Term Frequency-Inverse Document Frequency: weights words by their
+frequency in a document relative to their frequency across all documents;
+\item Word embeddings: map words to continuous vectors in a high-dimensional
+space, capturing semantic relationships. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Large Language Models (LLMs)}
+\begin{itemize}
+\item Large Language Models are advanced NLP models that utilize deep learning
+architectures, particularly Transformers Vaswani et al. (2017), to
+understand and generate human-like text. \medskip{}
+\item Mathematically, an LLM models the probability distribution of word
+sequences.
+\begin{itemize}
+\item embeddings: Each word or token $w_{i}$ is mapped to an embedding
+vector $\mathbf{e}_{i}$ in a continuous vector space, capturing semantic
+meaning.
+\item positional encoding: added to embeddings to retain information about
+the position of words in a sequence, essential for understanding context. 
+\item the Transformer architecture: employs self-attention mechanisms to
+weigh the relevance of different words in a sequence, allowing the
+model to capture long-range dependencies.
+\item decoding, the model generates text by predicting the next word based
+on the previous context.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computer Vision}
+\begin{itemize}
+\item Computer Vision enables machines to interpret and understand visual
+information from images or videos, emulating the human visual system.\medskip{}
+\item Mathematically, an image is represented as a matrix $I\in\mathbb{R}^{H\times W\times C}$,
+where $H$ is the height, $W$ is the width, and $C$ is the number
+of channels (e.g., RGB color channels).\medskip{}
+\item Convolutional Neural Networks (CNNs) process this input through layers
+that apply convolution operations.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{center}
+\includegraphics[width=15cm]{figures/nvidia}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{The Tokenisation of Everything}
+\begin{itemize}
+\item The token growth that comes from companies finding practical uses
+for increasingly complex models: meaning yet more chip demand.\medskip{}
+\item Data centre construction already added 1 percentage point to US GDP
+in the first quarter of 2025, based on Apollo Global Management. \medskip{}
+\item Nvidia's Huang argues that the launch of “reasoning” bots that think,
+check and double-check before answering can end up using 1,000 times
+as many chunks of data per query than in simpler, earlier AI models.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}Intelligence vs AI}}
+
+% Slide 2: The Context
+\begin{frame}{The Context: A Problem in Functional Analysis}
+    \begin{block}{The Research Problem}
+        Proving the existence of a solution for a heterogeneous agent macroeconomic model using a fixed point argument.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{The Mathematical Hurdle:}
+    \begin{itemize}
+        \item Required constructing a functional space over envelope and policy functions.
+        \item Needed to verify conditions for \textbf{Schauder's Fixed Point Theorem}.
+        \item Concepts involved: Compactness (Arzel\`{a}-Ascoli), Equicontinuity, Supremum norms.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Soft Analysis Definition
+\begin{frame}{Soft Analysis: The Supreme Synthesizer}
+    \textbf{Definition:}
+    Soft analysis involves conceptual work: assembling known pieces, explaining established frameworks, and walking through standard logical steps.
+
+    \vspace{0.5cm}
+    \begin{exampleblock}{AI Performance on Functional Analysis}
+        When asked how to approach the fixed point problem, the AI was flawless:
+        \begin{enumerate}
+            \item Identified the correct space: Continuous functions with the supremum norm.
+            \item Identified the tool for compactness: \textbf{Arzel\`{a}-Ascoli theorem}.
+            \item Explained the conditions: Verify equicontinuity and uniform boundedness.
+        \end{enumerate}
+    \end{exampleblock}
+\end{frame}
+
+% Slide 4: Why Soft Analysis Works
+\begin{frame}{Why AI Excels at Soft Analysis}
+    \begin{itemize}
+        \item \textbf{The "Erudite Search Engine":} The AI has "read" every functional analysis textbook and lecture note.
+        \item \textbf{Synthesis, not Creation:} It retrieves and reassembles known conceptual relationships.
+        \item \textbf{Application:}
+        \begin{itemize}
+            \item It knows Schauder's theorem applies to non-metric spaces.
+            \item It understands the economic interpretation of mathematical conditions (e.g., boundedness $\leftrightarrow$ finite resources).
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.5cm}
+    \textit{"It's like having a tireless teaching assistant who has memorized the entire mathematical canon."}
+\end{frame}
+
+% Slide 5: Hard Analysis Definition
+\begin{frame}{Hard Analysis: The Irreducible Human Core}
+    \textbf{Definition:}
+    Hard analysis is the meticulous work of determining whether a \textit{novel} claim is true, constructing a creative proof path for an unseen problem, and exercising judgment.
+
+    \vspace{0.5cm}
+    \begin{alertblock}{The AI Failure Mode}
+        When asked if the \textbf{specific} economic operator actually satisfied the conditions:
+        \begin{itemize}
+            \item The AI became vague, circular, and unhelpful.
+            \item It could not verify Lipschitz bounds for the specific utility specification.
+            \item It could not determine if the market-clearing condition preserved compactness.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% Slide 6: The Counterexample Analogy
+\begin{frame}{The Test: Retrieval vs. Reasoning}
+    Consider the function $f(x) = \sin(1/x)$ on the interval $(0,1)$.
+
+    \vspace{0.5cm}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Standard Problem}
+        \begin{itemize}
+            \item \textbf{Task:} Prove $f(x)$ is not uniformly continuous.
+            \item \textbf{AI Result:} Brilliant execution of the $\epsilon-\delta$ argument.
+            \item \textbf{Why:} It is retrieving a famous proof from training data.
+        \end{itemize}
+
+        \column{0.5\textwidth}
+        \textbf{Novel Problem}
+        \begin{itemize}
+            \item \textbf{Task:} Prove properties of a newly invented, complex function.
+            \item \textbf{AI Result:} Failure.
+            \item \textbf{Why:} Requires a creative leap to construct a novel proof strategy.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% Slide 7: The Breadth-Depth Paradox
+\begin{frame}{The Breadth-Depth Paradox}
+    \begin{block}{The Paradox}
+        AI possesses encyclopedic breadth, but this does not translate into deep analytical capability for genuinely novel problems.
+    \end{block}
+
+    \vspace{0.5cm}
+    \begin{table}
+        \begin{tabular}{l | l}
+            \textbf{Soft Analysis (AI Domain)} & \textbf{Hard Analysis (Human Domain)} \\
+            \hline
+            Synthesizing Literature & Verifying Novel Proofs \\
+            Explaining Standard Theorems & Checking Logical Soundness \\
+            Coding Standard Models & Judgment of Economic Significance \\
+            "What implies compactness?" & "Does \textit{my} operator satisfy it?" \\
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+
+
+
+\section{{\LARGE{}{}AI for Economics}}
+
+\begin{frame}
+
+\frametitle{AI--Data Analysis and Big Data Integration}
+\begin{itemize}
+\item AI's ability to process and integrate big data has significantly advanced
+economic research by enabling the analysis of large, complex datasets
+that often include high-dimensional and unstructured information.\medskip{}
+\item Khandani et al. (2010) used ML algorithms to improve credit risk modeling
+by analyzing extensive consumer credit data.\medskip{}
+\item Einav and Levin (2014) highlight the transformative impact of big
+data on economic research, emphasizing how large-scale datasets from
+online markets provide granular views of consumer behavior, pricing
+strategies, and market dynamics.\medskip{}
+\item Athey and Imbens (2017) discuss how machine learning is reshaping
+the field of economics by enabling the integration of diverse datasets---including
+traditional numerical data, as well as text, images, and network data.
+\medskip{}
+\item Dell (2024) introduces deep learning techniques to economists, providing
+practical guidance on the use of classifiers, regression models, generative
+AI, and embedding models.
+\end{itemize}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Forecasting and Predictive Analytics}
+\begin{itemize}
+\item AI, particularly machine learning (ML) and deep learning models, reshapes
+predictive analytics by offering more flexible, data-driven approaches
+that can capture intricate patterns and dependencies without heavily
+relying on these assumptions.\medskip{}
+\item Machine learning models have also greatly enhanced nowcasting---the
+prediction of the present or very near future state of key economic
+indicators like GDP, inflation, or unemployment rates.\medskip{}
+\item AI is expanding the types of data that can be used for economic forecasts.
+While traditional models typically rely on structured, time-series
+data, AI methods can integrate unstructured data sources such as text,
+images, and social media activity.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Causal Inference with AI Tools}
+\begin{itemize}
+\item A significant contribution in this area is the development of causal
+forests, an extension of random forests designed for estimating heterogeneous
+treatment effects (HTEs).\medskip{}
+\item Athey et al. (2019) developed generalized random forests, extending
+causal forests to estimate a wider range of quantities, such as quantile
+treatment effects and instrumental variable estimates.\medskip{}
+\item Double machine learning (DML), Chernozhukov (2018), integrates machine
+learning algorithms into the estimation of causal parameters while
+controlling for high-dimensional confounders. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Solving DSGE Models}
+\begin{itemize}
+\item AI techniques, especially deep learning, offer promising solutions
+by representing complex functions and solving optimization problems
+within these abstract economic spaces, making it feasible to analyze
+more nuanced and detailed models.\medskip{}
+\item AI also shows potential in simulating economic agents' behavior directly.
+For instance, Horton (2022) explore large language models (LLMs) as
+simulated economic agents, presenting an innovative framework for
+understanding decision-making processes within economic environments.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Text Analysis and LLMs}
+\begin{itemize}
+\item NLP techniques allow economists to systematically process and quantify
+these text sources, uncovering patterns, sentiments, and relationships
+that were previously difficult to measure.
+\item LLMs have demonstrated remarkable potential not only in analyzing
+text data but also in assisting with various stages of the research
+process.
+\begin{itemize}
+\item idea generation
+\item writing and editing
+\item retrieve and synthesize relevant literature
+\item data analysis and cleaning
+\item solving equations
+\item enhance teaching
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Labor Markets}
+\begin{itemize}
+\item Artificial Intelligence (AI) is significantly transforming labor markets
+by automating tasks and displacing routine and middle-skill jobs.\medskip{}
+\item The ability of LLMs to perform tasks across a wide range of professions---including
+those requiring advanced education and specialized skills---underscores
+the pervasive potential of AI to transform work.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}Economics of AI}}
+
+\begin{frame}
+
+\frametitle{AI--Concentration of Economic Power}
+\begin{itemize}
+\item Artificial Intelligence (AI) also contributes to widening income inequality
+and the concentration of economic power. \medskip{}
+\item Firms like Google, Amazon, and Facebook leverage AI to dominate markets,
+creating barriers to entry for smaller competitors.\medskip{}
+\item As high-skill workers command higher wages due to increased productivity
+facilitated by AI, low-skill workers face stagnant or declining wages.\medskip{}
+\item Contrasting impacts on worker productivity:
+\begin{itemize}
+\item Noy and Zhang (2023): ChatGPT made writers 40\% faster while improving
+output quality and disproportionately helping writers with weaker
+skills;
+\item Manning (2024): high-skilled, high-income workers are most likely
+to benefit from AI in the short term. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Altering Power Dynamics}
+\begin{itemize}
+\item AI Enhances Surveillance and Alters Power Dynamics: 
+\begin{itemize}
+\item The deployment of AI in surveillance technologies allows governments
+and corporations to monitor individuals and groups more extensively. 
+\item This shift leads to asymmetries of knowledge and power, as described
+by Zuboff's concept of ``surveillance capitalism.''\medskip{}
+\end{itemize}
+\item Biases in AI Systems Perpetuate Discrimination: 
+\begin{itemize}
+\item AI technologies like facial recognition and predictive policing algorithms
+often exhibit biases against marginalized communities.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI--Altering Power Dynamics}
+\begin{itemize}
+\item Lack of Transparency and Accountability in AI Decision-Making: 
+\begin{itemize}
+\item the opacity of AI algorithms in areas such as law enforcement, credit
+scoring, and welfare services can result in unfair outcomes without
+avenues for recourse. 
+\item ``black box'' systems lack fairness and transparency, necessitating
+regulatory oversight to prevent unintended harm and ensure ethical
+AI deployment.\medskip{}
+\end{itemize}
+\item Concentration of AI Power Requires Ethical Frameworks: 
+\begin{itemize}
+\item The monopolization of AI capabilities by a few entities amplifies
+concerns about control and governance. 
+\item There is a critical need for frameworks that promote algorithmic transparency,
+accountability, and fairness
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Reflections on AI Technologies}
+\begin{itemize}
+\item Sensitivity to Hyperparameters and Initial Conditions.\medskip{}
+\item Local Minima and Saddle Points.\medskip{}
+\item Algorithmic Monoculture and Systemic Errors.\medskip{}
+\item Data Leakage and Overestimation of Performance.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Creative Collaboration and Hypothesis Generation}
+\begin{itemize}
+\item AI as a Creative Collaborator: AI enhances human potential by generating
+novel ideas and solutions.\medskip{}
+\item Transformative Role in Hypothesis Generation: In social sciences,
+AI acts as an \textquotedbl intelligent guess machine,\textquotedbl{}
+identifying patterns and correlations in complex datasets.\medskip{}
+\item Interdisciplinary Data Integration: AI's ability to process and synthesize
+diverse datasets fosters comprehensive understandings of societal
+dynamics. \medskip{}
+\item Ensuring Scientific Robustness: While AI-generated hypotheses offer
+significant potential, they also risk producing spurious correlations. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Facilitating Interdisciplinary Research}
+\begin{itemize}
+\item Catalyst for Interdisciplinary Innovation: AI integrates diverse datasets
+across fields, enabling advancements in areas like bioinformatics,
+precision medicine, and urban planning by fostering holistic models
+and optimizing complex systems.\medskip{}
+\item Transformative Impact in Social Sciences: AI tools like sentiment
+analysis and natural language processing enhance economic forecasting,
+reveal societal dynamics, and uncover historical trends, enabling
+more comprehensive interdisciplinary research.\medskip{}
+\item Advancing Sustainability and Policy Insights: AI combines ecological,
+psychological, and economic data to assess the sustainability of activities
+and societal impacts of policies, driving new methodologies and frameworks.\medskip{}
+\item Challenges in Interdisciplinary AI: Risks like epistemic drift and
+methodological conflicts highlight the need for transparency, interpretability,
+and collaboration between AI experts and domain specialists to ensure
+ethical, robust, and socially aligned outcomes.
+\end{itemize}
+\end{frame}
+
+\section{{\LARGE{}{}The Middle-intelligence Trap}}
+
+% Slide 2: Defining the Trap
+\begin{frame}{Defining the Trap}
+    \begin{block}{The Concept}
+        The \textbf{Middle Intelligence Trap} is a systemic stagnation risk where adoption of AI leaves humans neither fully capable agents nor genuinely augmented beings, but stuck in a comfortable mediocrity.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{The Economic Analogy: The Middle-Income Trap}
+    \begin{itemize}
+        \item \textbf{Economics:} An economy loses low-cost advantages but lacks the innovation to reach high-income status.
+        \item \textbf{Intelligence:} Society relies on AI built on limited assumptions, causing cognitive evolution to stagnate in a sub-optimal equilibrium.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: The Gradual Cognitive Surrender
+\begin{frame}{The Gradual Cognitive Surrender}
+    We have surrendered cognitive ground piece by piece for decades:
+
+    \vspace{0.3cm}
+    \begin{description}
+        \item[1970s: Calculators] \hfill \\
+        Offloaded arithmetic. Numerical intuition and working memory engagement began to fade.
+        \item[1980s: Word Processors] \hfill \\
+        Offloaded physical writing. Reduced the "struggle to articulate" that creates deep conceptual connections.
+        \item[2000s: Search Engines] \hfill \\
+        Offloaded memory. We remember \textit{where} information is, not \textit{what} it contains.
+        \item[2020s: Generative AI] \hfill \\
+        Offloads \textbf{thinking} itself. Synthesizing arguments, structuring essays, and conceptual breakdown.
+    \end{description}
+\end{frame}
+
+% Slide 4: The Iron Law
+\begin{frame}{The Iron Law of Cognitive Tools}
+    \begin{alertblock}{The Iron Law}
+        Every tool that liberates us from cognitive labor simultaneously reduces our opportunities for cognitive training.
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item The struggle to find the right word or calculate a figure is not a bug---it is the feature that builds mental strength.
+        \item \textbf{The Risk:} When we eliminate the struggle, we eliminate the growth.
+    \end{itemize}
+\end{frame}
+
+% Slide 5: Mechanism - The Foundational Assumptions
+\begin{frame}{Mechanism: Three Assumptions}
+    To understand how the trap springs, we must accept three premises:
+
+    \begin{enumerate}
+        \item \textbf{Human Autonomy:} Human intelligence evolves through its own mechanisms (selection, culture, paradigm shifts) independent of AI.
+        \item \textbf{AI Expansion:} AI expands boundaries via massive data processing and pattern recognition.
+        \item \textbf{AI Constraint:} Current AI is constrained by initial conditions and optimization paradigms. It often approaches \textbf{local optima}, not global solutions.
+    \end{enumerate}
+\end{frame}
+
+% Slide 6: The Two Externalities
+\begin{frame}{The Consequences: Two Externalities}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{1. Research Frontier Stagnation}
+            If we outsource tasks to models stuck in local optima, we stop discovering fundamentally new approaches. We optimize the known rather than discovering the unknown.
+        \end{block}
+
+        \column{0.5\textwidth}
+        \begin{block}{2. Cognitive Atrophy}
+            The "Use-it-or-lose-it" mechanism. Prolonged dependence erodes:
+            \begin{itemize}
+                \item Micro-reasoning
+                \item Semantic analysis
+                \item Knowledge recombination
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% Slide 7: The Feedback Loop
+\begin{frame}{The Feedback Loop}
+    The trap deepens through a self-reinforcing cycle:
+
+    \vspace{0.5cm}
+    \centering
+    \textbf{Biased Narratives} $\xrightarrow{trains}$ \textbf{Simulation Models} \\
+    $\downarrow$ \\
+    \textbf{New False Information} $\xleftarrow{shapes}$ \textbf{Actual Beliefs}
+
+    \vspace{0.5cm}
+    \raggedright
+    \begin{itemize}
+        \item Without correction mechanisms, local biases become structural distortions.
+        \item \textbf{The Scarcity:} In a world of infinite explanation supply, the scarce resource becomes \textbf{meta-explanation ability}---the capacity to question and calibrate the AI.
+    \end{itemize}
+\end{frame}
+
+% Slide 2: Strategy 1 - Cognitive Reserves
+\begin{frame}{Strategy 1: Build Cognitive Reserves}
+    \begin{block}{The Central Bank Analogy}
+        Just as banks hold capital reserves for emergencies, we must deliberately protect mental capacities from automation. The goal is \textbf{capability preservation}, not efficiency.
+    \end{block}
+
+    \vspace{0.5cm}
+    \textbf{Essential Exercises for Economists:}
+    \begin{itemize}
+        \item \textbf{Manual Derivations:} Work through models by hand to understand \textit{why} an equilibrium exists, not just that the solver found one.
+        \item \textbf{Mental Arithmetic:} Practice rough estimation. Numerical intuition is required to spot implausible elasticities or multipliers.
+        \item \textbf{The "First Draft" Rule:} Write initial drafts without AI. The struggle to articulate builds deep understanding.
+        \item \textbf{Active Synthesis:} Summarize complex papers from memory, not via AI abstracting.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Strategy 2 - Strategic Friction
+\begin{frame}{Strategy 2: Demand Strategic Friction}
+    \begin{alertblock}{Friction is a Feature, Not a Bug}
+        Muscles do not strengthen without resistance. We must reject "frictionless" operations in favor of systems that force engagement.
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \textbf{Implementing Friction in Research:}
+    \begin{itemize}
+        \item \textbf{Conceptual Prerequisites:} Solve simple models (e.g., VFI) conceptually before deploying Neural Networks.
+        \item \textbf{Verification Points:} Mandatory stops where AI code must be audited line-by-line.
+        \item \textbf{Slow Thinking Spaces:} Seminars without slides; discussions without screens.
+        \item \textbf{Norms:} Disclosure and verification standards to maintain intellectual rigor.
+    \end{itemize}
+\end{frame}
+
+% Slide 4: Strategy 3 - Redefine Success Metrics
+\begin{frame}{Strategy 3: Redefine Success Metrics}
+    We must shift evaluation from \textit{Speed and Efficiency} to \textit{Depth and Novelty}.
+
+    \vspace{0.5cm}
+    \begin{table}
+        \centering
+        \begin{tabular}{l | l}
+            \textbf{Current Metric (AI-Optimized)} & \textbf{Necessary Metric (Human-Centric)} \\
+            \hline
+            \hline
+            Predictive Accuracy & Explanation Depth (Causal Insight) \\
+            \hline
+            Volume of Output & Genuine Originality \\
+            (Incremental Refinement) & (New Questions) \\
+            \hline
+            Speed of Execution & Meta-Explanation Ability \\
+            \hline
+            "Does the code run?" & "Why is the result true?" \\
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.3cm}
+    \textit{We must value one paper that opens a new question over ten papers that incrementally improve existing work by 2\%.}
+\end{frame}
+
+% Slide 5: Strategy 4 - Reimagining Education (Part I)
+\begin{frame}{Strategy 4: Reimagining Economics Education}
+    Moving beyond "Cookbook Methods" to distinctively human capabilities.
+
+    \vspace{0.5cm}
+    \begin{description}
+        \item[Critical Inquiry] \hfill \\
+        The ability to formulate the right question is now more valuable than executing standard analysis.
+        \item[Rigorous Foundations] \hfill \\
+        AI tools (Double ML, Causal Forests) must be embedded in rigorous econometrics. Understanding assumptions $>$ Running code.
+        \item[Socio-Technical Context] \hfill \\
+        Integrating ethics, algorithmic bias, and system dynamics directly into the curriculum.
+    \end{description}
+\end{frame}
+
+% Slide 6: Strategy 4 - Reimagining Education (Part II)
+\begin{frame}{Bridging Theory and Simulation}
+    Simulation-based methods (Multi-agent systems, RL) are central to modern analysis, but require a new pedagogical approach.
+
+    \vspace{0.5cm}
+    \begin{block}{The Requirement for High-Fidelity Simulations}
+        Students must learn to:
+        \begin{itemize}
+            \item Set constraints based on economic theory, not technical convenience.
+            \item Interpret large-scale outputs in economically meaningful ways.
+            \item Validate models against data and alternative specifications.
+            \item Reconcile simulation results with traditional theory.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+
+\section{{\LARGE{}{}Course}}
+
+% Slide 2: The Changing Landscape
+\begin{frame}{The Existential Question}
+    \begin{alertblock}{The Shift}
+        "The bottleneck in research is no longer writing code—it is knowing \textbf{what} code to write and \textbf{verifying} that it is correct."
+    \end{alertblock}
+
+    \vspace{0.5cm}
+    \textbf{The Risk of Being Left Behind:}
+    \begin{itemize}
+        \item If your value proposition is writing boilerplate Python/Matlab, you are now competing with free AI.
+        \item If you rely on AI without deep validation skills, you fall into the \textbf{Middle Intelligence Trap}—producing plausible but flawed research.
+        \item The field is bifurcating: Those who represent the "Human-in-the-Loop" vs. those replaced by the loop.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: The Solution - The Research Architect
+\begin{frame}{The Goal: Be the Research Architect}
+    This course is not just about syntax. It is about a fundamental role shift.
+
+    \vspace{0.5cm}
+    \begin{columns}
+        \column{0.45\textwidth}
+        \textbf{\textcolor{gray}{The Old Model: The Coder}}
+        \begin{itemize}
+            \item Memorizing syntax.
+            \item Debugging missing semicolons.
+            \item "Does it compile?"
+        \end{itemize}
+
+        \column{0.1\textwidth}
+        \centering $\rightarrow$
+
+        \column{0.45\textwidth}
+        \textbf{\textcolor{darkred}{The New Model: The Architect}}
+        \begin{itemize}
+            \item Designing algorithms.
+            \item Auditing AI outputs.
+            \item "Is it economically sound?"
+        \end{itemize}
+    \end{columns}
+
+    \vspace{0.5cm}
+    \centering
+    \textit{We train you to control the AI, not be replaced by it.}
+\end{frame}
+
+% Slide 4: Core Competencies
+\begin{frame}{Four Integrated Competencies}
+    \begin{enumerate}
+        \item \textbf{Theoretical Mastery (The Foundation)}
+        \begin{itemize}
+            \item Understanding Dynamic Programming, HJB, and Equilibrium \textit{on paper} before touching code.
+        \end{itemize}
+
+        \item \textbf{Technical Fluency (The Toolset)}
+        \begin{itemize}
+            \item PyTorch, HPC, GPU Computing, and Git.
+        \end{itemize}
+
+        \item \textbf{AI-Augmented Implementation (The Speed)}
+        \begin{itemize}
+            \item "Specification-Driven Development": Learning to prompt LLMs with precise algorithmic constraints.
+        \end{itemize}
+
+        \item \textbf{Critical Validation (The Safeguard)}
+        \begin{itemize}
+            \item The art of detecting when an AI solution is mathematically "correct" but economically nonsensical.
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% Slide 5: The Technology Stack
+\begin{frame}{What You Will Actually Build}
+    We move beyond toy models to the research frontier:
+
+    \vspace{0.3cm}
+    \begin{block}{Modern Toolstack}
+        \begin{itemize}
+            \item \textbf{Deep Learning for Macro:} Solving high-dimensional RBC and HANK models using Neural Networks (PyTorch).
+            \item \textbf{Heterogeneous Agents:} Solving Aiyagari, Krusell-Smith, and OLG models with DeepHAM and RL.
+            \item \textbf{Reinforcement Learning:} Actor-Critic algorithms for dynamic optimization.
+            \item \textbf{Mean Field Games:} Continuous time HJB/KFE systems.
+            \item \textbf{Large Language Models:} Fine-tuning BERT for economic sentiment analysis (Fed minutes, news).
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% Slide 6: Hands-On Philosophy
+\begin{frame}{The Hands-On Philosophy}
+    \textbf{Specification-Driven Development Workflow:}
+
+    \begin{enumerate}
+        \item \textbf{Formulate:} Define the Bellman equation and constraints.
+        \item \textbf{Specify:} Write detailed pseudocode (The Architect's blueprint).
+        \item \textbf{Generate:} Direct AI to implement the PyTorch training loop.
+        \item \textbf{Validate:} Audit for convergence, numerical stability, and economic intuition.
+    \end{enumerate}
+
+    \vspace{0.5cm}
+    \begin{exampleblock}{The Result}
+        You leave with a portfolio of cutting-edge code—and the judgment to use it responsibly.
+    \end{exampleblock}
+\end{frame}
+
+% Slide 7: Join Us
+\begin{frame}{Join the Course}
+    \centering
+    \LARGE
+    \textbf{Quant Macro with AI, Machine Learning}\\
+    \large
+    \vspace{0.5cm}
+    Prepare for the future of economic research.\\
+
+    \textbf{Web:} sites.google.com/site/zfeng202/
+\end{frame}
+
+
+
+
+\section{{\LARGE{}{}Book Projects}}
+
+\begin{frame}
+
+\frametitle{ML for Quant Macro}
+
+\begin{center}
+\includegraphics[width=5cm,totalheight=7cm]{figures/Quant_ML}
+\par\end{center}
+
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_1}
+\par\end{center}
+
+\end{frame}
+
+
+begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_2}
+\par\end{center}
+
+\end{frame}
+
+begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_3}
+\par\end{center}
+
+\end{frame}
+
+begin{frame}
+
+\frametitle{AI for Economists}
+
+\begin{center}
+\includegraphics[width=15cm,totalheight=7cm]{figures/AI_Economist_4}
+\par\end{center}
+
+\end{frame}
+
+
+\section{{\LARGE{}{}Conclusion}}
+
+\begin{frame}
+
+\frametitle{Conclusion}
+\begin{itemize}
+\item The integration of artificial intelligence (AI) into social science
+research represents a profound shift, offering both opportunities
+and challenges.\medskip{}
+\item As AI transforms research paradigms, it also introduces ethical challenges.
+Issues of bias, privacy, and the potential for algorithmic discrimination
+require careful attention. \medskip{}
+\item The synergy between human creativity and AI’s computational power
+offers immense potential for scientific discovery. 
+\end{itemize}
+
+\end{frame}
+
+\end{document}

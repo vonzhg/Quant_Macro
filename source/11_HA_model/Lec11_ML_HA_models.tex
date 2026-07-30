@@ -1,0 +1,2619 @@
+%% LyX 2.4.1 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[10pt,english,aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{ae,aecompl}
+\usepackage{amssymb,amsmath,amstext}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% --------------------------------------------------
+% Listings: Python syntax highlighting
+% --------------------------------------------------
+\definecolor{codegray}{RGB}{230,230,230}
+\definecolor{codeblue}{RGB}{0,0,160}
+\definecolor{codegreen}{RGB}{0,120,0}
+\definecolor{codered}{RGB}{160,0,0}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codeblue},
+    commentstyle=\color{codegreen},
+    stringstyle=\color{codered},
+    frame=single,
+    framerule=0.3pt,
+    rulecolor=\color{codegray},
+    backgroundcolor=\color{codegray!15},
+    breaklines=true,
+    showstringspaces=false,
+    numbers=left,
+    numbersep=5pt,
+    numberstyle=\tiny\color{gray}
+}
+
+% --------------------------------------------------
+% Beamer theme & colors
+% --------------------------------------------------
+\usetheme{metropolis}
+\usefonttheme{professionalfonts}
+
+\definecolor{VeryLightGray}{RGB}{245,245,245}
+\definecolor{DarkText}{RGB}{0,0,0}
+\definecolor{TitleBlue}{RGB}{0,0,200}
+
+\setbeamercolor{frametitle}{bg=VeryLightGray,fg=DarkText}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=DarkText}
+\setbeamercolor{title}{fg=TitleBlue}
+\setbeamercolor{author}{fg=DarkText}
+\setbeamercolor{date}{fg=DarkText}
+
+\setbeamersize{text margin left=5mm, text margin right=5mm}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Footer with slide numbers
+\setbeamertemplate{footline}{%
+  \hfill%
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber\kern1em\vskip2pt%
+}
+
+\makeatother
+
+\begin{document}
+\title{Workshop on AI, Machine Learning for Economists\\
+ 9: Heterogenous Agents Models using ML \& RL}
+\author{Zhigang Feng}
+\date{\today}
+\makebeamertitle
+
+\begin{frame}{Lecture Overview}
+\begin{itemize}
+  \item \textbf{Aiyagari–Bewley–Huggett Model:}
+    \begin{itemize}
+      \item Existence and uniqueness of recursive stationary distributions
+    \end{itemize}
+  \item \textbf{Solving Stationary Distributions:}
+    \begin{itemize}
+      \item Methods and practical computation issues
+    \end{itemize}
+  \item \textbf{Global Solution Approaches via ML and RL:}
+    \begin{itemize}
+      \item Moving beyond stationary distributions, c.f. Feng et. al. (2025)
+    \end{itemize}
+  \item \textbf{Krusell–Smith Model via DeepHAM:}
+    \begin{itemize}
+      \item Application of advanced machine learning techniques to solve
+            heterogeneous-agent models
+    \end{itemize}
+  \item \textbf{Deep Equilibrium Nets (DEQN):}
+    \begin{itemize}
+      \item Euler-equation-based approach with cloud simulation
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+\section{Aiyagari-Bewley-Hugget Model}
+\begin{frame}
+
+\frametitle{Aiyagari (1994, QJE): Heterogeneity among Households}
+\begin{itemize}
+\item Continuum of infinitely lived households with total measure 1. \smallskip{}
+ 
+\item Households are subject to uninsurable income shocks.\smallskip{}
+ 
+\item Households are \emph{ex-ante} identical, i.e. before income shocks
+are realized. \smallskip{}
+ 
+\item Households differ \emph{ex-post}, i.e. after income shocks have materialized,
+with respect to asset holdings, depending on the sequence of income
+shocks. \smallskip{}
+ 
+\item Incomplete markets models endogenously generate wealth inequality
+and social mobility. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{General Equilibrium: Ex-Post Heterogeneity}
+
+\smallskip{}
+\begin{itemize}
+\item Income shocks $\epsilon$ are idiosyncratic, i.e. \emph{i.i.d.} across
+\emph{households} (but not necessarily iid across \emph{time}). \smallskip{}
+ 
+\item Aggregate income is assumed to be constant. \smallskip{}
+\item Households can trade a risk-free one-period bond $a$ at market price.\smallskip{}
+\item Labor supply is inelastic: income shocks are interpreted as shocks
+to labor productivity. \smallskip{}
+ 
+\item Shocks follow Markov chain with transition matrix $\pi(\epsilon,\epsilon')$. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Household's Problem}
+\begin{itemize}
+\item Recursive formulation: 
+\[
+v(a,\epsilon;\lambda)=\max_{c,a'}\{u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon';\lambda')\pi(\epsilon,\epsilon')\}
+\]
+s.t. 
+\begin{eqnarray*}
+c+a' & = & (1+r(\lambda))a+w(\lambda)\epsilon\\
+a' & \geq & -\underline{a}
+\end{eqnarray*}
+where $r\equiv\tilde{r}-\delta$, $\epsilon$ are shocks to labor
+productivtiy and $\lambda(a,\epsilon)$ is the distribution of households
+across states 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Budget Constraint}
+\begin{itemize}
+\item Assets $a$ are traded at price 1 today with return $1+r$ \smallskip{}
+ 
+\item Assets contain claims to physical production capital \smallskip{}
+ 
+\item Interest rate is determined by the marginal product of capital \smallskip{}
+ 
+\item Timing assumption: 
+\begin{itemize}
+\item (i) production takes place, 
+\item (ii) income is distributed, 
+\item (iii) households consume \smallskip{}
+ 
+\end{itemize}
+\item If $r$ is stationary over time, this is equivalent to specification
+given above (zero-bond) 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Firms}
+\begin{itemize}
+\item Competitive firms that produce a homogenous output good \smallskip{}
+ 
+\item Firms act as price takers \smallskip{}
+ 
+\item Production technology has constant returns to scale \smallskip{}
+ 
+\item Hence, firm size is indeterminate: we consider a \emph{single, representative
+firm} 
+\end{itemize}
+\end{frame}
+
+\section{Stationary Recursive Competitive Equilibrium}
+\begin{frame}
+
+\frametitle{Stationarity}
+\begin{itemize}
+\item We want prices $r$ and $w$ to be time-invariant \smallskip{}
+ 
+\item This requires the distribution of households across states to be invariant:
+the probability distribution will permanently reproduce itself \smallskip{}
+ 
+\item $\lambda(a,\epsilon)=\lambda'(a,\epsilon)=\lambda^{*}(a,\epsilon)$ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+A \textbf{Stationary Recursive Competitive Equilibrium (SRCE)} is
+a value function $v(a,\epsilon)$, policy functions $a'(a,\epsilon)$
+and $c(a,\epsilon)$, a probability distribution $\lambda^{*}(a,\epsilon)$,
+and positive real numbers $(K,L,r,w)$ such that 
+\begin{enumerate}
+\item The prices $(w,r)$ satisfy 
+\begin{eqnarray*}
+w & = & F_{L}(K,L)\\
+r & = & F_{K}(K,L)-\delta
+\end{eqnarray*}
+where $F(K,N)=AK^{\alpha}L^{1-\alpha}$ \smallskip{}
+ 
+\item Given $r,w$, the optimal policy functions $a'(a,\epsilon)$ and $c(a,\epsilon)$
+solve the household's problem and $v$ is the associated value function
+\smallskip{}
+ 
+\item The labor market clears: $L=\sum_{a,\epsilon}\epsilon\lambda^{*}(a,\epsilon)$
+\smallskip{}
+ 
+\item The capital market clears: $K=\sum_{a,\epsilon}a'(a,\epsilon)\lambda^{*}(a,\epsilon)$
+\smallskip{}
+ 
+\item The probability distribution $\lambda^{*}(a,\epsilon)$ is a stationary
+distribution associated with $a'(a,\epsilon)$ and $\pi(\epsilon,\epsilon')$;
+that is, it satisfies 
+\[
+\lambda^{*}(a',\epsilon')=\sum_{\epsilon}\sum_{a:a'=a'(a,\epsilon)}\lambda^{*}(a,\epsilon)\pi(\epsilon,\epsilon')
+\]
+\end{enumerate}
+\end{frame}
+
+\section{Existence and Uniqueness of SRCE}
+
+\begin{frame}
+
+\frametitle{Existence and Uniqueness of \textbf{SRCE}}
+\begin{itemize}
+\item General equilibrium requires market clearing in two markets: capital
+and labor (goods market redundant by Walras' law) \smallskip{}
+ 
+\item Two prices: $r$ and $w$ \smallskip{}
+ 
+\item Because labor supply is exogenous, $w$ is a function of $r$ only
+\smallskip{}
+ 
+\item General equilibrium is a function of $r$ only 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+
+\frametitle{Determination of $r$: Demand for Capital}
+\begin{itemize}
+\item $K(r)$: capital demand of the firm \smallskip{}
+ 
+\item Implicitly defined such that marginal product equals interest rate:
+\[
+r=F_{K}(K,L)-\delta
+\]
+\item From Inada conditions on $F$, $\lim_{r\rightarrow-\delta}K(r)=\infty$
+and $\lim_{r\rightarrow\infty}K(r)=0$ \smallskip{}
+ 
+\item $K(r)$ is continuous 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Determination of $r$: Supply of Capital}
+\begin{itemize}
+\item $A(r)$: capital supply of households: 
+\[
+A(r)=\sum_{a,\epsilon}a'(a,\epsilon;r)\lambda^{*}(a,\epsilon;r)
+\]
+\smallskip{}
+ 
+\item We know that $\lim_{r\rightarrow\frac{1}{\beta}-1}A(r)=\infty$ and
+$\lim_{r\rightarrow-\delta}A(r)<\infty$ \smallskip{}
+ 
+\item If $A(r)$ is continuous, an equilibrium with $r\in(-\delta,\frac{1}{\beta}-1)$
+exists 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Is $A(r)$ Continuous?}
+\begin{itemize}
+\item $a'(a,\epsilon;r)$ is continuous in $r$ by Corollary 6.1 in Acemoglu
+(2009). Also see Proposition 17.5 in Acemoglu (2009). \smallskip{}
+ 
+\item $\lambda^{*}(a,\epsilon;r)$ is continuous in $r$ by Theorem 12.13
+in Stokey/Lucas (1989) \smallskip{}
+ 
+\item Necessary pre-requisite: Existence and uniqueness of invariant probability
+distribution $\lambda^{*}(a,\epsilon;r)$ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Probability Measure}
+\begin{itemize}
+\item We are interested under which condition a unique stationary probability
+distribution $\lambda^{*}(a',\epsilon')$ exists \smallskip{}
+ 
+\item Let $Q:\lambda\rightarrow\lambda'$ be transition function of $\lambda$:
+\[
+\lambda'(a',\epsilon')=\underbrace{\sum_{\epsilon}\sum_{a:a'=a'(a,\epsilon)}\pi(\epsilon,\epsilon')}_{\equiv Q}\lambda(a,\epsilon)
+\]
+\end{itemize}
+\end{frame}
+%
+
+\begin{frame}
+\frametitle{Probability Measure}
+
+We require the Markov transition operator $Q$ to satisfy three properties:
+\begin{enumerate}
+\item \emph{Feller property}, for \textbf{existence} of an invariant measure,
+\item \emph{Mixing property}, for \textbf{uniqueness} of the invariant measure,
+\item \emph{Monotonicity}, for \textbf{convergence} to that invariant measure.
+\end{enumerate}
+\medskip
+
+\noindent
+\textbf{Result (Stokey \& Lucas, 1989, Thm.~12.12)}\\
+If $Q$ satisfies these conditions, there exists a unique invariant probability measure $\lambda^{*}$, and $Q^t(\lambda^{0}) \to \lambda^{*}$ for \emph{any} initial measure $\lambda^{0}$.
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Feller Property (Existence)}
+
+\begin{itemize}
+\item The Feller property requires that $Q$ sends continuous and bounded functions
+into continuous and bounded functions.
+\smallskip
+
+\item In our setting, this is ensured if the policy rule $a' = a'(a,\epsilon)$
+is continuous in both $a$ and $\epsilon$ and remains bounded (the latter
+follows if $\beta (1 + r) < 1$, preventing asset levels from exploding).
+\smallskip
+
+\item \textbf{Intuition:} The Feller property guarantees that $Q$ is a ``well-behaved''
+transition operator on the space of continuous functions, which is a key
+requirement for establishing the \emph{existence} of an invariant measure.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Mixing Property (Uniqueness)}
+
+\begin{itemize}
+\item Also referred to as the ``American Dream, American Nightmare'' condition.
+It stipulates that there is a positive probability of transitioning from
+the lowest state $(\underline{a}, \underline{\epsilon})$ to a higher state
+in a finite number of periods (``American Dream'') \emph{and} a positive
+probability of transitioning from the highest state $(\bar{a}, \bar{\epsilon})$
+to a lower state (``American Nightmare'').
+\smallskip
+
+\item \textbf{Key idea:} No part of the state space is ``isolated'' forever.
+This prevents the chain from becoming trapped in extreme states, thereby
+ruling out multiple invariant measures.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Mixing Property (Intuition)}
+
+\begin{itemize}
+\item In many macroeconomic models, income shocks $\epsilon$ are transitory
+and mean-reverting, so households do not stay in extreme states forever.
+\smallskip
+
+\item Starting at $(\underline{a}, \underline{\epsilon})$, there is always some
+positive probability of drawing a long sequence of high income shocks,
+pushing savings (and thus assets) upward. Conversely, from $(\bar{a}, \bar{\epsilon})$,
+a sequence of negative shocks can drive assets down.
+\smallskip
+
+\item Because no state is truly absorbing, the transition dynamics ``mix'' the
+distribution, forcing it toward a \emph{unique} invariant measure.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Mixing Property: Counterexample}
+
+\begin{itemize}
+\item If mixing fails, multiple invariant measures can arise. For instance,
+consider the transition matrix
+\[
+Q = 
+\begin{pmatrix}
+1 & 0\\
+0 & 1
+\end{pmatrix}.
+\]
+\item Here, each state is absorbing. Whichever state you start in, you stay there.
+\smallskip
+
+\item As a result, \emph{any} probability distribution over the states is invariant,
+so uniqueness is lost.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Monotonicity (Convergence)}
+
+\begin{itemize}
+\item The monotonicity condition requires that higher initial measures lead to
+higher measures after applying $Q$. Equivalently, the transition dynamics
+are ``order-preserving'' or exhibit ``positive autocorrelation.''
+\smallskip
+
+\item Concretely, if $a'(a,\epsilon)$ is increasing in both $a$ and $\epsilon$, and
+the Markov chain on $\epsilon$ also preserves order, then $Q$ is monotone.
+\smallskip
+
+\item \textbf{Convergence intuition:} If $Q$ is monotone, successive iterations
+of $Q$ on any initial measure cannot ``oscillate away'' from an equilibrium
+distribution. This ensures convergence to the unique $\lambda^*$.
+\end{itemize}
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Monotonicity: Counterexample}
+
+\begin{itemize}
+\item If monotonicity fails, one can get non-convergent dynamics. For example,
+consider the matrix:
+\[
+Q = 
+\begin{pmatrix}
+0 & 1\\
+1 & 0
+\end{pmatrix}.
+\]
+\item This transition simply flips the state back and forth each period.
+\smallskip
+
+\item Because of this persistent oscillation, there is no single long-run distribution
+to which the chain converges.
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}{A Possible Equilibrium}
+\centering \includegraphics[scale=0.5]{equilibrium.png} 
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Aggregate Precautionary Savings}
+\begin{itemize}
+\item Compare aggregate capital stock in the economy with earnings uncertainty
+($K_{1}$) to economy without earnings uncertainty/complete markets
+($K_{0}$) \smallskip{}
+ 
+\item $K_{0}$ corresponds to the steady-state capital stock of the representative
+agent economy, where $\beta(1+r)=1$ \smallskip{}
+ 
+\item Uninsurable idiosyncratic shocks boosts aggregate savings and lowers
+$r$ such that $\beta(1+r)<1$ 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Uniqueness}
+\begin{itemize}
+\item Huggett (1997) shows that \emph{any} steady-state capital stock in
+the neoclassical growth model with uninsurable labor endowment shocks
+lies above its deterministic counterpart \smallskip{}
+ 
+\item So, $r$ will be always such that $\beta(1+r)<1$ \smallskip{}
+ 
+\item However, we do not know whether there is a unique $r^{*}$ that clears
+the market \smallskip{}
+ 
+\item This is due to the unknown relative strength of substitution/income
+effect: sign of $A_{r}(r)$ is unclear 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Applications}
+
+Models with incomplete markets are used to understand 
+\begin{itemize}
+\item Emergence of wealth inequality \smallskip{}
+ 
+\item Quantitative importance of precautionary savings for aggregate capital
+stock \smallskip{}
+ 
+\item Asset pricing \smallskip{}
+ 
+\item Welfare implications of earnings uncertainty 
+\end{itemize}
+See Heathcote, Storesletten and Violante (2009, Annual Review of Economics)
+and Guvenen (2011, NBER WP 17622) 
+
+\end{frame}
+
+\section{Computation of SRCE}
+
+\begin{frame}{Computation}
+
+Involves three steps: 
+\begin{itemize}
+\item Fix an $r\in\left(-\delta,\frac{1}{\beta}-1\right)$. For a fixed
+$r$, solve household’s recursive problem. This yields a value function
+$v_{r}$ and decision rules $a'_{r}$,$c_{r}$. 
+\item The policy function $a'_{r}$ and $\pi$ induce Markov transition
+function $Q_{r}$ . Compute the unique stationary measure $\lambda_{r}$
+associated with this transition function. 
+\item Compute excess demand for capital 
+\[
+d(r)=K(r)-\int a(r)
+\]
+If zero, stop, if not, adjust $r$. 
+\end{itemize}
+\end{frame}
+%------------------------------------------------------------------
+
+\begin{frame}{Overview: Solving the Canonical Aiyagari Model}
+\begin{itemize}
+\item \textbf{Step 1:} For a given interest rate $r$, solve the household's
+recursive problem to obtain policy functions $a'_{r}(a,\epsilon)$
+and $c_{r}(a,\epsilon)$. \medskip{}
+\item \textbf{Step 2:} Use the policy function and the idiosyncratic income
+process $\pi(\epsilon,\epsilon')$ to compute the Markov transition
+function $Q_{r}$ and the unique stationary distribution $\lambda_{r}(a,\epsilon)$.
+\medskip{}
+\item \textbf{Step 3:} Compute aggregate capital $K(r)$ and the excess
+demand $d(r)$, and adjust $r$ until the capital market clears. 
+\end{itemize}
+\end{frame}
+%------------------------------------------------------------------
+
+\begin{frame}{Step 1: Solving the Household Problem}
+\begin{itemize}
+\item \textbf{Fix an interest rate:} Choose an $r\in\left(-\delta,\frac{1}{\beta}-1\right)$.
+\medskip{}
+\item \textbf{Recursive formulation:} 
+\[
+v(a,\epsilon)=\max_{c,a'}\Big\{ u(c)+\beta\sum_{\epsilon'\in E}v(a',\epsilon')\pi(\epsilon,\epsilon')\Big\}
+\]
+subject to: 
+\[
+c+a'=(1+r)a+w\epsilon,\quad a'\geq-\underline{a}.
+\]
+\medskip{}
+\item \textbf{Outcome:} Obtain the value function $v_{r}$ and the policy
+functions $a'_{r}(a,\epsilon)$ and $c_{r}(a,\epsilon)$. 
+\end{itemize}
+\end{frame}
+%------------------------------------------------------------------
+
+\begin{frame}{Step 2: Computing the Stationary Distribution}
+\begin{itemize}
+\item The optimal policy $a'_{r}(a,\epsilon)$ and the income process $\pi(\epsilon,\epsilon')$
+induce a Markov transition function $Q_{r}$. \medskip{}
+\item \textbf{Stationary distribution:} Find $\lambda_{r}(a,\epsilon)$
+satisfying: 
+\[
+\lambda_{r}(a',\epsilon')=\sum_{\epsilon\in E}\sum_{a:\,a'_{r}(a,\epsilon)=a'}\lambda_{r}(a,\epsilon)\pi(\epsilon,\epsilon').
+\]
+\medskip{}
+\item This distribution represents the long-run fraction of households in
+each state $(a,\epsilon)$. 
+\end{itemize}
+\end{frame}
+%------------------------------------------------------------------
+
+\begin{frame}{Step 3: Market Clearing and Adjusting the Interest Rate}
+\begin{itemize}
+\item \textbf{Aggregate capital:} Compute 
+\[
+K(r)=\sum_{a,\epsilon}a'_{r}(a,\epsilon)\,\lambda_{r}(a,\epsilon).
+\]
+\medskip{}
+\item \textbf{Excess demand:} Define 
+\[
+d(r)=K(r)-\int a\,d\lambda_{r}.
+\]
+\medskip{}
+\item \textbf{Adjustment:} Update $r$ (using methods like bisection or
+fixed-point iteration) until $d(r)=0$, so that the capital market
+clears. \medskip{}
+\item Once $r$ is determined, compute the equilibrium wage via: 
+\[
+w=F_{L}(K,L),\quad r=F_{K}(K,L)-\delta,
+\]
+where $F(K,L)=AK^{\alpha}L^{1-\alpha}$. 
+\end{itemize}
+\end{frame}
+%------------------------------------------------------------------
+
+\begin{frame}{Algorithm Summary}
+\begin{enumerate}
+\item \textbf{Initialize:} Choose an initial guess for $r$, say $r^{(0)}$.
+\medskip{}
+\item \textbf{Iteration:} For each $r^{(i)}$: 
+\begin{enumerate}
+\item Solve the household’s recursive problem to obtain $a'_{r}$ and $c_{r}$. 
+\item Compute the stationary distribution $\lambda_{r}$ from the induced
+Markov transition function. 
+\item Evaluate the aggregate capital $K(r^{(i)})$ and excess demand $d(r^{(i)})$. 
+\item Adjust $r$ to reduce $d(r^{(i)})$, setting $r^{(i+1)}$. 
+\end{enumerate}
+\medskip{}
+
+\item \textbf{Convergence:} Repeat until $d(r)$ is sufficiently close to
+zero. \medskip{}
+\item \textbf{Equilibrium:} Output the equilibrium policy functions, stationary
+distribution, and prices $(r,w)$. 
+\end{enumerate}
+\end{frame}
+%
+\begin{frame}{Solving the Household’s Recursive Problem}
+\begin{itemize}
+\item Any valid solution method for recursive problems (e.g., value function
+iteration, projection methods, etc.) is acceptable. \medskip{}
+\item However, computational speed is critical. \medskip{}
+\item Plain value function iteration---without enhancements---may be too
+slow. \medskip{}
+\item Use standard refinements such as exploiting monotonicity and concavity.
+\medskip{}
+\item Make intelligent use of initial guesses to accelerate convergence.
+\medskip{}
+\item Calibrate by fixing variable values in the steady state rather than
+parameters. \medskip{}
+\item Consider multigrid schemes to improve efficiency. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Computing the Unique Stationary Measure}
+\begin{itemize}
+\item Let $A=\{a_{1},\dots,a_{M}\}$ denote the discretized grid for assets
+and assume there are $N$ discrete values for the idiosyncratic shock
+$\epsilon$. \medskip{}
+\item The stationary measure $\lambda$ is represented as an $M\times N\times1$
+column vector. \medskip{}
+\item Define the transition matrix 
+\[
+Q=\left(q_{i,j;k,l}\right),
+\]
+where 
+\[
+q_{i,j;k,l}=\Pr\Bigl[(a',\epsilon')=(a_{k},\epsilon_{l})\mid(a,\epsilon)=(a_{i},\epsilon_{j})\Bigr].
+\]
+\medskip{}
+\item The stationary measure satisfies the matrix equation 
+\[
+\lambda=Q^{T}\lambda.
+\]
+\medskip{}
+\item Hence, $\lambda$ is an eigenvector of $Q^{T}$ associated with the
+eigenvalue 1. \medskip{}
+\item Since $Q^{T}$ is a stochastic matrix, it always has at least one
+unit eigenvalue. If more than one exists, a continuum of stationary
+measures arises. 
+\end{itemize}
+\end{frame}
+%
+
+\begin{frame}{Transitional Dynamics: Motivation}
+\begin{itemize}
+\item So far, we focused on a \emph{stationary distribution}, which is 
+the long-run, time-invariant steady state of the model. 
+\smallskip
+
+\item In many applications, we are also interested in how the economy 
+adjusts \emph{away} from one steady state to another after a parameter 
+or policy change. This is what we call \emph{transitional dynamics}.
+\smallskip
+
+\item \textbf{Illustration:} Suppose a permanent capital income tax $\tau$ 
+is introduced, with lump-sum rebates $T$. We want both:
+  \begin{enumerate}
+    \item The new steady state after the tax, and
+    \item The entire adjustment path (transitional dynamics) from 
+    the old to the new steady state.
+  \end{enumerate}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Stationary Equilibria and Transitions}
+\begin{itemize}
+\item A \emph{stationary equilibrium} is one in which all time-indexed 
+objects (e.g., prices, distributions) remain constant over time. 
+\smallskip
+
+\item In reality, transitions are often \emph{asymptotic} and may not 
+complete in a finite number of periods.
+\smallskip
+
+\item A common \emph{compromise} in computational work is to assume 
+that after $T$ periods, the economy has converged sufficiently 
+to the new steady state. Then we set $v^{T} = v^{\infty}$ (value 
+functions), and \emph{solve backwards} given an assumed price path 
+$\{r_{t}, w_{t}\}_{t=1}^T$. 
+\smallskip
+
+\item Later, we will discuss a \emph{global solution} approach that does 
+\emph{not} rely on the assumption of completing the transition 
+exactly in $T$ periods. Instead, the equilibrium path 
+\emph{endogenously} emerges, and we track the economy’s evolution 
+without imposing artificial time cutoffs.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%
+\begin{frame}{Computation of transitions}
+\begin{itemize}
+\item Fix T. 
+\item Compute stationary equilibrium $\lambda_{0},v_{0},r_{0},w_{0},K_{0}$
+associated with $\tau_{0}=0$. 
+\item Compute stationary equilibrium $\lambda_{\infty},v_{\infty},r_{\infty},w_{\infty},K_{\infty}$
+associated with $\tau_{\infty}=\tau$. Assume that 
+\[
+\left\{ \lambda_{T},v_{T},r_{T},w_{T},K_{T}\right\} =\left\{ \lambda_{\infty},v_{\infty},r_{\infty},w_{\infty},K_{\infty}\right\} 
+\]
+\item Guess sequence of capital stocks $\left\{ \hat{K}_{t}\right\} _{t=1}^{T}$.
+The capital stock at time $t=1$ is determined by decisions at time
+$0$, $\hat{K}_{1}=K_{0}$. Note that $L_{t}=L_{0}=L$ is fixed. We
+also obtain 
+\begin{align*}
+\hat{w}_{t} & =F_{L}(\hat{K}_{t},L)\\
+\hat{r}_{t} & =F_{K}(\hat{K}_{t},L)\\
+\hat{T}_{t} & =\tau_{t}\hat{r}_{t}\hat{K_{t}}
+\end{align*}
+\item We need also guess sequence of labor supply $\left\{ \hat{L}_{t}\right\} _{t=1}^{T}$
+if there is labor-leisure choice. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Computation of transitions}
+\begin{itemize}
+\item Since we know $v(a,\epsilon)$ and $\left\{ \hat{r}_{t},\hat{w}_{t},\hat{T}_{t}\right\} _{t=1}^{T-1}$,
+we can solve for $\left\{ \hat{v}_{t},\hat{c}_{t},\hat{a}_{t+1}\right\} _{t=1}^{T-1}$
+backwards. 
+\item With policy functions $\left\{ \hat{a}_{t+1}\right\} $ define transition
+laws $\left\{ \hat{\Gamma}_{t}\right\} _{t=1}^{T-1}$. We know $\lambda_{0}=\lambda_{1}$
+from the initial stationary equilibrium. Iterate the distributions
+forward 
+\[
+\hat{\lambda}_{t+1}=\hat{\Gamma}_{t}(\hat{\lambda}_{t})
+\]
+for $t=1,...,T-1$. 
+\item With $\left\{ \hat{\lambda}_{t}\right\} _{t=1}^{T}$ we can compute
+$\hat{A}_{t}=\int ad\hat{\lambda}_{t}$ for $t=1,...,T$. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Computation of transitions}
+\begin{itemize}
+\item If 
+\[
+\max_{1<t<T}|\hat{A}_{t}-\hat{K}_{t}|<tol_{A}
+\]
+go to the next step. If not, adjust your guesses for $\left\{ \hat{K}_{t}\right\} _{t=1}^{T-1}$. 
+\item If 
+\[
+\parallel\hat{\lambda}_{T}-\lambda_{T}\parallel<tol_{\lambda}
+\]
+the transition converges smoothly into the new steady state and we
+are done and should save 
+\[
+\left\{ \hat{v}_{t},\hat{a}_{t+1},\hat{c}_{t},\hat{\lambda}_{t},\hat{r}_{t},\hat{w}_{t},\hat{K}_{t}\right\} 
+\]
+If not, increase $T$. 
+\item We can be smart with the initial guess: compute associated RA transition. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Welfare analysis}
+\begin{itemize}
+\item This procedure determines aggregate variables such as $\left\{ r_{t},w_{t},\lambda_{t},K_{t}\right\} $
+and individual decision rules $\left\{ c_{t},a_{t+1}\right\} $. 
+\item The value functions enable us to make statements about the welfare
+consequences of the tax reform. 
+\item We have value functions $\left\{ v_{t}\right\} _{t=0}^{T}$. 
+\item We can use $v_{0}$, $v_{1}$ and $v_{T}$ to determine the welfare
+consequences from the reform. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Consumption equivalent variation}
+\begin{itemize}
+\item Suppose that $U(c)=\frac{c^{1-\sigma}}{1-\sigma}$. 
+\item Optimal consumption allocation in initial stationary equilibrium,
+in sequential formulation, $\left\{ c_{s}\right\} _{s=0}^{\infty}$:
+\[
+v_{0}(a,\epsilon)=\mathbb{E}_{0}\sum_{s=0}^{\infty}\beta^{s}\frac{c_{s}^{1-\sigma}}{1-\sigma}
+\]
+\item If increase consumption in each date, in each state, in the old stationary
+equilibrium, by a fraction $g$. Then 
+\begin{align*}
+v_{0}(a,\epsilon;g) & =\mathbb{E}_{0}\sum_{s=0}^{\infty}\beta^{s}\frac{\left((1+g)c_{s}\right)^{1-\sigma}}{1-\sigma}\\
+ & =(1+g)^{1-\sigma}v_{0}(a,y)
+\end{align*}
+\item By what percent g do we have to increase consumption in the old stationary
+equilibrium for agent to be indifferent between old stationary equilibrium
+and transition induced by policy reform? 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Consumption equivalent variation}
+\begin{itemize}
+\item This percent $g$ solves 
+\[
+v_{0}(a,\epsilon;g)=v_{1}(a,\epsilon)
+\]
+\item Note that $v_{1}(a,\epsilon)$ has considered the transition dynamics
+and new stationary equilibrium. 
+\item This yields 
+\[
+g(a,\epsilon)=\left[\frac{v_{1}(a,\epsilon)}{v_{0}(a,\epsilon)}\right]^{\frac{1}{1-\sigma}}-1
+\]
+which varies with idiosyncratic shocks. 
+\item Similarly, we can compute the welfare gain/loss in steady state. 
+\[
+g_{ss}(a,\epsilon)=\left[\frac{v_{T}(a,\epsilon)}{v_{0}(a,\epsilon)}\right]^{\frac{1}{1-\sigma}}-1
+\]
+\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A Simple Example to Understand How ML Helps}
+
+
+%---------------------------------------
+% Slide 1: The Approximation of the Value Function
+%---------------------------------------
+\begin{frame}{Why Approximate the Value Function?}
+\begin{itemize}
+  \item In many dynamic equilibrium models (e.g., the optimal growth model), we need to solve
+    \[
+       V(k) \;=\; \max_{g(k)} \Big\{\, u\bigl(k, g(k)\bigr) \;+\; \beta \, V\bigl(f(k, g(k))\bigr)\Big\},
+    \]
+    where
+    \begin{itemize}
+      \item $k$ is the state (e.g., capital),
+      \item $g(k)$ is the policy (e.g., investment),
+      \item $u$ is the utility function (e.g., $\log$ utility),
+      \item $\beta$ is the discount factor.
+    \end{itemize}
+  \item Traditional methods (Chebyshev polynomials, finite elements, grid-based collocation) approximate $V(k)$ by discretizing the state space, but often suffer from the \textbf{curse of dimensionality}.
+  \item \textbf{Deep Neural Networks (DNNs)} can mitigate this by learning high-dimensional approximations more efficiently, given suitable training data (states and associated values).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 2: Approximating the Value Function with DNNs
+%---------------------------------------
+\begin{frame}{Approximating the Value and Policy Functions with DNNs}
+\begin{itemize}
+  \item We let 
+    \[
+      V(k) \approx \Gamma_{\gamma_v}(k), 
+      \quad 
+      g(k) \approx \Gamma_{\gamma_g}(k),
+    \]
+    where $\gamma_v$ and $\gamma_g$ are neural network parameters (weights and biases).
+  \item The idea is analogous to value function iteration:
+    \begin{enumerate}
+      \item Generate states $k \sim d(k)$ in the state space 
+            (where $d$ is some distribution or weighting measure).
+      \item Compute approximate target values or gradients for training:
+            \[
+              \hat{V}(k) \quad\text{or}\quad 
+              \nabla_{\gamma_g} \left\{ u(k,\Gamma_{\gamma_g}(k)) + \beta \, \Gamma_{\gamma_v}[f(k,\Gamma_{\gamma_g}(k))]\right\}.
+            \]
+      \item Train $\Gamma_{\gamma_v}$ or $\Gamma_{\gamma_g}$ using standard gradient-based methods to solve the relevant expectation-based objectives.
+    \end{enumerate}
+  \item This framework naturally handles high-dimensional $k$.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 3: One-Step (T=1) Value Function Update
+%---------------------------------------
+\begin{frame}{Value Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Fix a policy $g^{(n-1)}(k) = \Gamma_{\gamma_g}^{(n-1)}(k)$.
+  \item The one-step approximation for the value is:
+    \[
+      \hat{V}(k) 
+        \;=\; u\bigl(k, g^{(n-1)}(k)\bigr) 
+        \;+\; \beta\, \Gamma_{\gamma_v}^{(n-1)}\bigl(f(k, g^{(n-1)}(k))\bigr).
+    \]
+    \begin{itemize}
+      \item We are using $T_{sim}=1$ look-ahead for simplicity: immediate payoff plus approximate next-state value.
+    \end{itemize}
+  \item We then solve an \emph{expectation-based} least squares problem:
+    \[
+      \min_{\gamma_v^{(n)}} \; 
+        \mathbb{E}_{k \sim d(k)}\Bigl[\bigl(\Gamma_{\gamma_v}^{(n)}(k) - \hat{V}(k)\bigr)^2\Bigr],
+    \]
+    where $d(k)$ is the chosen state distribution (could be uniform, stationary, etc.).
+  \item In practice, this expectation is approximated by sampling states $\{k_i\}_{i=1}^{N_v}$ from $d(k)$:
+    \[
+      \min_{\gamma_v^{(n)}} \;
+         \frac{1}{N_v} \sum_{i=1}^{N_v} 
+         \Bigl(\Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)\Bigr)^2.
+    \]
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 4: One-Step (T=1) Policy Function Update
+%---------------------------------------
+\begin{frame}{Policy Function Update (One-Step Look-Ahead)}
+\begin{itemize}
+  \item Given $\Gamma_{\gamma_v}^{(n)}$, we improve the policy by solving:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \mathbb{E}_{k \sim d(k)}\Bigl[
+           u\bigl(k, \Gamma_{\gamma_g}^{(n)}(k)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k, \Gamma_{\gamma_g}^{(n)}(k))\bigr)
+         \Bigr].
+    \]
+    \begin{itemize}
+      \item Again, $T_{sim}=1$ for simplicity.
+      \item We typically solve this via gradient ascent methods applied to the neural net parameters $\gamma_g^{(n)}$.
+    \end{itemize}
+  \item Approximating by sample average:
+    \[
+      \max_{\gamma_g^{(n)}} 
+       \;\; \frac{1}{N_g}\sum_{i=1}^{N_g}\Bigl[
+           u\bigl(k_i, \Gamma_{\gamma_g}^{(n)}(k_i)\bigr)
+           + \beta \, \Gamma_{\gamma_v}^{(n)}\bigl(f(k_i, \Gamma_{\gamma_g}^{(n)}(k_i))\bigr)
+         \Bigr],
+    \]
+    where $\{k_i\}_{i=1}^{N_g} \sim d(k)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Choosing the Distribution $d(k)$ and Weights}
+\begin{itemize}
+  \item In the above, $\mathbb{E}_{k \sim d(k)}$ indicates an expectation with respect to the distribution or weighting measure $d(k)$.
+  \item Common choices:
+    \begin{itemize}
+      \item \textbf{Uniform distribution} on a bounded interval (simple, but may be inefficient for large state spaces).
+      \item \textbf{Stationary distribution} induced by an approximate policy (focuses on states the system is likely to visit).
+      \item \textbf{Adaptive or importance sampling} strategies to focus on high-value or high-uncertainty regions.
+    \end{itemize}
+  \item In practice, we often approximate the integral by a sample average:
+    \[
+      \mathbb{E}_{k \sim d(k)}[F(k)]
+      \;\approx\; \sum_{i=1}^N w_i F(k_i),
+      \quad \text{where} \sum_i w_i = 1.
+    \]
+  \item Weights $w_i$ may be uniform ($w_i = 1/N$) or adjusted to account for different sampling schemes.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 5: Bias-Variance Tradeoff of One-Step Methods
+%---------------------------------------
+\begin{frame}{Bias-Variance Tradeoff for $T_{sim} = 1$}
+\begin{itemize}
+  \item \(\mathbf{T_{sim}=1}\) approach:
+    \[
+      \hat {V}(k_i) \;\approx\; u\bigl(k_i,g^{(n-1)}(k_i)\bigr) + \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i,g^{(n-1)}(k_i))\bigr).
+    \]
+  \item \textbf{Pros:}
+    \begin{itemize}
+      \item Easy to implement and fast to sample/compute.
+      \item Lower \emph{variance} in target values \(\hat{V}(k_i)\).
+    \end{itemize}
+  \item \textbf{Cons:}
+    \begin{itemize}
+      \item Higher \emph{bias}: we rely heavily on the \emph{previous} value function approximation for future returns.
+      \item May converge more slowly or to a suboptimal policy if the approximation is poor.
+    \end{itemize}
+  \item A natural extension is to use \(\mathbf{T_{sim}}\)-step or multi-period look-ahead to reduce bias. This will, however, increase variance in the training targets.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (1/2)}
+\begin{itemize}
+  \item \textbf{Motivation:} Uniformly sampling \(\{k_i\}\) over a large domain can be highly inefficient:
+    \begin{itemize}
+      \item Many sampled states may be very unlikely to occur in practice.
+      \item This wastes model capacity on unimportant regions of the state space.
+    \end{itemize}
+  \item \textbf{Stationary Distribution Approach:}
+    \begin{itemize}
+      \item \emph{Simulate} the economy under the current or near-optimal policy for many periods.
+      \item Wait until the capital stock (or other state variables) converges to a \emph{stationary distribution}.
+      \item \emph{Draw training points} \(\{k_i\}\) from that distribution.
+    \end{itemize}
+  \item \textbf{Benefits}:
+    \begin{itemize}
+      \item \emph{Sample efficiency:} We focus on the part of the state space that truly matters for long-run outcomes.
+      \item Often converges faster because the DNN learns to approximate \(V(\cdot)\) and \(g(\cdot)\) well in the most relevant regions.
+      \item \emph{Law of Large Numbers:} By simulating long enough, the empirical distribution of states stabilizes, giving reliable samples without needing to handcraft a grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 1 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 1: Focusing on the Stationary Distribution (2/2)}
+\begin{itemize}
+  \item \textbf{Why not Chebyshev or other grid-based methods here?}
+    \begin{itemize}
+      \item Chebyshev and finite-element methods typically \emph{must} approximate over the entire domain.
+      \item As dimensionality grows, covering the entire domain with a fine grid becomes infeasible (\emph{curse of dimensionality}).
+      \item In contrast, stationarity-based sampling zooms in on the \emph{likely} region of interest.
+    \end{itemize}
+  \item \textbf{Limitations:}
+    \begin{itemize}
+      \item \emph{Rare but important events} (e.g., extreme shocks or tail risks) may be under-represented or entirely missed if they have low probability but high impact.
+      \item If the system has multiple steady states or complex dynamics, a single stationary distribution might not capture important transient states.
+    \end{itemize}
+  \item \textbf{Possible Remedies:}
+    \begin{itemize}
+      \item Combine stationary distribution sampling with targeted sampling of rare states or shocks (sometimes called \emph{importance sampling}).
+      \item Conduct stress tests or out-of-distribution sampling separately to ensure the DNN’s performance does not degrade drastically in rare scenarios.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 1)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (1/3)}
+\begin{itemize}
+  \item \textbf{Recall One-Step Return:}
+    \[
+      \hat{V}(k_i) \;=\; 
+         u\bigl(k_i, g^{(n-1)}(k_i)\bigr) 
+         \;+\; \beta\,\Gamma_{\gamma_v}^{(n-1)}\bigl(f(k_i, g^{(n-1)}(k_i))\bigr).
+    \]
+    \(\Rightarrow\) \emph{Fast} but \emph{biased} if \(V(\cdot)\) is inaccurate.
+  \item \textbf{\(T_{sim}\)-Step Return Idea:}
+    \[
+      \hat{V}(k_i) \;=\;
+        \sum_{t=0}^{T_{sim}-1} \beta^t \, u\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)
+        \;+\; \beta^{T_{sim}}\, \Gamma_{\gamma_v}^{(n-1)}\bigl(k_{i,n}\bigr),
+    \]
+    where \(k_{i,t+1} = f\bigl(k_{i,t}, g^{(n-1)}(k_{i,t})\bigr)\).
+  \item \textbf{Pros \& Cons}:
+    \begin{itemize}
+      \item \(\mathbf{+}\) \emph{Lower bias}: uses actual simulated rewards over multiple steps.
+      \item \(\mathbf{-}\) \emph{Higher variance}: the simulated path can vary significantly, especially under uncertainty.
+    \end{itemize}
+  \item As \(n \to \infty\), we approximate the infinite horizon directly. But in practice, large \(n\) can be costly and noisy.
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (2/3)}
+\begin{itemize}
+  \item \textbf{Policy Function Update with \(T_{sim}\)-Step:}
+    \begin{itemize}
+      \item Similarly, when \emph{improving} the policy, we could maximize the \(n\)-step return plus the value function at the end of the \(n\)-step path:
+      \[
+        \max_{\gamma_g^{(n)}} 
+          \sum_{i=1}^{N_g}
+          \left[
+            \sum_{t=0}^{T_{sim}-1} \beta^t u\bigl(k_{i,t}, \Gamma_{\gamma_g}^{(n)}(k_{i,t})\bigr)
+            \;+\; 
+            \beta^{T_{sim}} \Gamma_{\gamma_v}^{(n)}(k_{i,n})
+          \right].
+      \]
+      \item This can potentially improve policy more significantly each iteration but also introduces more variability in gradients.
+    \end{itemize}
+    
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Improvement 2 (Part 2)
+%---------------------------------------
+\begin{frame}{Improvement 2: Extending to \(T_{sim}\)-Step Returns (3/3)}
+\begin{itemize}    
+\item \textbf{Uncertainty and the Role of Monte Carlo:}
+  \begin{itemize}
+    \item When the model includes stochastic elements or shocks, the future state evolves randomly.
+    \item Enumerating all possible future states or integrating over a high-dimensional shock space quickly becomes infeasible (another form of the curse of dimensionality).
+    \item \emph{Monte Carlo simulation} circumvents this by generating a large sample of \emph{realized} state-and-shock paths, and computing empirical averages to approximate expectations.
+    \item By drawing sufficiently many simulated paths \((k_{i,t}, \omega_{i,t}, \ldots)\), we can estimate the expected returns or value function without explicitly dealing with the full high-dimensional distribution.
+    \item DNNs then approximate the underlying functions (value or policy) from these simulated data points, relying on the law of large numbers for consistency.
+  \end{itemize}
+  \item \textbf{In Practice}:
+    \begin{itemize}
+      \item Choose \(T_{sim}\) to balance bias vs.\ variance.
+      \item Use parallel or GPU-based Monte Carlo to handle large simulation demands.
+      \item Combine with importance sampling if rare but influential shocks are of interest.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide 8: Algorithm Summary
+%---------------------------------------
+\begin{frame}{Algorithm Summary}
+\begin{enumerate}
+  \item \textbf{Initialize:} 
+    \[
+      \Gamma_{\gamma_g}^{(0)}, \;\Gamma_{\gamma_v}^{(0)}.
+    \]
+  \item \textbf{Policy Evaluation (Value Function Update):}
+    \begin{itemize}
+       \item Generate training data \(\bigl\{k_i, \hat{V}(k_i)\bigr\}\) using either:
+         \begin{itemize}
+           \item \textbf{One-step} approach: \(T_{sim}=1\),
+
+           \item or a \(\mathbf{T_{\text{sim}}}\)-period Monte Carlo simulation for lower bias.
+         \end{itemize}
+       \item Solve
+         \[
+           \min_{\gamma_v^{(n)}}
+             \sum_i 
+             \bigl[
+                \Gamma_{\gamma_v}^{(n)}(k_i) - \hat{V}(k_i)
+             \bigr]^2.
+         \]
+    \end{itemize}
+  \item \textbf{Policy Improvement (Policy Function Update):}
+    \begin{itemize}
+       \item Generate states \(\{k_i\}\) (e.g., from the stationary distribution).
+       \item Solve
+         \[
+           \max_{\gamma_g^{(n)}} 
+            \sum_i 
+            \bigl[
+               u(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)) 
+               + \beta\, \Gamma_{\gamma_v}^{(n)}(f(k_i,\Gamma_{\gamma_g}^{(n)}(k_i)))
+            \bigr].
+         \]
+    \end{itemize}
+  \item \textbf{Check convergence} and repeat until \(\Gamma_{\gamma_g}\) and \(\Gamma_{\gamma_v}\) stabilize.
+\end{enumerate}
+\end{frame}
+
+
+
+%---------------------------------------
+% Slide X: Canonical Euler Equation
+%---------------------------------------
+\section{Euler Equation Based + ML}
+
+\begin{frame}{Euler Equation}
+\begin{itemize}
+  \item Capital accumulation: \(\displaystyle k' = g(k)\),  
+        consumption: \(c = f(k) + (1-\delta)k - g(k)\).
+  \item For CRRA utility \(u(c)=\frac{c^{1-\sigma}}{1-\sigma}\)  
+        and production \(f(k)=k^{\alpha} + (1-\delta)k\),  
+        the equilibrium satisfies
+        \[
+          u'(c)
+          \;=\;
+          \beta\,
+          u'\!\bigl(c'\bigr)\;
+          \Bigl[\alpha\,g(k)^{\,\alpha-1} + 1-\delta\Bigr].
+          \tag{EE}
+        \]
+  \item Goal: learn a policy \(g\) that makes the Euler residual
+        \(
+          \mathcal{R}(k\,;\,g)
+          \;=\;
+          u'(c)-
+          \beta\,u'(c')\bigl[\alpha g(k)^{\alpha-1}+1-\delta\bigr]
+        \)
+        vanish for all economically relevant \(k\).
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+1: Casting the Euler Equation as a Learning Problem
+%---------------------------------------
+\begin{frame}{From Euler Residual to Loss Function}
+\begin{itemize}
+  \item Approximate the policy by a neural net  
+        \(\displaystyle g(k)\;\approx\;\Gamma_{\gamma_g}(k)\).
+  \item Sample \(k_i \sim d(k)\) (e.g.\ the stationary distribution used in the
+        earlier value-iteration slides).
+  \item Define the mean-squared Euler residual loss
+        \[
+          \mathcal{L}_g(\gamma_g)
+          \;=\;
+          \frac{1}{N}\sum_{i=1}^{N}
+          \bigl[
+            \mathcal{R}\bigl(k_i\,;\,\Gamma_{\gamma_g}\bigr)
+          \bigr]^2.
+          \tag{ML\,objective}
+        \]
+  \item Optimal policy parameters satisfy  
+        \(\displaystyle
+        \nabla_{\gamma_g}\,\mathcal{L}_g(\gamma_g^{\star}) = 0.
+        \)
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+2: Neural-Network Policy Approximation
+%---------------------------------------
+\begin{frame}{Neural Network for the Policy Function}
+\begin{itemize}
+  \item Two-hidden-layer MLP (64–64–1) with ReLU non-linearities:
+\end{itemize}
+\begin{equation*}
+  \boxed{
+    \Gamma_{\gamma_g}(k)=
+    \sigma_2
+    \Bigl(
+      W_{2}\,
+     \cdot  \sigma_1\!\bigl(
+        W_{1}\,k + b_{1}
+      \bigr)
+      + b_{2}
+    \Bigr),
+  }
+\end{equation*}
+\begin{itemize}
+  \item Output activation \(\sigma_1\) = \texttt{ReLU}, and \(\sigma_2\) = \texttt{Sigmoid};
+        we scale it to \([0,f(k)+(1-\delta)k-\varepsilon]\) so that
+        \(0 \le \Gamma_{\gamma_g}(k) \le f(k)+(1-\delta)k\).
+  \item All derivatives \(\partial \mathcal{L}_g /\partial \gamma_g\) needed in
+        the Euler residual are provided automatically by \texttt{autograd}.
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide X+3: Training Loop and Convergence
+%---------------------------------------
+\begin{frame}{Minimising the Euler Residual Loss}
+\begin{itemize}
+  \item Initialise \(\gamma_g^{(0)}\); choose learning rate \(\alpha_g\).
+  \item \textbf{Repeat until convergence}
+        \begin{enumerate}
+          \item Draw a mini-batch \(\{k_i\}_{i=1}^{B}\).
+          \item Compute loss \(\mathcal{L}_g(\gamma_g)\) and its gradient
+                via back-propagation.
+          \item Gradient step
+                \[
+                  \gamma_g^{(j+1)}
+                  \;=\;
+                  \gamma_g^{(j)}
+                  - \alpha_g
+                  \,\nabla_{\gamma_g}\mathcal{L}_g\bigl(\gamma_g^{(j)}\bigr).
+                \]
+          \item Optionally resample \(k_i\) from the \emph{same}
+                distribution \(d(k)\) used earlier in value-iteration
+                slides (uniform grid, simulated stationary, or
+                importance-sampling mix).
+        \end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+%---------------------------------------
+% Slide: Case-Study Outline
+%---------------------------------------
+\begin{frame}{PyTorch Implementation}
+\begin{itemize}
+  \item \textbf{Goal}: Solve optimal-growth model
+        \begin{itemize}
+            \item \texttt{ValueNet} $\;\widehat V(k\,|\,\gamma_v)$
+            \item \texttt{PolicyNet} $\;\widehat g(k\,|\,\gamma_g)$
+        \end{itemize}
+  \item \textbf{Key steps}:
+        \begin{enumerate}
+          \item Network architecture
+          \item Bellman MSE evaluation
+          \item Policy gradient descent
+          \item Training loop
+        \end{enumerate}
+  \item Single Python file + JSON config
+\end{itemize}
+\end{frame}
+
+
+%---------------------------------------
+% Slide: Network Architecture
+%---------------------------------------
+\begin{frame}[fragile]{1--Network Architecture}  % Added [fragile] option
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+class ValueNet(nn.Module):
+    def __init__(self, nh=64):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1))
+    def forward(self, k): return self.net(k)
+
+class PolicyNet(nn.Module):
+    def __init__(self, alpha, eps, nh=64):
+        super().__init__()
+        self.alpha, self.eps = alpha, eps
+        self.net = nn.Sequential(
+            nn.Linear(1, nh), nn.ReLU(),
+            nn.Linear(nh, nh), nn.ReLU(),
+            nn.Linear(nh, 1), nn.Sigmoid())
+    def forward(self, k):
+        max_kp = torch.clamp(k**self.alpha - self.eps, 1e-9)
+        return self.net(k) * max_kp
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item \texttt{Sigmoid} ensures $g(k) \in [0, f(k)-\varepsilon]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Evaluation (Bellman Fit)
+%---------------------------------------
+\begin{frame}[fragile]{2--Policy Evaluation (Bellman MSE)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def value_update_step(self):
+        
+        self.value_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Current estimate: V(k)
+        v_current = self.value_net(k_batch)
+
+        # Next capital according to current policy
+        kp_batch = self.policy_net(k_batch)
+
+        # Bellman RHS: u + beta*V(k')
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch).detach()  # detach so we don't backprop through V(k') here
+        bellman_rhs = u_batch + self.beta * v_next
+
+        # MSE loss
+        loss = nn.functional.mse_loss(v_current, bellman_rhs)
+        loss.backward()
+        self.value_optimizer.step()
+
+        return loss.item()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\min_{\gamma_v}\mathbb{E}\!\left[(V - (u+\beta V'))^2\right]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Policy Improvement (Gradient Ascent)
+%---------------------------------------
+\begin{frame}[fragile]{3--Policy Improvement (Gradient Descent)}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def policy_step(self):
+       self.policy_optimizer.zero_grad()
+        # Sample batch of capital states
+        k_batch = torch.rand(self.n_batch, 1, device=self.device)*(self.k_max-self.k_min) + self.k_min
+
+        # Proposed next capital
+        kp_batch = self.policy_net(k_batch)
+        # Evaluate the objective
+        u_batch = self.utility(k_batch, kp_batch)
+        v_next = self.value_net(kp_batch)
+
+        # Mean objective
+        objective = torch.mean(u_batch + self.beta * v_next)
+
+        # We want to maximize -> so we minimize -objective
+        loss = -objective
+        loss.backward()
+        self.policy_optimizer.step()
+
+        # Return the positive objective for logging
+        return objective.item()
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+\begin{itemize}
+  \item $\max_{\gamma_g}\mathbb{E}\bigl[u(k,\widehat g(k))+\beta \widehat V(\widehat g(k))\bigr]$
+\end{itemize}
+\end{frame}
+
+%---------------------------------------
+% Slide: Alternating Training Loop
+%---------------------------------------
+\begin{frame}[fragile]{4--Training Loop}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+ def train(self):
+        print(f"Training started on device={self.device}")
+        pbar = tqdm(range(self.n_epoch), desc="Outer Loop")
+
+        for _ in pbar:
+            # Value net update
+            for _ in range(self.n_inner_value):
+                v_loss = self.value_update_step()
+            self.value_losses.append(v_loss)
+
+            # Policy net update
+            for _ in range(self.n_inner_policy):
+                policy_obj = self.policy_update_step()
+            self.policy_objectives.append(policy_obj)
+
+            pbar.set_postfix({
+                "ValueLoss": f"{v_loss:.4e}",
+                "PolicyObj": f"{policy_obj:.4e}"
+            })
+\end{lstlisting}
+\end{frame}
+
+%---------------------------------------
+% Slide: Visualising Results
+%---------------------------------------
+\begin{frame}[fragile]{5--Visualization}  % Added [fragile]
+\vspace{-0.5\baselineskip}
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\tiny,frame=tb]
+def plot_results(self):
+        with torch.no_grad():
+            # Evaluate the value function
+            V_eval = self.value_net(self.k_grid_eval).cpu().numpy()
+            # Evaluate the policy function
+            g_eval = self.policy_net(self.k_grid_eval).cpu().numpy()
+
+        # Plot Value Function
+        plt.figure(figsize=(12,5))
+        plt.subplot(1,2,1)
+        plt.plot(self.k_grid_eval.cpu().numpy(), V_eval, label="V(k)")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Value Function")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        # Plot Policy Function
+        plt.subplot(1,2,2)
+        plt.plot(self.k_grid_eval.cpu().numpy(), g_eval, label="g(k)", color="green")
+        plt.xlabel("Capital, k")
+        plt.ylabel("Policy Function k'")
+        plt.grid(True, alpha=0.3)
+        plt.legend()
+
+        plt.tight_layout()
+        plt.show()
+
+\end{lstlisting}
+\vspace{-0.5\baselineskip}
+
+\end{frame}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Role \& Advantage of Reinforcement Learning }
+
+
+\begin{frame}{Actor-Critic Perspective}
+\begin{itemize}
+  \item The combination of:
+    \begin{itemize}
+      \item \textbf{Value function update}: \(\Gamma_{\gamma_v}^{(n)} \leftarrow \text{argmin}\, \|\Gamma_{\gamma_v}^{(n)} - \hat{V}\|^2\).
+      \item \textbf{Policy function update}: \(\Gamma_{\gamma_g}^{(n)} \leftarrow \text{argmax}\, \mathbb{E}[u + \beta V]\).
+    \end{itemize}
+  \item \(\Longrightarrow\) This is essentially an \textbf{Actor-Critic} algorithm:
+    \begin{itemize}
+      \item \(\Gamma_{\gamma_g}\) is the \emph{actor} (policy function),
+      \item \(\Gamma_{\gamma_v}\) is the \emph{critic} (value function).
+    \end{itemize}
+  \item In Reinforcement Learning (RL), actor-critic methods alternate between:
+    \[
+       \text{Policy Evaluation (Critic)} \quad\longleftrightarrow\quad
+       \text{Policy Improvement (Actor)}.
+    \]
+  \item We will discuss the RL perspective in more detail in a later \textbf{Lecture 10}.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why (Deep) Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Flexible Function Approximation with Neural Networks.}
+    \begin{itemize}
+        \item Traditional dynamic programming methods typically rely on \emph{functional approximation methods that require a structured grid}, 
+        such as polynomial expansions (e.g., Chebyshev) or piecewise polynomial interpolation.
+        \item As the dimension of the state space grows, the number of grid points needed for accurate approximation can increase exponentially---the so-called ``curse of dimensionality.'' Even sophisticated methods that use sparse grids (e.g., Smolyak’s algorithm) only partially mitigate this explosion of computational requirements, and can still become infeasible at moderate-to-high dimensions.
+        \item Deep neural networks, by contrast, do not require defining an exhaustive, structured grid. They can approximate high-dimensional 
+        value and policy functions directly, using parameters (weights/biases) that scale more gracefully with dimension.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}    
+    \item \textbf{Data Efficiency Through Generative Process and Sampling.}
+    \begin{itemize}
+        \item Reinforcement learning algorithms were originally developed for settings where the environment (i.e., model) is \emph{not} fully known a priori.
+        \item As a result, sophisticated data generating process and sampling strategies (e.g., trajectory rollouts) emerged to \emph{learn} both policies and value functions. 
+        \item In macroeconomic models, we often do know or hypothesize the environment,  but as the complexity of that environment increases---for example, 
+      in heterogeneous-agent settings---traditional solution methods can become computationally prohibitive or analytically intractable. 
+      \begin{itemize}
+        \item While a law of motion may be specified mathematically, 
+      it might not admit a closed-form solution for the evolution of the distribution--a state variable 
+      (e.g., except in special continuous-time cases that permit an analytic Kolmogorov Forward Equation). 
+       \item In such circumstances, RL-style data genetative techniques are especially valuable, 
+      as they can approximate the relevant regions of the state space 
+      without requiring a fully tractable analytical representation 
+      or an exhaustive grid-based approach.
+      \end{itemize}
+
+        \item This targeted approach to sampling can save substantial computation time compared to covering the entire domain via a uniform grid.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+\begin{frame}{Why Reinforcement Learning Helps}
+\begin{itemize}
+    \item \textbf{Parallel and Hardware Acceleration.}
+    \begin{itemize}
+        \item Neural network training is highly amenable to modern hardware such as GPUs and TPUs, since it relies on large-scale linear algebra (matrix multiplications) that can be parallelized efficiently.
+        \item While one can also parallelize standard DP algorithms (e.g., via MPI or multi-core CPU) by distributing grid points across workers, 
+        the underlying operations in grid-based DP may not leverage GPUs as effectively.
+        \item In contrast, RL-style methods combine batches of simulated data with gradient-based updates to the network, a pattern that fits well into GPU-accelerated frameworks such as TensorFlow or PyTorch.
+        \item Consequently, RL-based approaches can handle high-dimensional problems more smoothly, as the core update steps (forward/backward passes in the network) map directly onto GPU-friendly operations.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Computation of Equilibrium: Global Solution}
+
+\begin{frame}{Global Solution via Deep Neural Networks (DNN)}
+\begin{itemize}
+\item \textbf{From Stationarity to Global Dynamics:} 
+\begin{itemize}
+\item The previous algorithm targets the stationary distribution---analogous
+to finding the steady state in representative agent models. 
+\item For a global solution, we must model the entire evolution of the distribution
+over time. 
+\end{itemize}
+\medskip{}
+
+\item \textbf{DNN for Value and Policy Functions:} 
+\begin{itemize}
+\item The value and policy functions now depend on the full distribution
+as an additional state variable. 
+\item Deep Neural Networks are well-suited to approximate such high-dimensional
+functions. 
+\end{itemize}
+\medskip{}
+
+\item \textbf{Simulating Distribution Dynamics:} 
+\begin{itemize}
+\item Begin with initial guesses for the policy and value functions. 
+\item Simulate the economy using the current policy to generate the evolution
+of the distribution. 
+\item Use these simulated paths to update the DNN approximations in an iterative
+fashion. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+\begin{frame}{Household’s Problem with Evolving Distribution}
+\begin{itemize}
+\item \textbf{Extended State Space:} The state now includes: 
+\[
+(a,z,\lambda),
+\]
+where $\lambda(a,\epsilon)$ is the distribution of households. \medskip{}
+\item \textbf{Recursive Formulation:} 
+\[
+v(a,\epsilon;\lambda)=\max_{c,a'}\Biggl\{ u(c)+\beta\sum_{\epsilon'\in E}v(a',z';\lambda')\pi(z,z')\Biggr\},
+\]
+subject to: 
+\[
+c+a'=(1+r(\lambda))a+w(\lambda)z,\quad a'\geq-\underline{a}.
+\]
+\medskip{}
+\item \textbf{Law of Motion:} The distribution evolves via 
+\[
+\lambda'=G(a',z',\lambda,\pi),
+\]
+where $\mathcal{T}$ captures the updating of $\lambda$ based on
+individual decisions and shock realizations. 
+\end{itemize}
+\end{frame}
+%--------------------------------------------------
+
+\begin{frame}{Global Solution via DNN: An Overview}
+\begin{itemize}
+\item \textbf{Motivation:} The equilibrium above corresponds to a stationary
+solution. To study dynamics, we model the evolution of the distribution
+$\lambda$ over time. \medskip{}
+\item \textbf{Extended State Variables:} Now the value and policy functions
+depend on $(a,z,\lambda)$. \medskip{}
+\item \textbf{Simulation Setup:} 
+\begin{itemize}
+\item Index individual assets by $i$, shocks by $j$, and distribution
+by $k$. 
+\item for each $(i,j,k)$, simulate a long sequence to capture the evolution
+of $\lambda$ and associated prices. 
+\item the evolution of $\lambda$ can be done via analytical characterization,
+or simulations based on the current policy function. 
+\end{itemize}
+\medskip{}
+
+\item \textbf{DNN Approximation:} Use deep neural networks (DNN) to approximate
+the high-dimensional functions: 
+\[
+\Gamma_{\gamma_{v}}(a,z,\lambda)\quad\text{and}\quad\Gamma_{\gamma_{g}}(a,z,\lambda).
+\]
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Approximation of Distribution}
+\begin{itemize}
+\item The evolution of the distribution $\lambda$ is driven by the individual
+asset choices. \medskip{}
+\item We discretize the space of $\mathbb{A}$ for individual asset holding
+$a$, with $\left\{ \phi_{i}^{a}\right\} _{i=1}^{N_{a}}$, where $\bigcup_{i}\phi_{i}^{a}=\Omega_{A}$,
+and $\Omega_{A}$ represents the truncated space of $\mathbb{A}$.
+\medskip{}
+ 
+\item We approximate the distribution of asset using a vector notation,
+\[
+\hat{f_{a}}=\left[\begin{array}{cccc}
+x_{1} & ... & ... & x_{N}\end{array}\right],
+\]
+where each element $x_{i}$ signifies the density of $a$ within the
+corresponding bin $\phi_{i}^{a}$. 
+\begin{itemize}
+\item It is crucial to note that these densities must sum to $1$, i.e.,
+$\sum_{i}x_{i}=1$. 
+\item Each bin $\phi_{i}^{a}$ is defined by an interval $\left[\underline{\phi}_{i}^{a},\bar{\phi}_{i}^{a}\right]$,
+and represented by the mean value $\bar{a_{i}}$. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Approximation of Distribution}
+
+\begin{center}
+\includegraphics[width=14cm,height=7cm]{app_dist}
+\par\end{center}
+
+\end{frame}
+%
+\begin{frame}{DNN-Representation}
+\begin{itemize}
+\item During iteration $n$, we approximate both the policy function $g^{(n)}$
+and the value function $V^{(n)}$ using multilayer deep neural networks
+(DNNs). \medskip{}
+\item Denote these approximators by $f_{g}^{(L_{g},n)}$ and $f_{V}^{(L_{V},n)}$,
+where the state is 
+\[
+S=\{a,z,\lambda\},
+\]
+with $a$ (assets), $\epsilon$ (idiosyncratic shock), and $z$
+(the joint distribution). \medskip{}
+\item Each DNN is characterized by a set of parameters: 
+\[
+\Theta_{x}=\Biggl\{\Bigl[b_{x,i}^{(l)},\,\bigl(w_{x,i,j}^{(l)}\bigr)_{j=1}^{U_{l-1}}\Bigr]_{i=1}^{U_{l}}\Biggr\}_{l=1}^{L_{x}}\cup\Biggl\{\Bigl[\tilde{b}_{x,i},\,\bigl(\tilde{w}_{x,i,j}\bigr)_{j=1}^{U_{L_{x}}}\Bigr]_{i=1}^{N_{x}}\Biggr\},
+\]
+where $x\in\{g,V\}$, $U_{l}$ is the number of nodes in layer $l$
+(with $U_{0}$ corresponding to the input dimension), and $N_{x}$
+is the output dimension. 
+\end{itemize}
+\end{frame}
+
+
+%
+\begin{frame}{Evolving the Distribution--Characterization via $\hat{G}$}
+\begin{itemize}
+\item Start with an initial distribution and we focus on a particular agent.
+The agent draws an initial asset $a_{i}$ and an idiosyncratic shock
+$z_{j}$. \medskip{}
+\item Simulate the economy forward for $T$ periods. \medskip{}
+\item At each period $t$, record: 
+\begin{itemize}
+\item Each agent’s asset $a_{i,t}$, the realized shock $z_{j,t}$;
+\item The current distribution $\lambda_{k,t}$ of the joint distribution; 
+\item Individual decision based on the state variables above and the current
+policy function;
+\item The distribution in the next period will be calculated based on the
+current policy functions and the law of motion, discussed later. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+
+
+\begin{frame}{Update Value Function}
+\begin{itemize}
+\item Given the current policy function $f_{g}^{(L_{g},n)}(S)$, we generate
+a large number $N_{V}$ of initial states 
+\[
+S_{i,0}=\left\{ \left\{ a_{i,0},z_{i,0}\right\} _{i=1}^{N},\lambda_{i,0}\right\} 
+\]
+sampled from the state space $\mathfrak{S}$. \medskip{}
+\item For each state $S_{i,0}$, we simulate forward for $T_{V}$ periods.
+At each period $t$: 
+\begin{itemize}
+\item The agent’s asset and shock evolve according to the policy $g$;
+\item Consumption is determined via the budget constraint 
+\[
+c_{i,t}+a_{i,t+1}=(1+r(\lambda_{t}))\,a_{i,t}+w(\lambda_{t})\,z_{i,t}.
+\]
+\end{itemize}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Update Value Function}
+\begin{itemize}
+\item The realized utility (target value) is then given by 
+\[
+\hat{V}(S_{i,0})=\sum_{t=0}^{T_{V}-1}\beta^{t}\,u\Bigl(c_{i,t}\Bigr),
+\]
+where $u(c)$ depends solely on consumption. \medskip{}
+\item We update the value network by mapping each $S_{i,0}$ to $\hat{V}(S_{i,0})$
+via deep learning: 
+\[
+\min_{f_{V}^{(L_{V},n+1)}}\,\mathbb{E}_{S\in\mathfrak{S}}\Bigl\{\mathcal{L}\Bigl(\hat{V}(S),f_{V}^{(L_{V},n+1)}(S)\Bigr)\Bigr\},
+\]
+where $\mathcal{L}$ denotes a suitable loss function. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Update Policy Function}
+\begin{itemize}
+\item Taking the updated value function $f_{V}^{(L_{V},n+1)}$ as given,
+we update the policy network. \medskip{}
+\item For each state $S_{i,t}=\{a_{i,t},z_{i,t},\lambda_{t}\}$,
+the policy network $f_{g}^{(L_{g},n+1)}(S_{i,t})$ determines the
+next period asset choice $a_{i,t+1}$ (and hence consumption via the
+budget constraint). \medskip{}
+\item The objective is to maximize the expected discounted utility: 
+\[
+\max_{f_{g}^{(L_{g},n+1)}}\,\mathbb{E}_{S\in\mathfrak{S}}\left\{ \sum_{t=0}^{T_{g}-1}\beta^{t}\,u\Bigl(c_{i,t}\Bigr)+\beta^{T_{g}}\,f_{V}^{(L_{V},n+1)}\Bigl(S_{i,T_{g}}\Bigr)\right\} ,
+\]
+where $c_{i,t}$ is determined by 
+\[
+c_{i,t}=(1+r(\lambda_{t}))\,a_{i,t}+w(\lambda_{t})\,z_{i,t}-f_{g}^{(L_{g},n+1)}(S_{i,t}).
+\]
+\medskip{}
+\item The policy update is performed subject to the model’s budget constraint. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}{Update Transition Function $G$}
+\begin{itemize}
+\item The transition function $G$ is represented by a matrix $\hat{G}$
+whose element $\hat{G}_{i,j}$ is the probability that an agent moves
+from bin $\phi_{i}^{a}$ to $\phi_{j}^{a}$ according to the policy
+function $g$ and the realized shock $\epsilon$: 
+\[
+\hat{G}_{i,j}=\sum_{k}w_{k}\,\Pr\Bigl(\underline{\phi}_{j}^{a}\le a_{+}\le\bar{\phi}_{j}^{a}\,\Big|\,a\in\phi_{i}^{a}\Bigr),
+\]
+where $a_{+}=f_{g}^{(L_{g},n+1)}(a,z,\lambda)$ is the next-period
+asset choice and $w_{k}$ are weights for the discretized shock values. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Update Transition Function $G$}
+\begin{itemize}
+\item Given a policy function $a_{+}\left(S\right)$, we define a transitional
+kernel (conditional on $A$) as follows:
+
+\begin{equation}
+\lambda_{+}(z_{+}\in\mathcal{Z},a_{+}\in\mathcal{A})=\int_{\mathbb{Z}\times\mathbb{A}}\mathbf{1}_{\left\{ a_{+}(a,z,\lambda)\in\mathcal{A},\;z_{+}(a,z,\lambda)\in\mathcal{Z}\right\} }\mathbf{d}\lambda(z,a),\label{eq:transition_gamma_1}
+\end{equation}
+where $\mathcal{A},\mathcal{Z}$ are two arbitrary Borel measurable
+sets in $\mathbb{A}$ and $\mathbb{Z}$. \medskip{}
+
+\item Similarly, we have the conditional transition kernel 
+\end{itemize}
+\begin{equation}
+\lambda_{+}(z_{+}\in\mathcal{Z}',a_{+}\in\mathcal{A}'|z\in\mathcal{Z},a\in\mathcal{A})=\int_{\mathcal{Z}\times\mathcal{A}}\mathbf{1}_{\left\{ a_{+}(a,z,\lambda)\in\mathcal{A}',\;z_{+}(a,z,\lambda)\in\mathcal{Z}'\right\} }\mathbf{d}\lambda(z,a),\label{eq:transition_gamma_2}
+\end{equation}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Update Transition Function $G$}
+\begin{itemize}
+\item Under mild regularity condition, the optimal saving decision of the
+household is continuous, differentiable in $a$. Hence, for each $z>0$
+and $\varsigma_{a}>\underline{a}$, there exists $\hat{a}>\underline{a}$
+such that $a_{+}(\lambda,z,\hat{a})=\varsigma_{a}$. Let $H(\lambda,z,\varsigma_{a})=\hat{a}$.
+Thus, we have: 
+\begin{align}
+\lambda_{+}(\varsigma_{z},\varsigma_{a}|z,a) & =\Pr(z_{+}\leq\varsigma_{z},a_{+}\leq\varsigma_{a}),\\
+ & =\int_{(0,\infty)\times[\underline{a},\infty)}\Pr(z_{+}\leq\varsigma_{z}|z)\cdot\Pr(a_{+}\leq\varsigma_{a}|z,a)\mathbf{d}\lambda(z,a|A)
+\end{align}
+\medskip{}
+ 
+\item This recursive relationship induces a stochastic process $\{\lambda_{t}\}_{t=0}^{\infty}$
+in the Wasserstein space, which consists of all probability measures. 
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{Approximation of the Transition of $\lambda$}
+\begin{itemize}
+\item When $z$ is i.i.d, policy $a_{+}$ is monotone and thus invertible
+w.r.t. $z$ for all $\left(a,A,\lambda\right)$, 
+\begin{align}
+\hat{G}_{i,j}^{\lambda,\eta_{x}} & =\mathrm{P}\left(\underline{\phi}_{j}^{a}\leq a_{+}\left(\lambda,z,\phi_{i}^{a}\right)\leq\bar{\phi}_{j}^{a}\biggr\rvert\underline{\phi}_{i}^{a}\leq a\leq\bar{\phi}_{i}^{a}\right)\nonumber \\
+ & =\int_{\mathbb{Z}\times\mathbb{A}_{i}}\mathbf{1}_{\left\{ \underline{\phi}_{j}^{a}\leq a_{+}(\lambda,z,a)\leq\overline{\phi}_{j}^{a}\right\} }\mathbf{d}\lambda(z,a)\\
+ & =F_{z}\left(\bar{z}_{i,j}\right)-F_{z}\left(\underline{z}_{i,j}\right)\label{eq:G_1}
+\end{align}
+\medskip{}
+\item Given the current state of the economy $(\lambda)$, and the updated
+policy functions $\left\{ \eta_{x}^{(L_{x},n+1)}\right\} $, the transition
+function $G$ is approximated by the matrix $\hat{G}^{\lambda,\eta_{x}}$.
+Each element of $\hat{G}_{i,j}^{\lambda,\eta_{x}}$ represents
+the probability that asset holding moves from bin $\phi_{i}^{a}$
+to $\phi_{j}^{a}$. 
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Approximation of the Transition of $\lambda$}
+\begin{itemize}
+\item $F_{z}$ denotes the CDF of $z$, and $\underline{z}_{i,j}$ and $\bar{z}_{i,j}$
+are determined by solving the following two equations. 
+\begin{align}
+\eta_{a_{+}}^{(L_{a_{+}},n+1)}\left(\lambda,\underline{z}_{i,j},\bar{a}_{i}\right) & =\underline{\phi}_{j}^{a}\label{eq:G_2}\\
+\eta_{a_{+}}^{(L_{a_{+}},n+1)}\left(\lambda,\bar{z}_{i,j},\bar{a}_{i}\right) & =\bar{\phi}_{j}^{a}.\label{eq:G_3}
+\end{align}
+\medskip{}
+\item It is important to note that $\hat{G}^{\lambda,\eta_{x}}$ is
+contingent upon: 
+\begin{itemize}
+\item the specific realization of $\left(\lambda\right)$; 
+\item as well as the current $\left\{ \eta_{x}^{(L_{x},n+1)}\right\} $. 
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%
+\begin{frame}{Evolving the Distribution--Simulation Based}
+\begin{itemize}
+\item Start with $N$ agents. Each agent draws an initial asset $a_{i}$
+and an idiosyncratic shock $z_{j}$. \medskip{}
+\item The joint distribution $\lambda$ is approximated by a histogram.
+For simplicity, assume that $z$ takes $N_z$ values; then the joint
+distribution can be characterized by the histogram over the asset
+grid for each shock value. \medskip{}
+\item Simulate the economy forward for $T$ periods. \medskip{}
+\item At each period $t$, record: 
+\begin{itemize}
+\item Each agent’s asset $a_{i,t}$, the realized shock $z_{j,t}$; 
+\item The current distribution $\lambda_{k,t}$, which will be approximated
+by histogram for the $N$ agents; 
+\item Their decisions based on the state variables above and the current
+policy function.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+% Slide 1: Overview of the Simulation-Based Approach and Its Challenges
+\begin{frame}{Evolution of the Distribution--Simulation Based}
+    \begin{itemize}
+        \item \textbf{Monte Carlo Simulation:} Standard ML methods approximate the evolution of the distribution $\lambda$ by simulating forward to obtain $\lambda_{+}$ using candidate equilibrium policies Azinovic et. al (2024), Han, Yang and E (2025).
+        \item \textbf{Efficiency vs. Differentiability:} Although computationally efficient, this simulation introduces a discontinuous mapping between $\lambda$ and $\lambda_{+}$ due to discrete transitions (agents moving across bins), leading to a loss of differentiability.
+        \item \textbf{Impact on Optimization:} The differentiability of the transition kernel $\Phi$ is crucial for backpropagation in the government’s optimization problem; without it, the Euler equation constraints become problematic.
+    \end{itemize}
+\end{frame}
+
+% Slide 2: Our Analytical Transition Kernel Method
+\begin{frame}{Analytical Transition Kernel for Efficient Learning}
+    \begin{itemize}
+        \item \textbf{Histogram Approximation:} The asset distribution is approximated via a histogram, discretizing the state space into finite bins and tracking the number of agents in each bin.
+        \item \textbf{Analytical Derivation:} The transition kernel is defined analytically:
+        \[
+        \lambda'(z_{+}\in\mathcal{Z},a_{+}\in\mathcal{A})=\int_{\mathbb{Z}\times\mathbb{A}} \mathbf{1}_{\{a_{+}(a,z,\lambda)\in\mathcal{A},\, z_{+}(a,z,\lambda)\in\mathcal{Z}\}} \, d\lambda(z,a)
+        \]
+        \item \textbf{Maintaining Differentiability:} This kernel $\Phi$ is differentiable with respect to state variables, ensuring efficient backpropagation.
+        \item \textbf{Online Update:} The transition kernel is updated online alongside policy functions $\Lambda(S_{agg})$, maintaining consistency between distribution dynamics and equilibrium policies.
+        \item \textbf{Outcome:} This approach marries the flexibility of machine learning with analytical tractability to efficiently solve for the Markov Perfect Equilibrium in heterogeneous agent models.
+    \end{itemize}
+\end{frame}
+
+
+
+%--------------------------------------------------
+
+\begin{frame}{Actor-Critic Perspective for the Global Solution}
+\begin{itemize}
+\item \textbf{Critic (Value Network):} 
+\[
+\eta_{{v}}^{(n+1)}\leftarrow\arg\min\mathbb{E}_{S\in\mathfrak{S}}\Bigl\|\eta_{_{v}}^{(n)}(a_{i},\lambda_{j},z)-\hat{V}(a_{i},\lambda_{j},z)\Bigr\|^{2}.
+\]
+\medskip{}
+\item \textbf{Actor (Policy Network):} 
+\[
+\eta_{{g}}^{(n+1)}\leftarrow\arg\max_{\eta_{g}}\mathbb{E}_{S\in\mathfrak{S}}\Bigl[u\bigl(a_{i},\eta_{_{g}}^{(n)}(a_{i},\lambda_{j},z)\bigr)+\beta\,\eta_{{v}}^{(n)}\bigl(f(a_{i},\eta_{{g}}^{(n)}(a_{i},\lambda_{j},z)),\lambda',z'\bigr)\Bigr].
+\]
+\medskip{}
+\item The procedure alternates between: 
+\[
+\text{Policy Evaluation (Critic)}\quad\longleftrightarrow\quad\text{Policy Improvement (Actor)},
+\]
+similar to standard actor-critic algorithms in reinforcement learning. 
+\end{itemize}
+\end{frame}
+
+\section{Krusell and Smith (1998)}
+
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item There is a continuum of households, and each one is endowed with one
+unit of time. 
+\item Households can provide $\epsilon$ units of labor. $\epsilon$ can
+take value 0 (unemployed) or 1 (employed).
+\item There is also a stochastic shock to the aggregate productivity of
+the only firm, $z_{t}.$ This shock can take two values $z_{g},z_{b}.$
+\item Individual and aggregate shocks are correlated. Shocks are Markov
+processes. Individual shocks are such that the fraction of unemployed
+is $u_{g}$ when aggregate productivity is good, and $u_{b}$ when
+it is bad. 
+\item There is only one asset. Capital, and each agent is constrained to
+hold a positive amount at any given state.
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item Households collect income from working and from renting their capital
+to the firm.
+\item Let $\Gamma$ be the current measure of consumers over holdings of
+capital and employment.
+\item The firm employs an aggregate measure of time $\bar{l}$ and capital
+$\bar{k.}$ 
+\item The production function is Cobb-Douglas and thus $w=(1-\alpha)\bar{k}^{\alpha}\bar{l}^{-\alpha};r=\alpha\bar{k}^{\alpha-1}\bar{l}^{1-\alpha}$
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+\begin{itemize}
+\item {\small Production economy with a continuum of households: each HH
+$i$ solves 
+\[
+\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\sum_{t=0}^{\infty}\beta^{t}u\left(c_{i,t}\right)
+\]
+subject to budget constraint 
+\[
+a_{i,t+1}=w_{t}\bar{\ell}y_{i,t}+R_{t}a_{i,t}-c_{i,t}
+\]
+}{\small\par}
+\item {\small\textcolor{red}{Idiosyncratic shocks}}{\small{} on employment
+status $y_{i,t}$. }{\small\par}
+\item {\small Representative firm produces $Y_{t}=Z_{t}F(K_{t},\bar{L})$. }{\small\par}
+\item {\small\textcolor{red}{Aggregate shock}}{\small{} $Z_{t}\sim$ two-state
+Markov, and enters HH's problem through competitive factor prices: }{\small\par}
+\end{itemize}
+{\small
+\[
+R_{t}=Z_{t}\partial_{K}F(K_{t},\bar{L})-\delta,\;w_{t}=Z_{t}\partial_{L}F(K_{t},\bar{L})
+\]
+}{\small\par}
+
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model}
+
+{\small\textcolor{red}{Curse of dimensionality}}{\small{} shows up in
+recursive form of HH $i$'s problem: 
+\begin{equation}
+V(a_{i},y_{i},Z,\Gamma)=\max_{c_{i},a'_{i}}\left\{ u(c_{i})+\beta\mathbb{E}V\left(a'_{i},y'_{i},Z',\Gamma'|y_{i},Z\right)\right\} \label{bellman1}
+\end{equation}
+subject to budget and borrowing constraints. : distribution of all
+HHs' states.}\\
+{\small{} \bigskip{}
+Krusell-Smith method (KS, 1998; Maliar et al., 2010): }{\small\par}
+\begin{enumerate}
+\item {\small Approximate state vector: $\hat{s}_{i}=(a_{i},y_{i},Z,m_{1})$,
+where $m_{1}$ is first moment of individual asset distribution. }{\small\par}
+\item {\small Log linear law of motion for $m_{1}$: 
+\[
+\log(m_{1,t+1})=A(Z)+B(Z)\log(m_{1t}).
+\]
+}{\small\par}
+\end{enumerate}
+{\small Very costly in complex HA models with multiple assets or multiple
+shocks. }{\small\par}
+\end{frame}
+
+\begin{frame}
+\frametitle{Traditional Aggregation Approximation (Finite Moments)}
+
+\begin{itemize}
+\item \textbf{Key idea}: Approximate the distribution of individual states
+(e.g., assets) using a small set of aggregate moments (e.g., the mean or
+mean and variance of asset holdings).
+\item \textbf{Motivation}: Storing and updating the full distribution
+\(\Gamma\) is typically very costly or infeasible.
+\item \textbf{Approach}:
+  \begin{itemize}
+  \item Choose a finite number of moments \(\{m_1, m_2, \dots, m_J\}\) of the asset distribution (e.g., \(m_1\) = mean, \(m_2\) = variance, etc.).
+  \item Postulate (guess) a \emph{law of motion} for these moments that
+  depends on current moments and the aggregate state \(Z\). For instance, for
+  a single moment \(m_1\), one might guess:
+    \[
+      \log(m_{1,t+1}) = A(Z_t) + B(Z_t)\,\log(m_{1,t}).
+    \]
+  \item Use these guessed laws of motion to solve the household’s dynamic
+  programming problem (they serve as an expectation of future aggregates).
+  \end{itemize}
+\end{itemize}
+
+\end{frame}
+%
+\begin{frame}
+\frametitle{Solving the Model via Moment Approximation: Steps}
+
+\begin{itemize}
+\item \textbf{Initial Guess}:
+  \begin{itemize}
+  \item Specify the functional form of the law of motion for each chosen moment.
+  \item Initialize the parameters \(\{A(Z), B(Z)\}\) (and so on, if more
+  moments are used).
+  \end{itemize}
+
+\item \textbf{Household Problem}:
+  \begin{itemize}
+  \item Given the guessed laws of motion for the moments (and hence implied
+  aggregate prices \(R_t, w_t\)), solve the household’s dynamic programming
+  problem. This yields policy functions \(a' = g(a, y, Z, m_1, \dots, m_J)\).
+  \end{itemize}
+
+\item \textbf{Simulation}:
+  \begin{itemize}
+  \item Simulate a large number of households (or a representative sample),
+  each following the derived policy rules.
+  \item For each period \(t\), compute the realized moments \(\hat{m}_{1,t+1}, \dots, \hat{m}_{J,t+1}\).
+  \end{itemize}
+  
+\end{itemize}
+
+\end{frame}
+%
+
+\begin{frame}
+\frametitle{Solving the Model via Moment Approximation: Steps}
+
+\begin{itemize}  
+\item \textbf{Update the Law of Motion}:
+  \begin{itemize}
+    \item Regress the realized moments on the previous period's state:
+    \[
+      \log(\hat{m}_{j,t+1}) \approx A_j(Z_t) + B_j(Z_t)\,\log(m_{j,t}), \quad j=1,\dots,J.
+    \]
+    \item Obtain new estimates \(\{A_j(Z), B_j(Z)\}\). 
+  \end{itemize}
+
+\item \textbf{Iteration and Convergence}:
+  \begin{itemize}
+    \item Use the updated parameters as the new guess for the law of motion.
+    \item Repeat until convergence of the law of motion parameters
+          (i.e., when they change little from one iteration to the next).
+  \end{itemize}
+
+\item \textbf{Limitations of Moment Approximations}:
+  \begin{itemize}
+    \item Approximating the distribution with moments does not yield an explicit 
+          law of motion for the full distribution, requiring simulation-based methods 
+          (e.g., see the upcoming DeepHAM algorithm).
+    \item A key drawback: these methods are often inadequate for studying optimal 
+          policy, since a social planner typically needs to know how the entire 
+          distribution responds to policy changes (Feng et al., 2025).
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+
+
+
+
+%
+\begin{frame}
+
+\frametitle{Krusell-Smith Model: DeepHAM}
+\begin{itemize}
+\item Based on Han, Yang and E (2025), ``\textbf{\textit{DeepHAM:
+A global solution method for heterogeneous agent models with aggregate
+shocks}}''
+\item {\small In $N$-agent Krusell-Smith problem ($N$ finite but large),
+define cumulative utility for HH $i$ up to $t$: 
+\[
+\tilde{U}_{i,t}=\sum_{\tau=0}^{t}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+}{\small\par}
+\item {\small Solve Markov Nash equilibrium: optimal policy $\mathcal{C}(s)$
+solve HH $i$'s problem: 
+\[
+V(s_{i,0})=\max_{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}}\mathbb{E}_{0}\tilde{U}_{i,\infty}=\max_{\{c_{i,t}\geq0,a_{i,t+1}\geq\underline{a}\}_{t=0}^{T}}\mathbb{E}_{0}\left(\tilde{U}_{i,T}+\beta^{T}V(s_{i,T})\right)
+\]
+subject to the constraint that all other HHs also follow $\mathcal{C}(s)$,
+where $s_{i}=(a_{i},y_{i},Z,\Gamma)$, and $\Gamma$ is distribution
+of all HHs' states. \medskip{}
+}{\small\par}
+\item {\small Value function $V(s)$ and policy function $\mathcal{C}(s)$
+are parameterized by deep neural networks. }{\small\par}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{DeepHAM: Outline of Algorithm}
+
+{\small Initialization: initial policy $\mathcal{C}^{(0)}$, initial
+value and policy neural networks with parameters $\Theta^{V}$ and
+$\Theta^{C}$. In the $k$-th iteration: }{\small\par}
+\begin{enumerate}
+\item {\small Prepare the stationary distribution $\mu(\mathcal{C}^{(k-1)})$
+according to the policy $\mathcal{C}^{(k-1)}$ }{\small\par}
+\item {\small Given policy $\Theta^{C}$, update the value function by solving
+\[
+\min_{\Theta^{V}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[V_{\text{NN}}(s_{i};\Theta^{V})-\widehat{V}_{i}\right]^{2},
+\]
+where $\widehat{V}_{i}=\sum_{\tau=0}^{T_{v}}\beta^{\tau}u(c_{\tau}^{i})$
+is truncated lifetime utility with large $T_{v}$. }{\small\par}
+\item {\small Given value $\Theta^{V}$, optimize the policy function by
+solving 
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left[\sum_{t=0}^{T}\beta^{t}u(c_{i,t})+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right],
+\]
+following the spirit of fictitious play. }{\small\par}
+\end{enumerate}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{DeepHAM: Value Function Learning}
+
+In iteration $k$, given policy function $\mathcal{C}^{(k-1)}(s)$: 
+\begin{enumerate}
+\item Simulate the economy many times for $T_{v}$ periods ($T_{v}\gg T$),
+sample states $s$ from simulations. Then the value of each state
+$s$ can be approximately calculated as cumulative utility in the
+following $T$ periods: 
+\[
+\tilde{V}^{(k)}(s)\approx\mathbb{E}\tilde{U}_{T}=\mathbb{E}\sum_{\tau=0}^{T}\beta^{\tau}u\left(c_{i,\tau}\right)
+\]
+\item Learn \textcolor{red}{value function} $V^{(k)}(s)$ parameterized
+by deep neural networks with \textcolor{red}{supervised-learning}. 
+\end{enumerate}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{DeepHAM: Policy Function Iteration}
+
+I{\small n iteration $k$, given value function $V^{(k)}(s)$, optimize
+}{\small\textcolor{red}{policy function}}{\small{} $\mathcal{C}^{(k)}(s)$
+in a }{\small\textcolor{red}{fictitious play}}{\small .}{\small\par}
+\begin{itemize}
+\item {\small Fictitious play: separate $N$-agent problem into $N$ individual
+problems where other agents strategies are fixed and follow the policy
+in the past ``play''. }{\small\par}
+\item {\small Solve the following problem iteratively: }{\small\par}
+\begin{enumerate}
+\item {\small At round $\ell+1$, everybody's policy $\mathcal{C}^{(k,\ell)}(s)$
+is known. \medskip{}
+}{\small\par}
+\item {\small For agent $i=1$, solve for her optimal policy $\mathcal{C}^{(k,\ell+1)}(s)$: }{\small\par}
+\end{enumerate}
+{\small
+\[
+\max_{\mathcal{C}^{(k,\ell+1)}(s)}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\tilde{U}{}_{i,T}+\beta^{T}V^{(k)}(s_{i,T})\right)
+\]
+subject to others all following $\mathcal{C}^{(k,\ell)}(s)$ in the
+first $T$ periods ($T$ large). }{\small\par}
+\end{itemize}
+{\small Optimization is solved on Monte Carlo simulation with $N$
+agents on a large number of sample paths in a }{\small\textcolor{red}{computational
+graph}}{\small .}{\small\par}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Computational Graph Formulation for DeepHAM}
+
+{\small
+\[
+\max_{\Theta^{C}}\mathbb{E}_{\mu(\mathcal{C}^{(k-1)})}\left(\widetilde{U}_{i,T}+\beta^{T}V_{\text{NN}}(s_{i,T};\Theta^{V})\right)
+\]
+\vspace{-0.3cm}
+ }{\small{}
+\begin{figure}
+{\small\includegraphics[width=0.88\textwidth]{KSwithDL_architecture_price_new}
+% \caption{Computational Graph Formulation: Krusell and Smith}
+}
+\end{figure}
+}{\small\par}
+
+{\footnotesize Budget constraint $a_{i,t+1}=\textcolor{blue}{R_{t}}a_{i,t}+\textcolor{blue}{w_{t}}\bar{\ell}y_{i,t}-c_{i,t}$.
+$s_{t}=(a_{i,t},y_{i,t},Z_{t},\mathbf{\Gamma}_{t})$. }{\footnotesize\par}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{DL-Based Model Reduction and Generalized Moments}
+\begin{itemize}
+\item {\small General form of value \& policy functions are like (ignore
+$y$): 
+\[
+V(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z),\quad c(a_{i};a_{1},\dots,a_{i-1},a_{i+1},\dots,a_{N};Z)
+\]
+}{\small\par}
+\item {\small For permutational invariance, specify its approximated form
+with }{\small\textcolor{red}{symmetry preserving generalized moments}}{\small{}
+$\frac{1}{N}\sum_{i}Q_{j}(a_{i})$, with basis function $Q_{1}(\cdot),...,Q_{J}(\cdot)$
+parameterized by (sub) neural networks: 
+\begin{align*}
+V(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)\\
+c(a_{i};\frac{1}{N}\sum_{i}Q_{1}(a_{i}),\dots,\frac{1}{N}\sum_{i}Q_{J}(a_{i});Z)
+\end{align*}
+}{\small\par}
+\item {\small Special case: $Q(a)=a$ yields the first moment. }{\small\par}
+\item {\small The algorithm optimally solve }{\small\textcolor{red}{generalized
+moments}}{\small{} that matters most for policy and value functions.
+(``numerically determined sufficient statistics'') }{\small\par}
+\item {\small Generalized moments provide }{\small\textcolor{red}{interpretabilitiy}}{\small{}
+on how heterogeneity matters in model. }{\small\par}
+\end{itemize}
+\end{frame}
+%
+\begin{frame}
+
+\frametitle{Interpretation of Generalized Moments}
+
+{\small{}
+\begin{figure}[H]
+{\small\includegraphics[width=12cm,height=8cm]{KS_0fm1gm_v1_valuegmbasis_sub}}
+\end{figure}
+}{\small\par}
+\end{frame}
+%
+\begin{frame}{Deep Learning for High Dimensional Models}
+
+\begin{itemize}
+\item {\small Deep learning has achieved success in high dimensional problems.
+\medskip{}
+}{\small\par}
+\item {\small\textbf{Key idea}}{\small : use deep learning to ``learn''
+policy function, value function, and distribution representation in
+high dimensional HA models. \medskip{}
+}{\small\par}
+\item {\small Three key elements to ``learn'' high-dim functions: \medskip{}
+}{\small\par}
+\begin{enumerate}
+\item {\small Deep neural networks to represent function: 
+\begin{align*}
+f(x) &= \mathcal{L}^{\text{out}} \circ \mathcal{L}^{N_h} \circ \mathcal{L}^{N_h-1} \circ \cdots \circ \mathcal{L}^{1}(x),\\[1ex]
+h_p &= \mathcal{L}^{p}(h_{p-1}) = \sigma\Bigl(W_p\, h_{p-1} + b_p\Bigr),
+\end{align*}
+$\sigma:$ element-wise nonlinear activation function: e.g. $\max(0,x)$.
+\medskip{}
+}{\small\par}
+\item {\small Cast high-dim function into an objective function: 
+\[
+\min_{\theta}\frac{1}{N}\sum_{i=1}^{N}L(f(x_{i};\theta)).
+\]
+% 	$\theta$ include all the parameters in the neural networks.
+}{\small\par}
+\item {\small Efficient optimization: stochastic gradient descent (SGD). }{\small\par}
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{Some plots}
+
+{\small{}
+\begin{figure}[H]
+{\small\includegraphics[width=12cm,height=8cm]{deepham}}
+\end{figure}
+}{\small\par}
+\end{frame}
+
+
+\begin{frame}
+
+\frametitle{Some plots}
+
+{\small{}
+\begin{figure}[H]
+{\small\includegraphics[width=12cm,height=8cm]{scatter_policy_c}}
+\end{figure}
+}{\small\par}
+\end{frame}
+
+\begin{frame}
+
+\frametitle{Some plots}
+
+{\small{}
+\begin{figure}[H]
+{\small\includegraphics[width=12cm,height=8cm]{scatter_policy_a1}}
+\end{figure}
+}{\small\par}
+\end{frame}
+
+\begin{frame}
+
+\frametitle{Some plots}
+
+{\small{}
+\begin{figure}[H]
+{\small\includegraphics[width=12cm,height=8cm]{ddp_training_metrics}}
+\end{figure}
+}{\small\par}
+\end{frame}
+
+
+%
+\begin{frame}{Exercise: Krusell–Smith Model with the Distribution as a State Variable}
+
+\begin{itemize}
+\item \textbf{Task:} Download and examine the code provided at the link below, 
+      which solves a classical Krusell–Smith model treating the distribution 
+      of assets as a state variable.
+\smallskip
+
+\item \textbf{Implementation:}
+  \begin{enumerate}
+    \item Run the code on your own computing setup.
+    \item Carefully trace the workflow to understand how the algorithm tracks 
+          the evolution of the distribution.
+    \item Note any computational or conceptual bottlenecks you encounter.
+  \end{enumerate}
+\smallskip
+
+\item \textbf{Reflection and Feedback:}
+  \begin{itemize}
+    \item Suggest possible improvements or extensions to the algorithm 
+          (e.g., handling additional shocks, alternative solution methods, 
+          or parallelization).
+    \item Consider how changes in the model specification (preferences, 
+          technology, market structure) might affect the solution approach.
+  \end{itemize}
+\smallskip
+
+\item \textbf{Code and Materials:}\\
+\url{https://www.dropbox.com/scl/fo/81cgih9wkjb3r0f6zryxk/ANAs7AOIkJ4H3pmaQQ6W2E0?rlkey=rpctb1sp0nuq9dnz5adoeqp7k&dl=0}
+\end{itemize}
+
+\end{frame}
+
+
+%-----------------------------------------------------------
+% Deep Equilibrium Nets (DEQN)
+%-----------------------------------------------------------
+
+\section{Deep Equilibrium Nets (DEQN)}
+
+\begin{frame}
+\frametitle{An Alternative: Deep Equilibrium Nets}
+
+\begin{itemize}
+\item Based on Azinovic, Gaegauf, and Scheidegger (2022), ``\textbf{\textit{Deep
+Equilibrium Nets}}''
+\item Solves the \textbf{same Krusell-Smith model} as DeepHAM, but with a fundamentally different approach.
+\item \textbf{Key difference from DeepHAM}:
+\begin{itemize}
+    \item DeepHAM: two networks (value + policy), trained via fictitious play and supervised learning of the value function.
+    \item DEQN: \textbf{one network} (policy only), trained by minimizing \textbf{Euler equation residuals}.
+\end{itemize}
+\item No value function is estimated --- optimality is enforced directly through the household's first-order condition.
+\item Uses a ``\textbf{cloud}'' of $N$ parallel economies to generate training data.
+\end{itemize}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN: Policy Network}
+
+{\small A single neural network approximates the household's \textbf{savings rate}:
+\[
+    \sigma_{\theta}(a, e, Z, K) \;\in\; (0,1)
+\]
+Given cash-on-hand $\text{coh} = (1+r)\,a + w\,e$, the savings decision is:
+\[
+    a' = \underline{a} + \sigma_{\theta} \cdot (\text{coh} - \underline{a})
+\]
+}
+
+\begin{itemize}
+\item {\small \textbf{Inputs}: individual state $(a, e)$ and aggregate state $(Z, K)$ where $K = \int a\, d\mu$.}
+\item {\small \textbf{Output}: logit passed through sigmoid $\to$ savings rate $\sigma \in (0,1)$.}
+\item {\small \textbf{Architecture}: feedforward net with 3 hidden layers, 64 units each, Mish activation.}
+\item {\small The sigmoid guarantees $a' \in [\underline{a},\, \text{coh}]$, automatically satisfying the borrowing constraint and budget feasibility.}
+\end{itemize}
+
+\begin{block}{Contrast with DeepHAM}
+DeepHAM parameterizes both $V_{\text{NN}}(s;\Theta^V)$ and $\mathcal{C}_{\text{NN}}(s;\Theta^C)$. DEQN needs only the policy network --- the Euler equation replaces the role of the value function.
+\end{block}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN: The Euler Equation Loss}
+
+{\small The household's optimality condition (Euler equation) states:
+\[
+    u'(c_t) = \beta \, \mathbb{E}_t \left[(1 + r_{t+1})\, u'(c_{t+1})\right]
+\]
+with equality when $a_{t+1} > \underline{a}$, and $\geq$ at the constraint.
+}
+
+\medskip
+{\small Define the \textbf{Euler residual}:
+\[
+    \varepsilon(a, e, Z, K) \;=\; 1 \;-\; \frac{\beta \, \mathbb{E}\left[(1+r')\, u'(c')\right]}{u'(c)}
+\]
+}
+
+{\small The \textbf{training loss} is the mean squared residual over sampled agents:
+\[
+    \mathcal{L}(\theta) = \frac{1}{M} \sum_{m=1}^{M} \varepsilon_m^2
+\]
+where $M$ agents are randomly sampled from the cloud of economies.
+}
+
+\begin{block}{Why Euler equations?}
+The Euler equation is a \emph{necessary and sufficient} condition for optimality in this class of models. By driving $\varepsilon \to 0$, the network learns the optimal policy without ever computing a value function.
+\end{block}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN: Cloud Simulation}
+
+{\small \textbf{Problem}: To evaluate the Euler loss, we need aggregate states $(K, Z)$. But $K = \int a\, d\mu$ depends on the distribution $\mu$, which evolves endogenously.}
+
+\medskip
+{\small \textbf{Solution}: Simulate $N$ independent copies (a ``cloud'') of the economy in parallel:
+\[
+    (\mu_{n,0},\, Z_{n,0}) \;\to\; (\mu_{n,1},\, Z_{n,1}) \;\to\; \cdots \;\to\; (\mu_{n,T},\, Z_{n,T}), \quad n = 1,\ldots,N
+\]
+Each copy advances \textbf{one period per training epoch}.
+}
+
+\begin{itemize}
+\item {\small \textbf{Epoch 0}: All $N$ copies start at $\mu_{ss}$ (stationary distribution from SSJ). Only $Z_n$ varies.}
+\item {\small \textbf{As training progresses}: Each copy's $\mu_{n,t}$ evolves under its own TFP shock sequence $\Rightarrow$ the set of aggregate capitals $\{K_n\}$ spreads across a realistic range.}
+\item {\small \textbf{Result}: A diverse, economically consistent batch $\{(K_n, Z_n)\}_{n=1}^{N}$ for computing the Euler loss.}
+\end{itemize}
+
+\begin{block}{Contrast with DeepHAM}
+DeepHAM simulates $N$ agents within \emph{one} economy and uses $T_v$-step rollouts to estimate the value function. DEQN simulates $N$ \emph{economies}, each carrying its own full distribution $\mu_n$, and uses the Euler equation directly.
+\end{block}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN: Distribution Transport}
+
+{\small At each epoch, the distribution $\mu_{n,t}$ is a histogram over the grid $(a_j, e_k)$. The policy network determines how mass moves:}
+
+\begin{enumerate}
+\item {\small \textbf{Compute savings} $a'_{j,k} = \underline{a} + \sigma_\theta(a_j, e_k, Z_n, K_n)\cdot(\text{coh}_{j,k} - \underline{a})$ for every grid point $(a_j, e_k)$.}
+\item {\small \textbf{Linear interpolation}: Since $a'_{j,k}$ falls between grid points $a_\ell \leq a'_{j,k} \leq a_{\ell+1}$, split the mass $\mu(a_j, e_k)$ proportionally:
+\[
+    w_{\ell+1} = \frac{a' - a_\ell}{a_{\ell+1} - a_\ell}, \quad w_\ell = 1 - w_{\ell+1}
+\]
+}
+\item {\small \textbf{Markov transition for $e$}: Distribute mass to $(a_\ell, e')$ and $(a_{\ell+1}, e')$ weighted by $\Pi_e(e_k, e')$.}
+\item {\small \textbf{Update aggregate capital}: $K_{n,t+1} = \sum_{j,k} a_j \cdot \mu_{n,t+1}(a_j, e_k)$.}
+\end{enumerate}
+
+\medskip
+{\small This transport step is performed inside \texttt{torch.no\_grad()} --- it simulates the economy forward but gradients flow only through the Euler loss.}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN: Outline of Algorithm}
+
+{\small \textbf{Initialization}: Solve steady state via SSJ $\to$ obtain $K_{ss}$, grids $(a_j, e_k, Z_\ell)$, stationary distribution $\mu_{ss}$, and Markov matrices $\Pi_e$, $\Pi_Z$. Initialize policy network $\sigma_\theta$.}
+
+\medskip
+{\small \textbf{Training loop} (repeat for $T$ epochs):}
+\begin{enumerate}
+\item {\small \textbf{Aggregate state}: For each cloud copy $n$, compute $K_n = \int a\, d\mu_n$ and read $Z_n$.}
+\item {\small \textbf{Sample agents}: Draw $M$ random $(a, e)$ pairs per cloud copy.}
+\item {\small \textbf{Forward pass}: Evaluate $\sigma_\theta \to (a', c)$ for sampled agents.}
+\item {\small \textbf{Euler loss}: Compute $\varepsilon^2$ using expectations over $(Z', e')$.}
+\item {\small \textbf{Backpropagate}: Update $\theta$ via Adam.}
+\item {\small \textbf{Transport}: Move $\mu_n \to \mu_n'$ using the full-grid policy (no grad). Draw next $Z_n$.}
+\end{enumerate}
+
+\begin{block}{Convergence}
+Loss should decrease steadily over 2000 epochs; policy functions should stabilize. Euler errors below $10^{-3}$ indicate a well-solved model.
+\end{block}
+\end{frame}
+
+%
+\begin{frame}
+\frametitle{DEQN vs.\ DeepHAM: Summary}
+
+\begin{tabular}{lp{5.5cm}p{5.5cm}}
+ & \textbf{DeepHAM} & \textbf{DEQN} \\
+\hline
+\textbf{Reference} & Han, Yang \& E (2025) & Azinovic, Gaegauf \& Scheidegger (2022) \\[3pt]
+\textbf{Networks} & Two: value $V_{\text{NN}}$ + policy $\mathcal{C}_{\text{NN}}$ & One: policy $\sigma_\theta$ only \\[3pt]
+\textbf{Optimality} & Value iteration + fictitious play & Euler equation residuals \\[3pt]
+\textbf{Distribution} & Generalized moments $\frac{1}{N}\sum_i Q_j(a_i)$ learned by sub-networks & Full histogram $\mu$ on grid, transported explicitly \\[3pt]
+\textbf{Training data} & $N$ agents, one economy, $T_v$-step rollouts & $N$ economies (``cloud''), each with own $\mu_n$ \\[3pt]
+\textbf{Scalability} & Generalized moments handle high-dim distributions & Adding states = changing NN input dimension \\
+\end{tabular}
+
+\medskip
+{\small Both methods avoid the curse of dimensionality inherent in traditional grid-based approaches.  DeepHAM provides richer distributional information via learned generalized moments; DEQN offers a simpler single-network architecture grounded in the Euler equation.}
+\end{frame}
+
+
+\end{document}
