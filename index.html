@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Quantitative Macroeconomics with AI and Machine Learning · Course Home</title>
+	<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+	<div class="container">
+		<h1>Quantitative Macroeconomics with AI and Machine Learning</h1>
+
+		<div class="instructor-info">
+			<p><strong>Zhigang Feng</strong> &nbsp;·&nbsp; Professor of Economics</p>
+			<p><strong>E-mail:</strong> z.feng2@gmail.com</p>
+			<p><strong>Webpage:</strong> <a href="https://sites.google.com/site/zfeng202/" target="_blank" rel="noopener">https://sites.google.com/site/zfeng202/</a></p>
+		</div>
+
+		<p>Twelve topics on solving and analyzing structural macroeconomic models on a computer &mdash;
+		from the classical core (dynamic programming, perturbation, projection, parallel computing)
+		through machine learning for heterogeneous-agent and life-cycle models. The premise throughout
+		is that as AI takes over more of the implementation, the economist's edge moves to
+		<strong>designing algorithms and validating results</strong>: the Research Architect.</p>
+
+		<p>Everything here is self-contained and free: the full syllabus, thirteen lecture decks, twelve
+		lab notebooks you can run in the cloud or on your own machine &mdash; and the whole course on
+		video.</p>
+
+		<div class="ecosystem-box">
+			<h3>📺 Watch the lectures</h3>
+			<p style="margin-bottom:6px;">This course has a <strong>complete video series</strong>:
+			nine lectures, about nine and a half hours, recorded at the University of Miami in 2026 and
+			free on Bilibili with no registration. Four earlier series &mdash; back to 2024 &mdash; cover
+			the same ground at a slower pace.</p>
+			<p style="text-align:center; margin:14px 0 4px;">
+				<a class="btn" href="https://space.bilibili.com/2142649036/lists/7180709?type=season" target="_blank" rel="noopener">▶&nbsp; Watch the 2026 series</a>
+				<a class="btn btn-ghost" href="recordings.html">All recordings, topic by topic</a>
+			</p>
+		</div>
+
+		<!-- Quick links -->
+		<div class="quicklinks">
+			<a class="quicklink" href="syllabus.html">
+				<span class="ql-title">📋 Syllabus</span>
+				<span class="ql-sub">Twelve topics, hands-on sessions</span>
+			</a>
+			<a class="quicklink" href="slides/index.html">
+				<span class="ql-title">📑 Slides</span>
+				<span class="ql-sub">13 decks &mdash; 1,043 slides (&copy; Z. Feng)</span>
+			</a>
+			<a class="quicklink" href="labs/index.html">
+				<span class="ql-title">💻 Labs</span>
+				<span class="ql-sub">12 notebooks &mdash; cloud or local</span>
+			</a>
+			<a class="quicklink" href="recordings.html">
+				<span class="ql-title">📺 Recordings</span>
+				<span class="ql-sub">9 videos, ~9½ hours</span>
+			</a>
+		</div>
+
+		<!-- Start here -->
+		<h2>Start here</h2>
+		<div class="session-box">
+			<h3>Three steps per topic</h3>
+			<ol style="list-style:decimal; padding-left:28px; margin:0;">
+				<li><strong>Read the topic in the <a href="syllabus.html">syllabus</a></strong> &mdash; it
+					lists the conceptual content and the hands-on session that goes with it.</li>
+				<li><strong>Work through the deck</strong> from the <a href="slides/index.html">slides</a>
+					page, or <strong>watch the <a href="recordings.html">recording</a></strong> if you would
+					rather be talked through it.</li>
+				<li><strong>Run the lab.</strong> The <a href="labs/index.html">notebooks</a> are where the
+					material becomes yours &mdash; every one is CPU-only and offline-friendly.</li>
+			</ol>
+		</div>
+
+		<p><strong>Where to enter.</strong> New to computation: start at Topic&nbsp;1 and do the setup
+		lab. Already comfortable with Python and dynamic programming: Topics&nbsp;7&ndash;9 are the
+		classical core, and Topics&nbsp;5&ndash;6 are the bridge to machine learning. Interested only in
+		AI-assisted coding: Topic&nbsp;3A stands alone. Heading for heterogeneous agents:
+		Topics&nbsp;11&ndash;12 are the destination.</p>
+
+		<!-- Four competencies -->
+		<h2>What You Will Build <span style="font-size:0.6em; color:#666; font-weight:400;">· 四项能力</span></h2>
+		<div class="competency-box">
+			<h3>Four integrated competencies</h3>
+			<ul>
+				<li><strong>Theoretical &amp; algorithmic mastery</strong> &mdash; the economics and the
+					numerical method on paper, before any code. Tool-agnostic, and the part that cannot be
+					delegated.</li>
+				<li><strong>Technical fluency</strong> &mdash; enough Python, PyTorch, NumPy/SciPy and HPC to
+					direct the tools and judge what they return. Not expert programming; working literacy.</li>
+				<li><strong>AI-augmented implementation</strong> &mdash; turning your algorithm into a
+					specification precise enough that an assistant can implement it, and you can audit it.</li>
+				<li><strong>Critical validation</strong> &mdash; the heart of it. Debugging generated code,
+					checking convergence, and recognizing when a result is numerically fine but
+					economically implausible.</li>
+			</ul>
+		</div>
+
+		<!-- Course map -->
+		<h2>Course Map <span style="font-size:0.6em; color:#666; font-weight:400;">· 课程结构</span></h2>
+		<table>
+			<thead>
+				<tr><th>Stage</th><th>Focus</th><th>Topics</th></tr>
+			</thead>
+			<tbody>
+				<tr><td><strong>Foundations</strong></td><td>AI for research; what quantitative macro needs; Python &amp; PyTorch; AI-assisted coding</td><td>1&ndash;3, 3A</td></tr>
+				<tr><td><strong>Numerical core</strong></td><td>Approximation, optimization, interpolation, discretizing shocks</td><td>4</td></tr>
+				<tr><td><strong>Machine learning</strong></td><td>Deep learning for economists; neural solutions to macro models</td><td>5&ndash;6</td></tr>
+				<tr><td><strong>Classical methods</strong></td><td>Dynamic programming, accuracy, perturbation, projection, HPC</td><td>7&ndash;10</td></tr>
+				<tr><td><strong>Heterogeneity</strong></td><td>Aiyagari and Krusell-Smith with ML; life-cycle OLG models</td><td>11&ndash;12</td></tr>
+			</tbody>
+		</table>
+
+		<!-- Topics -->
+		<h2>Topics</h2>
+		<div class="lecture-grid">
+			<div class="lecture-card">
+				<span class="lec-num">Topic 1 · Foundations</span>
+				<span class="lec-title">Artificial Intelligence for Economics Research</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 2 · Foundations</span>
+				<span class="lec-title">Introduction to Computation for Macroeconomists</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 3 · Foundations</span>
+				<span class="lec-title">Programming Basics for Economists</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 3A · Foundations</span>
+				<span class="lec-title">AI Coding for Dynamic Equilibrium Models</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Starter project</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 4 · Numerical core</span>
+				<span class="lec-title">Numerical Methods for Macroeconomists</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 5 · Machine learning</span>
+				<span class="lec-title">Introduction to Machine Learning for Economists</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Labs</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 6 · Machine learning</span>
+				<span class="lec-title">Solving Macroeconomic Models Using Machine Learning</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Labs</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 7 · Classical methods</span>
+				<span class="lec-title">Numerical Solution Methods for Dynamic Models</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 8 · Classical methods</span>
+				<span class="lec-title">Advanced Numerical Methods &amp; Accuracy Assessment</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 9 · Classical methods</span>
+				<span class="lec-title">Perturbation and Projection Methods</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 10 · Classical methods</span>
+				<span class="lec-title">High-Performance and Parallel Computing</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 11 · Heterogeneity</span>
+				<span class="lec-title">Heterogeneous Agents Models with Machine Learning</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a> <a href="recordings.html">▶ Video</a></span>
+			</div>
+			<div class="lecture-card">
+				<span class="lec-num">Topic 12 · Heterogeneity</span>
+				<span class="lec-title">Heterogeneous-Agent OLG Models</span>
+				<span class="lec-links"><a href="slides/index.html">Slides <span class="badge badge-ready">Available</span></a> <a href="labs/index.html">Lab</a></span>
+			</div>
+		</div>
+
+		<!-- Ecosystem -->
+		<div class="ecosystem-box">
+			<h3>Where this course sits</h3>
+			<p>The AI frontier &mdash; large language models as economic measurement, retrieval-augmented
+			generation, and running a research pipeline with agentic AI &mdash; is a course of its own:
+			<strong><a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for
+			Economic Research: Dynamic Models, Language, and Agents</a></strong>. Together with the
+			textbook <em><a href="https://book.douban.com/subject/37885381/" target="_blank" rel="noopener">机器学习与数量宏观经济学</a></em>
+			they form one arc:</p>
+			<p style="text-align:center; font-size:1.05em; margin: 10px 0;">
+				<strong>Classical Methods</strong>
+				<span class="eco-arrow">&rarr;</span>
+				<strong>ML &amp; Deep Learning</strong>
+				<span class="eco-arrow">&rarr;</span>
+				<strong>Agentic AI Research</strong>
+			</p>
+			<p style="margin-bottom:0;">You can enter at any stage. This site is the first two.</p>
+		</div>
+
+		<div class="notice info">
+			New here? Start with the <a href="syllabus.html">full syllabus</a> for the topic-by-topic
+			plan, the hands-on sessions, and the reference list.
+		</div>
+	</div>
+
+	<div class="site-footer">
+		Quantitative Macroeconomics with AI and Machine Learning &middot; &copy; Zhigang Feng<br>
+		Slides are watermarked and shared for personal study &mdash; please do not redistribute them
+		without permission. &nbsp;·&nbsp;
+		Sister course: <a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for Economic Research</a>
+		&nbsp;·&nbsp; <a href="archive/retired-topics.html">Retired topics</a>
+	</div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Slides · Quantitative Macroeconomics with AI and Machine Learning</title>
+	<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+	<div class="container">
+		<nav class="topnav">
+			<a class="home" href="../index.html">← Course Home</a>
+			<span class="sep">·</span>
+			<a href="../syllabus.html">Syllabus</a>
+			<span class="sep">·</span>
+			<a href="index.html">Slides</a>
+			<span class="sep">·</span>
+			<a href="../labs/index.html">Labs</a>
+			<span class="sep">·</span>
+			<a href="../recordings.html">📺 Recordings</a>
+		</nav>
+
+		<h1>Lecture Slides</h1>
+
+		<div class="notice">
+			<strong>&copy; Zhigang Feng &mdash; shared for personal study.</strong>
+			Every deck is free to download; no password needed. Each page carries a copyright
+			watermark. Please do <strong>not redistribute, repost, or mirror</strong> them
+			without permission, and cite the source if you build on them.
+		</div>
+
+		<p>Thirteen decks covering the twelve topics &mdash; 1,043 slides in total. The
+		<a href="../syllabus.html">syllabus</a> says what each topic covers and which lab goes with
+		it, and most topics were also taught on camera: where a
+		<a href="../recordings.html">recording</a> exists, it is linked beside the deck.</p>
+
+		<div class="supp-box">
+			<h3>Reading order</h3>
+			<p style="margin-bottom:0;">Topics&nbsp;1&ndash;4 build the foundation (what AI is good for,
+			what quantitative macro needs, Python/PyTorch, core numerical methods).
+			Topics&nbsp;5&ndash;6 add machine learning and apply it to macro models.
+			Topics&nbsp;7&ndash;10 are the classical core &mdash; dynamic programming, accuracy,
+			perturbation and projection, parallel computing. Topics&nbsp;11&ndash;12 put it together on
+			heterogeneous-agent and OLG models. Topic&nbsp;3A is a standalone session on AI-assisted
+			coding and can be read at any point.</p>
+		</div>
+
+		<!-- Topic 1 -->
+		<h2>Topic 1 &mdash; Artificial Intelligence for Economics Research <span class="badge badge-ready">Available</span></h2>
+		<p>The paradigm shift from coder to Research Architect; the evolution of AI; where it helps
+		economic research and where human judgment stays essential.</p>
+		<div class="res-row">
+			<span class="res-name">92 slides</span>
+			<a class="btn" href="Lec_2026_1_AI_v3.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV17ukFBvEPA" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 2 -->
+		<h2>Topic 2 &mdash; Introduction to Computation for Macroeconomists <span class="badge badge-ready">Available</span></h2>
+		<p>What quantitative macro is; the workhorse models; the theory behind computing the optimal
+		growth model; which numerical techniques you will need.</p>
+		<div class="res-row">
+			<span class="res-name">45 slides</span>
+			<a class="btn" href="Lec_2026_2_quant_macro.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV17ukFBvEPA" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 3 -->
+		<h2>Topic 3 &mdash; Programming Basics for Economists <span class="badge badge-ready">Available</span></h2>
+		<p>Python and PyTorch from the ground up: data types, functions and classes, control flow,
+		NumPy, and working with an AI assistant on numerical code.</p>
+		<div class="res-row">
+			<span class="res-name">90 slides</span>
+			<a class="btn" href="Lec_2026_3_Python_PyTorch.pdf" download>Download PDF</a>
+		</div>
+
+		<!-- Topic 3A -->
+		<h2>Topic 3A &mdash; AI Coding for Dynamic Equilibrium Models <span class="badge badge-ready">Available</span></h2>
+		<p>A practical Research Architect workflow: separate algorithm design from implementation,
+		iterate Design → Implement → Validate → Extend, and organize a project with
+		<code>CLAUDE.md</code>, skills, agents and rules. Pairs with the
+		<a href="../labs/index.html">starter project</a>.</p>
+		<div class="res-row">
+			<span class="res-name">83 slides</span>
+			<a class="btn" href="Lec_2026_3A_AI_Coding.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV19MzXBNEVK" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 4 -->
+		<h2>Topic 4 &mdash; Numerical Methods for Macroeconomists <span class="badge badge-ready">Available</span></h2>
+		<p>Function approximation, optimization, root-finding, interpolation, differentiation and
+		quadrature; discretizing AR(1) shocks with Tauchen and Rouwenhorst.</p>
+		<div class="res-row">
+			<span class="res-name">78 slides</span>
+			<a class="btn" href="Lec_2026_4_computation_basics.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1KDzcB1Et7" target="_blank" rel="noopener">▶ Recording 1</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1VMzXBKE2D" target="_blank" rel="noopener">▶ Recording 2</a>
+		</div>
+
+		<!-- Topic 5 -->
+		<h2>Topic 5 &mdash; Introduction to Machine Learning for Economists <span class="badge badge-ready">Available</span></h2>
+		<p>PyTorch for economists &mdash; tensors, autograd, <code>torch.nn</code>, training loops;
+		deep learning fundamentals; custom losses that encode economic constraints.</p>
+		<div class="res-row">
+			<span class="res-name">98 slides</span>
+			<a class="btn" href="Lec_2026_5_Machine_learning.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV168F2zEEXh" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 6 -->
+		<h2>Topic 6 &mdash; Solving Macroeconomic Models Using Machine Learning <span class="badge badge-ready">Available</span></h2>
+		<p>Value-function approaches (deep VFI, actor-critic) and Euler-equation approaches
+		(residual minimization as supervised learning), with the accuracy and scalability trade-offs
+		against classical methods.</p>
+		<div class="res-row">
+			<span class="res-name">67 slides</span>
+			<a class="btn" href="Lec_2026_6_ML_Macro.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV168F2zEEXh" target="_blank" rel="noopener">▶ Recording 1</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1YAc8zdEA2" target="_blank" rel="noopener">▶ Recording 2</a>
+		</div>
+
+		<!-- Topic 7 -->
+		<h2>Topic 7 &mdash; Numerical Solution Methods for Dynamic Models <span class="badge badge-ready">Available</span></h2>
+		<p>Discrete-time dynamic programming, the contraction mapping theorem, value function
+		iteration with its grid and interpolation choices, and time iteration on Euler equations.</p>
+		<div class="res-row">
+			<span class="res-name">58 slides</span>
+			<a class="btn" href="Lec_2026_7_Dynamic_models.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1vXzoBDEBL" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 8 -->
+		<h2>Topic 8 &mdash; Advanced Numerical Methods and Accuracy Assessment <span class="badge badge-ready">Available</span></h2>
+		<p>Howard's policy improvement, MacQueen-Porteus bounds, the endogenous grid method, and how
+		to tell whether a solution is actually right &mdash; Euler equation errors and
+		Den Haan-Marcet statistics.</p>
+		<div class="res-row">
+			<span class="res-name">61 slides</span>
+			<a class="btn" href="Lec_2026_8_Advanced_methods_accuarcy.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1LjF3z3Ep6" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 9 -->
+		<h2>Topic 9 &mdash; Perturbation and Projection Methods <span class="badge badge-ready">Available</span></h2>
+		<p>Perturbation around the steady state (first and second order, Blanchard-Kahn, pruning) and
+		global projection methods (Chebyshev, Smolyak, finite elements, collocation versus Galerkin)
+		&mdash; and when each is the right tool.</p>
+		<div class="res-row">
+			<span class="res-name">133 slides</span>
+			<a class="btn" href="Lec_2026_9_Pert_Proj.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1w4FAzaEf1" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 10 -->
+		<h2>Topic 10 &mdash; High-Performance and Parallel Computing <span class="badge badge-ready">Available</span></h2>
+		<p><strong>New to the site.</strong> Serial versus parallel computing, Amdahl's law and
+		scaling, MPI with <code>mpi4py</code>, PyTorch <code>DataParallel</code> and DDP, and running
+		jobs on an HPC cluster under SLURM.</p>
+		<div class="res-row">
+			<span class="res-name">33 slides</span>
+			<a class="btn" href="Lec_2026_10_HPC.pdf" download>Download PDF</a>
+		</div>
+
+		<!-- Topic 11 -->
+		<h2>Topic 11 &mdash; Heterogeneous Agents Models with Machine Learning <span class="badge badge-ready">Available</span></h2>
+		<p>Aiyagari-Bewley-Huggett foundations and the canonical stationary pipeline, then
+		Krusell-Smith with modern methods &mdash; DeepHAM's value/policy networks against DEQN's
+		Euler-residual training, and what each buys you.</p>
+		<div class="res-row">
+			<span class="res-name">122 slides</span>
+			<a class="btn" href="Lec_2026_11_ML_HA_models.pdf" download>Download PDF</a>
+			<a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1YAc8zdEA2" target="_blank" rel="noopener">▶ Recording</a>
+		</div>
+
+		<!-- Topic 12 -->
+		<h2>Topic 12 &mdash; Heterogeneous-Agent OLG Models <span class="badge badge-ready">Available</span></h2>
+		<p><strong>New to the site.</strong> Life-cycle models two ways: classical nested fixed point
+		with backward induction and a transition-matrix distribution, then a neural network with an
+		embedded market-clearing layer, Fisher-Burmeister constraints and homotopy training for
+		stability.</p>
+		<div class="res-row">
+			<span class="res-name">73 slides</span>
+			<a class="btn" href="Lec_2026_12_OLG.pdf" download>Download PDF</a>
+		</div>
+
+		<div class="ecosystem-box">
+			<h3>Looking for language models, RAG, or agentic AI?</h3>
+			<p style="margin-bottom:0;">Those topics used to sit at the end of this syllabus and now
+			have a course of their own:
+			<strong><a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI
+			for Economic Research: Dynamic Models, Language, and Agents</a></strong>. See the
+			<a href="../archive/retired-topics.html">retired topics</a> page for where each one went.</p>
+		</div>
+	</div>
+
+	<div class="site-footer">
+		Quantitative Macroeconomics with AI and Machine Learning &middot; &copy; Zhigang Feng<br>
+		Slides are watermarked and shared for personal study &mdash; please do not redistribute them
+		without permission. &nbsp;·&nbsp;
+		Sister course: <a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for Economic Research</a>
+	</div>
+</body>
+</html>

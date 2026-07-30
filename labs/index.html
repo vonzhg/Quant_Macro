@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Labs · Quantitative Macroeconomics with AI and Machine Learning</title>
+	<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+	<div class="container">
+		<nav class="topnav">
+			<a class="home" href="../index.html">← Course Home</a>
+			<span class="sep">·</span>
+			<a href="../syllabus.html">Syllabus</a>
+			<span class="sep">·</span>
+			<a href="../slides/index.html">Slides</a>
+			<span class="sep">·</span>
+			<a href="index.html">Labs</a>
+			<span class="sep">·</span>
+			<a href="../recordings.html">📺 Recordings</a>
+		</nav>
+
+		<h1>Lab Notebooks</h1>
+
+		<p>Twelve Jupyter notebooks plus a Claude Code starter project. Every one is
+		<strong>CPU-only</strong> and runs <strong>offline</strong> once its data is bundled &mdash; no
+		GPU, no API key, no paid service. Run them in the cloud with a single click, or locally if you
+		prefer your own machine.</p>
+
+		<p style="margin:22px 0;">
+			<a class="btn" href="https://codespaces.new/vonzhg/Quant_Macro?quickstart=1" target="_blank" rel="noopener">▶&nbsp; Open in GitHub Codespaces</a>
+			<a class="btn btn-ghost" href="https://github.com/vonzhg/Quant_Macro" target="_blank" rel="noopener">Browse the repository</a>
+		</p>
+
+		<h2>Option 1 — run in the cloud (Codespaces)</h2>
+		<ul>
+			<li>Click <strong>Open in GitHub Codespaces</strong>. GitHub builds the environment from
+				<code>.devcontainer/devcontainer.json</code> and installs everything in
+				<code>requirements.txt</code> automatically (first launch takes a few minutes).</li>
+			<li>When VS&nbsp;Code opens in your browser, use the file explorer to open the notebook you
+				want under the <code>labs/</code> folder, then run the cells.</li>
+			<li>When you finish, <strong>Stop</strong> or <strong>Delete</strong> the codespace
+				(<em>github.com/codespaces</em>) so it doesn't keep using your quota.</li>
+		</ul>
+
+		<div class="notice info">
+			<strong>Quota.</strong> Any GitHub account can launch a codespace on this repository, and it
+			runs on <strong>your own</strong> free monthly allowance (120 core-hours + 15&nbsp;GB storage on
+			a personal account) &mdash; nobody else is billed for your session. Stop idle codespaces and the
+			free tier comfortably covers the whole course.
+		</div>
+
+		<h2>Option 2 — run locally</h2>
+		<p>Python 3.11 or newer, then:</p>
+		<pre style="background:#e9ecef; padding:14px 18px; border-radius:8px; overflow-x:auto; font-size:0.9em; line-height:1.5;"><code style="background:none; padding:0;">git clone https://github.com/vonzhg/Quant_Macro.git
+cd Quant_Macro
+python -m venv .venv &amp;&amp; source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter lab</code></pre>
+		<p><code>requirements.txt</code> pins the CPU build of PyTorch, so the install stays small. The
+		repository also carries the full LaTeX sources under <code>source/</code>, so the clone is
+		around 150&nbsp;MB &mdash; add <code>--filter=blob:none</code> if you only want the notebooks.</p>
+
+		<h2>Notebooks</h2>
+		<p>Each lab is paired with a topic in the <a href="../syllabus.html">syllabus</a>; the hands-on
+		session described there is what the notebook implements.</p>
+
+		<div class="res-row">
+			<span class="res-name">Topic 1 &mdash; Generic vs. Specification-Driven Prompting<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">The optimal growth model with a closed-form solution to validate against, and an AR(1) TFP estimate &mdash; the same two problems asked of AI two ways.</span></span>
+			<a class="btn" href="Lab1_Generic_vs_Specification_Prompting.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 2 &mdash; Introduction to Computation<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Environment setup, floating point (why 0.1 + 0.2 ≠ 0.3), the Solow model as pseudocode then loops, then vectorized NumPy.</span></span>
+			<a class="btn" href="Lab2A_Intro_Computation.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 3 &mdash; Programming Basics<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">A two-period consumption-saving problem via an <code>Agent</code> class and <code>scipy.optimize</code>, then the same linear algebra in NumPy versus PyTorch.</span></span>
+			<a class="btn" href="Lab3_Programming_Basics.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 3A &mdash; Claude Code Starter Project<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">A scaffolded project to build a dynamic equilibrium model in, with convergence and Euler-error gates wired in from the start.</span></span>
+			<a class="btn" href="my-macro-project.zip" download>Download ZIP</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 4 &mdash; Numerical Methods<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Root-finding for market equilibrium, constrained utility maximization with FOC validation, spline interpolation, and Tauchen discretization checked against simulated moments.</span></span>
+			<a class="btn" href="Lab4_Numerical_Methods.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 5 &mdash; Machine Learning Basics<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">A neural net fitted to a known non-linear consumption function, with a hand-written PyTorch training loop and learning curves used to diagnose overfitting.</span></span>
+			<a class="btn" href="Lab5A_MachineLearning_Basics.ipynb" download>Download</a>
+		</div>
+		<div class="res-row">
+			<span class="res-name">Topic 5 &mdash; FOMC Minutes &amp; the 10-Year Yield<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Real data end to end: fetch from FRED, build features, fit, and read the result as an economist rather than as a modeller.</span></span>
+			<a class="btn" href="Lab5B_fomc_minutes_10y_model.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 6 &mdash; Dynamic Models A: the VFI benchmark<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Classical grid-based value function iteration on the stochastic growth model &mdash; the "true" solution everything else is measured against.</span></span>
+			<a class="btn" href="Lab6A_Dynamic_Models.ipynb" download>Download</a>
+		</div>
+		<div class="res-row">
+			<span class="res-name">Topic 6 &mdash; Dynamic Models B: the neural-network solution<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">A <code>ValueNet</code> and a <code>PolicyNet</code> trained by alternating updates, overlaid on the Lab 6A solution to see how close it gets.</span></span>
+			<a class="btn" href="Lab6B_Dynamic_Models.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 7 &mdash; RBC with VFI and Time Iteration<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Calibrate to US business-cycle moments, build grids, solve both ways, then simulate and compare the statistics.</span></span>
+			<a class="btn" href="Lab7_Numerical_Methods.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 8 &mdash; Accelerated Methods &amp; EGM<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Howard's improvement and the endogenous grid method, with Euler equation errors mapped across the state space and sensitivity to grid density and tolerance.</span></span>
+			<a class="btn" href="Lab8_Advanced_Methods.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 11 &mdash; Krusell-Smith in PyTorch<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">Aggregate uncertainty with the distribution as a state variable, solved with neural networks and checked for learning stability across iterations.</span></span>
+			<a class="btn" href="Lab11A_KS1998_Pytorch.ipynb" download>Download</a>
+		</div>
+
+		<div class="res-row">
+			<span class="res-name">Topic 12 &mdash; OLG Models<br>
+			<span style="font-weight:400; font-size:0.92em; color:#666;">A stationary life-cycle model by backward induction and forward iteration, then extended with aggregate shocks and an embedded market-clearing layer. The largest lab &mdash; 107 cells.</span></span>
+			<a class="btn" href="Lab12_OLG.ipynb" download>Download</a>
+		</div>
+
+		<h2>Topics 9 &amp; 10 <span class="badge badge-soon">In preparation</span></h2>
+		<p>Perturbation and Chebyshev projection (Topic&nbsp;9) and parallelizing the VFI solver with
+		MPI and PyTorch DDP (Topic&nbsp;10) don't have notebooks yet. Both were worked through on
+		camera in the meantime &mdash; see
+		<a href="../recordings.html">Lecture&nbsp;7 of the 2026 recordings</a> for perturbation and
+		projection, and the <a href="../slides/index.html">Topic&nbsp;10 deck</a> for the HPC
+		material, whose SLURM and <code>mpi4py</code> snippets are runnable as they stand.</p>
+
+		<div class="ecosystem-box">
+			<h3>Labs on language models and agents</h3>
+			<p style="margin-bottom:0;">Text-as-data, mini-GPT, RAG, and agentic research pipelines have
+			their own labs on the sister course,
+			<strong><a href="https://vonzhg.github.io/AI-ECON-2026/labs/index.html" target="_blank" rel="noopener">AI
+			for Economic Research</a></strong> &mdash; same CPU-only, offline-friendly setup.</p>
+		</div>
+	</div>
+
+	<div class="site-footer">
+		Quantitative Macroeconomics with AI and Machine Learning &middot; &copy; Zhigang Feng
+		&nbsp;·&nbsp;
+		Sister course: <a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for Economic Research</a>
+	</div>
+</body>
+</html>
