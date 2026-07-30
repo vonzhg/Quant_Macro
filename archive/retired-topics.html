@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Retired Topics · Quantitative Macroeconomics with AI and Machine Learning</title>
+	<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+	<div class="container">
+		<nav class="topnav">
+			<a class="home" href="../index.html">← Course Home</a>
+			<span class="sep">·</span>
+			<a href="../syllabus.html">Syllabus</a>
+			<span class="sep">·</span>
+			<a href="../slides/index.html">Slides</a>
+			<span class="sep">·</span>
+			<a href="../labs/index.html">Labs</a>
+			<span class="sep">·</span>
+			<a href="../recordings.html">📺 Recordings</a>
+		</nav>
+
+		<h1>Retired Topics</h1>
+
+		<div class="notice">
+			<strong>These four topics are no longer part of this syllabus.</strong> The course used to run
+			to sixteen topics; it now stops at twelve, ending on heterogeneous-agent and OLG models. This
+			page records what the last four were and where each one went, so links and references to them
+			still lead somewhere useful.
+		</div>
+
+		<p>Two of them &mdash; reinforcement learning and large language models &mdash; grew into a
+		course of their own. The other two are simply out of scope for now, though their sources are
+		still in this repository and their decks can be rebuilt.</p>
+
+		<div class="ecosystem-box">
+			<h3>Where the AI frontier lives now</h3>
+			<p style="margin-bottom:0;"><strong><a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI
+			for Economic Research: Dynamic Models, Language, and Agents</a></strong> &mdash; ten lectures on
+			deep learning and RL for high-dimensional models, language models as economic measurement,
+			retrieval-augmented generation, and agentic research pipelines. It is the sister course to this
+			one, and it picks up exactly where Topic&nbsp;12 leaves off.</p>
+		</div>
+
+		<h2 id="topic-13">Topic 13 &mdash; Asset Pricing with Machine Learning <span class="badge badge-soon">Retired</span></h2>
+		<div class="session-box">
+			<p>Stochastic discount factors, the consumption-CAPM and the Lucas tree, the equity premium
+			puzzle; then the empirical pivot from Fama-French to the "factor zoo" of 300+ predictors, and
+			the Gu, Kelly and Xiu (2020) framework treating return prediction as a non-parametric problem
+			where neural networks beat OLS and Lasso. The hands-on session replicated GKX with a rolling
+			training window and a long-short decile portfolio.</p>
+			<p style="margin-bottom:0;"><strong>Where it went:</strong> nowhere &mdash; this one is simply
+			out of scope. The sources remain at <code>source/13_Asset_Pricing/</code> and the notebook is in
+			the repository history if you need it. The finance side sits somewhat apart from the rest of the
+			arc, which is why it was the first to go.</p>
+		</div>
+
+		<h2 id="topic-14">Topic 14 &mdash; Reinforcement Learning <span class="badge badge-soon">Moved</span></h2>
+		<div class="session-box">
+			<p>MDPs and Bellman optimality; Monte Carlo and temporal-difference learning; exploration and
+			the on-policy/off-policy distinction; then function approximation, DQN, policy gradients,
+			actor-critic and PPO, applied to optimal taxation, monetary policy and portfolio choice.</p>
+			<p style="margin-bottom:0;"><strong>Where it went:</strong> it became
+			<a href="https://vonzhg.github.io/AI-ECON-2026/slides/index.html" target="_blank" rel="noopener">Lecture&nbsp;5
+			of the sister course</a> ("Reinforcement Learning in a Nutshell"), expanded into three decks and
+			given a lab of its own. A shorter treatment survives here inside
+			<a href="../slides/index.html">Topic&nbsp;6</a>, where actor-critic appears as a way of solving
+			macro models, and in <a href="../slides/index.html">Topic&nbsp;11</a> for
+			heterogeneous agents.</p>
+		</div>
+
+		<h2 id="topic-15">Topic 15 &mdash; Mean Field Games in Continuous Time <span class="badge badge-soon">Retired</span></h2>
+		<div class="session-box">
+			<p>The mean-field approximation as an answer to the curse of dimensionality; the coupled
+			HJB and Kolmogorov forward equations, solved backward and forward respectively; the upwind
+			finite-difference scheme; stationary equilibrium by fixed-point iteration and transition
+			dynamics by backward-forward shooting.</p>
+			<p style="margin-bottom:0;"><strong>Where it went:</strong> out of scope here, but not gone.
+			The sources are at <code>source/15-MFG/</code>, and the continuous-time material is touched on in
+			the sister course's heterogeneous-agent lecture. The discrete-time treatment of the same
+			economics &mdash; distributions as state variables &mdash; is
+			<a href="../slides/index.html">Topic&nbsp;11</a> here.</p>
+		</div>
+
+		<h2 id="topic-16">Topic 16 &mdash; Large Language Models <span class="badge badge-soon">Moved</span></h2>
+		<div class="session-box">
+			<p>Why text is economic data; tokenization and embeddings from TF-IDF through Word2Vec and
+			GloVe; the transformer and self-attention; pre-training, fine-tuning and prompting; then
+			applications &mdash; central bank communication, patents as innovation measurement, text-based
+			forecasting. The hands-on session fine-tuned BERT on FOMC statements.</p>
+			<p style="margin-bottom:0;"><strong>Where it went:</strong> it became two lectures of the sister
+			course &mdash;
+			<a href="https://vonzhg.github.io/AI-ECON-2026/slides/index.html" target="_blank" rel="noopener">Lecture&nbsp;7</a>
+			("Large Language Models &amp; Text as Economic Data", five decks from measurement through
+			attention and the transformer) and
+			<a href="https://vonzhg.github.io/AI-ECON-2026/slides/index.html" target="_blank" rel="noopener">Lecture&nbsp;8</a>
+			("Retrieval-Augmented Generation"), with labs on text-as-data, a mini-GPT, and RAG. Considerably
+			more than the single topic it was here.</p>
+		</div>
+
+		<h2>Why the course stops at twelve</h2>
+		<p>Sixteen topics was more than any one course could carry, and the last four pulled in a
+		different direction: the first twelve are about <em>computing equilibrium models</em>, while
+		reinforcement learning and language models are about <em>what AI can do for research</em>. Splitting
+		along that seam gave both halves room. This course now runs from floating point to
+		heterogeneous-agent OLG models without rushing; the AI frontier gets ten lectures of its own
+		next door.</p>
+
+		<div class="supp-box">
+			<h3>Still looking for something?</h3>
+			<ul style="margin-bottom:0;">
+				<li>Reinforcement learning, LLMs, RAG, agentic AI &rarr;
+					<a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">the sister course</a></li>
+				<li>The February&nbsp;2026 sixteen-topic syllabus, exactly as it was &rarr;
+					<a href="single-page-2026.html">archived snapshot</a></li>
+				<li>The LaTeX sources for all four retired topics &rarr;
+					<code>source/13_Asset_Pricing/</code>, <code>source/14_RL/</code>,
+					<code>source/15-MFG/</code>, <code>source/16_LLM/</code></li>
+				<li>Earlier recordings covering some of this material &rarr;
+					<a href="../recordings.html">recordings</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="site-footer">
+		Quantitative Macroeconomics with AI and Machine Learning &middot; &copy; Zhigang Feng
+		&nbsp;·&nbsp;
+		Sister course: <a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for Economic Research</a>
+	</div>
+</body>
+</html>

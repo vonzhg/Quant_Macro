@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Syllabus · Quantitative Macroeconomics with AI and Machine Learning</title>
+	<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+	<div class="container">
+		<nav class="topnav">
+			<a class="home" href="index.html">← Course Home</a>
+			<span class="sep">·</span>
+			<a href="syllabus.html">Syllabus</a>
+			<span class="sep">·</span>
+			<a href="slides/index.html">Slides</a>
+			<span class="sep">·</span>
+			<a href="labs/index.html">Labs</a>
+			<span class="sep">·</span>
+			<a href="recordings.html">📺 Recordings</a>
+		</nav>
+
+		<h1>Quantitative Macroeconomics with AI and Machine Learning</h1>
+
+		<div class="instructor-info">
+			<p><strong>Zhigang Feng</strong> &nbsp;·&nbsp; Professor of Economics</p>
+			<p><strong>E-mail:</strong> z.feng2@gmail.com</p>
+			<p><strong>Webpage:</strong> <a href="https://sites.google.com/site/zfeng202/" target="_blank" rel="noopener">https://sites.google.com/site/zfeng202/</a></p>
+		</div>
+
+		<div class="ecosystem-box">
+			<h3>Course Ecosystem</h3>
+			<p>Twelve topics, organized by subject rather than by calendar date, so this works as a taught
+			course or as self-study. Every topic has a <a href="slides/index.html">deck</a>; most have a
+			<a href="labs/index.html">lab</a>; and most were taught on camera &mdash; see the
+			<a href="recordings.html">recordings</a>. The written counterpart is the textbook
+			<em><a href="https://book.douban.com/subject/37885381/" target="_blank" rel="noopener">机器学习与数量宏观经济学</a></em>.</p>
+			<p>The AI frontier &mdash; language models as measurement, retrieval, and agentic research
+			pipelines &mdash; is the sister course,
+			<strong><a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for
+			Economic Research: Dynamic Models, Language, and Agents</a></strong>. Together:</p>
+			<p style="text-align:center; font-size:1.05em; margin: 10px 0;">
+				<strong>Classical Methods</strong>
+				<span class="eco-arrow">&rarr;</span>
+				<strong>ML &amp; Deep Learning</strong>
+				<span class="eco-arrow">&rarr;</span>
+				<strong>Agentic AI Research</strong>
+			</p>
+			<p style="margin-bottom:0;">This site is the first two stages.</p>
+		</div>
+
+		<!-- ============================================================ -->
+		<h2>Course Description</h2>
+
+		<p>This course prepares economists for a change in what the job requires. As AI takes over more
+		of the code, the economist's advantage moves to <strong>critical validation and economic
+		safeguarding</strong> &mdash; designing algorithms, directing tools deliberately, and auditing
+		what comes back for both technical correctness and economic sense. The name for that role in
+		this course is the <strong>Research Architect</strong>.</p>
+
+		<p>You will work through the computational and statistical tools for analyzing structural
+		economic models, with the traditional methods (dynamic programming, perturbation, projection)
+		and the modern ones (deep learning, reinforcement learning) treated as one toolkit rather than
+		two camps. Python and PyTorch are the implementation languages throughout, and
+		high-performance computing gets its own topic.</p>
+
+		<div class="session-box">
+			<h3>The bottleneck has moved</h3>
+			<p style="margin-bottom:0;">It is no longer writing code. It is knowing <em>what</em> code to
+			write, how to establish that it works, and whether the results mean anything economically.
+			Your advantage is not syntax. It is translating economic problems into precise algorithmic
+			specifications, recognizing when numerical output violates economic principles, auditing
+			generated code for the subtle bugs that quietly corrupt an economic conclusion, and using AI
+			as a complement that amplifies you rather than a substitute that replaces you.</p>
+		</div>
+
+		<h3>What You Will Build: Four Integrated Competencies</h3>
+
+		<div class="competency-box">
+			<h3>1 · Theoretical &amp; Algorithmic Mastery</h3>
+			<p style="margin-bottom:0;">Master the economic theory and the numerical method on paper,
+			before touching code &mdash; the core models, and both conventional computation (VFI,
+			perturbation, projection) and ML/RL-based approaches. This logic is human-driven and
+			tool-agnostic. It is the part that cannot be outsourced, and the foundation everything else
+			rests on.</p>
+		</div>
+
+		<div class="competency-box">
+			<h3>2 · Technical Fluency &amp; Tool Literacy</h3>
+			<ul>
+				<li><strong>Core programming</strong> &mdash; data structures, syntax, and paradigms
+					(object-oriented, procedural, vectorized).</li>
+				<li><strong>Scientific stack</strong> &mdash; NumPy, SciPy and JAX for numerical work;
+					PyTorch for ML and deep learning.</li>
+				<li><strong>Specialized tools</strong> &mdash; QuantEcon, EconML, optimization libraries.</li>
+				<li><strong>Infrastructure</strong> &mdash; HPC and parallel computing (MPI, GPU), version
+					control, cloud platforms.</li>
+			</ul>
+			<p style="margin-bottom:0;">The goal is not to become an expert programmer. It is to understand
+			the computational landscape well enough to direct tools effectively and evaluate what they
+			return.</p>
+		</div>
+
+		<div class="competency-box">
+			<h3>3 · AI-Augmented Implementation</h3>
+			<p style="margin-bottom:0;">Collaborate with AI coding assistants through
+			<strong>specification-driven development</strong>: turn the algorithmic logic from
+			Competency&nbsp;1 into a specification detailed enough &mdash; pseudocode, data structures,
+			objectives, validation criteria &mdash; that a tool can produce working code from it while you
+			stay the architect. This is the fastest-moving competency in the course; the landscape shifts
+			every few months and the material shifts with it.</p>
+		</div>
+
+		<div class="competency-box">
+			<h3>4 · Critical Validation &amp; Economic Safeguarding</h3>
+			<ul>
+				<li><strong>Technical auditing</strong> &mdash; debug generated code, verify numerical
+					stability, check convergence.</li>
+				<li><strong>Economic safeguarding</strong> &mdash; use economic intuition to catch
+					implausible results, validate comparative statics against theory, confirm that policy
+					functions respect economic constraints.</li>
+				<li><strong>Research integrity</strong> &mdash; keep the rigor that stops a fast pipeline from
+					becoming a sophisticated generator of nonsense.</li>
+			</ul>
+			<p style="margin-bottom:0;">This is the heart of the course. It determines whether you control
+			the tools or the tools control you.</p>
+		</div>
+
+		<h3>Learning Objectives</h3>
+		<p>By the end you should be able to:</p>
+		<ul>
+			<li>Analyze structural economic models and design appropriate solution algorithms
+				independently of any implementation tool.</li>
+			<li>Direct AI coding assistants to implement computational methods efficiently while keeping
+				full control of the research logic.</li>
+			<li>Apply modern techniques &mdash; ML, deep learning, reinforcement learning &mdash; to
+				high-dimensional dynamic economic problems.</li>
+			<li>Use HPC (JAX, distributed computing, GPUs) both directly and through AI assistance.</li>
+			<li><strong>Above all:</strong> rigorously validate computational output, auditing code for
+				technical correctness and guarding results against economic implausibility.</li>
+			<li>Evaluate AI advances critically and judge what they mean for economic research.</li>
+		</ul>
+
+		<p>This curriculum has been developed and refined since 2019 through teaching at Zhongnan
+		University of Economics and Law (2021&ndash;2024), the University of International Business and
+		Economics (2023&ndash;2025), Huazhong University of Science and Technology (2019), Iowa State
+		University (2025), the University of Miami (2025&ndash;2026), and Wuhan University
+		(2024&ndash;2025).</p>
+
+		<!-- ============================================================ -->
+		<h2>Hands-On Philosophy</h2>
+
+		<p>The hands-on sessions are the core of the course, not an appendix to it. Each one follows the
+		same five-step workflow, which is the Research Architect role made into a procedure:</p>
+
+		<div class="session-box">
+			<h3>The specification-driven loop</h3>
+			<ol style="list-style:decimal; padding-left:28px; margin:0;">
+				<li><strong>Mathematical &amp; economic formulation.</strong> Start on paper: the
+					optimization problem, the recursive formulation, the constraints.</li>
+				<li><strong>Algorithmic specification.</strong> Design the algorithm and write the
+					pseudocode. This is the human logic that cannot be delegated.</li>
+				<li><strong>Define deliverables.</strong> State the outputs explicitly &mdash; a policy
+					function plot, a graph of Euler equation errors, a table of simulated moments.</li>
+				<li><strong>AI-augmented implementation.</strong> Hand the specification to an assistant and
+					get the first Python/PyTorch implementation.</li>
+				<li><strong>Critical validation &amp; expansion.</strong> The crucial step. Audit for bugs,
+					economic plausibility and numerical stability; then refine, extend, and loop.</li>
+			</ol>
+		</div>
+
+		<p>This is not a set of static pre-AI notebooks. The implementation is live, customizable and
+		expandable, and you are in an interactive loop with the tool &mdash; using it to fill gaps
+		("explain this PyTorch function") while you safeguard the output with economic and
+		computational judgment.</p>
+
+		<p>The sessions are designed to prove a specific point: <strong>your background understanding
+		matters</strong>. Several deliberately start from a vague prompt that yields a flawed or naive
+		answer, so you can see what detailed, economically-informed instruction and rigorous validation
+		actually buy you.</p>
+
+		<!-- ============================================================ -->
+		<h2>Topics</h2>
+		<p style="color:#555; font-size:0.97em;">Subject to change as the field moves and depending on
+		class interest. Each topic below links to its deck, its lab, and its recording where one exists.</p>
+
+		<div class="supp-box">
+			<h3>On this page</h3>
+			<ul style="margin-bottom:0;">
+				<li><a href="#topic-1">Topic 1 &mdash; Artificial Intelligence for Economics Research</a></li>
+				<li><a href="#topic-2">Topic 2 &mdash; Introduction to Computation for Macroeconomists</a></li>
+				<li><a href="#topic-3">Topic 3 &mdash; Programming Basics for Economists</a></li>
+				<li><a href="#topic-3a">Topic 3A &mdash; AI Coding for Dynamic Equilibrium Models</a></li>
+				<li><a href="#topic-4">Topic 4 &mdash; Numerical Methods for Macroeconomists</a></li>
+				<li><a href="#topic-5">Topic 5 &mdash; Introduction to Machine Learning for Economists</a></li>
+				<li><a href="#topic-6">Topic 6 &mdash; Solving Macroeconomic Models Using Machine Learning</a></li>
+				<li><a href="#topic-7">Topic 7 &mdash; Numerical Solution Methods for Dynamic Models</a></li>
+				<li><a href="#topic-8">Topic 8 &mdash; Advanced Numerical Methods and Accuracy Assessment</a></li>
+				<li><a href="#topic-9">Topic 9 &mdash; Perturbation and Projection Methods</a></li>
+				<li><a href="#topic-10">Topic 10 &mdash; High-Performance and Parallel Computing</a></li>
+				<li><a href="#topic-11">Topic 11 &mdash; Heterogeneous Agents Models with Machine Learning</a></li>
+				<li><a href="#topic-12">Topic 12 &mdash; Heterogeneous-Agent OLG Models</a></li>
+				<li><a href="#references">References</a> &nbsp;·&nbsp;
+					<a href="#acknowledgments">Acknowledgments</a></li>
+			</ul>
+		</div>
+
+		<!-- ===================== TOPIC 1 ===================== -->
+		<h2 id="topic-1">Topic 1 &mdash; Artificial Intelligence for Economics Research</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 92 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 1</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV17ukFBvEPA" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li>The paradigm shift from coder to Research Architect, and the four competencies that
+				support it.</li>
+			<li>The evolution of AI: foundations (1950s) &rarr; deep learning (2010s) &rarr; the
+				generative era (2017&ndash;present).</li>
+			<li>Key technologies: machine learning, deep learning, NLP, large language models.</li>
+			<li>Two pillars, kept distinct: the <em>economics of AI</em> versus <em>AI for economics</em>.</li>
+			<li>Soft versus hard analysis &mdash; AI is strong at synthesis; novel proofs and economic
+				judgment remain human.</li>
+			<li>Applications: big data, forecasting, causal inference, solving DSGE models, text analysis.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Generic versus specification-driven prompting <span class="lab-tag">Lab 1</span></h3>
+			<p><strong>Objective.</strong> Demonstrate concretely how a precise, specification-driven
+			prompt outperforms a generic request.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Solve the classical optimal growth
+			model (which has a closed-form solution, so correctness is checkable); estimate an AR(1)
+			process for TFP shocks; then compare the generic and specification-driven outputs for
+			correctness and economic plausibility, and discuss why they differ.</p>
+		</div>
+
+		<!-- ===================== TOPIC 2 ===================== -->
+		<h2 id="topic-2">Topic 2 &mdash; Introduction to Computation for Macroeconomists</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 45 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 2A</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV17ukFBvEPA" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>What quantitative macroeconomics is</strong> &mdash; numerical methods and
+				computational tools for solving and analyzing macro models; dynamic programming, numerical
+				optimization, Monte Carlo simulation.</li>
+			<li><strong>The workhorse models</strong> &mdash; the neoclassical stochastic growth model;
+				Bewley-Aiyagari-Huggett with incomplete markets; Krusell-Smith with aggregate uncertainty;
+				overlapping generations; New Keynesian DSGE.</li>
+			<li><strong>Theoretical foundations</strong> &mdash; the principle of optimality and recursive
+				formulation; the contraction mapping theorem and Blackwell's sufficient conditions; the
+				theorem of the maximum; Euler equations and recursive equilibrium.</li>
+			<li><strong>The numerical techniques you will need</strong> &mdash; function approximation and
+				interpolation (splines, Chebyshev); optimization and differentiation; stochastic process
+				approximation (Tauchen, Rouwenhorst); linearization, perturbation and projection; machine
+				learning methods; grid construction and adaptation.</li>
+			<li><strong>Languages and environment</strong> &mdash; Python, PyTorch, the Anaconda ecosystem.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Setting up, and first steps <span class="lab-tag">Lab 2A</span></h3>
+			<p><strong>Objective.</strong> Get a working Python environment, then apply the Research
+			Architect workflow to simulate the Solow growth model.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Install Python (Anaconda) and
+			VS&nbsp;Code; see why <code>0.1 + 0.2 ≠ 0.3</code> and what that implies for convergence
+			tests; translate the Solow model into pseudocode and then into Python loops; move from loops
+			to vectorized NumPy.</p>
+		</div>
+
+		<!-- ===================== TOPIC 3 ===================== -->
+		<h2 id="topic-3">Topic 3 &mdash; Programming Basics for Economists</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 90 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 3</a> &nbsp;·&nbsp;
+			<a href="recordings.html">▶ 2025 series</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Python and PyTorch from the ground up</strong> &mdash; variables and data types;
+				arithmetic, logical and string operations.</li>
+			<li><strong>Functions and classes</strong> &mdash; parameters, return values and scope;
+				object-oriented basics (classes, methods, inheritance); lambdas and functional style.</li>
+			<li><strong>Control structures</strong> &mdash; conditionals, loops, list comprehensions.</li>
+			<li><strong>Modules and packages</strong> &mdash; imports, custom modules, virtual
+				environments; exception handling and debugging.</li>
+			<li><strong>NumPy fundamentals</strong> &mdash; array creation, indexing, slicing,
+				broadcasting; vectorized operations and why they are faster; linear algebra with
+				<code>numpy.linalg</code>.</li>
+			<li><strong>Working with an AI assistant on numerical code</strong> &mdash; practices that
+				work, and how to review what comes back.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Object-oriented economics &amp; PyTorch basics <span class="lab-tag">Lab 3</span></h3>
+			<p><strong>Objective.</strong> Solve a two-period consumption-saving problem, bridging
+			standard economic modelling (SciPy) and modern AI frameworks (PyTorch tensors).</p>
+			<p><strong>Outcome.</strong> Organize economic models with Python classes, perform numerical
+			optimization for intertemporal choice, and run basic linear algebra in both NumPy and PyTorch
+			with a feel for the performance difference.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Build an <code>Agent</code> class
+			encapsulating parameters (β, r) and utility; solve with <code>scipy.optimize</code>; visualize
+			how optimal consumption responds to the interest rate; create tensors and see the CPU/GPU
+			distinction; benchmark matrix operations across pure Python, NumPy and PyTorch.</p>
+		</div>
+
+		<!-- ===================== TOPIC 3A ===================== -->
+		<h2 id="topic-3a">Topic 3A &mdash; AI Coding for Dynamic Equilibrium Models</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 83 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Starter project</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV19MzXBNEVK" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<p>A standalone session that formalizes the Research Architect workflow for AI-assisted macro
+		coding. The organizing idea is to <strong>separate algorithm design from code
+		implementation</strong>: the economist defines theory, numerical method and validation criteria;
+		the tool handles implementation loops under supervision.</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Five foundations to have in place before delegating any coding</strong> &mdash;
+				economic theory, algorithm design, numerical methods, advanced methods, code literacy.</li>
+			<li><strong>Division of labour between tools</strong> &mdash; a chat model for design and
+				reasoning, an IDE assistant for in-editor support, an agentic tool for autonomous
+				multi-file implementation and debugging.</li>
+			<li><strong>The iterative core</strong> &mdash; design algorithm → implement → validate →
+				extend → repeat, building versions incrementally (RBC, then Aiyagari) with benchmark checks
+				and Euler residual diagnostics at every step.</li>
+			<li><strong>Project engineering</strong> &mdash; <code>CLAUDE.md</code> for project context,
+				skills for reusable workflows, agents for specialized review, rules for always-on
+				constraints.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: An AI coding workflow for macro models <span class="lab-tag">Starter project</span></h3>
+			<p><strong>Objective.</strong> Implement and validate a dynamic equilibrium model with a
+			structured, specification-first workflow.</p>
+			<p><strong>Outcome.</strong> Convert an economic specification into a reproducible pipeline,
+			enforce validation gates, and organize project memory with skills, agents and rules.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Start from the provided
+			<a href="labs/my-macro-project.zip">template</a>; implement a baseline version with explicit
+			convergence and Euler-error diagnostics; add one extension at a time, validating each before
+			moving on; run specialized review checks for numerical stability and economic consistency.</p>
+		</div>
+
+		<!-- ===================== TOPIC 4 ===================== -->
+		<h2 id="topic-4">Topic 4 &mdash; Numerical Methods for Macroeconomists</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 78 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 4</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV1KDzcB1Et7" target="_blank" rel="noopener">▶ Recording 1</a>,
+			<a href="https://www.bilibili.com/video/BV1VMzXBKE2D" target="_blank" rel="noopener">2</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>The core toolkit</strong> &mdash; function approximation (polynomial, spline,
+				piecewise); optimization (gradient-based and derivative-free); root-finding (bisection,
+				Newton-Raphson, secant); interpolation (linear, cubic spline, shape-preserving);
+				differentiation (forward, backward, central); integration (Gaussian quadrature,
+				Simpson's rule).</li>
+			<li><strong>AR(1) approximation and simulation</strong> &mdash; Tauchen and Rouwenhorst
+				discretization; simulation and ergodic distributions; the statistical properties of a
+				discretized process and where they diverge from the continuous one.</li>
+			<li><strong>Implementation in Python</strong> &mdash; <code>scipy.optimize</code>,
+				<code>scipy.interpolate</code>, NumPy.</li>
+			<li><strong>Applications</strong> &mdash; consumer optimization; firm production decisions
+				under uncertainty.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Numerical methods &amp; version control <span class="lab-tag">Lab 4</span></h3>
+			<p><strong>Objective.</strong> Implement the core numerical algorithms and manage the research
+			code lifecycle with Git and GitHub.</p>
+			<p><strong>Outcome.</strong> Initialize a repository for your research, select and implement
+			appropriate SciPy solvers for equilibrium and optimization problems, and discretize stochastic
+			processes for dynamic models.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Set up a repository, write a
+			<code>.gitignore</code>, make the first commit/push; solve for market-clearing prices in a
+			non-linear supply/demand system with Newton-Raphson; solve a constrained utility maximization
+			and validate the first-order conditions; approximate a production function with linear versus
+			cubic splines; discretize an AR(1) productivity shock with Tauchen and check the moments
+			against simulation.</p>
+		</div>
+
+		<!-- ===================== TOPIC 5 ===================== -->
+		<h2 id="topic-5">Topic 5 &mdash; Introduction to Machine Learning for Economists</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 98 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Labs 5A, 5B</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV168F2zEEXh" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>PyTorch for economists</strong> &mdash; tensors, computational graphs and
+				automatic differentiation; building networks with <code>torch.nn</code>; training loops and
+				optimizers (SGD, Adam, RMSprop); distributed data parallelism; CPU versus GPU device
+				management.</li>
+			<li><strong>Deep learning fundamentals</strong> &mdash; architecture (layers, neurons,
+				connectivity); activation functions (ReLU, sigmoid, tanh) and their properties; loss
+				functions (MSE, cross-entropy, custom); gradient descent and backpropagation; overfitting,
+				regularization (L1, L2, dropout), early stopping; normalization.</li>
+			<li><strong>Economics-focused extensions</strong> &mdash; custom losses that encode economic
+				constraints (utility, equilibrium conditions, monotonicity); panel and time-series data in
+				PyTorch; GPU and parallel processing at scale; interpreting network predictions
+				economically.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Fitting data with neural networks, and using APIs <span class="lab-tag">Labs 5A, 5B</span></h3>
+			<p><strong>Objective.</strong> Build a network from scratch in PyTorch to fit synthetic policy
+			functions and then real economic data, including fetching it from an online API.</p>
+			<p><strong>Outcome.</strong> Construct a feedforward network with
+			<code>torch.nn.Module</code>, write a training loop with backpropagation, manage train/test
+			splits, and interpret predictions in economic terms.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Train a network to learn a known
+			non-linear consumption function; write the training loop by hand (forward pass, loss,
+			backpropagation, optimizer step); pull unemployment and inflation from FRED with
+			<code>pandas_datareader</code>; fit a Phillips curve and visualize the learned relationship;
+			use learning curves to diagnose overfitting.</p>
+		</div>
+
+		<!-- ===================== TOPIC 6 ===================== -->
+		<h2 id="topic-6">Topic 6 &mdash; Solving Macroeconomic Models Using Machine Learning</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 67 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Labs 6A, 6B</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV168F2zEEXh" target="_blank" rel="noopener">▶ Recording 1</a>,
+			<a href="https://www.bilibili.com/video/BV1YAc8zdEA2" target="_blank" rel="noopener">2</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Value-function approaches</strong> &mdash; representing value and policy functions
+				with deep networks; value function iteration under a DNN; the actor-critic algorithm for
+				dynamic optimization; Monte Carlo policy evaluation; temporal-difference learning in value
+				approximation.</li>
+			<li><strong>Euler-equation approaches</strong> &mdash; reformulating the problem as supervised
+				learning; PyTorch for function approximation and gradient-based methods; residual
+				minimization; time iteration versus policy iteration in a neural setting.</li>
+			<li><strong>Implementation</strong> &mdash; structuring code for dynamic models; debugging and
+				profiling large simulations; parallelization and GPU utilization; convergence diagnostics
+				and error metrics.</li>
+			<li><strong>Comparison with traditional methods</strong> &mdash; the accuracy, speed and
+				scalability trade-offs, and when ML is genuinely the better choice.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: The bridge &mdash; from VFI to deep learning <span class="lab-tag">Labs 6A, 6B</span></h3>
+			<p><strong>Objective.</strong> Solve the stochastic optimal growth model first with classical
+			grid-based VFI to establish a benchmark, then reframe it as supervised learning and solve it
+			with neural networks.</p>
+			<p><strong>Outcome.</strong> Understand where grid-based methods run out (the curse of
+			dimensionality) and how networks get around it, by implementing an actor-critic architecture
+			where one network approximates the value function and another the policy.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Lab&nbsp;6A &mdash; classical VFI with
+			discretization, producing the reference solution. Lab&nbsp;6B &mdash; build a
+			<code>ValueNet</code> and a <code>PolicyNet</code> in PyTorch; implement alternating updates
+			(minimizing Bellman error against maximizing expected utility); then overlay the network
+			solution on the VFI solution and quantify the gap.</p>
+		</div>
+
+		<!-- ===================== TOPIC 7 ===================== -->
+		<h2 id="topic-7">Topic 7 &mdash; Numerical Solution Methods for Dynamic Models</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 58 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 7</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV1vXzoBDEBL" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Dynamic programming foundations</strong> &mdash; discrete-time DP; Bellman
+				equations and the principle of optimality; the contraction mapping theorem, with existence,
+				uniqueness and rate of convergence; state space discretization and approximation theory.</li>
+			<li><strong>Value function iteration</strong> &mdash; implementation and convergence criteria;
+				grid construction (uniform, logarithmic, Chebyshev nodes); interpolation schemes (linear,
+				cubic spline, shape-preserving).</li>
+			<li><strong>Euler equation methods (time iteration)</strong> &mdash; deriving Euler equations
+				from first-order conditions; fixed-point iteration on policy functions; convergence
+				properties, and how it compares with VFI.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Solving the RBC model with VFI and time iteration <span class="lab-tag">Lab 7</span></h3>
+			<p><strong>Objective.</strong> Implement the foundational numerical methods for the stochastic
+			growth model, by grid-based dynamic programming and by Euler equation methods.</p>
+			<p><strong>Outcome.</strong> Calibrate the RBC model, construct appropriate grids, implement
+			VFI with various interpolation schemes, implement time iteration, and compare the two on
+			implementation complexity and performance.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Calibrate to US business-cycle
+			moments; build capital grids and discretize productivity shocks; implement VFI with linear and
+			cubic spline interpolation; implement time iteration on the consumption Euler equation;
+			monitor convergence and visualize policy functions; simulate and compute business-cycle
+			statistics.</p>
+		</div>
+
+		<!-- ===================== TOPIC 8 ===================== -->
+		<h2 id="topic-8">Topic 8 &mdash; Advanced Numerical Methods and Accuracy Assessment</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 61 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 8</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV1LjF3z3Ep6" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Acceleration</strong> &mdash; Howard's policy improvement algorithm;
+				MacQueen-Porteus bounds; exploiting monotonicity and concavity in policy functions.</li>
+			<li><strong>The endogenous grid method</strong> &mdash; inverting the Euler equation to avoid
+				root-finding entirely; the computational gain, and the extensions it permits.</li>
+			<li><strong>Accuracy assessment</strong> &mdash; Euler equation errors, how to construct them
+				and how to read them; Den Haan-Marcet statistics; convergence diagnostics and systematic
+				method comparison.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Accelerated solutions and accuracy assessment <span class="lab-tag">Lab 8</span></h3>
+			<p><strong>Objective.</strong> Implement acceleration techniques and EGM, and build the habit
+			of rigorously checking whether a numerical solution is actually right.</p>
+			<p><strong>Outcome.</strong> Implement Howard's improvement and EGM, compute Euler equation
+			errors across the state space, run systematic accuracy comparisons, and choose methods based
+			on the problem rather than on habit.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Implement Howard's policy improvement
+			and measure the speedup; exploit monotonicity via binary search; implement EGM for the RBC
+			model; compute and visualize Euler equation errors; run sensitivity analysis over grid
+			density, tolerance and interpolation method; generate impulse responses and check them for
+			economic plausibility.</p>
+		</div>
+
+		<!-- ===================== TOPIC 9 ===================== -->
+		<h2 id="topic-9">Topic 9 &mdash; Perturbation and Projection Methods</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 133 slides</a> &nbsp;·&nbsp;
+			<span class="badge badge-soon">Lab in preparation</span> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV1w4FAzaEf1" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Perturbation methods</strong> &mdash; Euler-equation-based methods and
+				deterministic steady states; expanding around the steady state via Taylor series;
+				first-order (linear) and second-order approximations; Blanchard-Kahn conditions for
+				saddle-path stability; pruning for higher-order approximations; the accuracy/speed and
+				local/global trade-offs.</li>
+			<li><strong>Projection methods</strong> &mdash; global approximation by spectral and finite
+				element methods; choosing basis functions (polynomials, wavelets, splines); Chebyshev
+				polynomials and orthogonal projection; Smolyak's algorithm against the curse of
+				dimensionality; finite elements, piecewise approximation and adaptivity; determining
+				coefficients by collocation, least squares or Galerkin; choosing weight and residual
+				functions; tensor-product versus sparse grids.</li>
+			<li><strong>In practice</strong> &mdash; when to reach for perturbation, projection or a global
+				method, and how to combine them.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Perturbation and Chebyshev approximation for the RBC model</h3>
+			<p><strong>Objective.</strong> Implement first- and second-order perturbation and Chebyshev
+			projection for the RBC model, and compare local against global accuracy in different regions
+			of the state space.</p>
+			<p><strong>Activities.</strong> Compute the deterministic steady state; derive and implement
+			the first-order log-linear approximation; check Blanchard-Kahn conditions; implement
+			second-order perturbation with pruning; generate impulse responses; implement Chebyshev
+			approximation of the policy functions, choosing collocation nodes and solving for the
+			coefficients; then compare perturbation, Chebyshev and VFI on accuracy across the state space
+			&mdash; near the steady state and far from it &mdash; and on solution time and memory.</p>
+			<p style="margin-bottom:0;"><em>The notebook for this session is still being written; the
+			<a href="https://www.bilibili.com/video/BV1w4FAzaEf1" target="_blank" rel="noopener">recording</a>
+			works through the material in the meantime.</em></p>
+		</div>
+
+		<!-- ===================== TOPIC 10 ===================== -->
+		<h2 id="topic-10">Topic 10 &mdash; High-Performance and Parallel Computing</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 33 slides</a> &nbsp;·&nbsp;
+			<span class="badge badge-soon">Lab in preparation</span>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Serial versus parallel</strong> &mdash; what parallelism buys (time, cost,
+				scalability) and what it costs (communication overhead, load balancing, harder debugging).</li>
+			<li><strong>Applications in economics</strong> &mdash; climate-economy models (Cai and
+				Lontzek, 2019); large-scale heterogeneous agent models; Monte Carlo and policy analysis.</li>
+			<li><strong>Core concepts</strong> &mdash; HPC architecture (clusters, nodes, resource
+				management); CPUs, cores and threads; shared versus distributed memory; Amdahl's law and
+				the limits of parallelization; speedup, efficiency, strong and weak scaling.</li>
+			<li><strong>MPI</strong> &mdash; the master/worker paradigm; <code>MPI_Init</code>,
+				<code>MPI_Comm_rank</code>, <code>MPI_Comm_size</code>; point-to-point
+				(<code>Send</code>/<code>Recv</code>) and collective operations
+				(<code>Gather</code>, <code>Scatter</code>, <code>Bcast</code>, <code>Reduce</code>);
+				<code>mpi4py</code> for Python.</li>
+			<li><strong>Parallelism in PyTorch</strong> &mdash; <code>.to(device)</code>;
+				<code>nn.DataParallel</code> for single-machine multi-GPU;
+				<code>DistributedDataParallel</code> for multi-node; efficient GPU utilization; profiling.</li>
+			<li><strong>Working on a cluster</strong> &mdash; SLURM job submission, resource allocation and
+				monitoring; module systems; job arrays and parameter sweeps.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Parallelizing the RBC VFI solver</h3>
+			<p><strong>Objective.</strong> Parallelize the VFI solver both the traditional way (MPI) and
+			the modern way (PyTorch DDP), and compare how each scales.</p>
+			<p><strong>Activities.</strong> Analyze the VFI algorithm for parallelization opportunities;
+			partition the state space across processes; write <code>mpi4py</code> code distributing grid
+			points to workers with gather/scatter for value function updates; handle communication
+			overhead and synchronization; parallelize neural VFI with DDP; write SLURM scripts for CPU and
+			GPU jobs; run a scaling study and measure speedup against cores/GPUs; see Amdahl's law bite in
+			practice; profile to separate computation from communication cost.</p>
+			<p style="margin-bottom:0;"><em>Notebook in preparation. The
+			<a href="slides/index.html">deck's</a> <code>mpi4py</code> and SLURM snippets are runnable as
+			they stand.</em></p>
+		</div>
+
+		<!-- ===================== TOPIC 11 ===================== -->
+		<h2 id="topic-11">Topic 11 &mdash; Heterogeneous Agents Models with Machine Learning</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 122 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 11A</a> &nbsp;·&nbsp;
+			<a href="https://www.bilibili.com/video/BV1YAc8zdEA2" target="_blank" rel="noopener">▶ Recording</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>Aiyagari-Bewley-Huggett foundations</strong> &mdash; stationary recursive
+				competitive equilibrium and market clearing; existence and uniqueness of invariant
+				distributions (Feller, mixing, monotonicity); the economics of precautionary saving and
+				wealth inequality.</li>
+			<li><strong>The canonical computational pipeline</strong> &mdash; for a fixed interest rate,
+				solve household policies; compute the stationary distribution from the induced transition
+				kernel; update prices until excess capital demand is near zero.</li>
+			<li><strong>Global solutions with deep learning and RL ideas</strong> &mdash; actor-critic
+				style updates for value and policy networks; distribution-aware state representation and
+				simulation-based training; moving from stationary equilibrium to full distributional
+				dynamics.</li>
+			<li><strong>Krusell-Smith with modern methods</strong> &mdash; DeepHAM's two-network setup with
+				Monte Carlo simulation and fictitious-play updates; DEQN's Euler-equation approach with a
+				single policy network and cloud simulation across many economies; and the trade-off between
+				them &mdash; a richer representation of the distribution against simpler Euler-residual
+				training.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Solving Aiyagari and Krusell-Smith <span class="lab-tag">Lab 11A</span></h3>
+			<p><strong>Objective.</strong> Implement and compare stationary and global solution methods
+			for heterogeneous-agent models, from canonical Aiyagari to Krusell-Smith with aggregate
+			shocks.</p>
+			<p><strong>Outcome.</strong> Compute stationary equilibria, diagnose distributional dynamics,
+			train DeepHAM-style value/policy approximations, and implement Euler-based DEQN training.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Build the canonical Aiyagari loop
+			(policy solution, stationary distribution, market-clearing rate); check the uniqueness and
+			convergence assumptions and the solver's numerical robustness; extend to Krusell-Smith,
+			treating the distribution (or its moments) as an evolving state; train DeepHAM and track
+			learning stability; train DEQN by minimizing Euler residuals across many parallel economies;
+			compare the two on accuracy, speed and scalability.</p>
+		</div>
+
+		<!-- ===================== TOPIC 12 ===================== -->
+		<h2 id="topic-12">Topic 12 &mdash; Heterogeneous-Agent OLG Models</h2>
+		<p class="session-meta">
+			<a href="slides/index.html">Deck: 73 slides</a> &nbsp;·&nbsp;
+			<a href="labs/index.html">Lab 12</a>
+		</p>
+		<h3>Conceptual content</h3>
+		<ul>
+			<li><strong>The challenge</strong> &mdash; life-cycle features (finite horizon,
+				age-dependent policies); inter-generational heterogeneity across cohorts;
+				intra-generational heterogeneity from idiosyncratic shocks within them.</li>
+			<li><strong>Part 1 &mdash; classical methods, idiosyncratic shocks only.</strong> Defining the
+				stationary recursive competitive equilibrium; the nested fixed point (outer loop on prices,
+				inner loop on VFI and the distribution); backward induction by age; computing the
+				distribution by transition matrix and forward iteration; bilinear interpolation off-grid;
+				clearing capital, labour and goods markets; deterministic transition dynamics by
+				backward-forward iteration; modelling taxes and transfers.</li>
+			<li><strong>Part 2 &mdash; ML methods, with aggregate shocks.</strong> The distribution as a
+				high-dimensional state; a neural network with an embedded <em>market clearing layer</em> so
+				prices are determined inside the network; training by minimizing Euler residuals and market
+				clearing errors jointly; the Fisher-Burmeister complementarity function for non-negativity
+				constraints; and the homotopy techniques that make it train at all &mdash; capital-only
+				models as initialization, price pre-training, gradually introducing government bonds;
+				handling the lifecycle dimension with age-specific networks or conditioning.</li>
+		</ul>
+		<div class="session-box">
+			<h3>🛠️ Hands-on: Stationary and dynamic OLG models <span class="lab-tag">Lab 12</span></h3>
+			<p><strong>Objective.</strong> Solve a stationary OLG model with idiosyncratic risk by
+			traditional methods, then extend it with ML to include aggregate uncertainty, bonds and
+			government policy.</p>
+			<p><strong>Outcome.</strong> Implement backward induction for lifecycle problems, compute
+			stationary distributions across age and wealth, solve for general equilibrium prices,
+			implement networks with embedded market clearing, and apply homotopy methods for training
+			stability.</p>
+			<p style="margin-bottom:0;"><strong>Activities.</strong> Set up demographics, lifecycle income
+			and retirement; implement backward induction from terminal age; build the transition matrix
+			across ages with survival probabilities; forward-iterate to the stationary distribution over
+			(age, wealth, productivity); clear markets by iterating on the interest rate and wage; analyze
+			lifecycle consumption, saving and wealth accumulation. Then add aggregate shocks; design an
+			age-conditioned architecture; implement the market clearing layer; write the custom loss
+			weighting Euler and market-clearing errors; use Fisher-Burmeister for complementarity;
+			implement homotopy training from a simpler model upward; pre-train on fixed prices before
+			going endogenous; validate the ML solution against the traditional one in the stationary case;
+			and simulate transition dynamics after an aggregate shock.</p>
+		</div>
+
+		<!-- ============================================================ -->
+		<h2>Supplementary Resources</h2>
+
+		<div class="supp-box">
+			<h3>Recordings &mdash; the whole course on video</h3>
+			<p>Every topic here except 3, 10 and 12 was taught on camera in the 2026 University of Miami
+			offering: nine lectures, about nine and a half hours, free and without registration. Four
+			earlier series going back to 2024 cover the same ground more slowly, and the 2025 Miami series
+			is the best treatment of Topic&nbsp;3.</p>
+			<p style="text-align:center; font-size:1.1em; margin-bottom:0;">
+				<a href="recordings.html">All recordings, mapped topic by topic</a> &nbsp;·&nbsp;
+				<a href="https://space.bilibili.com/2142649036/lists/7180709?type=season" target="_blank" rel="noopener">2026 series on Bilibili</a>
+			</p>
+		</div>
+
+		<div class="supp-box">
+			<h3>Textbook</h3>
+			<p style="margin-bottom:0;"><em><a href="https://book.douban.com/subject/37885381/" target="_blank" rel="noopener">机器学习与数量宏观经济学</a></em>
+			(<em>Machine Learning and Quantitative Macroeconomics</em>) by Zhigang Feng bridges classical
+			numerical methods and modern deep learning for dynamic economic models. It is the primary
+			written reference for this course.</p>
+		</div>
+
+		<div class="supp-box">
+			<h3>The sister course &mdash; the AI frontier</h3>
+			<p style="margin-bottom:0;"><strong><a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI
+			for Economic Research: Dynamic Models, Language, and Agents</a></strong> continues where
+			Topic&nbsp;12 stops: reinforcement learning in depth, language models as economic measurement,
+			retrieval-augmented generation, and running a research pipeline with agentic AI. Four topics
+			that used to close this syllabus now live there &mdash; see
+			<a href="archive/retired-topics.html">retired topics</a>.</p>
+		</div>
+
+		<!-- ============================================================ -->
+		<h2 id="references">References</h2>
+		<ul style="padding-left: 25px; list-style-type: disc;">
+			<li style="padding-left: 0;">Judd, Kenneth. <em>Numerical Methods in Economics</em>.</li>
+			<li style="padding-left: 0;">Ljungqvist, Lars, and Thomas J. Sargent. <em>Recursive Macroeconomic Theory</em>.</li>
+			<li style="padding-left: 0;">Goodfellow, Ian, Yoshua Bengio, and Aaron Courville. <em>Deep Learning</em>.</li>
+			<li style="padding-left: 0;">Bertsekas, Dimitri. <em>Reinforcement Learning and Optimal Control</em>.</li>
+			<li style="padding-left: 0;">Feng, Zhigang. <a href="https://book.douban.com/subject/37885381/" target="_blank" rel="noopener"><em>机器学习与数量宏观经济学</em></a>.</li>
+			<li style="padding-left: 0;">Santos, Manuel S. <a href="https://www.sciencedirect.com/science/chapter/handbook/abs/pii/S1574004899010083" target="_blank" rel="noopener"><em>Numerical Solution of Dynamic Economic Models</em></a>.</li>
+			<li style="padding-left: 0;">Aruoba, S. Borağan, Jesús Fernández-Villaverde, and Juan F. Rubio-Ramírez (2006). <a href="https://doi.org/10.1016/j.jedc.2005.07.008" target="_blank" rel="noopener">"Comparing solution methods for dynamic equilibrium economies."</a> <em>Journal of Economic Dynamics &amp; Control</em> 30 (8): 2477&ndash;2508.</li>
+			<li style="padding-left: 0;"><a href="https://quantecon.org/lectures/" target="_blank" rel="noopener">QuantEcon Lectures</a></li>
+		</ul>
+
+		<!-- ============================================================ -->
+		<h2 id="acknowledgments">Acknowledgments</h2>
+		<p>I gratefully acknowledge insightful discussions with the colleagues below, and the teaching
+		experiences at the institutions that follow.</p>
+		<ul>
+			<li><a href="https://github.com/YaolangZhong/U_Tokyo_Comp_Econ_Course" target="_blank" rel="noopener">Dr. Yaolang Zhong</a> (University of Tokyo)</li>
+			<li><a href="https://sites.google.com/view/marlonazinovic/home" target="_blank" rel="noopener">Dr. Marlon Azinovic-Yang</a> (UNC Chapel Hill)</li>
+			<li><a href="https://shenghaozhu.weebly.com/" target="_blank" rel="noopener">Dr. Shenghao Zhu</a> (University of International Business and Economics)</li>
+			<li><a href="https://sites.google.com/site/yangyucheng1993/home" target="_blank" rel="noopener">Dr. Yucheng Yang</a> (University of Zurich)</li>
+			<li><a href="https://users.flatironinstitute.org/~jhan/" target="_blank" rel="noopener">Dr. Jiequn Han</a> (Flatiron Institute)</li>
+		</ul>
+		<p>Huazhong University of Science and Technology &middot; Iowa State University &middot;
+		University of International Business and Economics &middot; University of Miami &middot;
+		Wuhan University &middot; Xiamen University &middot; Zhongnan University of Economics and Law</p>
+	</div>
+
+	<div class="site-footer">
+		Quantitative Macroeconomics with AI and Machine Learning &middot; &copy; Zhigang Feng<br>
+		Slides are watermarked and shared for personal study &mdash; please do not redistribute them
+		without permission. &nbsp;·&nbsp;
+		Sister course: <a href="https://vonzhg.github.io/AI-ECON-2026/" target="_blank" rel="noopener">AI for Economic Research</a>
+		&nbsp;·&nbsp; <a href="archive/retired-topics.html">Retired topics</a>
+	</div>
+</body>
+</html>
