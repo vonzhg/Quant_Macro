@@ -1,0 +1,17 @@
+{
+	"name": "Quant_Macro",
+	"image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"ms-toolsai.jupyter"
+			]
+		}
+	},
+	"postCreateCommand": "pip install --upgrade pip && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt",
+	"hostRequirements": {
+		"cpus": 2,
+		"memory": "8gb"
+	}
+}
