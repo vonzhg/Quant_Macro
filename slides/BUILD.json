@@ -1,0 +1,93 @@
+{
+  "Lec_2026_10_HPC.pdf": {
+    "topic": "10",
+    "title": "High-Performance and Parallel Computing",
+    "master": "10-MPI/Lec6_HPC.pdf",
+    "master_md5": "05375a7a2c3fc0ddafd7aad913967439",
+    "pages": 33
+  },
+  "Lec_2026_11_ML_HA_models.pdf": {
+    "topic": "11",
+    "title": "Heterogeneous Agents Models with ML",
+    "master": "11_HA_model/Lec11_ML_HA_models.pdf",
+    "master_md5": "3f8be92c9f9a58262146e3b5e4839509",
+    "pages": 122
+  },
+  "Lec_2026_12_OLG.pdf": {
+    "topic": "12",
+    "title": "Heterogeneous-Agent OLG Models",
+    "master": "12-OLG/Lecture_14_OLG.pdf",
+    "master_md5": "190173684e41c9748031f86d4063cfa9",
+    "pages": 73
+  },
+  "Lec_2026_1_AI_v3.pdf": {
+    "topic": "1",
+    "title": "AI for Economics Research",
+    "master": "1-2_intro/Economics_AI_v3.pdf",
+    "master_md5": "fc7eaa981b3b20e6ab573305fd01732b",
+    "pages": 92
+  },
+  "Lec_2026_2_quant_macro.pdf": {
+    "topic": "2",
+    "title": "Introduction to Quantitative Macro",
+    "master": "1-2_intro/Lec_2026_2_quant_macro.pdf",
+    "master_md5": "3b9e3e0492d8007192057ef1326c198d",
+    "pages": 45
+  },
+  "Lec_2026_3A_AI_Coding.pdf": {
+    "topic": "3A",
+    "title": "AI Coding for Dynamic Equilibrium Models",
+    "master": "3-python/Lec_2026_3A_AI_Coding.pdf",
+    "master_md5": "1adda9d886ec53169930cb2b49f7c210",
+    "pages": 83
+  },
+  "Lec_2026_3_Python_PyTorch.pdf": {
+    "topic": "3",
+    "title": "Programming Basics: Python & PyTorch",
+    "master": "3-python/Lec_2026_3_Python_PyTorch.pdf",
+    "master_md5": "7bc9c9387425f4d750834833d0bff22a",
+    "pages": 90
+  },
+  "Lec_2026_4_computation_basics.pdf": {
+    "topic": "4",
+    "title": "Numerical Methods for Macroeconomists",
+    "master": "4-computation_basics/Lec_2026_4_computation_basics.pdf",
+    "master_md5": "a75d999218225489459ce9c767da931e",
+    "pages": 78
+  },
+  "Lec_2026_5_Machine_learning.pdf": {
+    "topic": "5",
+    "title": "Introduction to Machine Learning",
+    "master": "5-machine_learning/Lec_2026_5_Machine_learning.pdf",
+    "master_md5": "a0e1fe6c0a2804fae800863f52dab6fa",
+    "pages": 98
+  },
+  "Lec_2026_6_ML_Macro.pdf": {
+    "topic": "6",
+    "title": "Solving Macro Models Using Machine Learning",
+    "master": "6-macro_model_ML/Lec_2026_6_ML_Macro.pdf",
+    "master_md5": "7d6ae2ba6f8819eb0a95d11d0313fe5e",
+    "pages": 67
+  },
+  "Lec_2026_7_Dynamic_models.pdf": {
+    "topic": "7",
+    "title": "Numerical Solution Methods for Dynamic Models",
+    "master": "7-8_dynamic_models/Lec_2026_7_Dynamic_models.pdf",
+    "master_md5": "55001f991a7f73dc8429f563a7771272",
+    "pages": 58
+  },
+  "Lec_2026_8_Advanced_methods_accuarcy.pdf": {
+    "topic": "8",
+    "title": "Advanced Numerical Methods & Accuracy",
+    "master": "7-8_dynamic_models/Lec_2026_8_Advanced_methods_accuarcy.pdf",
+    "master_md5": "3c43fd329489d1369ab955bea1de7077",
+    "pages": 61
+  },
+  "Lec_2026_9_Pert_Proj.pdf": {
+    "topic": "9",
+    "title": "Perturbation and Projection Methods",
+    "master": "7-8_dynamic_models/Lec_2026_9_Pert_Proj.pdf",
+    "master_md5": "a4aeeb16eb763059871d6413182a5a2c",
+    "pages": 133
+  }
+}

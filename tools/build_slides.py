@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -109,34 +110,67 @@ def main() -> int:
     slides_dir = os.path.join(ROOT, "slides")
     os.makedirs(slides_dir, exist_ok=True)
 
+    # Output bytes are NOT reproducible: pdflatex stamps a build date into the
+    # overlay and pikepdf writes a fresh document /ID, so rebuilding identical
+    # inputs yields different bytes. Comparing output md5s would report drift
+    # every single time. Instead a manifest records each master's md5 and page
+    # count, and --check compares against that -- which is what actually tells
+    # you whether a deck is stale.
+    manifest_path = os.path.join(slides_dir, "BUILD.json")
+    manifest = {}
+    if os.path.exists(manifest_path):
+        try:
+            manifest = json.load(open(manifest_path, encoding="utf-8"))
+        except ValueError:
+            manifest = {}
+
+    if args.check:
+        stale, ok, absent = [], [], []
+        for key in keys:
+            rel, published, _ = DECKS[key]
+            master = os.path.join(ROOT, "source", rel)
+            dest = os.path.join(slides_dir, published)
+            recorded = manifest.get(published, {})
+            live = md5(master)
+            if not os.path.exists(dest):
+                absent.append(key)
+                flag = "MISSING from slides/"
+            elif recorded.get("master_md5") != live:
+                stale.append(key)
+                flag = "STALE -- master changed since last build" if recorded else \
+                       "UNKNOWN -- no manifest entry"
+            else:
+                ok.append(key)
+                flag = f"up to date ({recorded.get('pages')}p)"
+            print(f"  T{key:<3} {published:<42} {flag}")
+        print(f"\n{len(ok)} up to date, {len(stale)} stale, {len(absent)} missing, "
+              f"{len(keys)} total")
+        return 1 if (stale or absent) else 0
+
     workdir = tempfile.mkdtemp(prefix="wm-")
     try:
         wm = pikepdf.open(build_watermark(workdir))
         overlay = wm.pages[0]
-        changed, same = [], []
         for key in keys:
             rel, published, title = DECKS[key]
             master = os.path.join(ROOT, "source", rel)
             dest = os.path.join(slides_dir, published)
-            before = md5(dest) if os.path.exists(dest) else None
-
-            if args.check:
-                probe = os.path.join(workdir, published)
-                stamp(master, overlay, probe)
-                after = md5(probe)
-            else:
-                stamp(master, overlay, dest)
-                after = md5(dest)
-
-            pages = len(pikepdf.open(master).pages)
-            flag = "unchanged" if before == after else ("new" if before is None else "UPDATED")
-            (same if before == after else changed).append(key)
-            print(f"  T{key:<3} {published:<42} {pages:>3}p  {flag}")
-
-        verb = "would change" if args.check else "changed"
-        print(f"\n{len(changed)} {verb}, {len(same)} unchanged, {len(keys)} total")
-        if args.check and changed:
-            return 1
+            existed = os.path.exists(dest)
+            stamp(master, overlay, dest)
+            pages = len(pikepdf.open(dest).pages)
+            manifest[published] = {
+                "topic": key,
+                "title": title,
+                "master": rel,
+                "master_md5": md5(master),
+                "pages": pages,
+            }
+            print(f"  T{key:<3} {published:<42} {pages:>4}p  "
+                  f"{'rebuilt' if existed else 'new'}")
+        with open(manifest_path, "w", encoding="utf-8") as fh:
+            json.dump(dict(sorted(manifest.items())), fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+        print(f"\n{len(keys)} deck(s) built; manifest written to slides/BUILD.json")
         return 0
     finally:
         shutil.rmtree(workdir, ignore_errors=True)

@@ -1,38 +1,121 @@
-# Quant Macro with AI, Machine Learning
+# Quantitative Macroeconomics with AI and Machine Learning
 
-Course materials for "AI, Machine Learning for Quantitative Macroeconomics"
+Course site by **Zhigang Feng** — twelve topics on solving and analyzing structural macroeconomic
+models on a computer, from the classical core (dynamic programming, perturbation, projection,
+parallel computing) through machine learning for heterogeneous-agent and life-cycle models.
 
-## 🌐 View the Course Website
+🔗 **Live site:** https://vonzhg.github.io/Quant_Macro/
+📺 **Recordings:** https://space.bilibili.com/2142649036/lists/7180709?type=season — nine lectures, ≈9½ hours, free
 
-**[https://vonzhg.github.io/Quant_Macro/](https://vonzhg.github.io/Quant_Macro/)**
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/vonzhg/Quant_Macro?quickstart=1)
 
-## Contents
+The premise throughout: as AI takes over more of the implementation, the economist's edge moves to
+**designing algorithms and validating results** — the Research Architect. Material is organized by
+topic rather than by calendar date, so it works as a taught course or as self-study.
 
-- **Syllabus** - Full course description, learning objectives, and detailed topics
-- **Lecture Slides** (PDF) - 10 lectures covering AI/ML for macroeconomics
-- **Jupyter Notebooks** - 13 hands-on labs with Python/PyTorch implementations
+> **Unlisted, not secret.** Every page carries `noindex, nofollow` and `robots.txt` disallows
+> crawlers, so the site does not appear in search results — but this repository is public, so anyone
+> with the link can read it. Treat the slide PDFs accordingly.
 
-## Topics Covered
+## Sister course
 
-1. Artificial Intelligence for Economics Research
-2. Introduction to Computation for Macroeconomists
-3. Programming Basics for Economists
-4. Numerical Methods for Macroeconomists
-5. Introduction to Machine Learning for Economists
-6. Solving Macroeconomic Models Using Machine Learning
-7. Numerical Solution Methods for Dynamic Models
-8. Advanced Numerical Methods and Accuracy Assessment
-9. Perturbation and Projection Methods
-10. High-Performance and Parallel Computing (HPC)
-11. Heterogeneous Agents Models with Machine Learning
-12. Heterogeneous-Agent OLG Models
-13. Asset Pricing with Machine Learning
-14. Reinforcement Learning
-15. Mean Field Games in Continuous Time
-16. Large Language Models
+This is the **foundation** half of a pair. The AI frontier — reinforcement learning in depth,
+language models as economic measurement, retrieval-augmented generation, and agentic research
+pipelines — is [**AI for Economic Research: Dynamic Models, Language, and
+Agents**](https://vonzhg.github.io/AI-ECON-2026/).
 
-## Instructor
+```
+Classical Methods  →  ML & Deep Learning  →  Agentic AI Research
+└──────────── this site ────────────┘     └──── sister site ────┘
+```
 
-**Zhigang Feng**  
-- Email: z.feng2@gmail.com
-- Homepage: [https://sites.google.com/site/zfeng202/](https://sites.google.com/site/zfeng202/)
+The two cite each other from their ecosystem blocks and share a stylesheet, so they read as one
+system. Four topics that used to close this syllabus (asset pricing with ML, RL, mean field games,
+LLMs) moved on — see [`archive/retired-topics.html`](archive/retired-topics.html).
+
+## For learners
+
+- **Everything** — syllabus, slides, labs, recordings — is linked from the
+  [course home page](https://vonzhg.github.io/Quant_Macro/).
+- **Slides** are free PDF downloads, no password. Each page carries a copyright watermark; please
+  don't redistribute or repost them without permission.
+- **Labs** run in **GitHub Codespaces** (click the badge — any GitHub account works, on your own
+  free monthly quota) or **locally**:
+
+  ```bash
+  git clone --filter=blob:none https://github.com/vonzhg/Quant_Macro.git
+  cd Quant_Macro
+  python -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt   # CPU PyTorch — small wheel
+  jupyter lab
+  ```
+
+  `--filter=blob:none` skips the LaTeX sources, which are most of the repo's size. Every notebook is
+  CPU-only and runs offline once its data is bundled. No API keys, no GPU.
+
+## Structure
+
+```
+index.html               Course home (topics, quick links, recordings callout)
+syllabus.html            Full syllabus — twelve topics, conceptual content + hands-on sessions
+recordings.html          The Bilibili series, mapped topic by topic
+slides/                  13 watermarked decks, 1,033 slides (built by tools/build_slides.py)
+labs/                    12 Jupyter notebooks + the Claude Code starter project
+archive/
+  retired-topics.html    Former Topics 13–16 and where each went
+  single-page-2026.html  The February 2026 single-page site, kept as a record
+source/                  LaTeX/LyX sources, figures, and notebook originals
+tools/
+  build_slides.py        Build slides/ from source/ masters, stamping the watermark
+  watermark.tex          The copyright overlay (shared with the sister site)
+  check_site.py          Pre-push checks — links, anchors, watermarks, numeric claims
+assets/style.css         Shared stylesheet (byte-identical to the sister site's)
+.devcontainer/           Codespaces environment (Python 3.11 + PyTorch + Jupyter)
+```
+
+Licensing is split: the notebooks and site code fall under the repository `LICENSE`, while the slide
+PDFs are **© Zhigang Feng** and shared for personal study only.
+
+## For the instructor — maintain & extend
+
+### Publish
+
+Pages is served from `main` at `/ (root)` (**Settings → Pages**). Push to `main` and the site
+refreshes within about a minute. Nothing to build — `.nojekyll` means files are served verbatim.
+
+Before pushing, run the checks:
+
+```bash
+python3 tools/check_site.py
+```
+
+It exits non-zero on failure and verifies every relative link and `#anchor`, that every deck page
+carries the watermark, that every notebook parses, that each page declares `noindex`, and that
+numbers quoted in prose still match what is on disk.
+
+### Update a deck
+
+Edit the LaTeX master under `source/`, rebuild it, then rebuild the published copy:
+
+```bash
+cd source/7-8_dynamic_models && pdflatex Lec_2026_9_Pert_Proj.tex && pdflatex Lec_2026_9_Pert_Proj.tex
+cd ../.. && python3 tools/build_slides.py 9
+```
+
+`build_slides.py` holds the topic → master → published-filename mapping and stamps the watermark on
+every page. If the slide count changed, update it in `slides/index.html` and `syllabus.html` —
+`check_site.py` will tell you if you forget.
+
+### Add a lab
+
+Put the notebook in `labs/`, add a `res-row` to `labs/index.html` keyed by topic, and mention it in
+the matching topic of `syllabus.html`. Topics 9 and 10 are the two still marked *in preparation*.
+
+### Retire or restore a topic
+
+Retiring: move its section out of `syllabus.html` into `archive/retired-topics.html` with a note on
+where it went, drop its deck row from `slides/index.html`, and leave the sources in `source/`.
+Restoring reverses that — the sources for all four retired topics are still there.
+
+*Deployment options, the watermark recipe, and other private notes live in the git-ignored
+`DEPLOY_NOTES.local.md`.*
