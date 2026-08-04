@@ -1,17 +1,25 @@
 # Quantitative Macroeconomics with AI and Machine Learning
 
-Course site by **Zhigang Feng** — twelve topics on solving and analyzing structural macroeconomic
-models on a computer, from the classical core (dynamic programming, perturbation, projection,
-parallel computing) through machine learning for heterogeneous-agent and life-cycle models.
+Course site by **Zhigang Feng** — twelve topics on how structural macroeconomic models are actually
+solved and analyzed on a computer: computation and programming foundations, including Python from
+scratch; numerical methods for dynamic models — dynamic programming, perturbation, projection, and
+accuracy assessment; high-performance and parallel computing; machine learning for macroeconomics;
+and heterogeneous-agent and life-cycle models. The organizing premise is that as AI takes over more
+of the implementation, the economist's edge moves to **designing algorithms and validating
+results** — the Research Architect.
 
 🔗 **Live site:** https://vonzhg.github.io/Quant_Macro/
 📺 **Recordings:** https://space.bilibili.com/2142649036/lists/7180709?type=season — nine lectures, ≈9½ hours, free
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/vonzhg/Quant_Macro?quickstart=1)
 
-The premise throughout: as AI takes over more of the implementation, the economist's edge moves to
-**designing algorithms and validating results** — the Research Architect. Material is organized by
-topic rather than by calendar date, so it works as a taught course or as self-study.
+**Prerequisites and where to go next.** The course assumes intermediate macroeconomics; no
+programming background is needed — [Topic 3, Programming Basics for
+Economists](https://vonzhg.github.io/Quant_Macro/syllabus.html#topic-3), teaches Python from
+scratch. The AI frontier that builds on this — reinforcement learning in depth, language models as
+economic measurement, and agentic research pipelines — is the companion course, [**AI for Economic
+Research: Dynamic Models, Language, and Agents**](https://vonzhg.github.io/AI-ECON-2026/). The two
+are designed as one sequence: classical methods → machine learning → agentic AI research.
 
 > **Unlisted, not secret.** Every page carries `noindex, nofollow` and `robots.txt` disallows
 > crawlers, so the site does not appear in search results — but this repository is public, so anyone
